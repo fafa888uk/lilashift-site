@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const data = JSON.parse(readFileSync(new URL("../features.json", import.meta.url), "utf8"));
 
-const ids = [...html.matchAll(/\\bid="([^"]+)"/g)].map((match) => match[1]);
+const ids = [...html.matchAll(/id="([^"]+)"/g)].map((match) => match[1]);
 const duplicateIds = ids.filter((id, index) => ids.indexOf(id) !== index);
 const internalTargets = [...html.matchAll(/href="#([^"]+)"/g)].map((match) => match[1]);
 const missingTargets = [...new Set(internalTargets.filter((target) => !ids.includes(target)))];
