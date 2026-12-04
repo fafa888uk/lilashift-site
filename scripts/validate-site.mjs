@@ -19,7 +19,7 @@ const missingFeatureFields = data.features
   .filter((item) => item.missing.length > 0);
 const featureIds = data.features.map((feature) => feature.id);
 const duplicateFeatureIds = featureIds.filter((id, index) => featureIds.indexOf(id) !== index);
-const requiredSections = ["features", "guide", "help", "download-section"];
+const requiredSections = ["features", "guide", "help", "signing", "download-section"];
 const missingSections = requiredSections.filter((section) => !ids.includes(section));
 
 const errors = [];
@@ -33,6 +33,10 @@ if (missingFeatureFields.length) errors.push(`Features missing required guide fi
 if (missingSections.length) errors.push(`Missing required sections: ${missingSections.join(", ")}`);
 if (!html.includes('fetch("./features.json")')) errors.push("The homepage does not load the searchable feature data.");
 if (!html.includes("releases/latest")) errors.push("The homepage does not link to the latest stable release fallback.");
+if (!html.includes("https://t.me/LilaShiftUpdates")) errors.push("Telegram update channel link is missing.");
+if (!html.includes("https://t.me/steam8871")) errors.push("Developer contact link is missing.");
+if (!html.includes("Apple ID 密码")) errors.push("Signing security warning is missing.");
+if (!html.includes("自备证书") || !html.includes("电脑和自己的 Apple ID")) errors.push("Both documented signing methods must be present.");
 
 if (errors.length) {
   console.error("Site validation failed:");
