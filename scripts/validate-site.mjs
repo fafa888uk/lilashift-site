@@ -32,7 +32,8 @@ if (duplicateFeatureIds.length) errors.push(`Duplicate feature IDs: ${[...new Se
 if (missingFeatureFields.length) errors.push(`Features missing required guide fields: ${missingFeatureFields.map((item) => item.title).join(", ")}`);
 if (missingSections.length) errors.push(`Missing required sections: ${missingSections.join(", ")}`);
 if (!html.includes('fetch("./features.json")')) errors.push("The homepage does not load the searchable feature data.");
-if (!html.includes("releases/latest")) errors.push("The homepage does not link to the latest stable release fallback.");
+if (!html.includes("https://github.com/fafa888uk/LilaShift-3.0/releases")) errors.push("The homepage does not link to Aurora release history.");
+if (html.includes("releases/latest")) errors.push("The global latest release can point to a non-Aurora app identity.");
 if (!html.includes("https://t.me/LilaShiftUpdates")) errors.push("Telegram update channel link is missing.");
 if (!html.includes("https://t.me/steam8871")) errors.push("Developer contact link is missing.");
 if (!html.includes("Apple ID 密码")) errors.push("Signing security warning is missing.");
