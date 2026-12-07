@@ -1,4 +1,5 @@
-// Editorial product explanations. The device art is deliberately schematic, not a screenshot.
+// Editorial product explanations. The device frame is drawn by the site;
+// the screen content is a real screenshot captured on an iPhone Air (5.5.0).
 const chapters=[
  ['intelligence','智能增强','先看你的设备支持什么','Apple 智能与 Siri 的可用性受设备、系统、地区和服务资格影响。先读兼容条件，不把能力标记当成已可用。','✦','探索设备能力',['Apple 智能','Siri','写作工具'],'Apple 智能'],
  ['connectivity','通信能力','了解 eSIM 与地区条件','把 eSIM 的系统、设备和运营商条件分开核对。示意不会更改地区或激活任何蜂窝服务。','◈','核对连接条件',['eSIM','蜂窝网络','地区支持'],'eSIM 与地区'],
@@ -15,12 +16,12 @@ export function presentation({e,a,btn,opt,features,stable,beta,available,stableO
   return {id,label,title,desc,icon,lead,rows,feature,href:fi<0?'/guide/':'/guide/#feature-'+fi,i};
  };
  const all=chapters.map(scene);
- const device=(s)=>`<div class="device-stack"><div class="device-shell"><span class="device-btn device-btn-silent" aria-hidden="true"></span><span class="device-btn device-btn-vol-a" aria-hidden="true"></span><span class="device-btn device-btn-vol-b" aria-hidden="true"></span><span class="device-btn device-btn-power" aria-hidden="true"></span><div class="device-bezel"><div class="device-screen"><div class="device-island" aria-hidden="true"></div><div class="device-status" aria-hidden="true"><span>9:41</span><span class="device-status-icons"><i class="ds-signal"></i><i class="ds-wifi"></i><i class="ds-batt"></i></span></div><div class="device-appbar"><img src="${logo}" width="20" height="20" alt=""><span>紫序 LilaShift</span></div><strong class="device-title">${e(s.label)}</strong><div class="device-lead"><span class="device-lead-icon" aria-hidden="true">${e(s.icon)}</span><span>${e(s.lead)}</span></div><ul class="device-rows">${s.rows.map(r=>`<li><span class="device-dot" aria-hidden="true"></span><span>${e(r)}</span><span class="device-chev" aria-hidden="true">›</span></li>`).join('')}</ul><small class="device-note">功能示意 · 非真机截图</small><div class="device-homebar" aria-hidden="true"></div></div></div></div></div>`;
+ const device=(s)=>`<div class="device-stack"><div class="device-shell"><span class="device-btn device-btn-silent" aria-hidden="true"></span><span class="device-btn device-btn-vol-a" aria-hidden="true"></span><span class="device-btn device-btn-vol-b" aria-hidden="true"></span><span class="device-btn device-btn-power" aria-hidden="true"></span><div class="device-bezel"><div class="device-screen"><img class="device-shot" src="/assets/shots/${s.id}.webp" width="720" height="1563" alt="紫序「${e(s.label)}」实机截图" loading="lazy" decoding="async"><div class="device-island" aria-hidden="true"></div><small class="device-note">实机截图 · iPhone Air</small></div></div></div></div>`;
  function showroom(id,entries,header){
   return `<section class="showroom" id="${e(id)}" data-showroom>
    <div class="stage-head">
-    <div class="stage-brandrow"><span class="stage-brand"><img src="${logo}" width="22" height="22" alt="">紫序 LilaShift</span><span class="stage-tag">交互设计示意</span></div>
-    <div class="stage-intro-copy">${opt('EXPLORE LILASHIFT')}<h2>${e(header)}</h2><p>滚动浏览，或直接选择章节。下面是功能示意，不访问设备，也不会执行系统操作。</p></div>
+    <div class="stage-brandrow"><span class="stage-brand"><img src="${logo}" width="22" height="22" alt="">紫序 LilaShift</span><span class="stage-tag">真机实拍 · iPhone Air</span></div>
+    <div class="stage-intro-copy">${opt('EXPLORE LILASHIFT')}<h2>${e(header)}</h2><p>滚动浏览，或直接选择章节。屏内为 iPhone Air 上的真机实拍截图；本站不访问你的设备，也不会执行系统操作。</p></div>
     <div class="stage-hero-device">${device(entries[0])}</div>
     <p class="stage-closing"><strong>更多可能，尽在掌握。</strong><span>继续向下，逐项核对每个场景的条件与记录。</span></p>
     <span class="stage-arrow" aria-hidden="true">↓</span>
@@ -32,14 +33,14 @@ export function presentation({e,a,btn,opt,features,stable,beta,available,stableO
       <p class="showroom-caption" data-showroom-caption>${e(entries[0].label)}</p>
       <div class="showroom-progress" aria-hidden="true"><span data-progress-fill></span></div>
       <div class="showroom-dots">${entries.map((s,i)=>`<button type="button" data-dot="${i}" aria-label="切换到${e(s.label)}"${i?'':' data-on'}></button>`).join('')}</div>
-      <div class="showroom-nav"><button class="showroom-step" type="button" data-showroom-prev aria-label="上一章">‹</button><span data-showroom-index>1 / ${entries.length}</span><button class="showroom-step" type="button" data-showroom-next aria-label="下一章">›</button><button class="showroom-zoom" type="button" data-showroom-zoom>放大示意</button><a class="showroom-zoom showroom-learn" data-showroom-link href="${entries[0].href}">查阅条件</a></div>
+      <div class="showroom-nav"><button class="showroom-step" type="button" data-showroom-prev aria-label="上一章">‹</button><span data-showroom-index>1 / ${entries.length}</span><button class="showroom-step" type="button" data-showroom-next aria-label="下一章">›</button><button class="showroom-zoom" type="button" data-showroom-zoom>放大实拍</button><a class="showroom-zoom showroom-learn" data-showroom-link href="${entries[0].href}">查阅条件</a></div>
     </div>
     <div class="showroom-chapters">
       <nav aria-label="产品展示章节" class="showroom-picker">${entries.map((s,i)=>`<a href="#${id}-${s.id}" data-jump="${i}" ${i?'':'aria-current="step"'}>${e(s.label)}</a>`).join('')}</nav>
       <div class="showroom-track" data-track>${entries.map((s,i)=>`<article class="showroom-chapter" id="${id}-${s.id}" data-chapter="${i}" data-chapter-label="${e(s.label)}">${opt(String(i+1).padStart(2,'0'),s.label)}<h3>${e(s.title)}</h3><p>${e(s.desc)}</p>${a(s.href,'查看「'+s.feature+'」使用条件 →','text-link')}</article>`).join('')}</div>
     </div>
    </div>
-   <dialog class="showroom-dialog" aria-label="功能示意放大预览"><div class="showroom-dialog-bar"><p>功能示意 · 非真机截图</p><button class="button secondary" type="button" data-showroom-close autofocus>关闭预览</button></div><div data-showroom-dialog-body></div></dialog>
+   <dialog class="showroom-dialog" aria-label="实机截图放大预览"><div class="showroom-dialog-bar"><p>实机截图 · iPhone Air · 紫序 5.5.0</p><button class="button secondary" type="button" data-showroom-close autofocus>关闭预览</button></div><div data-showroom-dialog-body></div></dialog>
    <div class="showroom-outro">${btn('/downloads/','前往版本下载',true)} ${a('/guide/','浏览完整手册 →','text-link')}</div>
   </section>`;
  }
@@ -58,7 +59,7 @@ export function presentation({e,a,btn,opt,features,stable,beta,available,stableO
     <p>从系统状态与网络诊断，到个性化创作、配置备份和恢复。先了解所用设备的条件，再选择适合你的工具。</p>
     <div class="actions"><span data-liquid-wrapper>${btn('/downloads/#stable','获取正式版',true)}</span>${btn('/downloads/?track=beta#beta','体验测试版')}${a('/experience/','探索最新版本 →','text-link')}</div>
     <div class="launch-caption">最新公开版本 <b>${e(latestLabel)}</b> · ${e(catalogCount)} 项目录记录</div>
-   </div><a class="launch-product" href="/experience/" aria-label="进入版本体验，查看功能示意">${device(all[0])}<span>探索功能示意 →</span></a>${homeStatus()}</div>`;
- const experience=()=>`<section class="experience-head mast">${opt('RELEASE EXPERIENCE','LILASHIFT')}<h1>探索紫序的最新版本</h1><p>${e(latestLabel)} · 公开版本展示。新版画面使用产品功能示意，以下内容不代表修改了你的设备。</p><div class="actions">${btn('/downloads/','跳过展示，直接下载',true)}${a('/','返回首页','text-link')}${a('/changelog/','站内版本对比','text-link')}</div></section>${showroom('experience-scenes',all,'六个场景，读懂紫序。')}<section class="section"><h2>正式版与 Aurora 测试版</h2><p>正式版和测试版是不同发布渠道。稳定性、签名、可覆盖安装范围和上架时间都不应相互推断。</p>${homeStatus()}<div class="actions">${btn('/changelog/?track=beta','查看测试版更新记录')}${btn('/help/#install','查看签名安装说明')}</div></section>`;
+   </div><a class="launch-product" href="/experience/" aria-label="进入版本体验，查看真机实拍">${device(all[0])}<span>探索真机实拍 →</span></a>${homeStatus()}</div>`;
+ const experience=()=>`<section class="experience-head mast">${opt('RELEASE EXPERIENCE','LILASHIFT')}<h1>探索紫序的最新版本</h1><p>${e(latestLabel)} · 公开版本展示。画面为 iPhone Air 真机实拍截图，以下内容不代表修改了你的设备。</p><div class="actions">${btn('/downloads/','跳过展示，直接下载',true)}${a('/','返回首页','text-link')}${a('/changelog/','站内版本对比','text-link')}</div></section>${showroom('experience-scenes',all,'六个场景，读懂紫序。')}<section class="section"><h2>正式版与 Aurora 测试版</h2><p>正式版和测试版是不同发布渠道。稳定性、签名、可覆盖安装范围和上架时间都不应相互推断。</p>${homeStatus()}<div class="actions">${btn('/changelog/?track=beta','查看测试版更新记录')}${btn('/help/#install','查看签名安装说明')}</div></section>`;
  return {hero,compact,experience,homeStatus};
 }

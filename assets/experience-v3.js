@@ -14,16 +14,24 @@ const STOPS = [
   [.78, 0, 1, 0],
   [1, -12, .96, -.8],
 ];
-function driftAt(p) {
-  for (let i = 1; i < STOPS.length; i++) {
-    if (p <= STOPS[i][0]) {
-      const [p0, y0, s0, r0] = STOPS[i - 1];
-      const [p1, y1, s1, r1] = STOPS[i];
+/* Mobile model drift: gentle expand on entry, stable through the chapters,
+   slight settle at the end — aligned with the chapter expansion rhythm. */
+const MOBILE_STOPS = [
+  [0, 10, .94, 0],
+  [.25, 0, 1, 0],
+  [.8, 0, 1, 0],
+  [1, -6, .985, 0],
+];
+function driftAt(p, stops = STOPS) {
+  for (let i = 1; i < stops.length; i++) {
+    if (p <= stops[i][0]) {
+      const [p0, y0, s0, r0] = stops[i - 1];
+      const [p1, y1, s1, r1] = stops[i];
       const t = (p - p0) / (p1 - p0 || 1);
       return [y0 + (y1 - y0) * t, s0 + (s1 - s0) * t, r0 + (r1 - r0) * t];
     }
   }
-  const [, y, s, r] = STOPS[STOPS.length - 1];
+  const [, y, s, r] = stops[stops.length - 1];
   return [y, s, r];
 }
 
@@ -85,6 +93,7 @@ for (const tour of document.querySelectorAll('[data-showroom]')) {
   let lastP = -1;
   let deskIO = null;
   let mobIO = null;
+  let expandIO = null;
   let viewIO = null;
   let listening = false;
 
@@ -127,9 +136,17 @@ for (const tour of document.querySelectorAll('[data-showroom]')) {
     const behavior = reduceMQ.matches ? 'instant' : 'smooth';
     if (desktopMQ.matches) {
       chapters[idx].scrollIntoView({ block: 'center', behavior });
-    } else if (track) {
-      const left = chapters[idx].offsetLeft - (track.clientWidth - chapters[idx].offsetWidth) / 2;
-      track.scrollTo({ left, behavior });
+    } else {
+      // Mobile chapters are vertical blocks; the chapter's scroll-margin-top
+      // lands it in the reading band below the sticky stage.
+      chapters[idx].scrollIntoView({ block: 'start', behavior });
+    }
+  }
+
+  function clearChapterFx() {
+    for (const c of chapters) {
+      c.style.removeProperty('transform');
+      c.style.removeProperty('border-radius');
     }
   }
 
@@ -137,6 +154,7 @@ for (const tour of document.querySelectorAll('[data-showroom]')) {
   function setupObservers() {
     if (deskIO) { deskIO.disconnect(); deskIO = null; }
     if (mobIO) { mobIO.disconnect(); mobIO = null; }
+    if (expandIO) { expandIO.disconnect(); expandIO = null; clearChapterFx(); }
     if (desktopMQ.matches) {
       deskIO = new IntersectionObserver(entries => {
         if (programmatic) return;
@@ -153,19 +171,41 @@ for (const tour of document.querySelectorAll('[data-showroom]')) {
         if (best) setScene(chapters.indexOf(best));
       }, { rootMargin: '-46% 0px -46% 0px', threshold: 0 });
       chapters.forEach(c => deskIO.observe(c));
-    } else if (track) {
+    } else {
+      // Mobile: vertical page scroll drives the scene. The model stage is
+      // sticky at the top, so the reading band sits in the strip below it;
+      // the chapter whose center is closest to the band center wins. Rects
+      // come from the IO entries themselves (no extra layout reads).
       mobIO = new IntersectionObserver(entries => {
         if (programmatic) return;
-        let best = null, bestRatio = 0;
+        let best = null, bestDist = Infinity;
+        const mid = innerHeight * .79;
         for (const entry of entries) {
-          if (entry.isIntersecting && entry.intersectionRatio > bestRatio) {
-            bestRatio = entry.intersectionRatio;
-            best = entry.target;
-          }
+          if (!entry.isIntersecting) continue;
+          const r = entry.boundingClientRect;
+          const d = Math.abs(r.top + r.height / 2 - mid);
+          if (d < bestDist) { bestDist = d; best = entry.target; }
         }
         if (best) setScene(chapters.indexOf(best));
-      }, { root: track, threshold: [.4, .55, .7] });
+      }, { rootMargin: '-72% 0px -14% 0px', threshold: 0 });
       chapters.forEach(c => mobIO.observe(c));
+      // Chapter "expand" fallback for engines without CSS scroll-driven
+      // animations (iOS Safari): driven by IO intersection ratios only —
+      // no scroll listeners, no per-frame layout reads. Writes are limited
+      // to transform + border-radius on the chapter card itself.
+      if (!supportsScrollDriven && !reduceMQ.matches) {
+        const steps = [];
+        for (let t = 0; t <= 1.0001; t += .05) steps.push(+t.toFixed(2));
+        expandIO = new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            const t = Math.min(1, Math.max(0, entry.intersectionRatio / .55));
+            const el = entry.target;
+            el.style.transform = `translateY(${((1 - t) * 14).toFixed(1)}px) scale(${(0.93 + 0.07 * t).toFixed(4)})`;
+            el.style.borderRadius = `${(30 - 12 * t).toFixed(1)}px`;
+          }
+        }, { threshold: steps });
+        chapters.forEach(c => expandIO.observe(c));
+      }
     }
   }
 
@@ -173,13 +213,13 @@ for (const tour of document.querySelectorAll('[data-showroom]')) {
   const jsProgress = () => !supportsScrollDriven && !reduceMQ.matches;
   function paintProgress() {
     raf = 0;
-    if (!stageInView || !desktopMQ.matches || !jsProgress() || !grid || !model) return;
+    if (!stageInView || !jsProgress() || !grid || !model) return;
     const r = grid.getBoundingClientRect(); // the single layout read per frame
     const vh = innerHeight;
     const p = Math.min(1, Math.max(0, (vh - r.top) / (r.height + vh || 1)));
     if (Math.abs(p - lastP) < .0008) return;
     lastP = p;
-    const [y, s, rot] = driftAt(p);
+    const [y, s, rot] = driftAt(p, desktopMQ.matches ? STOPS : MOBILE_STOPS);
     model.style.transform = `translateY(${y.toFixed(2)}px) scale(${s.toFixed(4)}) rotate(${rot.toFixed(3)}deg)`;
     if (fill) fill.style.transform = `scaleX(${p.toFixed(4)})`;
   }
@@ -242,6 +282,7 @@ for (const tour of document.querySelectorAll('[data-showroom]')) {
     removeListeners();
     if (deskIO) deskIO.disconnect();
     if (mobIO) mobIO.disconnect();
+    if (expandIO) expandIO.disconnect();
     if (viewIO) viewIO.disconnect();
   });
   addEventListener('pageshow', () => {
