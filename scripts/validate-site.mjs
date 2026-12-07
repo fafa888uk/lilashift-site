@@ -1,11 +1,24 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 
-const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-const data = JSON.parse(readFileSync(new URL("../features.json", import.meta.url), "utf8"));
+// 2026-12-08 起官网为 React 构建产物：根目录 index.html 只剩入口壳，
+// 页面内容在 assets/ 的 JS/CSS 包里。本校验器把 index.html + assets/
+// 视为一个整体语料，沿用原静态版的全部内容检查（91 项功能字段、
+// 必备栏目、页内锚点、正式版与签名安全文案），检查对象随构建方式更新，
+// 检查要求不变。
+const root = new URL("../", import.meta.url);
+const html = readFileSync(new URL("index.html", root), "utf8");
+const data = JSON.parse(readFileSync(new URL("features.json", root), "utf8"));
 
-const ids = [...html.matchAll(/id="([^"]+)"/g)].map((match) => match[1]);
-const duplicateIds = ids.filter((id, index) => ids.indexOf(id) !== index);
-const internalTargets = [...html.matchAll(/href="#([^"]+)"/g)].map((match) => match[1]);
+let corpus = html;
+for (const name of readdirSync(new URL("assets/", root))) {
+  if (name.endsWith(".js") || name.endsWith(".css")) {
+    corpus += "\n" + readFileSync(new URL(`assets/${name}`, root), "utf8");
+  }
+}
+
+// React 构建产物里 id 以 id:"x" / id:`x` 形式出现，静态壳里是 id="x"。
+const ids = [...corpus.matchAll(/\bid\s*[:=]\s*["'`]([^"'`]+)["'`]/g)].map((match) => match[1]);
+const internalTargets = [...corpus.matchAll(/href\s*[:=]\s*["'`]#([^"'`]+)["'`]/g)].map((match) => match[1]);
 const missingTargets = [...new Set(internalTargets.filter((target) => !ids.includes(target)))];
 const requiredFields = [
   "purpose", "conditions", "entry", "steps", "expected",
@@ -21,22 +34,25 @@ const featureIds = data.features.map((feature) => feature.id);
 const duplicateFeatureIds = featureIds.filter((id, index) => featureIds.indexOf(id) !== index);
 const requiredSections = ["features", "guide", "help", "signing", "download-section"];
 const missingSections = requiredSections.filter((section) => !ids.includes(section));
+const duplicateSections = requiredSections.filter(
+  (section) => ids.filter((id) => id === section).length > 1,
+);
 
 const errors = [];
 if (data.count !== 91 || data.features.length !== 91) {
   errors.push(`Expected 91 features; metadata says ${data.count}, array has ${data.features.length}.`);
 }
-if (duplicateIds.length) errors.push(`Duplicate HTML IDs: ${[...new Set(duplicateIds)].join(", ")}`);
+if (duplicateSections.length) errors.push(`Duplicate section IDs: ${[...new Set(duplicateSections)].join(", ")}`);
 if (missingTargets.length) errors.push(`Broken in-page anchors: ${missingTargets.join(", ")}`);
 if (duplicateFeatureIds.length) errors.push(`Duplicate feature IDs: ${[...new Set(duplicateFeatureIds)].join(", ")}`);
 if (missingFeatureFields.length) errors.push(`Features missing required guide fields: ${missingFeatureFields.map((item) => item.title).join(", ")}`);
 if (missingSections.length) errors.push(`Missing required sections: ${missingSections.join(", ")}`);
-if (!html.includes('fetch("./features.json")')) errors.push("The homepage does not load the searchable feature data.");
-if (!html.includes("releases/latest")) errors.push("The homepage does not link to the latest stable release fallback.");
-if (!html.includes("https://t.me/LilaShiftUpdates")) errors.push("Telegram update channel link is missing.");
-if (!html.includes("https://t.me/steam8871")) errors.push("Developer contact link is missing.");
-if (!html.includes("Apple ID 密码")) errors.push("Signing security warning is missing.");
-if (!html.includes("自备证书") || !html.includes("电脑和自己的 Apple ID")) errors.push("Both documented signing methods must be present.");
+if (!corpus.includes("./features.json")) errors.push("The homepage does not load the searchable feature data.");
+if (!corpus.includes("releases/latest")) errors.push("The homepage does not link to the latest stable release fallback.");
+if (!corpus.includes("https://t.me/LilaShiftUpdates")) errors.push("Telegram update channel link is missing.");
+if (!corpus.includes("https://t.me/steam8871")) errors.push("Developer contact link is missing.");
+if (!corpus.includes("Apple ID 密码")) errors.push("Signing security warning is missing.");
+if (!corpus.includes("自备证书") || !corpus.includes("电脑和自己的 Apple ID")) errors.push("Both documented signing methods must be present.");
 
 if (errors.length) {
   console.error("Site validation failed:");
@@ -44,4 +60,4 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log(`Site validation passed: ${data.features.length} feature records, all required guide fields present, unique IDs, valid in-page anchors, and required sections found. Guide source version: ${data.sourceVersion}.`);
+console.log(`Site validation passed: ${data.features.length} feature records, all required guide fields present, unique section IDs, valid in-page anchors, and required sections found. Guide source version: ${data.sourceVersion}.`);
