@@ -1,0 +1,28 @@
+{
+  "state": "verified",
+  "lastSuccess": "2026-12-07T19:01:24.728Z",
+  "lastAttempt": "2026-12-07T19:01:24.729Z",
+  "items": [
+    {
+      "file": "INSTALL_ZH-CN.md",
+      "title": "校验文件",
+      "target": "#install",
+      "summary": "安装前请根据所选版本核对 SHA-256；摘要不一致时停止安装。",
+      "sha256": "56258dc3a5281919987d03ced4f2b9f4c75721006332606da4e5e443880319c5"
+    },
+    {
+      "file": "INSTALL_ZH-CN.md",
+      "title": "证书到期",
+      "target": "#troubleshoot",
+      "summary": "按可信签名工具流程处理证书；在条件允许时先保留数据与备份，避免反复卸载重装。",
+      "sha256": "56258dc3a5281919987d03ced4f2b9f4c75721006332606da4e5e443880319c5"
+    },
+    {
+      "file": "FAQ_ZH-CN.md",
+      "title": "备份提醒",
+      "target": "#recovery",
+      "summary": "提前导出配置备份，避免等应用无法打开后再寻找容器内的数据。",
+      "sha256": "6645ed154992b9bc85c599c2d8b1b3fe4fa0b7a55affaf8a3506fad84abc46c6"
+    }
+  ]
+}
