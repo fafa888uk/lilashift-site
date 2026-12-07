@@ -6,7 +6,7 @@ import { readFileSync, readdirSync } from "node:fs";
 // 必备栏目、页内锚点、正式版与签名安全文案），检查对象随构建方式更新，
 // 检查要求不变。
 const root = new URL("../", import.meta.url);
-const html = readFileSync(new URL("index.html", root), "utf8");
+const html = readFileSync(new URL("manual/index.html", root), "utf8");
 const data = JSON.parse(readFileSync(new URL("features.json", root), "utf8"));
 
 let corpus = html;
@@ -61,3 +61,5 @@ if (errors.length) {
 }
 
 console.log(`Site validation passed: ${data.features.length} feature records, all required guide fields present, unique section IDs, valid in-page anchors, and required sections found. Guide source version: ${data.sourceVersion}.`);
+
+await import('./test-v3.mjs');
