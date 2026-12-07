@@ -1,14 +1,17 @@
 :root{
-  color-scheme:light;--bg:#f8f5fc;--ink:#201431;--muted:#655474;--line:#d8c9e5;--card:#fffafef2;--glass:#fcf8f4e8;--accent:#5d3299;--tint:#f0e3ff;--pill:#6433ab;--on:#fff;--good:#276648;--warn:#794527;--focus:#6b35c2;--glow:#dcbef8;--glow2:#edc9ec;--shadow:0 14px 60px #3b156013;
+  color-scheme:light;--bg:#f8f5fc;--ink:#201431;--muted:#655474;--line:#d8c9e5;--card:rgba(255,255,255,.55);--glass:rgba(255,255,255,.62);--accent:#5d3299;--tint:#f0e3ff;--pill:#6433ab;--on:#fff;--good:#276648;--warn:#794527;--focus:#6b35c2;--glow:#dcbef8;--glow2:#edc9ec;--shadow:0 14px 60px #3b156013;--edge-hi:rgba(255,255,255,.7);
+  --aurora:radial-gradient(ellipse 55% 40% at 10% -4%,rgba(150,90,255,.32),transparent 62%),radial-gradient(ellipse 50% 38% at 90% 2%,rgba(70,140,255,.24),transparent 62%),radial-gradient(ellipse 46% 36% at 82% 96%,rgba(240,110,180,.2),transparent 64%),radial-gradient(ellipse 50% 40% at 4% 94%,rgba(130,60,230,.24),transparent 62%),radial-gradient(ellipse 38% 30% at 55% 48%,rgba(50,200,190,.1),transparent 66%),linear-gradient(165deg,#f2ecfc,#e7def8 55%,#efe8fa);
   --shell:min(1160px,calc(100% - max(32px,env(safe-area-inset-left) + env(safe-area-inset-right) + 24px)));--nav:75px;
   font: 16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
 }
 :root[data-theme=dark]{
-  color-scheme:dark;--bg:#100c1a;--ink:#f8f1ff;--muted:#c4b4d1;--line:#49365d;--card:#1e152ce8;--glass:#1c1429ed;--accent:#e0c2ff;--tint:#2d1e44;--pill:#dec3ff;--on:#221233;--good:#a0ebc0;--warn:#ffd1a1;--focus:#e5bdff;--glow:#513371;--glow2:#3d265d;--shadow:0 24px 75px #08041160;
+  color-scheme:dark;--bg:#100c1a;--ink:#f8f1ff;--muted:#c4b4d1;--line:#49365d;--card:rgba(32,22,52,.55);--glass:rgba(28,20,45,.66);--edge-hi:rgba(255,255,255,.13);
+  --aurora:radial-gradient(ellipse 55% 40% at 10% -4%,rgba(124,58,237,.5),transparent 62%),radial-gradient(ellipse 50% 38% at 90% 2%,rgba(37,99,235,.42),transparent 62%),radial-gradient(ellipse 46% 36% at 82% 96%,rgba(219,39,119,.34),transparent 64%),radial-gradient(ellipse 50% 40% at 4% 94%,rgba(109,40,217,.45),transparent 62%),radial-gradient(ellipse 38% 30% at 55% 48%,rgba(13,148,136,.2),transparent 66%),linear-gradient(165deg,#170b2c,#0d0716 55%,#140a26);--accent:#e0c2ff;--tint:#2d1e44;--pill:#dec3ff;--on:#221233;--good:#a0ebc0;--warn:#ffd1a1;--focus:#e5bdff;--glow:#513371;--glow2:#3d265d;--shadow:0 24px 75px #08041160;
 }
 @media(prefers-color-scheme:dark){
  :root:not([data-theme=light]){
-  color-scheme:dark;--bg:#100c1a;--ink:#f8f1ff;--muted:#c4b4d1;--line:#49365d;--card:#1e152ce8;--glass:#1c1429ed;--accent:#e0c2ff;--tint:#2d1e44;--pill:#dec3ff;--on:#221233;--good:#a0ebc0;--warn:#ffd1a1;--focus:#e5bdff;--glow:#513371;--glow2:#3d265d;--shadow:0 24px 75px #08041160;
+  color-scheme:dark;--bg:#100c1a;--ink:#f8f1ff;--muted:#c4b4d1;--line:#49365d;--card:rgba(32,22,52,.55);--glass:rgba(28,20,45,.66);--edge-hi:rgba(255,255,255,.13);
+  --aurora:radial-gradient(ellipse 55% 40% at 10% -4%,rgba(124,58,237,.5),transparent 62%),radial-gradient(ellipse 50% 38% at 90% 2%,rgba(37,99,235,.42),transparent 62%),radial-gradient(ellipse 46% 36% at 82% 96%,rgba(219,39,119,.34),transparent 64%),radial-gradient(ellipse 50% 40% at 4% 94%,rgba(109,40,217,.45),transparent 62%),radial-gradient(ellipse 38% 30% at 55% 48%,rgba(13,148,136,.2),transparent 66%),linear-gradient(165deg,#170b2c,#0d0716 55%,#140a26);--accent:#e0c2ff;--tint:#2d1e44;--pill:#dec3ff;--on:#221233;--good:#a0ebc0;--warn:#ffd1a1;--focus:#e5bdff;--glow:#513371;--glow2:#3d265d;--shadow:0 24px 75px #08041160;
  }
 }
 *,*::after,*::before{box-sizing:border-box}
@@ -146,3 +149,35 @@ footer{margin-top:36px;border-top:1px solid var(--line);background:var(--card)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 @media(prefers-reduced-transparency:reduce){.nav-shell{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}.hero::before,.orbit{opacity:.18}}
 @media(forced-colors:active){.orbit,.hero::before,[data-liquid-wrapper] canvas{display:none}.button,.icon,.badge{border-color:ButtonText}}
+
+/* V3.1 transparent glass over a static aurora field.
+   The aurora is a fixed, non-animated gradient layer: zero per-frame cost,
+   no repaint on scroll. Real backdrop-filter stays limited to the nav
+   shell, dialogs and the sticky picker; large surfaces fake the frost
+   with translucent fills, a bright 1px edge and an inset top highlight. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--aurora)}
+.card{box-shadow:inset 0 1px 0 var(--edge-hi),var(--shadow)}
+.button.primary{background:linear-gradient(135deg,#8a4dff,#5d2bd0);color:#fff;border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 24px rgba(93,43,208,.32)}
+::selection{background:#7a3ff0;color:#fff}
+html{scrollbar-width:thin;scrollbar-color:rgba(122,63,240,.55) transparent}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#8a4dff,#5d2bd0);border-radius:6px;border:2px solid transparent;background-clip:padding-box}
+.nav-sentinel{position:absolute;top:0;left:0;width:1px;height:120px;pointer-events:none}
+.top .nav-shell{transition:min-height .25s ease,box-shadow .25s ease}
+.top.is-scrolled .nav-shell{min-height:54px;box-shadow:0 18px 44px rgba(10,4,26,.30)}
+footer{position:relative;overflow:hidden}
+footer::after{content:"";position:absolute;right:-24px;bottom:-52px;width:190px;height:190px;background:url(/assets/lila-icon.webp) center/contain no-repeat;opacity:.07;pointer-events:none;-webkit-mask-image:linear-gradient(210deg,black 30%,transparent 78%);mask-image:linear-gradient(210deg,black 30%,transparent 78%)}
+.footer-inner{position:relative;z-index:1}
+@media(hover:hover){
+ .card{transition:transform .25s ease,border-color .25s ease}
+ .card:hover{transform:translateY(-3px);border-color:var(--accent)}
+ .button:active{transform:scale(.97)}
+}
+@media(prefers-reduced-motion:no-preference){
+ /* One-shot reveal: JS adds .rv-init only when IO is available, the
+    observer fires once per element, then no per-frame cost remains. */
+ .rv-init{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,1,.36,1)}
+ .rv-on{opacity:1;transform:none}
+}
+@media(prefers-reduced-transparency:reduce){body::before{display:none}.card{box-shadow:var(--shadow)}}

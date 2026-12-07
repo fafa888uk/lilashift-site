@@ -1,33 +1,42 @@
 // Editorial product explanations. The device art is deliberately schematic, not a screenshot.
 const chapters=[
- ['intelligence','智能增强','先看你的设备支持什么','Apple 智能与 Siri 的可用性受设备、系统、地区和服务资格影响。先读兼容条件，不把能力标记当成已可用。','✦','智能能力','设备条件','服务资格','支持说明','Apple 智能'],
- ['connectivity','通信能力','了解 eSIM 与地区条件','把 eSIM 的系统、设备和运营商条件分开核对。示意不会更改地区或激活任何蜂窝服务。','◈','连接能力','机型与系统','运营商支持','地区条件','eSIM 与地区'],
- ['diagnostics','网络与诊断','先定位，再做改变','从网络探针和诊断报告入手分辨连接问题。分享报告前先检查并移除识别信息。','∿','诊断概览','网络观察','问题记录','脱敏再反馈','网络探针'],
- ['creative','个性化创作','把想法变成自己的壁纸','从壁纸工坊预览创作方向，再以产品内支持的格式保存。锁屏效果以设备和系统设置为准。','❋','创作工作台','选择素材','预览样式','导出图片','壁纸工坊'],
- ['system','系统管理','把状态与适用条件放在一起','从功能手册核对系统管理项目的设备条件、风险与验证记录。目录收录不代表所有设备可用。','◎','系统能力','查看当前状态','核对机型条件','阅读风险说明','充电上限'],
- ['backup','数据与安全','重要变化之前，先保留备份','确认备份可读取并留出独立副本。更换设备或试用测试版时，先看恢复边界。','▤','备份概览','区分来源','确认备份可读','保留原始副本','备份管理']
+ ['intelligence','智能增强','先看你的设备支持什么','Apple 智能与 Siri 的可用性受设备、系统、地区和服务资格影响。先读兼容条件，不把能力标记当成已可用。','✦','探索设备能力',['Apple 智能','Siri','写作工具'],'Apple 智能'],
+ ['connectivity','通信能力','了解 eSIM 与地区条件','把 eSIM 的系统、设备和运营商条件分开核对。示意不会更改地区或激活任何蜂窝服务。','◈','核对连接条件',['eSIM','蜂窝网络','地区支持'],'eSIM 与地区'],
+ ['diagnostics','网络与诊断','先定位，再做改变','从网络探针和诊断报告入手分辨连接问题。分享报告前先检查并移除识别信息。','∿','运行网络探针',['网络探针','诊断报告','脱敏分享'],'网络探针'],
+ ['creative','个性化创作','把想法变成自己的壁纸','从壁纸工坊预览创作方向，再以产品内支持的格式保存。锁屏效果以设备和系统设置为准。','❋','打开创作工作台',['壁纸工坊','锁屏样式','导出图片'],'壁纸工坊'],
+ ['system','系统管理','把状态与适用条件放在一起','从功能手册核对系统管理项目的设备条件、风险与验证记录。目录收录不代表所有设备可用。','◎','查看系统状态',['充电上限','电池健康','功能手册'],'充电上限'],
+ ['backup','数据与安全','重要变化之前，先保留备份','确认备份可读取并留出独立副本。更换设备或试用测试版时，先看恢复边界。','▤','确认备份可读',['备份管理','恢复副本','完整性检查'],'备份管理']
 ];
 
 export function presentation({e,a,btn,opt,features,stable,beta,available,stableOTA,aurora,catalogCount,logo}){
  const scene = (item,i)=> {
-  const [id,label,title,desc,icon,name,x,y,z,feature]=item;
+  const [id,label,title,desc,icon,lead,rows,feature]=item;
   const fi=features.findIndex(f=>f.title===feature);
-  return {id,label,title,desc,icon,name,items:[x,y,z],feature,href:fi<0?'/guide/':'/guide/#feature-'+fi,i};
+  return {id,label,title,desc,icon,lead,rows,feature,href:fi<0?'/guide/':'/guide/#feature-'+fi,i};
  };
  const all=chapters.map(scene);
- const device=s=>`<div class="device-shell"><div class="device-screen"><div class="device-top"><img src="${logo}" width="28" height="28" alt=""><span>紫序 LilaShift</span><span class="device-camera" aria-hidden="true"></span></div><div class="device-kicker">功能示意 <b>${String(s.i+1).padStart(2,'0')}</b></div><span class="device-glyph" aria-hidden="true">${e(s.icon)}</span><strong>${e(s.name)}</strong><ul>${s.items.map((x,i)=>`<li><span aria-hidden="true">0${i+1}</span>${e(x)}</li>`).join('')}</ul><small>仅供展示 · 非真机截图</small></div></div>`;
+ const device=(s)=>`<div class="device-stack"><div class="device-shell"><span class="device-btn device-btn-silent" aria-hidden="true"></span><span class="device-btn device-btn-vol-a" aria-hidden="true"></span><span class="device-btn device-btn-vol-b" aria-hidden="true"></span><span class="device-btn device-btn-power" aria-hidden="true"></span><div class="device-bezel"><div class="device-screen"><div class="device-island" aria-hidden="true"></div><div class="device-status" aria-hidden="true"><span>9:41</span><span class="device-status-icons"><i class="ds-signal"></i><i class="ds-wifi"></i><i class="ds-batt"></i></span></div><div class="device-appbar"><img src="${logo}" width="20" height="20" alt=""><span>紫序 LilaShift</span></div><strong class="device-title">${e(s.label)}</strong><div class="device-lead"><span class="device-lead-icon" aria-hidden="true">${e(s.icon)}</span><span>${e(s.lead)}</span></div><ul class="device-rows">${s.rows.map(r=>`<li><span class="device-dot" aria-hidden="true"></span><span>${e(r)}</span><span class="device-chev" aria-hidden="true">›</span></li>`).join('')}</ul><small class="device-note">功能示意 · 非真机截图</small><div class="device-homebar" aria-hidden="true"></div></div></div></div></div>`;
  function showroom(id,entries,header){
   return `<section class="showroom" id="${e(id)}" data-showroom>
-   <header class="showroom-intro">${opt('LILASHIFT / PRODUCT TOUR')}<h2>${e(header)}</h2><p>滚动浏览，或直接选择章节。下面是功能示意，不访问设备，也不会执行系统操作。</p></header>
+   <div class="stage-head">
+    <div class="stage-brandrow"><span class="stage-brand"><img src="${logo}" width="22" height="22" alt="">紫序 LilaShift</span><span class="stage-tag">交互设计示意</span></div>
+    <div class="stage-intro-copy">${opt('EXPLORE LILASHIFT')}<h2>${e(header)}</h2><p>滚动浏览，或直接选择章节。下面是功能示意，不访问设备，也不会执行系统操作。</p></div>
+    <div class="stage-hero-device">${device(entries[0])}</div>
+    <p class="stage-closing"><strong>更多可能，尽在掌握。</strong><span>继续向下，逐项核对每个场景的条件与记录。</span></p>
+    <span class="stage-arrow" aria-hidden="true">↓</span>
+   </div>
    <div class="showroom-grid">
     <div class="showroom-visual" data-visual>
-      <div class="showroom-light" aria-hidden="true"></div>
-      <div class="showroom-model" data-swipe-area>${entries.map((s,i)=>`<div class="showroom-screen" data-screen="${i}" ${i?'hidden':''}>${device(s)}</div>`).join('')}</div>
-      <p class="showroom-caption" data-showroom-caption>${e(entries[0].label)}</p><div class="showroom-nav"><button class="showroom-step" type="button" data-showroom-prev aria-label="上一章">‹</button><span data-showroom-index>1 / ${entries.length}</span><button class="showroom-step" type="button" data-showroom-next aria-label="下一章">›</button><button class="showroom-zoom" type="button" data-showroom-zoom>放大示意</button><a class="showroom-zoom showroom-learn" data-showroom-link href="${entries[0].href}">查阅条件</a></div>
+      <div class="showroom-glow" aria-hidden="true"></div>
+      <div class="showroom-model" data-model>${entries.map((s,i)=>`<div class="showroom-screen" data-screen="${i}" ${i?'hidden':''}>${device(s)}</div>`).join('')}</div>
+      <p class="showroom-caption" data-showroom-caption>${e(entries[0].label)}</p>
+      <div class="showroom-progress" aria-hidden="true"><span data-progress-fill></span></div>
+      <div class="showroom-dots">${entries.map((s,i)=>`<button type="button" data-dot="${i}" aria-label="切换到${e(s.label)}"${i?'':' data-on'}></button>`).join('')}</div>
+      <div class="showroom-nav"><button class="showroom-step" type="button" data-showroom-prev aria-label="上一章">‹</button><span data-showroom-index>1 / ${entries.length}</span><button class="showroom-step" type="button" data-showroom-next aria-label="下一章">›</button><button class="showroom-zoom" type="button" data-showroom-zoom>放大示意</button><a class="showroom-zoom showroom-learn" data-showroom-link href="${entries[0].href}">查阅条件</a></div>
     </div>
     <div class="showroom-chapters">
       <nav aria-label="产品展示章节" class="showroom-picker">${entries.map((s,i)=>`<a href="#${id}-${s.id}" data-jump="${i}" ${i?'':'aria-current="step"'}>${e(s.label)}</a>`).join('')}</nav>
-      ${entries.map((s,i)=>`<article class="showroom-chapter" id="${id}-${s.id}" data-chapter="${i}" data-chapter-label="${e(s.label)}">${opt(String(i+1).padStart(2,'0'),s.label)}<h3>${e(s.title)}</h3><p>${e(s.desc)}</p>${a(s.href,'查看「'+s.feature+'」使用条件 →','text-link')}</article>`).join('')}
+      <div class="showroom-track" data-track>${entries.map((s,i)=>`<article class="showroom-chapter" id="${id}-${s.id}" data-chapter="${i}" data-chapter-label="${e(s.label)}">${opt(String(i+1).padStart(2,'0'),s.label)}<h3>${e(s.title)}</h3><p>${e(s.desc)}</p>${a(s.href,'查看「'+s.feature+'」使用条件 →','text-link')}</article>`).join('')}</div>
     </div>
    </div>
    <dialog class="showroom-dialog" aria-label="功能示意放大预览"><div class="showroom-dialog-bar"><p>功能示意 · 非真机截图</p><button class="button secondary" type="button" data-showroom-close autofocus>关闭预览</button></div><div data-showroom-dialog-body></div></dialog>
