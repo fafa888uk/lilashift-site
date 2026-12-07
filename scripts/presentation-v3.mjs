@@ -16,29 +16,39 @@ export function presentation({e,a,btn,opt,features,stable,beta,available,stableO
   return {id,label,title,desc,icon,lead,rows,feature,href:fi<0?'/guide/':'/guide/#feature-'+fi,i};
  };
  const all=chapters.map(scene);
- const device=(s)=>`<div class="device-stack"><div class="device-shell"><span class="device-btn device-btn-silent" aria-hidden="true"></span><span class="device-btn device-btn-vol-a" aria-hidden="true"></span><span class="device-btn device-btn-vol-b" aria-hidden="true"></span><span class="device-btn device-btn-power" aria-hidden="true"></span><div class="device-bezel"><div class="device-screen"><img class="device-shot" src="/assets/shots/${s.id}.webp" width="720" height="1563" alt="紫序「${e(s.label)}」实机截图" loading="lazy" decoding="async"><div class="device-island" aria-hidden="true"></div><small class="device-note">实机截图 · iPhone Air</small></div></div></div></div>`;
+ const device=(s,eager=false)=>`<div class="device-stack"><div class="device-shell"><span class="device-btn device-btn-silent" aria-hidden="true"></span><span class="device-btn device-btn-vol-a" aria-hidden="true"></span><span class="device-btn device-btn-vol-b" aria-hidden="true"></span><span class="device-btn device-btn-power" aria-hidden="true"></span><div class="device-bezel"><div class="device-screen"><img class="device-shot" src="/assets/shots/${s.id}.webp" width="720" height="1563" alt="紫序「${e(s.label)}」实机截图" loading="${eager?'eager':'lazy'}" decoding="async"><div class="device-island" aria-hidden="true"></div><small class="device-note">实机截图 · iPhone Air</small></div></div></div></div>`;
  function showroom(id,entries,header){
+  const n=entries.length;
+  // Pinned scrub stage: the container is ~340svh tall (4 beats) or ~420svh
+  // (6 beats). Anchor proxies sit at each beat midpoint's scroll offset,
+  // expressed as a percentage of container height so vh/svh differences
+  // cancel out: offset% = ((i+.5)/n) * (H-100)/H * 100.
+  const H=n>4?380:300;
+  const anchorTop=i=>(((i+.5)/n)*((H-100)/H)*100).toFixed(2);
   return `<section class="showroom" id="${e(id)}" data-showroom>
    <div class="stage-head">
-    <div class="stage-brandrow"><span class="stage-brand"><img src="${logo}" width="22" height="22" alt="">紫序 LilaShift</span><span class="stage-tag">真机实拍 · iPhone Air</span></div>
     <div class="stage-intro-copy">${opt('EXPLORE LILASHIFT')}<h2>${e(header)}</h2><p>滚动浏览，或直接选择章节。屏内为 iPhone Air 上的真机实拍截图；本站不访问你的设备，也不会执行系统操作。</p></div>
-    <div class="stage-hero-device">${device(entries[0])}</div>
     <p class="stage-closing"><strong>更多可能，尽在掌握。</strong><span>继续向下，逐项核对每个场景的条件与记录。</span></p>
     <span class="stage-arrow" aria-hidden="true">↓</span>
    </div>
-   <div class="showroom-grid">
-    <div class="showroom-visual" data-visual>
+   <div class="scrub" data-scrub-zone style="--sh:${H}">
+    ${entries.map((s,i)=>`<span class="scrub-anchor" id="${id}-${s.id}" data-anchor="${i}" style="top:${anchorTop(i)}%" aria-hidden="true"></span>`).join('')}
+    <div class="scrub-stage">
+     <div class="stage-brandrow"><span class="stage-brand"><img src="${logo}" width="22" height="22" alt="">紫序 LilaShift</span><span class="stage-tag">真机实拍 · iPhone Air</span></div>
+     <div class="scrub-copies">${entries.map((s,i)=>`<div class="scrub-copy" data-beat-copy="${i}">${opt(String(i+1).padStart(2,'0'),s.label)}<h3>${e(s.title)}</h3><p>${e(s.desc)}</p>${a(s.href,'查看「'+s.feature+'」使用条件 →','text-link')}</div>`).join('')}</div>
+     <div class="showroom-visual" data-visual>
       <div class="showroom-glow" aria-hidden="true"></div>
-      <div class="showroom-model" data-model>${entries.map((s,i)=>`<div class="showroom-screen" data-screen="${i}" ${i?'hidden':''}>${device(s)}</div>`).join('')}</div>
-      <p class="showroom-caption" data-showroom-caption>${e(entries[0].label)}</p>
-      <div class="showroom-progress" aria-hidden="true"><span data-progress-fill></span></div>
-      <div class="showroom-dots">${entries.map((s,i)=>`<button type="button" data-dot="${i}" aria-label="切换到${e(s.label)}"${i?'':' data-on'}></button>`).join('')}</div>
-      <div class="showroom-nav"><button class="showroom-step" type="button" data-showroom-prev aria-label="上一章">‹</button><span data-showroom-index>1 / ${entries.length}</span><button class="showroom-step" type="button" data-showroom-next aria-label="下一章">›</button><button class="showroom-zoom" type="button" data-showroom-zoom>放大实拍</button><a class="showroom-zoom showroom-learn" data-showroom-link href="${entries[0].href}">查阅条件</a></div>
+      <div class="showroom-model" data-model>${entries.map((s,i)=>`<div class="showroom-screen" data-screen="${i}" data-scene="${s.id}" ${i?'hidden':''}>${device(s,i<2)}</div>`).join('')}</div>
+     </div>
+     <p class="showroom-caption" data-showroom-caption>${e(entries[0].label)}</p>
+     <div class="showroom-progress" aria-hidden="true"><span data-progress-fill></span></div>
+     <div class="showroom-dots">${entries.map((s,i)=>`<button type="button" data-dot="${i}" aria-label="切换到${e(s.label)}"${i?'':' data-on'}><span class="dot-pip" aria-hidden="true"><span class="dot-fill" data-dot-fill></span></span></button>`).join('')}</div>
+     <div class="showroom-nav"><button class="showroom-step" type="button" data-showroom-prev aria-label="上一章">‹</button><span data-showroom-index>1 / ${entries.length}</span><button class="showroom-step" type="button" data-showroom-next aria-label="下一章">›</button><button class="showroom-zoom" type="button" data-showroom-zoom>放大实拍</button><a class="showroom-zoom showroom-learn" data-showroom-link href="${entries[0].href}">查阅条件</a></div>
     </div>
-    <div class="showroom-chapters">
-      <nav aria-label="产品展示章节" class="showroom-picker">${entries.map((s,i)=>`<a href="#${id}-${s.id}" data-jump="${i}" ${i?'':'aria-current="step"'}>${e(s.label)}</a>`).join('')}</nav>
-      <div class="showroom-track" data-track>${entries.map((s,i)=>`<article class="showroom-chapter" id="${id}-${s.id}" data-chapter="${i}" data-chapter-label="${e(s.label)}">${opt(String(i+1).padStart(2,'0'),s.label)}<h3>${e(s.title)}</h3><p>${e(s.desc)}</p>${a(s.href,'查看「'+s.feature+'」使用条件 →','text-link')}</article>`).join('')}</div>
-    </div>
+   </div>
+   <div class="showroom-chapters">
+    <nav aria-label="产品展示章节" class="showroom-picker">${entries.map((s,i)=>`<a href="#${id}-${s.id}" data-jump="${i}" ${i?'':'aria-current="step"'}>${e(s.label)}</a>`).join('')}</nav>
+    <div class="showroom-track" data-track>${entries.map((s,i)=>`<article class="showroom-chapter" data-chapter="${i}" data-chapter-label="${e(s.label)}">${opt(String(i+1).padStart(2,'0'),s.label)}<h3>${e(s.title)}</h3><p>${e(s.desc)}</p>${a(s.href,'查看「'+s.feature+'」使用条件 →','text-link')}</article>`).join('')}</div>
    </div>
    <dialog class="showroom-dialog" aria-label="实机截图放大预览"><div class="showroom-dialog-bar"><p>实机截图 · iPhone Air · 紫序 5.5.0</p><button class="button secondary" type="button" data-showroom-close autofocus>关闭预览</button></div><div data-showroom-dialog-body></div></dialog>
    <div class="showroom-outro">${btn('/downloads/','前往版本下载',true)} ${a('/guide/','浏览完整手册 →','text-link')}</div>
