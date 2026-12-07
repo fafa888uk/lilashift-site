@@ -1,0 +1,592 @@
+/* LilaShift public site — readable responsive layer for the checked-in bundle. */
+:root {
+  color-scheme: dark;
+  --ls-bg: #0d0b15;
+  --ls-panel: #161221;
+  --ls-panel-hover: #1c162c;
+  --ls-ink: #f7f1ff;
+  --ls-muted: #c7bbd6;
+  --ls-lilac: #c4a5ff;
+  --ls-line: #352949;
+  --ls-width: 1160px;
+  --ls-gutter: clamp(14px, 3vw, 30px);
+  --ls-header: 68px;
+  --ls-left: max(var(--ls-gutter), env(safe-area-inset-left, 0px));
+  --ls-right: max(var(--ls-gutter), env(safe-area-inset-right, 0px));
+}
+body {
+  margin: 0;
+  background: var(--ls-bg) !important;
+  color: var(--ls-ink);
+}
+#root > header > div,
+main > section,
+main > div > section {
+  width: min(var(--ls-width), calc(100% - var(--ls-left) - var(--ls-right)));
+  margin-inline: auto;
+}
+@media (max-width: 1220px) {
+  #root > header > div, main > section, main > div > section { margin-inline-start: var(--ls-left); }
+}
+#root > header {
+  background: #100c1af5;
+  border-color: var(--ls-line);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+#root > header > div { height: var(--ls-header); gap: 12px; }
+#root > header > div > a { flex-shrink: 0; }
+#root > header > div > a img { width: 34px; height: 34px; }
+#root > header nav { gap: clamp(8px, 1.5vw, 20px); color: var(--ls-muted); }
+#root > header nav a { min-height: 44px; display: flex; align-items: center; white-space: nowrap; }
+#root > header nav a[aria-current="location"] { color: var(--ls-lilac); text-decoration: underline; text-underline-offset: 6px; }
+main { background: radial-gradient(ellipse 650px 540px at 72% 0px, #291840 0%, transparent 78%); }
+main > div:has(> #guide) { background: none !important; }
+main section[id], #guide [id^="feature-"] {
+  scroll-margin-top: calc(var(--ls-header) + env(safe-area-inset-top, 0px) + 16px);
+}
+main section[id] { padding-top: clamp(24px, 4vw, 52px); }
+main section[id] > div:first-child:has(> h2) { margin-bottom: clamp(17px, 2vw, 27px); }
+main h2 { color: var(--ls-ink); font-size: clamp(25px, 4vw, 36px); line-height: 1.25; text-wrap: balance; }
+main h2 + p { color: var(--ls-muted); }
+main p, main ol, main ul, footer { overflow-wrap: anywhere; }
+#root :is(section, article, footer, [id^="feature-"]) { min-width: 0; }
+
+main > section:first-child:not([id]) {
+  padding-block: clamp(44px, 7.1vw, 100px) clamp(32px, 5.4vw, 72px);
+}
+main > section:first-child:not([id]) > span {
+  width: fit-content;
+  border-color: #674e89;
+  color: #e1d0ff;
+  background: #1e142b;
+}
+main > section:first-child:not([id]) h1 {
+  margin-block: 18px;
+  font-size: clamp(27px, 8.25vw, 58px);
+  letter-spacing: -.045em;
+  line-height: 1.18;
+}
+main > section:first-child:not([id]) h1 span { color: var(--ls-lilac); }
+main > section:first-child:not([id]) > p { color: var(--ls-muted); }
+main > section:first-child:not([id]) > p:first-of-type { max-width: 64ch; line-height: 1.75; }
+main > section:first-child:not([id]) > div:first-of-type { gap: 9px; margin-block: 22px 14px; }
+main > section:first-child:not([id]) > div:last-child {
+  min-width: 0;
+  gap: 10px;
+}
+main > section:first-child:not([id]) > div:last-child > div,
+#features [data-glass-host] {
+  background: var(--ls-panel);
+  box-shadow: none;
+  border: 1px solid var(--ls-line);
+  border-radius: 16px;
+}
+main > section:first-child:not([id]) > div:last-child > div {
+  padding: clamp(12px, 2vw, 19px);
+}
+main > section:first-child:not([id]) > div:last-child b { color: var(--ls-lilac); }
+main > section:first-child:not([id]) > div:last-child span:not([aria-hidden]) { color: var(--ls-muted); }
+:is(main > section:first-child:not([id]) > div:last-child, #features) [data-glass-host] > [aria-hidden="true"] {
+  display: none;
+}
+:is(#root > header, main > section:first-child:not([id]), #download-section) a[data-glass-host] {
+  min-height: 44px;
+  height: auto;
+  padding: 10px 15px;
+  border: 1px solid var(--ls-line);
+  border-radius: 11px;
+  background: #1c1529;
+  color: var(--ls-ink);
+  box-shadow: none;
+  white-space: normal;
+  text-align: center;
+}
+:is(#root > header, main > section:first-child:not([id]), #download-section) a[data-glass-host] > [aria-hidden="true"] {
+  display: none;
+}
+:is(#root > header, main > section:first-child:not([id]), #download-section) a[data-glass-host][href="#download-section"],
+#download-section a[data-glass-host]:first-of-type {
+  color: #190b2a;
+  border-color: #cbb2fc;
+  background: #c4a5ff;
+  font-weight: 750;
+}
+@media (hover: hover) {
+  :is(#root > header, main > section:first-child:not([id]), #download-section) a[data-glass-host]:hover {
+    filter: brightness(1.15);
+  }
+}
+#root :is(a, button, summary):focus-visible { outline: 2px solid var(--ls-lilac); outline-offset: 3px; }
+
+#guide > div:first-child:has(> h2) { text-align: start; }
+#guide > div:has(input:not([type="hidden"])):not(:has([aria-label="功能分类筛选"])):not(:has([id^="feature-"])) {
+  max-width: 760px;
+  margin-inline: 0;
+}
+#guide input:not([type="hidden"]) { font-size: 16px; }
+#guide input + [aria-hidden="true"] { color: var(--ls-muted); }
+#guide > div:has(> [aria-label="功能分类筛选"]) {
+  justify-content: start;
+  overflow: visible;
+  padding: 0;
+  margin-bottom: 15px;
+}
+#guide [aria-label="功能分类筛选"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  max-width: 100%;
+  padding: 0;
+  background: transparent;
+  isolation: auto;
+}
+#guide [aria-label="功能分类筛选"] > [aria-hidden="true"],
+#guide [aria-label="功能分类筛选"] button [data-glass-highlight] { display: none; }
+#guide [aria-label="功能分类筛选"] button {
+  height: auto;
+  min-height: 44px;
+  padding: 8px 13px;
+  border: 1px solid var(--ls-line);
+  border-radius: 10px;
+  background: var(--ls-panel);
+  color: var(--ls-muted);
+  font-size: 14px;
+}
+#guide [aria-label="功能分类筛选"] button:is([aria-checked="true"], [data-checked], :has([data-glass-highlight])) {
+  color: #f7eeff;
+  background: #392459;
+  border-color: #9a72d0;
+}
+#guide > p:first-of-type { text-align: start; color: var(--ls-muted); }
+#guide > div:has(> [id^="feature-"]) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#guide [id^="feature-"] {
+  border: 1px solid var(--ls-line);
+  border-radius: 14px;
+  background: var(--ls-panel);
+  overflow: visible;
+}
+#guide [id^="feature-"] > button {
+  position: relative;
+  min-height: 66px;
+  padding: 12px 41px 12px 14px;
+  border-radius: inherit;
+  overflow-wrap: anywhere;
+  line-height: 1.46;
+}
+#guide [id^="feature-"] > button::after {
+  content: "";
+  position: absolute;
+  right: 18px;
+  top: 24px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--ls-lilac);
+  border-bottom: 2px solid var(--ls-lilac);
+  transform: rotate(45deg);
+}
+#guide [id^="feature-"]:has(> div) { border-color: #865fb5; background: #1c142a; }
+#guide [id^="feature-"]:has(> div) > button::after { transform: rotate(225deg); top: 28px; }
+#guide [id^="feature-"] > button small { font-size: 13px; color: var(--ls-muted); margin-top: 4px; }
+#guide [id^="feature-"] > button span { white-space: nowrap; }
+#guide [id^="feature-"] > button [data-risk="高"] { color: #ffd3d5; background: #492633; }
+#guide [id^="feature-"] > button [data-risk="中"] { color: #ffe0a5; background: #46351f; }
+#guide [id^="feature-"] > div { border-top: 1px solid var(--ls-line); line-height: 1.7; }
+@media (hover: hover) {
+  #guide [id^="feature-"] > button:hover, #guide [aria-label="功能分类筛选"] button:hover { background: #231a34; }
+}
+#root > footer {
+  padding: 24px var(--ls-right) max(24px, env(safe-area-inset-bottom, 0px)) var(--ls-left);
+}
+#root > footer > div { display: flex; max-width: var(--ls-width); flex-wrap: wrap; justify-content: center; gap: 0 16px; margin-inline: auto; }
+#root > footer a { min-height: 44px; display: inline-flex; align-items: center; margin: 0; }
+
+.ls-menu-toggle { display: none; }
+@media (min-width: 1024px) {
+  main > section:first-child:not([id]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr);
+    column-gap: clamp(28px, 6vw, 78px);
+    text-align: start;
+  }
+  main > section:first-child:not([id]) > :not(:last-child) { grid-column: 1; }
+  main > section:first-child:not([id]) > p { margin-inline: 0; }
+  main > section:first-child:not([id]) > div:first-of-type { justify-content: start; }
+  main > section:first-child:not([id]) > div:last-child {
+    grid-column: 2;
+    grid-row: 1 / span 5;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-self: center;
+    margin: 0;
+    padding: 16px;
+    border: 1px solid #50376f;
+    border-radius: 23px;
+    background: linear-gradient(142deg, #261739, #161021 78%);
+  }
+  main > section:first-child:not([id]) > div:last-child::before {
+    grid-column: 1 / -1;
+    content: "紫序工具箱 · 功能概览";
+    color: #e3d3fa;
+    font-size: 14px;
+    font-weight: 650;
+    padding: 3px 4px 7px;
+  }
+}
+
+@media (max-width: 899px) {
+  :root { --ls-header: 62px; }
+  #root > header > div { gap: 8px; }
+  #root > header > div > span { margin-left: auto; }
+  #root > header > div > a { font-size: 16px; }
+  #root > header nav { display: none; }
+  .ls-menu-toggle {
+    display: inline-grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 1px solid var(--ls-line);
+    border-radius: 11px;
+    background: var(--ls-panel);
+    color: var(--ls-ink);
+  }
+  .ls-menu-toggle svg { width: 20px; height: 20px; }
+  #root > header nav.ls-menu-open {
+    position: absolute;
+    inset-inline: var(--ls-left) var(--ls-right);
+    top: calc(100% + 8px);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px 9px;
+    max-height: min(65dvh, 380px);
+    overflow-y: auto;
+    margin: 0;
+    padding: 10px;
+    border: 1px solid var(--ls-line);
+    border-radius: 14px;
+    background: #171122;
+    box-shadow: 0 16px 35px #0007;
+  }
+  #root > header nav.ls-menu-open a { padding: 6px 10px; border-radius: 8px; }
+  #root > header nav.ls-menu-open a[aria-current="location"] { background: #2f2045; }
+}
+@media (max-width: 699px) {
+  main > section:first-child:not([id]) { padding-top: 43px; }
+  main > section:first-child:not([id]) h1 { letter-spacing: -.06em; }
+  main > section:first-child:not([id]) > p:first-of-type { font-size: 16px; text-align: start; }
+  main > section:first-child:not([id]) > div:first-of-type { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  main > section:first-child:not([id]) > div:first-of-type > a { height: 100%; padding-inline: 8px; font-size: 14px; }
+  main > section:first-child:not([id]) > div:last-child { margin-top: 21px; }
+  #guide > div:has(> [id^="feature-"]) { grid-template-columns: minmax(0, 1fr); }
+  #guide [aria-label="功能分类筛选"] { gap: 6px; }
+  #guide [aria-label="功能分类筛选"] button { padding-inline: 9px; font-size: 13px; }
+  #features :is(p, small), #help :is(p, small), #signing :is(p, li) { font-size: 15px; }
+  #signing article { padding: 18px; }
+}
+@media (max-width: 359px) {
+  #root > header > div > a { font-size: 15px; gap: 6px; }
+  #root > header > div > a img { width: 30px; height: 30px; }
+  #root > header a[data-glass-host] { padding-inline: 10px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  #root *, #root *::before, #root *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+/* The bundled optical layer marks these elements 'ready' and then sets
+   transparent backgrounds !important. Replace that treatment only where
+   the responsive layer supplies its own surface. */
+html { scroll-padding-top: 0; }
+:is(main > section:first-child:not([id]) > div:last-child, #features) [data-glass-host][data-glass-ready] {
+  background: var(--ls-panel) !important;
+  border-color: var(--ls-line) !important;
+}
+:is(#root > header, main > section:first-child:not([id]), #download-section, #signing) a[data-glass-host][data-glass-ready] {
+  background: #1c1529 !important;
+  border-color: var(--ls-line) !important;
+}
+:is(#root > header, main > section:first-child:not([id])) a[data-glass-host][href="#download-section"][data-glass-ready],
+#download-section a[data-glass-host]:first-of-type[data-glass-ready] {
+  background: #c4a5ff !important;
+  border-color: #cbb2fc !important;
+}
+#signing div:has(> a[data-glass-host]) {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+#signing a[data-glass-host] {
+  height: auto;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 9px 13px;
+  border: 1px solid var(--ls-line);
+  border-radius: 11px;
+  white-space: normal;
+}
+#signing a[data-glass-host] > [aria-hidden="true"] { display: none; }
+#guide [aria-label="功能分类筛选"] [data-glass-highlight] { display: none; }
+#guide [aria-label="功能分类筛选"][data-glass-ready] { background: transparent; }
+/* The search lens renders a canvas 120px wider than its input; render
+   a bounded surface instead of clipping the real suggestions popover. */
+#guide div[class~="group/glass"] canvas { display: none; }
+#guide div[class~="group/glass"] {
+  background: #201631 !important;
+  border: 1px solid #664b8a !important;
+  box-shadow: none !important;
+}
+#guide div[class~="group/glass"]:focus-within {
+  outline: 2px solid var(--ls-lilac);
+  outline-offset: 2px;
+}
+
+/* Product art direction: lavender highlights, dark ink, fine orbit lines. */
+:root {
+  --ls-bg: #100d18;
+  --ls-panel: #181322;
+  --ls-lilac: #d8bbff;
+  --ls-muted: #cfc2de;
+  --ls-line: #382b49;
+}
+main {
+  background:
+    radial-gradient(ellipse 490px 380px at 72% 240px, #38205287 0%, transparent 93%),
+    radial-gradient(ellipse 780px 500px at 100% 0, #221430 0%, transparent 92%);
+}
+#root > header { background: #110e19fa; border-color: #332644; }
+#root > header nav a[aria-current="location"] { text-underline-offset: 8px; }
+:is(#root > header, main > section:first-child:not([id])) a[data-glass-host][href="#download-section"][data-glass-ready],
+#download-section a[data-glass-host]:first-of-type[data-glass-ready] {
+  color: #190e29;
+  border-color: #e2caff !important;
+  background: linear-gradient(120deg, #ebd9ff, #c9a2ff 95%) !important;
+}
+main > section:first-child:not([id]) > span {
+  padding: 5px 11px;
+  border-color: #594272;
+  color: #e6d3ff;
+  background: #21172c;
+}
+main > section:first-child:not([id]) h1 {
+  font-size: clamp(27px, 8.25vw, 62px);
+  font-weight: 760;
+  letter-spacing: -.05em;
+}
+main > section:first-child:not([id]) h1 span {
+  color: #d8bbff;
+  background: linear-gradient(115deg, #f0ddff, #d7b7ff 48%, #b996ff 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+main > section:first-child:not([id]) > p:first-of-type { max-width: 59ch; }
+main > section:first-child:not([id]) > p:last-of-type { color: #b9aaca; }
+main > section:first-child:not([id]) a[href="#guide"][data-glass-ready] {
+  background: #281a39 !important;
+  border-color: #654986 !important;
+}
+main > section:first-child:not([id]) > div.ls-product-card:last-child {
+  position: relative;
+  gap: 1px;
+  padding: 1px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid #523970;
+  border-radius: 24px;
+  background: #3c2a52;
+  box-shadow: 0 20px 58px #06040d6b;
+}
+main > section:first-child:not([id]) > div.ls-product-card:last-child::before { content: none; }
+main > section:first-child:not([id]) > div.ls-product-card:last-child > div[data-glass-host] {
+  border: 0;
+  border-radius: 0;
+  background: #1b1428 !important;
+}
+main > section:first-child:not([id]) .ls-product-card b {
+  color: #e7d5ff;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(21px, 2.6vw, 31px);
+}
+main > section:first-child:not([id]) .ls-product-card > div > span:not([aria-hidden]) { color: #c7b4db; }
+.ls-product-identity {
+  grid-column: 1 / -1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 18px;
+  gap: 14px;
+  margin: 0;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    linear-gradient(120deg, transparent 55%, #6c479656 120%),
+    radial-gradient(ellipse at 70% 15%, #41275b, #1d152b 83%);
+}
+.ls-product-identity::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle, #ddc3ff42 .8px, transparent 1.1px);
+  background-size: 15px 15px;
+  -webkit-mask-image: linear-gradient(110deg, transparent 25%, black 95%);
+  mask-image: linear-gradient(110deg, transparent 25%, black 95%);
+}
+.ls-product-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  flex: none;
+  width: 46px;
+  height: 46px;
+}
+.ls-product-art img {
+  width: 100%;
+  height: 100%;
+  border-radius: 27%;
+  border: 1px solid #f8ecff;
+  box-shadow: 0 0 26px #d6a3ff61, 0 8px 15px #0905118f;
+  background: #d8bbff;
+}
+.ls-product-identity figcaption { min-width: 0; }
+.ls-product-identity strong { display: block; font-size: 20px; line-height: 1.23; font-weight: 750; letter-spacing: -.035em; }
+.ls-product-identity strong span { color: #e8d4ff; }
+.ls-product-identity small { display: block; margin-top: 3px; color: #d6c2e7; font-size: 12px; }
+.ls-product-eyebrow { display: none; }
+
+#features > div:first-child > h2::before,
+#guide > div:first-child > h2::before {
+  display: block;
+  margin-bottom: 8px;
+  color: #d8bbff;
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: .19em;
+}
+#features > div:first-child > h2::before { content: "LILASHIFT  /  TOOLKIT"; }
+#guide > div:first-child > h2::before { content: "LILASHIFT  /  GUIDE"; }
+#features [data-glass-host][data-glass-ready] {
+  background: linear-gradient(142deg, #211830, #181322 75%) !important;
+  border-color: #49355d !important;
+}
+#features [data-glass-host] > .text-2xl {
+  display: inline-grid;
+  place-items: center;
+  min-width: 38px;
+  min-height: 38px;
+  padding: 2px 6px;
+  border: 1px solid #5d4381;
+  border-radius: 11px;
+  color: #dbc0ff;
+  background: #392753;
+  font-size: 19px;
+}
+#features [data-glass-host] > small { color: #d5b9f8; }
+#guide > div:first-child:has(> h2) {
+  padding: clamp(15px, 2.4vw, 29px);
+  margin-bottom: 14px;
+  border: 1px solid #4c3566;
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 95% 0, #4d3064a8, transparent 68%),
+    linear-gradient(130deg, #23172f, #1b1428 78%);
+}
+#guide > div:first-child h2 + p { max-width: 55ch; }
+#guide div[class~="group/glass"] { background: #1b1428 !important; border-color: #614483 !important; }
+#guide [aria-label="功能分类筛选"] button { border-radius: 999px; }
+#guide [aria-label="功能分类筛选"] button:is([aria-checked="true"], [data-checked], :has([data-glass-highlight])) {
+  color: #1b0f2a;
+  border-color: #e1c7ff;
+  background: #d4b6ff;
+}
+#guide [id^="feature-"] { border-color: #3a2d4d; background: #1a1426; }
+#guide [id^="feature-"]:has(> div) { border-color: #9b73c7; background: #231830; }
+#guide [id^="feature-"] > button small { color: #c8bad7; }
+#guide > p:first-of-type { color: #cdbddf; }
+#root > footer { background: #15101d; border-color: #3e2d50; }
+@media (hover: hover) {
+  #guide [aria-label="功能分类筛选"] button:is([aria-checked="true"], [data-checked], :has([data-glass-highlight])):hover {
+    color: #160b24;
+    background: #e1cbff;
+  }
+}
+@media (min-width: 1024px) {
+  main > section:first-child:not([id]) {
+    padding-block: clamp(58px, 6vw, 96px) clamp(40px, 5vw, 68px);
+  }
+  main > section:first-child:not([id]) h1 { font-size: clamp(41px, 4.45vw, 64px); }
+  main > section:first-child:not([id]) > div.ls-product-card:last-child { border-radius: 27px; }
+  .ls-product-identity {
+    min-height: 200px;
+    padding: 32px 21px;
+    gap: clamp(12px, 2vw, 25px);
+  }
+  .ls-product-art { width: clamp(59px, 6.1vw, 83px); height: auto; aspect-ratio: 1; }
+  .ls-product-art::before, .ls-product-art::after {
+    position: absolute;
+    z-index: -1;
+    content: "";
+    border: 1px solid #cda5ff5c;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .ls-product-art::before { width: 144%; height: 144%; }
+  .ls-product-art::after { width: 195%; height: 195%; opacity: .6; }
+  .ls-product-eyebrow {
+    display: block;
+    margin-bottom: 7px;
+    color: #e3c9ff;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .09em;
+  }
+  .ls-product-identity strong { font-size: clamp(21px, 2.1vw, 30px); }
+  .ls-product-identity small { margin-top: 7px; font-size: 13px; }
+  #guide {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(275px, 33%);
+    column-gap: 20px;
+  }
+  #guide > * { grid-column: 1 / -1; min-width: 0; }
+  #guide > div:first-child:has(> h2) {
+    grid-row: 1;
+    padding-inline-end: calc(33% + 44px);
+  }
+  #guide > div:has(input:not([type="hidden"])):not(:has([aria-label="功能分类筛选"])):not(:has([id^="feature-"])) {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    width: calc(100% - 25px);
+    margin-block: 0 14px;
+  }
+}
+@media (max-width: 699px) {
+  main {
+    background:
+      radial-gradient(ellipse 84% 400px at 90% 210px, #3820526d, transparent),
+      radial-gradient(ellipse 115% 460px at 100% 0, #21142e, transparent);
+  }
+  main > section:first-child:not([id]) { padding-top: 31px; }
+  main > section:first-child:not([id]) h1 { margin-block: 13px 15px; letter-spacing: -.06em; }
+  main > section:first-child:not([id]) > p:first-of-type { line-height: 1.67; }
+  main > section:first-child:not([id]) > div:first-of-type { margin-block: 16px 10px; }
+  #root main > section:first-child:not([id]) > div:first-of-type > a[data-glass-host] {
+    min-width: 0;
+    height: 100%;
+    padding-inline: 7px;
+  }
+  main > section:first-child:not([id]) > div.ls-product-card:last-child { margin-top: 15px; border-radius: 17px; }
+  main > section:first-child:not([id]) > div.ls-product-card:last-child > div[data-glass-host] { padding: 10px 12px; }
+  .ls-product-identity { padding: 10px 12px; gap: 9px; }
+  .ls-product-art { width: 35px; height: 35px; }
+  .ls-product-identity strong { font-size: 16px; }
+  .ls-product-identity small { font-size: 11px; }
+  #guide > div:first-child:has(> h2) { border-radius: 15px; }
+  #guide > div:first-child h2 + p { font-size: 14px; line-height: 1.58; }
+}
+@media (forced-colors: active) {
+  main > section:first-child:not([id]) h1 span { background: none; -webkit-text-fill-color: CanvasText; }
+}
