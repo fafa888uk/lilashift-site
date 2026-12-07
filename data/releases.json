@@ -1,0 +1,527 @@
+{
+  "schema": 1,
+  "checkedAt": "2026-12-07T18:09:25.288Z",
+  "latest": {
+    "stable": "v5.3.0",
+    "beta": "5.5.0-aurora-rc.6"
+  },
+  "releases": [
+    {
+      "tag": "5.5.0-aurora-rc.6",
+      "name": "LilaShift Aurora 5.5.0 rc.6 (Build 55000016)",
+      "prerelease": true,
+      "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/5.5.0-aurora-rc.6",
+      "publishedAt": "2026-12-06T10:32:12Z",
+      "build": 55000016,
+      "status": "released",
+      "notes": "Build 55000016：恢复 55000012 路线的上游实时租约设备访问（拆除 edfc3da 回退的产品隔离排除集与 GXRestrictedAccess 占位桩，引擎重新链接进主程序，修复提交 7a408e9）；同时包含启动画面与 Aurora 个性化图案更新。构建 run 47634437978 全绿。此为预发布测试包，未过真机验收前不转正式版。",
+      "asset": {
+        "id": 840480550,
+        "filename": "LilaShift_Aurora_5.5.0_55000016_resign.ipa",
+        "bytes": 28554521,
+        "sha256": "3a98863a15cfd0f9ecdc0915f77c9ba63ba9760fa619a724c24507b62ea48e01",
+        "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/5.5.0-aurora-rc.6/LilaShift_Aurora_5.5.0_55000016_resign.ipa",
+        "signing": "requires-resigning",
+        "status": "verified"
+      }
+    },
+    {
+      "tag": "5.5.0-aurora-rc.5",
+      "name": "LilaShift Aurora 5.5.0 rc.5 (Build 55000015)",
+      "prerelease": true,
+      "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/5.5.0-aurora-rc.5",
+      "publishedAt": "2026-12-06T08:01:54Z",
+      "build": 55000015,
+      "status": "released",
+      "notes": "Build 55000015：按 55000012 已真机验通的路线修复新版线读不到设备的问题——拆除产品隔离排除集、删除 GXRestrictedAccess 桩、GestaltManager 改走上游实时租约（worse_query）获取路径。全量 XCTest 1313 项通过。此为预发布测试包，未过真机验收前不转正式版。",
+      "asset": {
+        "id": 840040671,
+        "filename": "LilaShift_Aurora_5.5.0_55000015_resign.ipa",
+        "bytes": 23942154,
+        "sha256": "da8fd2ce74151f6d138d78314919db7fb9828ee9d73aba96ca7a476e81bfcd6d",
+        "url": null,
+        "signing": "requires-resigning",
+        "status": "not-checked"
+      }
+    },
+    {
+      "tag": "5.5.0-aurora-rc.4",
+      "name": "紫序 LilaShift 5.5.0 Aurora rc.4（Build 55000012）",
+      "prerelease": true,
+      "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/5.5.0-aurora-rc.4",
+      "publishedAt": "2026-12-05T12:51:32Z",
+      "build": null,
+      "status": "released",
+      "notes": "## 本版要点\n\n- 恢复上游 MobileGestalt 实时访问引擎：读取、写入、还原重新可用。根因是 Aurora 产品线的「产品隔离」把引擎排除在正式包外（见仓库 DEFECTS D-27/D-29），本版已拆除隔离、删除占位桩、设备访问改走上游原版获取路径。\n- 真机状态：读取已由用户在 iPhone Air / iOS 27.0.1 实测通过（2026-12-05）；写入、备份、恢复待同轮补验，通过前不转正式版。\n- 本包即 OTA beta 通道推送的同一文件（SHA-256 132ebb3b8de8874c4e76aa0615a9fff96f6bc55cf6df1a7508fe52e45df45dd6）。\n\n## 安装\n\nad-hoc 签名，用你惯用的方式重签后安装。Bundle ID：com.fafa.lilashift.aurora；含分享扩展，不含 Packet Tunnel。",
+      "asset": {
+        "id": 836676727,
+        "filename": "LilaShift_Aurora_5.5.0_55000012_resign.ipa",
+        "bytes": 14753871,
+        "sha256": "132ebb3b8de8874c4e76aa0615a9fff96f6bc55cf6df1a7508fe52e45df45dd6",
+        "url": null,
+        "signing": "requires-resigning",
+        "status": "not-checked"
+      }
+    },
+    {
+      "tag": "5.5.0-aurora-rc.3",
+      "name": "紫序 Aurora 5.5.0 候选 · 55000004（待重签）",
+      "prerelease": true,
+      "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/5.5.0-aurora-rc.3",
+      "publishedAt": "2026-12-04T07:30:18Z",
+      "build": null,
+      "status": "released",
+      "notes": "## 紫序 Aurora 5.5.0 · 55000004\n\n待重签测试候选。升级对象为 5.4「紫序 Aurora」独立版。主应用为 `com.fafa.lilashift.aurora`，桌面及应用内默认显示「紫序 Aurora」。保留 Aurora 五页界面。\n\n- 唯一 IPA 为 `LilaShift_Aurora_5.5.0_55000004_resign.ipa`，13,993,321 字节，SHA-256 为 `e1effea2ee840b3d2cb75c7cc708c0a57a012d68f35035c2f4e2c5e675fb0360`。\n- 源码为 `8d9a583a0eea72134e9bb9a3c06a37eb94184353`。Xcode 26.6 构建，并从 Actions 和 Release 附件重新下载核对散列、版本和实际包身份。[构建](https://github.com/fafa888uk/LilaShift-3.0/actions/runs/47283973358) · [附件回传](https://github.com/fafa888uk/LilaShift-3.0/actions/runs/47284962069)\n- ad-hoc 签名包含 Aurora 分享扩展及 `group.com.fafa.lilashift.aurora` 声明。此包没有 Packet Tunnel，系统级代理不可用。\n- 同一源码的 ARM iOS 26.5 模拟器通过 79 项 XCTest 及 4 项 UI 测试，包括五 Tab 50 轮和探针中切页返回。仓库 61 项检查和独立网络核心 56 项测试通过。[iOS 26 兼容日志](https://github.com/fafa888uk/LilaShift-3.0/actions/runs/47284270251/job/144877066641)\n- Xcode 27.2 的 1,301 项 XCTest、五 Tab 50 轮点击、前后台恢复和探针中切页返回均通过。已核对从模拟器导出的五页浅色与深色截图。模拟器目标含隧道扩展，交付的待重签 IPA 仅包含分享扩展。Intel 首轮模拟器通过 79 项 XCTest；三项 UI 用例因可访问性查询或终止进程超时失败。以全新 Intel 模拟器复跑同一 SHA 后，79 项 XCTest 和 4 项 UI 测试全部通过，含五 Tab 50 轮。原超时证据保留，使用独立模拟器启动的流程已经在 ARM 和 Intel 上验证。[Intel 复跑与 xcresult](https://github.com/fafa888uk/LilaShift-3.0/actions/runs/47290872747/artifacts/15823707627)[Intel 原始日志](https://github.com/fafa888uk/LilaShift-3.0/actions/runs/47283973397/job/144878366989)[Xcode 27.2 任务](https://github.com/fafa888uk/LilaShift-3.0/actions/runs/47283973397/job/144878367364) · [XCTest 与截图](https://github.com/fafa888uk/LilaShift-3.0/actions/runs/47283973397/artifacts/15819983215)\n\n### 首次覆盖升级\n\n先导出旧版可恢复数据，保留设备上的 5.4 Aurora。沿用原签名工具及兼容授权，核对重签后的 Bundle ID、App ID Prefix、Team ID、App Group 和钥匙串访问组，再对旧 Aurora 执行原位安装。用户重签会改变散列，验收时记录重签后的实际文件。当前未取得真机覆盖和两类真实旧备份的恢复证据。\n\n配置备份的 App 工作区副本与系统配置应用分别验收。受保护的系统配置写回在本候选目标中不可用。旧 Aurora 的专属 OTA 尚未发布，首次更新走手动安装。此候选未上架 Aurora Stable。\n\n[PR #45 与最终验收记录](https://github.com/fafa888uk/LilaShift-3.0/pull/45) · [5.4 Aurora → 5.5 功能和界面对照](https://github.com/fafa888uk/LilaShift-3.0/blob/8d9a583a0eea72134e9bb9a3c06a37eb94184353/docs/AURORA_55_FINAL_QUALITY.md)\n",
+      "asset": {
+        "id": 830901074,
+        "filename": "LilaShift_Aurora_5.5.0_55000004_resign.ipa",
+        "bytes": 13993321,
+        "sha256": "e1effea2ee840b3d2cb75c7cc708c0a57a012d68f35035c2f4e2c5e675fb0360",
+        "url": null,
+        "signing": "requires-resigning",
+        "status": "not-checked"
+      }
+    },
+    {
+      "tag": "5.5.0-rc.1",
+      "name": "紫序 LilaShift 5.5.0 Aurora Pro RC 1",
+      "prerelease": true,
+      "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/5.5.0-rc.1",
+      "publishedAt": "2026-12-03T15:59:10Z",
+      "build": null,
+      "status": "released",
+      "notes": "> **测试候选版，不是正式稳定版。** 5.5.0（Build 55000001），保留原应用标识 com.huami.gestultx，只提供一个 LilaShift_5.5.0.ipa。请在安装前核对 SHA256SUMS，并测试在授权签名环境下的安装与升级。\n\n### 简体中文更新说明\n\n- Aurora Pro 成为唯一启动界面。移除经典根界面和模式切换，不再发行独立 Aurora IPA。保留 62 个历史入口、58 个规范目的地及 4 个兼容别名。\n- 保留 DVT、设备诊断、网络中心、图库、备份恢复、MG 控制、收藏、最近使用、搜索及 OTA 更新中心。统一共享会话和诊断状态，不迁移独立版应用的私有数据。\n- 功能目录仅显示一套搜索筛选；单独入口保留预设兼容性筛选、收藏和自定义组合。修正已退役的“经典界面”说明。\n- 保留原生 SwiftUI / Liquid Glass 和轻量效果。图库按需补齐缩略图，保留原图预览和导出；大规模节点使用后台查询。尚未完成真机性能对照，不承诺帧率或速度增幅。\n- 设备构建不再编译模拟器专属的文档预览入口。备份、OTA 校验和网络代码共用一种 SHA-256 实现，签名和认证规则不变。\n\n### 已验证\n\n- 源码：52ac523b852d85a860aca80a67e5d234c423ba53。\n- [免费 GitHub Actions 门禁](https://github.com/fafa888uk/LilaShift-3.0/actions/runs/47132007270)：iOS arm64 Release 和 Xcode 27.2 模拟器 Debug 编译通过；全量 XCTest 1,285 通过，0 失败，0 跳过。iOS 26.5 Network Hub 专项 5/5；SwiftPM NetworkHubCore 56 通过；Go -race 验证通过（缓存命中）；Python 59、Node 19、版本与许可证校验通过。\n- [同一源码的打包记录](https://github.com/fafa888uk/LilaShift-3.0/actions/runs/47141945292)。安装包 SHA-256 见 SHA256SUMS。模拟器报告还记录了 ItemProviderLoadTests 的线程优先级警告，尚无与真机卡顿相关的测量。\n\n### 安装条件与真机验收\n\n这个测试包为 ad-hoc 签名，须使用设备认可的合法签名与安装流程，不包含需要 Apple 对应权限及签名的 Packet Tunnel。5.3/5.4 覆装取决于应用身份和签名兼容；请先备份，若系统拒装，不要卸载旧版本来强行尝试。早期独立版应用请通过已有的导出/导入功能迁移，不能直接复制私有容器、钥匙串或认证数据。\n\n待在同台真机复核：5.4.0／5.5.0 冷热启动、页面进退、长列表及图库滚动、搜索延迟与内存峰值；后台重新认证、备份恢复、MG 暂存、DVT 配对与退出，以及浅色/深色、低电量、高温降级和旧版覆装。真机数据尚未取得。GitHub 测试发布不修改稳定 OTA；Beta OTA 仍需合法签名。\n\n### English summary\n\nAurora Pro is the only app UI and ships as one IPA under the existing bundle identifier. This candidate preserves compatible navigation, consolidates catalog navigation, fixes device-only compilation and verifies the shared SHA-256 boundary. Native builds and automated tests passed; real-device performance, upgrade behavior and installation remain unverified. The ad-hoc package does not contain the provisioned Packet Tunnel extension. Stable OTA is unchanged.\n\n",
+      "asset": {
+        "id": 827898583,
+        "filename": "LilaShift_5.5.0.ipa",
+        "bytes": 13864784,
+        "sha256": "6248d11a97280c4303230a4cd9e2b2408bcf6a3c80d43b1aff4ce77630fa5fea",
+        "url": null,
+        "signing": "not-confirmed",
+        "status": "not-checked"
+      }
+    },
+    {
+      "tag": "v5.4.0",
+      "name": "LilaShift 5.4.0 Aurora (RC)",
+      "prerelease": true,
+      "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v5.4.0",
+      "publishedAt": "2026-12-03T02:57:34Z",
+      "build": null,
+      "status": "released",
+      "notes": "# 紫序 LilaShift 5.4.0 Aurora — Release Candidate（预发布）\n\nAurora 全新界面正式候选版：五大导航（首页、工具、网络、个性、我的）、Liquid Glass 玻璃质感、七种主题、功能直达与全局搜索；经典界面可随时切换回来。本版先行以 RC 预发布形式提供，真机验收完成前不转为正式版（Latest），v5.3.0 正式版不受影响。\n\n## 验收证据\n\n- Codemagic 全量构建三轮（基线、RC、独立版）均为：Executed 1248 tests，1248 通过，0 失败。\n- RC 构建 #12（提交 b349743）：IPA 13,570,019 字节，SHA256 ecee00d2b231c975c1adbc6ee45c57261526d96383ee31f27fdb50d4f39940be，与包内校验文件及 build-manifest 三方一致；新应用图标（浅色水晶版）已经像素级核验在包内生效。\n- 独立版构建 #13（提交 cf4a929b）：IPA 13,570,938 字节，SHA256 802ace37333d94273c45cc7a488a7d1f2c91f36bb56e031ea8ea6787fff2060c；真机双装共存已验证（与原版同时存在、分别打开）。\n\n## 安装包\n\n- LilaShift_5.4.0.ipa：原版 RC，Bundle ID com.huami.gestultx，覆盖升级现有安装、保留数据。\n- LilaShift_5.4.0_Aurora_独立版.ipa：独立版「紫序 Aurora」，Bundle ID com.fafa.lilashift.aurora，可与原版并存；数据独立，首次使用需重新配对；其 OTA 专属通道清单尚未发布，检查更新显示暂无更新属正常。\n- 两包均为 ad-hoc 自签，请使用自有签名工具签名安装。\n\n## 已知限制\n\n- 本批自签包不包含 Packet Tunnel 扩展：网络中心的系统级隧道功能不可用（完整网络版需要合法 Network Extension 签名条件）；应用内不得将该状态显示为已连接。\n- 台前调度（Stage Manager）在部分不受支持的 iPad 上，单键标记不足以启用（上游机制限制）。\n- DVT 定位在切后台或锁屏后可能被系统复位（5.5.0 第一阶段发布阻塞项，正在处理）。\n\nEN: Aurora UI release candidate. 1248/1248 tests passing on Codemagic across three builds. Ad-hoc signed packages without the Packet Tunnel extension; see SHA256SUMS.txt. Pre-release only — not promoted to Latest until real-device acceptance completes.\n",
+      "asset": null
+    },
+    {
+      "tag": "v5.3.0",
+      "name": "LilaShift 5.3.0",
+      "prerelease": false,
+      "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v5.3.0",
+      "publishedAt": "2026-12-02T07:39:35Z",
+      "build": 53000001,
+      "status": "released",
+      "notes": "LilaShift 5.3.0（Build 53000001，通道：stable）\n\n本版本由 OTA Release 工作流自动构建并发布：全量测试通过后打包，\nIPA 的 SHA256 见附件 SHA256SUMS，OTA 通道清单已用 Ed25519 签名。\n\nLilaShift 5.3.0 (Build 53000001, channel: stable).\nBuilt and published by the OTA Release workflow after the full test\nsuite passed. See SHA256SUMS for the IPA checksum; the OTA channel\nmanifest is signed with Ed25519.\n",
+      "asset": {
+        "id": 821322578,
+        "filename": "LilaShift_5.3.0.ipa",
+        "bytes": 10642072,
+        "sha256": "5ae9d0c46ac69d78b43def002f2efd7f26b12e26bf7fff993238b74f0b9b4f1d",
+        "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v5.3.0/LilaShift_5.3.0.ipa",
+        "signing": "not-confirmed",
+        "status": "verified"
+      }
+    },
+    {
+      "tag": "v5.1.3",
+      "name": "紫序 LilaShift 5.1.3 (Build 51000004)",
+      "prerelease": true,
+      "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v5.1.3",
+      "publishedAt": "2026-12-02T04:21:35Z",
+      "build": null,
+      "status": "released",
+      "notes": "# 紫序 LilaShift 5.1.3 · LilaShift 5.1.3 (Build 51000004)\n\n紫序 LilaShift 是面向 iPhone 和 iPad 的开源综合工具箱，集设备能力探索、系统个性化、开发者工具、网络诊断、IPA 安全审计、创意壁纸及配置备份恢复于一体。开源免费，现代化 Liquid Glass 界面，本地诊断与隐私保护。\n\nLilaShift is an open-source toolkit for iPhone and iPad: device capability exploration, system customization, developer utilities, network diagnostics, IPA security auditing, creative wallpapers, and configuration backup & restore.\n\n> **预发布说明 / Pre-release:** 5.1.3 是针对 5.1.2 真机反馈的流畅度热修。自动化测试与四项 CI 已在发布提交上全部通过，但滑动流畅度与 DVT 配对尚待真机复验；复验通过后将转为正式版。在此之前，5.1.2 仍是正式版（Latest）。\n> 5.1.3 is a smoothness hotfix for 5.1.2 real-device feedback. The full test suite and all four CI jobs pass on the release commit, but scrolling smoothness and DVT pairing still need real-device re-verification before this is promoted to a stable release. Until then, 5.1.2 remains the Latest release.\n\n## 本次更新 · What's new\n\n- 静态内容卡片改用 regular（非 interactive）Liquid Glass，减少滑动时持续重算折射与高光的开销\n- Static content cards now use regular (non-interactive) Liquid Glass, cutting the continuous refraction/highlight recomputation while scrolling\n- 背景三个全屏光斑去掉实时模糊（半径 80–90），改用径向渐变静态呈现，滑动时背景不再逐帧重合成\n- The three full-screen background light spots no longer use live blur (radii 80–90); radial gradients render the same soft falloff as a static raster\n- 修复 IPA 安全审计页在 5.1.2 真机上打开为空白：该页为 List 根视图，两处 ScrollView 宿主均已修复（首页诊断详情页直接宿主、控制台诊断页改为导航入口）\n- Fixed the IPA security audit page rendering blank on real devices in 5.1.2: both ScrollView hosts of the List-rooted page are fixed (direct hosting on the Home diagnostics detail page; a full-page navigation entry on the dashboard diagnostics page)\n- PerformanceMonitor 采样加上限（每 label 512 条），避免长期运行无上限增长\n- PerformanceMonitor samples are capped at 512 per label instead of growing without bound\n- DVT 配对实现未作改动，处于回归保护之下\n- The DVT pairing implementation is unchanged and under regression protection\n\n## 校验 · Verification\n\n- 源码提交 / Source commit: `f6cf80217a514bb3768c05bcaa73afa14d09a65f`（main）\n- 四项 CI 在发布分支同一提交全部通过：Tests（1,184 项，0 失败）、Build、SwiftLint、Licenses\n- All four CI jobs passed on the release branch head: Tests (1,184 tests, 0 failures), Build, SwiftLint, Licenses\n- IPA 的 SHA-256 见附件 `LilaShift_5.1.3.ipa.sha256`；完整校验信息见 `release-manifest.json`\n- See `LilaShift_5.1.3.ipa.sha256` and `release-manifest.json` for the IPA checksum and build provenance\n\n## 真机验收清单 · Real-device checklist (pending)\n\n- 工具页 / 首页 / 诊断长页滑动流畅度\n- DVT 配对无回归\n- IPA 安全审计页正常打开（首页诊断入口与控制台诊断入口）\n- 地图蓝点移动、浅色 / 深色 / 跟随系统三种模式",
+      "asset": {
+        "id": 820578587,
+        "filename": "LilaShift_5.1.3.ipa",
+        "bytes": 10380188,
+        "sha256": "0cedb2592481a4503be92765e2875212236ca8eaa4537d66695a48883d68ff94",
+        "url": null,
+        "signing": "not-confirmed",
+        "status": "not-checked"
+      }
+    },
+    {
+      "tag": "v5.1.2",
+      "name": "紫序 LilaShift 5.1.2 正式版 (Build 51000003)",
+      "prerelease": false,
+      "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v5.1.2",
+      "publishedAt": "2026-12-01T13:18:02Z",
+      "build": null,
+      "status": "released",
+      "notes": "# 紫序 LilaShift 5.1.2 正式版 · LilaShift 5.1.2 (Build 51000003)\n\n紫序 LilaShift 是面向 iPhone 和 iPad 的开源综合工具箱，集设备能力探索、系统个性化、开发者工具、网络诊断、IPA 安全审计、创意壁纸及配置备份恢复于一体。开源免费，现代化 Liquid Glass 界面，本地诊断与隐私保护。\n\nLilaShift is an open-source toolkit for iPhone and iPad: device capability exploration, system customization, developer utilities, network diagnostics, IPA security auditing, creative wallpapers, and configuration backup & restore.\n\n## 本次更新 · What's new\n\n- 退役 Reloc 与自备 MFi 证书路线，虚拟定位仅保留 DVT 开发者工具路线\n- Retired the Reloc / bring-your-own MFi certificate path; DVT is the only location-testing route\n- 窄屏（320pt）与无障碍大字号布局修复 / Compact-width and large-text layout fixes\n- 补全 38 项遗漏自动化测试、恢复 2 项历史跳过用例 / 38 previously omitted tests wired in, 2 historical skips restored\n- 快照机制修复：候选图审核后才入库 / Snapshot workflow hardened with review-before-accept\n- 版本统一为 5.1.2 / Build 51000003 / Version unified to 5.1.2 / Build 51000003\n\n## 核心功能 · Highlights\n\n- 七大功能分类 · 45 个工具页面 · 46 项功能预设 · 共 91 项功能目录\n- Apple Intelligence 与 Siri 能力管理、eSIM 与地区预设（依赖真实 eUICC 硬件及运营商支持）\n- DVT 开发者定位测试与设备配对\n- IPA 安全审计（静态分析，不安装、不执行被检软件）\n- 网络诊断：公网 IP、ASN/BGP、Ping、路由追踪、QUIC 与 TLS 检测\n- 设备诊断与实时监控（资源曲线仅统计紫序自身进程）\n- 创意壁纸工坊（静态导出与应用内预览为主；Wallet 卡面与密码键盘主题仅预览和导出）\n- 配置备份、双金库、修改记录与精准恢复\n\n完整功能手册：[91 项功能逐项说明](https://github.com/fafa888uk/LilaShift-3.0/blob/main/docs/FEATURES_ZH-CN.md)\n\n## 测试结果 · Verified\n\n- ✅ 1,183 项自动化测试通过，0 失败、0 跳过 / 1,183 automated tests passed, 0 failed, 0 skipped\n- ✅ 四项核心 CI 全部通过（Tests / Build IPA / Licenses / SwiftLint，同一发布提交）\n- ✅ 真机安装成功（用户实测，2026-12-01，限测试设备）\n- ✅ eSIM 激活成功（用户实测，限测试设备及配置）\n- ✅ Apple Intelligence 实际可用（用户实测，限测试设备）\n- ✅ DVT 真机配对成功（用户实测）\n- ✅ 所测试配置恢复成功（用户实测）\n\n## 已知问题 · Known issues\n\n- IPA 安全稽核页在 5.1.2 真机上内容空白：根因已定位（List 根视图被嵌入 ScrollView 导致高度塌陷），将在后续热修版本处理，5.1.2 本身未修复\n- 页面滑动存在卡顿/掉帧（用户真机反馈），优化进行中，未宣称已解决\n- DVT 地图实际移动、定位恢复与重新连接尚无单独验证记录\n- 功能兼容性因机型、系统版本与服务资格而异；能力标记不等于功能实际可用\n\n## 安装 · Install\n\n- 版本 / Version：5.1.2 · Build 51000003 · arm64 · 最低系统 iOS 26.0\n- IPA 大小：10,365,119 字节\n- SHA-256：`d73a0e53b60db79c3a50d1b347df9df86dbaaded4b6d45bd39b367ccaf285c1f`\n- 构建来源 / Source commit：`f4a9638f4cb728c62f2be3c017ffd8f3c0435af4`\n- 安装教程：[完整安装教程](https://github.com/fafa888uk/LilaShift-3.0/blob/main/docs/INSTALL_ZH-CN.md)（下载后先核对 SHA-256，再使用合法有效的签名及描述文件安装；主应用与分享扩展需共同获授权的 App Group）\n\n## 链接 · Links\n\n- 📦 [下载 IPA / Download IPA](https://github.com/fafa888uk/LilaShift-3.0/releases/download/v5.1.2/LilaShift_5.1.2.ipa)\n- 🔗 [GitHub 开源仓库 / Repository](https://github.com/fafa888uk/LilaShift-3.0)\n- 📖 [完整功能手册 / Full feature guide](https://github.com/fafa888uk/LilaShift-3.0/blob/main/docs/FEATURES_ZH-CN.md)\n- 📢 [Telegram 官方更新频道 / Telegram updates](https://t.me/LilaShiftUpdates)\n\n开源协议 / License: GPL-3.0",
+      "asset": {
+        "id": 817509985,
+        "filename": "LilaShift_5.1.2.ipa",
+        "bytes": 10365119,
+        "sha256": "d73a0e53b60db79c3a50d1b347df9df86dbaaded4b6d45bd39b367ccaf285c1f",
+        "url": null,
+        "signing": "not-confirmed",
+        "status": "not-checked"
+      }
+    },
+    {
+      "tag": "v5.1.0",
+      "name": "LilaShift 5.1.0 (Build 51000000)",
+      "prerelease": false,
+      "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v5.1.0",
+      "publishedAt": "2026-11-30T10:37:21Z",
+      "build": null,
+      "status": "released",
+      "notes": "## LilaShift 5.1.0 (Build 51000000)\n\n### Added\n\n- DVT virtual location (idevice FFI v0.1.68, MIT): a second virtual-location route alongside Reloc\n- LocalDevVPN jump with on-launch prompt and dual-layer connectivity probe (utun 10.7.x.x + TCP 10.7.0.1:49152, pair-verify gate)\n- New compact double-L logo (AppIcon and AppMark)\n- 124 new dvt.* localization keys (2626 → 2750)\n\n### Changed\n\n- Dark-mode design tokens now adaptive (light values frozen); text-level tokens meet WCAG AA 4.5:1 in both modes\n- Home sections 10 → 11, destinations 10 → 11; catalog 45 pages / 91 items → 46 / 92\n\n### Fixed\n\n- DVTLoopbackProbe timeout could hang forever in the simulator (now bounded; probe returns within its 5 s budget)\n- GestaltAccent light contrast 4.48:1 → 4.56:1 (WCAG AA)\n- GlassSecondaryButtonStyle used undefined Color.heroTint → GlassTokens.heroTint\n- Snapshot references re-recorded for the new accent and layout\n\n### Notes\n\nLilaShift 5.1.0 · 紫序 — Stable（正式版）\n\nBuilt from branch `feature/lilashift-5.1-dvt` at commit `94e6245f7e6c4115ad2c6befc1e9b38d4e5ef96c`.\nIn-app version `5.1.0` (build `51000000`); IPA: `LilaShift_5.1.0.ipa`.\nMinimum iOS: `26.0`; on-device MobileGestalt access needs iOS / iPadOS 27.x.\n\n## What is verified / 验证情况\n\n- Run Swift Tests #567: Success — 1,118 tests executed, 2 skipped, 0 failures (https://github.com/fafa888uk/LilaShift-3.0/actions/runs/46389379510)\n- Build LilaShift IPA #561: Success — Version 5.1.0 (51000000) (https://github.com/fafa888uk/LilaShift-3.0/actions/runs/46393848470)\n- Check Licenses #359: Success (https://github.com/fafa888uk/LilaShift-3.0/actions/runs/46395859207)\n- SwiftLint #300: Success (5 warnings, discouraged_optional_collection only) (https://github.com/fafa888uk/LilaShift-3.0/actions/runs/46396109526)\n- DVT 定位模拟（iOS 27.0.1）：未验证 — 验收标准是地图蓝点实际移动，不是 DVT 返回成功\n- 真机安装验证：未验证\n- eSIM 开通验证：未验证\n- Apple Intelligence 开通验证：未验证\n- 还原验证：未验证\n\n## Known issues / 已知问题\n\n- DVT 在 iOS 27.0.1 上未验证：无真机证据表明 `LocationSimulation` 在 27.0.1 上生效；GeoPort 桌面版有 iOS 27 下“显示成功、地图不动”的公开报告（issue #195）。\n- DVT 模拟会被系统标为 `isSimulatedBySoftware = true`（Reloc 是 `isProducedByAccessory = true`），更容易被检测；不要指望所有 App 都跟随（例如 Pokémon GO、钉钉增强检测会拒绝，属预期）。\n- FFI 缺口 G-1（重配对总生成全新身份）、G-2（RSD 握手 UUID 尚无 FFI 绑定）；未证实项 U-A（iOS 沙盒内 Rust mdns-sd 组播）、U-B（iOS 27.0.1 真实定位重置窗口）。\n- 互斥仅单向：Reloc 页无法在 DVT 模拟运行时自我拦截。\n- BrandMark 白底新标在深色下显示为白色方块，待截图决定。\n- 6 个非中文语种的 `dvt.*` 文案暂用英文兜底，待真实翻译。\n\n## Comparison with 5.0.0 Build 50000003 / 与上一版对比\n\n- 虚拟定位：仅 Reloc → Reloc + DVT 双路线。\n- VPN 跳转：无 → 有。\n- Logo：紫花标 → 双 L 标。\n- 深色：别扭 → 已修复（正文级 token 深浅两变体 ≥ 4.5:1）。\n- 目录：45 页 / 91 项 → 46 页 / 92 项；tag v5.0.0（预发布）→ v5.1.0（正式版）。\n\n## Should you update? / 是否建议更新\n\n建议更新：新增第二条虚拟定位路线、深色修复与新 Logo 均属用户可见改进；浅色像素冻结，无已知回归。但不要仅为 DVT 定位而更新后立刻依赖它完成重要行程——DVT 在 iOS 27.0.1 上尚未真机验证。Reloc 路线不受影响，可继续使用。",
+      "asset": {
+        "id": 812229097,
+        "filename": "LilaShift_5.1.0.ipa",
+        "bytes": 12077221,
+        "sha256": "1c85d3308973ddc2c9bc214120ebead8ae6058728971c416083f1ee15ede5250",
+        "url": null,
+        "signing": "not-confirmed",
+        "status": "not-checked"
+      }
+    },
+    {
+      "tag": "v5.0.0",
+      "name": "LilaShift 5.0.0 (Build 50000003) — 預發布",
+      "prerelease": true,
+      "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v5.0.0",
+      "publishedAt": "2026-11-29T16:57:10Z",
+      "build": null,
+      "status": "released",
+      "notes": "# LilaShift 5.0.0（Build 50000003）预发布\n\n## 更新内容\n- 版本 5.0.0，构建号 50000002 → 50000003；目录 25 → 45 页、71 → 91 项；本地化 1986 → 2626 键。\n- Wave 2（W7–W12，共 21 项）全部落地：AppleLens iOS 子集、实时监控图表、Camlo 创作子集、AirCard 钱包卡面与锁屏密码键盘预览、Liquid Glass 界面、上游 v1.1.1 配对与通知声音捕获指引。\n- W11 的 4 个 API 已全部接线：LilaMotion.slow、LilaTransition.slide、LilaHaptics.success/warning/error、LilaAlert.defaultButton。\n- AirCard 已列入应用内关于页，许可证检查 18 项。\n- Reloc 虚拟定位移植（Reloc v1.0.6）已并入：目录 44 → 45 页、90 → 91 项。\n\n## 新增内容\n- AppleLens：透明报告解码、结构化故障翻译器、出口/QUIC/TLS 探针。\n- 实时监控图表：内存曲线、压力趋势、流量统计、运行时间。\n- Camlo 创作子集（9 项，全部只导出不写锁屏）。\n- AirCard：钱包卡面个性化、锁屏密码键盘主题、配对文件导入/导出与设备自配对指引（只预览不写入）。\n- Liquid Glass 界面：深色/浅色/跟随系统、统一控件、动画与触觉。\n- 上游 v1.1.1 配对与通知声音捕获指引（只给指引不执行）。\n- Reloc 虚拟定位：虚拟 MFi 外设 + iAP2 + NMEA 注入，自由路线、虚拟摇杆、GPX、地图选点、收藏、协议日志。\n\n## 说明\n- 系统要求 iOS 26.0+（iPhone Air iOS 27.0.1 适用）。\n- 本 IPA 未签名，需自行签名后安装（LiveContainer 或自签）；不含个人开发者签名。\n- CI 四项全绿：Tests 1085（1083 通过、2 跳过、0 失败）、Build IPA、Check Licenses、SwiftLint。\n- 真机验证尚未完成：安装、设备相关功能与恢复仍待真机验收；请勿视为已验证稳定版。\n- Reloc 说明：虚拟定位需自行导入 MFi-v3 凭据（应用内有导入入口）；未导入凭据时应用会明示无法改定位，不会假装成功。苹果随时可能在系统更新里封掉这条路；钉钉增强版会检测到“尾插”。Reloc 遵循 AGPL-3.0，原作者 Reukix，声明见应用内关于页与 THIRD_PARTY_NOTICES.md §14。\n- 来源：分支 feature/lilashift-5.0，提交 46cd7bc。\n- 文件：LilaShift_5.0.0.ipa（10575641 字节），SHA-256：ed9afcde450010e1258e24715866093d61f58122feb4dc9e6a726031bf755a5f。\n\n## 建议更新\n- 建议尝鲜用户更新：如果你在用 5.0.0 合并版（Build 50000002）或更早版本，建议更新到本版——Wave 2 的 21 项新功能与 Reloc 虚拟定位均为新增，全部 CI 通过，无已知回归。\n- 与上一版对比（Build 50000002 → 50000003）：新增 20 页、20 项（Wave 2 19 页/19 项 + Reloc 1 页/1 项），本地化 +640 键。\n- 求稳的用户请继续用已发布的 4.2.0，等 5.0.0 真机验收完成后再升。",
+      "asset": {
+        "id": 809132301,
+        "filename": "LilaShift_5.0.0.ipa",
+        "bytes": 10575641,
+        "sha256": "ed9afcde450010e1258e24715866093d61f58122feb4dc9e6a726031bf755a5f",
+        "url": null,
+        "signing": "not-confirmed",
+        "status": "not-checked"
+      }
+    },
+    {
+      "tag": "v5.0.0-merge",
+      "name": "LilaShift 5.0.0 · 紫序 | Merge Preview",
+      "prerelease": true,
+      "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v5.0.0-merge",
+      "publishedAt": "2026-11-28T18:24:12Z",
+      "build": null,
+      "status": "released",
+      "notes": "![Release cover / 发布封面 — LilaShift · 紫序](https://raw.githubusercontent.com/fafa888uk/LilaShift-3.0/4a8c02ee20f9c6168dadcfffba8b4586531d8e11/docs/release-brand/covers/LilaShift-3.0.svg)\n\n# LilaShift 5.0.0 · 紫序\n\n**不止于工具，重新探索你的 iPhone。**\n\n把设备诊断、系统探索、个性化和本地安全管理，放进同一个 iOS 工具箱。\n\n> **合并版预发布 · Build 50000002**  \n> 最低 **iOS / iPadOS 26.0** · ARM64 · 约 7.77 MiB  \n> 需要适用的签名与安装配置。已完成历史 CI 构建和自动化测试，真机安装及设备功能仍待验证。\n\n### 01 · 全新进化\n25 个功能页面，71 项目录，浅色、深色及跟随系统三种外观。整合 4.2.0 的兼容功能与 5.0.0 新工具，统一导航与功能分类。\n\n### 02 · 设备探索\n查看硬件信息、CPU 与内存等资源、离线 Apple Intelligence 能力报告、MobileGestalt 键表以及系统兼容性。键表查询不等于能读取或改写受保护数据；本版本不提供受保护的 MobileGestalt 写入。\n\n### 03 · 安全与诊断\nIPA 安全审计、网络连接和出口检测、结构化日志、本地文件浏览、统一操作历史，以及备份和配置管理。IPA 审计是静态检查，不是安全保证。\n\n### 04 · 个性化体验\n在视差壁纸工作室导出静态 PNG，调整或恢复屏幕亮度，或在本地 Plist 工作区查看和整理配置。\n\n### 05 · 版本优化\n修复本地化合并及构建问题，更新预设界面快照，校正目录计数，整理 SHA-256 校验记录。\n\n**下载：** [LilaShift_5.0.0.ipa](https://github.com/fafa888uk/LilaShift-3.0/releases/download/v5.0.0-merge/LilaShift_5.0.0.ipa)\n\n---\n\n## LilaShift 5.0.0 · Merge Preview\n\n**Beyond tools. Rediscover your iPhone.**\n\nDevice diagnostics, system exploration, personalization, and local security review in one iOS toolkit.\n\n- **A unified toolkit:** 25 pages, 71 catalog entries, and Light, Dark, and System appearance modes. Brings forward compatible 4.2.0 features alongside the 5.0.0 additions.\n- **Explore your device:** Hardware information, CPU and memory monitoring, offline Apple Intelligence capability reports, a MobileGestalt key reference, and compatibility checks. The key reference does not grant access to or modification of protected values.\n- **Diagnose and review:** IPA static analysis, connectivity and network egress checks, structured logs, local file browsing, operation history, backups, and configuration management. Static analysis is not a guarantee of safety.\n- **Make it yours:** A parallax wallpaper studio with static PNG export, brightness adjustment and restoration, and a local Plist workspace.\n- **Refinements:** Localization and build fixes, refreshed preset snapshots, corrected catalog counts, and tidier SHA-256 records.\n\n### Compatibility, download & verification\n\n| Item | Details |\n| --- | --- |\n| Channel | Pre-release · `v5.0.0-merge` |\n| App version and build | 5.0.0 · 50000002 |\n| Minimum OS | **iOS / iPadOS 26.0**, verified in the published app and share extension. The previous note’s 17.0 claim does not apply to this IPA. |\n| Architecture | ARM64 |\n| Package | [LilaShift_5.0.0.ipa](https://github.com/fafa888uk/LilaShift-3.0/releases/download/v5.0.0-merge/LilaShift_5.0.0.ipa) · 8,145,597 bytes (about 7.77 MiB) |\n| Signing | Not ready for direct installation. Requires appropriate signing and provisioning. |\n| SHA-256 | `c2ce0e72556d11b9aa3e521af47c03e1d48cb00a4c2ceb41ebc0af2638960e74` |\n| Source | [`72e5b078a6f65e5bd7074ea2bb7389da82c186f4`](https://github.com/fafa888uk/LilaShift-3.0/commit/72e5b078a6f65e5bd7074ea2bb7389da82c186f4) · `feature/lilashift-5.0` |\n| CI | [Swift tests](https://github.com/fafa888uk/LilaShift-3.0/actions/runs/46172982337): 974 reported, 2 skipped, 0 failures. [IPA build](https://github.com/fafa888uk/LilaShift-3.0/actions/runs/46173027961), [licenses](https://github.com/fafa888uk/LilaShift-3.0/actions/runs/46173063671), and [SwiftLint](https://github.com/fafa888uk/LilaShift-3.0/actions/runs/46173101357) passed. |\n| Real devices | Installation and hardware-dependent features have not been verified. Features vary by device, OS version, and granted permissions. |\n\n**测试与声明：** 历史 CI 报告 974 项、2 项跳过、0 失败；构建、许可证检查及 SwiftLint 通过。真机安装及真机功能未验证。实测附件中主应用和分享扩展均声明最低 iOS / iPadOS 26.0；原文中的 17.0 和“未签名”不作为本附件的安装依据。本包没有嵌入安装描述文件，不可直接安装。\n\nBased on GestaltX by **huamidev**, enhanced by **@steam8871**. [GPLv3](https://github.com/fafa888uk/LilaShift-3.0/blob/v5.0.0-merge/LICENSE) · [Third-party notices / 第三方署名](https://github.com/fafa888uk/LilaShift-3.0/blob/v5.0.0-merge/THIRD_PARTY_NOTICES.md) · [Security / 安全说明](https://github.com/fafa888uk/LilaShift-3.0/blob/v5.0.0-merge/SECURITY.md) · [Issues / 问题反馈](https://github.com/fafa888uk/LilaShift-3.0/issues)\n\n**Designed for exploration. / 为探索而生。**\n\n<details>\n<summary>Technical notes, provenance &amp; credits / 技术说明、来源及署名</summary>\n\n## 合并版 5.0.0 · Build 50000002\n\n- 版本：5.0.0，Build 50000002；源码提交：72e5b078a6f65e5bd7074ea2bb7389da82c186f4（feature/lilashift-5.0）。\n- 合并内容：完整 4.2.0 功能集 + Wave 1 的 23 项新功能（设备诊断、结构化日志、IPA 安全审计、MG 键表、网络探测、文件浏览）+ 官方接口 5 项新功能（屏幕亮度写入／读回／恢复、离线 Apple Intelligence 报告、资源监控、网络出口检查、视差壁纸工作室静态 PNG 导出），另有本地 plist 工作区与统一操作日志、三种外观模式；目录从 18 页 64 项增长至 25 页 71 项。\n- 未合并：依赖 iOS 沙箱逃逸的功能（如受保护的 MobileGestalt 读写等）在应用内列出原因且不提供写入按钮。\n- 与上一版对比：上一版 5.0.0 官方接口预发布（Build 50000001）仅含官方接口功能；本合并版在其基础上加回完整 4.2.0 功能集与 Wave 1。\n- 合并修复：fix1（xcstrings 冲突修复，本地化目录现为 1986 个键）、fix2（缺失 Combine 导入修复）、fix3（目录计数修正、presets 快照重录、SHA-256 去重）。\n- 验证（CI，feature/lilashift-5.0）：Run Swift Tests #494（运行 46172982337）通过，974 执行、2 跳过、0 失败；Build IPA #499（运行 46173027961）通过；Check Licenses #300（运行 46173063671）通过；SwiftLint #245（运行 46173101357）通过。\n- IPA：LilaShift_5.0.0.ipa（8,145,597 字节），SHA-256：c2ce0e72556d11b9aa3e521af47c03e1d48cb00a4c2ceb41ebc0af2638960e74。\n- 下载：[LilaShift_5.0.0.ipa](https://github.com/fafa888uk/LilaShift-3.0/releases/download/v5.0.0-merge/LilaShift_5.0.0.ipa)\n- 声明：未进行真机验证；IPA 不含嵌入安装描述文件；安装前须具备适用的签名和安装配置，不能直接安装；iOS / iPadOS 26.0+，arm64。\n\n</details>\n",
+      "asset": {
+        "id": 805547636,
+        "filename": "LilaShift_5.0.0.ipa",
+        "bytes": 8145597,
+        "sha256": "c2ce0e72556d11b9aa3e521af47c03e1d48cb00a4c2ceb41ebc0af2638960e74",
+        "url": null,
+        "signing": "not-confirmed",
+        "status": "not-checked"
+      }
+    },
+    {
+      "tag": "v5.0.0-api-preview",
+      "name": "LilaShift · 紫序 v5.0.0 · Apple API Preview",
+      "prerelease": true,
+      "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v5.0.0-api-preview",
+      "publishedAt": "2026-11-28T15:00:17Z",
+      "build": null,
+      "status": "released",
+      "notes": "![Release cover / 发布封面 — LilaShift · 紫序](https://raw.githubusercontent.com/fafa888uk/LilaShift-3.0/4a8c02ee20f9c6168dadcfffba8b4586531d8e11/docs/release-brand/covers/LilaShift-3.0.svg)\n\n# LilaShift · 紫序 v5.0.0 · Apple API Preview\n\n**不止于工具，重新探索你的 iPhone。**  \n**Beyond tools. Rediscover your iPhone.**\n\n> 预发布 / Pre-release · `v5.0.0`\n\n## 亮点与优化 / Highlights and refinements\n\n- 采用 Apple 官方接口，提供屏幕亮度读写与恢复、离线能力报告、资源与网络监控、PNG 壁纸导出及三种外观。\n- Uses Apple-provided APIs for brightness controls, offline capability reports, resource and network monitoring, PNG wallpaper export, and three appearance modes.\n\n## 兼容性与测试 / Compatibility & testing\n\n兼容性及测试见下方原始记录；未提供的测试不视为通过。 / See the original record for compatibility and testing; missing results are not passes.\n\n## 下载与校验 / Downloads & checksums\n\n- [LilaShift_5.0.0_Official_API.ipa](https://github.com/fafa888uk/LilaShift-3.0/releases/download/v5.0.0/LilaShift_5.0.0_Official_API.ipa) · 1,648,235 bytes · SHA-256 `929c552cbf477892a537452a3f3c478eb9a6f025fdad2855d63cf83e7de951c7`\n- [LilaShift_5.0.0_Official_API.ipa.sha256](https://github.com/fafa888uk/LilaShift-3.0/releases/download/v5.0.0/LilaShift_5.0.0_Official_API.ipa.sha256) · 99 bytes · SHA-256 `b69f196b2f774b5f0ee261a80a9e2f266f17ff88eeaec92ba5c1c8c0fbd3c8b9`\n\n<details>\n<summary>Technical notes, provenance &amp; credits / 技术说明、来源及署名</summary>\n\n**预发布：Apple 官方接口版｜5.0.0 · Build 50000001**\n\n- 内置屏幕亮度写入、读回及恢复；离线 Apple 智能报告；资源监控及网络出口检查；静态壁纸 PNG 导出；三种应用外观。\n- 不包含受保护的 MobileGestalt、钱包改写、锁屏写入或设备自配对。\n- iOS / iPadOS 17.0+；arm64。IPA 未签名、未完成真机验证；下载后需使用合适的证书签名，不能直接安装。\n- [构建与 23 项测试](https://github.com/fafa888uk/LilaShift-3.0/actions/runs/46157113698)；源码提交：e00e1a6fd2f18d4fbe62e6745404a22abbeba3e7。\n- SHA256：929c552cbf477892a537452a3f3c478eb9a6f025fdad2855d63cf83e7de951c7（同时附独立校验文件）。\n\n</details>\n",
+      "asset": {
+        "id": 804944710,
+        "filename": "LilaShift_5.0.0_Official_API.ipa",
+        "bytes": 1648235,
+        "sha256": "929c552cbf477892a537452a3f3c478eb9a6f025fdad2855d63cf83e7de951c7",
+        "url": null,
+        "signing": "not-confirmed",
+        "status": "not-checked"
+      }
+    },
+    {
+      "tag": "v5.0.0-readonly",
+      "name": "LilaShift · 紫序 v5.0.0-readonly · Read-only Preview",
+      "prerelease": true,
+      "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v5.0.0-readonly",
+      "publishedAt": "2026-11-27T21:36:42Z",
+      "build": null,
+      "status": "released",
+      "notes": "![Release cover / 发布封面 — LilaShift · 紫序](https://raw.githubusercontent.com/fafa888uk/LilaShift-3.0/4a8c02ee20f9c6168dadcfffba8b4586531d8e11/docs/release-brand/covers/LilaShift-3.0.svg)\n\n# LilaShift · 紫序 v5.0.0-readonly · Read-only Preview\n\n**不止于工具，重新探索你的 iPhone。**  \n**Beyond tools. Rediscover your iPhone.**\n\n> 预发布 / Pre-release · `v5.0.0-readonly`\n\n## 亮点与优化 / Highlights and refinements\n\n- 独立只读版本，以查看为主，不提供系统写入。\n- A separate, read-only edition for inspection rather than system changes.\n\n## 兼容性与测试 / Compatibility & testing\n\n兼容性及测试见下方原始记录；未提供的测试不视为通过。 / See the original record for compatibility and testing; missing results are not passes.\n\n## 下载与校验 / Downloads & checksums\n\n- [LilaShift_5.0.0_ReadOnly.ipa](https://github.com/fafa888uk/LilaShift-3.0/releases/download/v5.0.0-readonly/LilaShift_5.0.0_ReadOnly.ipa) · 1,087,284 bytes · SHA-256 `cc7272bc16f9979c70730581c02f9998ae61672613980fb178697c860731d5fd`\n- [LilaShift_5.0.0_ReadOnly.ipa.sha256](https://github.com/fafa888uk/LilaShift-3.0/releases/download/v5.0.0-readonly/LilaShift_5.0.0_ReadOnly.ipa.sha256) · 95 bytes · SHA-256 `02d257cb4098d6743f4bab742ef28f93a03ca580adc369819434c2ce24d47597`\n\n<details>\n<summary>Technical notes, provenance &amp; credits / 技术说明、来源及署名</summary>\n\n独立只读工具，支持自签。未完成真机验证。\n\n</details>\n",
+      "asset": {
+        "id": 802145275,
+        "filename": "LilaShift_5.0.0_ReadOnly.ipa",
+        "bytes": 1087284,
+        "sha256": "cc7272bc16f9979c70730581c02f9998ae61672613980fb178697c860731d5fd",
+        "url": null,
+        "signing": "not-confirmed",
+        "status": "not-checked"
+      }
+    },
+    {
+      "tag": "v4.2.0",
+      "name": "LilaShift · 紫序 v4.2.0",
+      "prerelease": false,
+      "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v4.2.0",
+      "publishedAt": "2026-11-19T10:45:47Z",
+      "build": null,
+      "status": "released",
+      "notes": "![Release cover / 发布封面 — LilaShift · 紫序](https://raw.githubusercontent.com/fafa888uk/LilaShift-3.0/4a8c02ee20f9c6168dadcfffba8b4586531d8e11/docs/release-brand/covers/LilaShift-3.0.svg)\n\n# LilaShift · 紫序 v4.2.0\n\n**不止于工具，重新探索你的 iPhone。**  \n**Beyond tools. Rediscover your iPhone.**\n\n> 已发布历史记录 / Published release record · `v4.2.0`\n\n## 亮点与优化 / Highlights and refinements\n\n- 首页卡片进入各自页面，工具重新分组，版本号从应用读取。\n- Home cards open distinct destinations, tools are regrouped, and the home screen reads the actual app version.\n\n## 兼容性与测试 / Compatibility & testing\n\n兼容性及测试见下方原始记录；未提供的测试不视为通过。 / See the original record for compatibility and testing; missing results are not passes.\n\n## 下载与校验 / Downloads & checksums\n\n历史发行附件保留在页面底部。 / Original archival assets remain below.\n\n<details>\n<summary>Technical notes, provenance &amp; credits / 技术说明、来源及署名</summary>\n\n## LilaShift 4.2.0\n\n版本变化：4.1.0 → 4.2.0\n\n### 更新内容\n- 首页四张卡各进专属页面，点进去不再都一样\n- 首页标题改为读取真实版本号，修掉写死的 \"LilaShift 3.0\"\n- 工具页归类统一为 7 组，去掉顶部重复的卡片\n- 顺带修了一个归类映射小问题\n- 测试 762 → 772 项，全部通过\n\n### 与上一版对比\n4.1.0 是自定义通知音第一阶段、锁屏自定义文字、上游 v1.1.1 对照；4.2.0 不加新功能，专做导航归类重构。\n\n### 是否建议安装\n建议更新。修的是界面归类与标题显示，功能本身没有变化，升级无风险。\n\n### 验证\n- Tests #452：764 执行 / 3 跳过 / 0 失败\n- Build IPA #457：成功，LilaShift_4.2.0.ipa（6,777,084 字节）\n- Check Licenses #257、SwiftLint #203：通过\n- 提交：3152fc7\n\n</details>\n",
+      "asset": {
+        "id": 767306287,
+        "filename": "LilaShift_4.2.0.ipa",
+        "bytes": 6777084,
+        "sha256": "20754624a8ff7589b28cc7082e2068dc86efc2f7b1144157266a9bf6027e6ab0",
+        "url": null,
+        "signing": "not-confirmed",
+        "status": "not-checked"
+      }
+    },
+    {
+      "tag": "v4.1.0",
+      "name": "LilaShift · 紫序 v4.1.0",
+      "prerelease": false,
+      "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v4.1.0",
+      "publishedAt": "2026-11-19T06:24:48Z",
+      "build": null,
+      "status": "released",
+      "notes": "![Release cover / 发布封面 — LilaShift · 紫序](https://raw.githubusercontent.com/fafa888uk/LilaShift-3.0/4a8c02ee20f9c6168dadcfffba8b4586531d8e11/docs/release-brand/covers/LilaShift-3.0.svg)\n\n# LilaShift · 紫序 v4.1.0\n\n**不止于工具，重新探索你的 iPhone。**  \n**Beyond tools. Rediscover your iPhone.**\n\n> 已发布历史记录 / Published release record · `v4.1.0`\n\n## 新增 / New\n\n- 新增第一阶段通知音管理、更多兼容性提示与日文文档。\n- Adds early notification-sound management, more compatibility messaging, and Japanese documentation.\n\n## 兼容性与测试 / Compatibility & testing\n\n兼容性及测试见下方原始记录；未提供的测试不视为通过。 / See the original record for compatibility and testing; missing results are not passes.\n\n## 下载与校验 / Downloads & checksums\n\n历史发行附件保留在页面底部。 / Original archival assets remain below.\n\n<details>\n<summary>Technical notes, provenance &amp; credits / 技术说明、来源及署名</summary>\n\n## LilaShift 4.1.0（4.0.0 → 4.1.0）\n\n### 新增\n- 自定义通知音（第一阶段）：浏览、试听、替换、备份、还原已暴露提示音的应用；采集配对功能暂缓，需真机验证\n- 锁屏自定义文字：目录入口 + 版本哨兵（不支持的系统版本会提示，不硬写）\n- 日文 README（初译）\n- 上游 GestaltX v1.1.1 全量对照：63 项已覆盖\n\n### 修复\n- 外来 .bak 备份不再被误认为原始文件（选择与还原时直接拒绝）\n- 测试断言写法修复\n\n### 验证\n- 测试 761 执行 / 3 跳过 / 0 失败（762 个测试方法）\n- IPA：LilaShift_4.1.0.ipa，6,769,084 字节\n- 建议更新：相对 4.0.0 主要是新增功能与一项备份安全修复，无破坏性改动\n\n</details>\n",
+      "asset": {
+        "id": 766530419,
+        "filename": "LilaShift_4.1.0.ipa",
+        "bytes": 6769082,
+        "sha256": "e127b7602f99580d2056d64f19a453059280d01d072a672cb842a68ba3ce8712",
+        "url": null,
+        "signing": "not-confirmed",
+        "status": "not-checked"
+      }
+    },
+    {
+      "tag": "v3.0.0-rc.4",
+      "name": "LilaShift · 紫序 v3.0.0-rc.4",
+      "prerelease": true,
+      "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v3.0.0-rc.4",
+      "publishedAt": "2026-11-17T09:59:58Z",
+      "build": null,
+      "status": "released",
+      "notes": "![Release cover / 发布封面 — LilaShift · 紫序](https://raw.githubusercontent.com/fafa888uk/LilaShift-3.0/4a8c02ee20f9c6168dadcfffba8b4586531d8e11/docs/release-brand/covers/LilaShift-3.0.svg)\n\n# LilaShift · 紫序 v3.0.0-rc.4\n\n**不止于工具，重新探索你的 iPhone。**  \n**Beyond tools. Rediscover your iPhone.**\n\n> 预发布 / Pre-release · `v3.0.0-rc.4`\n\n## 亮点与优化 / Highlights and refinements\n\n- 历史候选版，包含默认与 LightOnly 构建附件。\n- An archived release candidate with standard and LightOnly build assets.\n\n## 兼容性与测试 / Compatibility & testing\n\n兼容性及测试见下方原始记录；未提供的测试不视为通过。 / See the original record for compatibility and testing; missing results are not passes.\n\n## 下载与校验 / Downloads & checksums\n\n历史发行附件保留在页面底部。 / Original archival assets remain below.\n\n<details>\n<summary>Technical notes, provenance &amp; credits / 技术说明、来源及署名</summary>\n\nPre-release / 预发布\n\nBuilt from branch `feature/lila-siri-ai-mode` at commit `ad813799edd4c31adc9bed8f1e78d68f9fc71f9a`.\n\nIn-app version `3.0.0` (build `30000002`); IPA: `LilaShift_3.0.0_LightOnly_Run316.ipa`.\n\n由 `feature/lila-siri-ai-mode` 分支构建，提交 `ad81379`。\n\nApp 内版本 `3.0.0`（build `30000002`），IPA 文件 `LilaShift_3.0.0_LightOnly_Run316.ipa`。\n\n## Download / 下载\n\n- IPA: `LilaShift_3.0.0_LightOnly_Run316.ipa`（见本发布页附件）\n- SHA-256: `30df78a6523be23d646ab9df68282d6a8c99280c6d2c5ddd4042e741d6955f99`\n- Minimum iOS / 最低系统：`iOS 26.0`；本机 MobileGestalt 访问需要 iOS / iPadOS 27.x\n\n## What is verified / 验证情况\n\n- CI 构建通过（Build LilaShift IPA #316，https://github.com/fafa888uk/LilaShift-3.0/actions/runs/44056674782）\n- Swift 单元测试通过（Run Swift Tests #317：501 项已执行、3 项略过、0 项失败，https://github.com/fafa888uk/LilaShift-3.0/actions/runs/44056552650）\n\n## What's new / 新增\n\n- 全 App 统一白天模式浅紫色，取消深色模式：不管系统是白天还是晚上，界面都是浅紫色。主色 #8652DC，背景 #F6F3FF。\n- 拨号盘换肤加了浅色 / 深色切换，两种按键图都能改。\n\n</details>\n",
+      "asset": null
+    },
+    {
+      "tag": "v3.0.0-rc.3",
+      "name": "LilaShift · 紫序 v3.0.0-rc.3",
+      "prerelease": true,
+      "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v3.0.0-rc.3",
+      "publishedAt": "2026-11-17T09:59:26Z",
+      "build": null,
+      "status": "released",
+      "notes": "![Release cover / 发布封面 — LilaShift · 紫序](https://raw.githubusercontent.com/fafa888uk/LilaShift-3.0/4a8c02ee20f9c6168dadcfffba8b4586531d8e11/docs/release-brand/covers/LilaShift-3.0.svg)\n\n# LilaShift · 紫序 v3.0.0-rc.3\n\n**不止于工具，重新探索你的 iPhone。**  \n**Beyond tools. Rediscover your iPhone.**\n\n> 预发布 / Pre-release · `v3.0.0-rc.3`\n\n## 亮点与优化 / Highlights and refinements\n\n- 历史候选版，包含默认与 LowPort 构建附件。\n- An archived release candidate with standard and LowPort build assets.\n\n## 兼容性与测试 / Compatibility & testing\n\n兼容性及测试见下方原始记录；未提供的测试不视为通过。 / See the original record for compatibility and testing; missing results are not passes.\n\n## 下载与校验 / Downloads & checksums\n\n历史发行附件保留在页面底部。 / Original archival assets remain below.\n\n<details>\n<summary>Technical notes, provenance &amp; credits / 技术说明、来源及署名</summary>\n\nPre-release / 预发布\n\nBuilt from branch `feature/lila-siri-ai-mode` at commit `03e1c64999377574c9bf638386f5dd8b808fbab1`.\n\nIn-app version `3.0.0` (build `30000002`); IPA: `LilaShift_3.0.0_LowPort_Run315.ipa`.\n\n由 `feature/lila-siri-ai-mode` 分支构建，提交 `03e1c64`。\n\nApp 内版本 `3.0.0`（build `30000002`），IPA 文件 `LilaShift_3.0.0_LowPort_Run315.ipa`。\n\n## Download / 下载\n\n- IPA: `LilaShift_3.0.0_LowPort_Run315.ipa`（见本发布页附件）\n- SHA-256: `5ebb0aa04ff2f8778b5d2d23700ffc0eeaaf94c2fe9505dbac8165b084a5328d`\n- Minimum iOS / 最低系统：`iOS 26.0`；本机 MobileGestalt 访问需要 iOS / iPadOS 27.x\n\n## What is verified / 验证情况\n\n- CI 构建通过（Build LilaShift IPA #315，https://github.com/fafa888uk/LilaShift-3.0/actions/runs/44035588572）\n- Swift 单元测试通过（Run Swift Tests #316：502 项已执行、3 项略过、0 项失败，https://github.com/fafa888uk/LilaShift-3.0/actions/runs/44035510777）\n\n## What's new / 新增\n\n- 12 项上游功能移植（LOW 批）：空间音频录制、灵敏快门、高血压通知；语音备忘录导出、Safari 书签导出、拨号盘换肤、资产标签、模型缓存探针、SiriHub 守卫、MGKeys 表、兼容矩阵、预设实验室。\n\n</details>\n",
+      "asset": null
+    },
+    {
+      "tag": "v3.0.0-rc.2",
+      "name": "LilaShift · 紫序 v3.0.0-rc.2",
+      "prerelease": true,
+      "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v3.0.0-rc.2",
+      "publishedAt": "2026-11-16T16:33:25Z",
+      "build": null,
+      "status": "released",
+      "notes": "![Release cover / 发布封面 — LilaShift · 紫序](https://raw.githubusercontent.com/fafa888uk/LilaShift-3.0/4a8c02ee20f9c6168dadcfffba8b4586531d8e11/docs/release-brand/covers/LilaShift-3.0.svg)\n\n# LilaShift · 紫序 v3.0.0-rc.2\n\n**不止于工具，重新探索你的 iPhone。**  \n**Beyond tools. Rediscover your iPhone.**\n\n> 预发布 / Pre-release · `v3.0.0-rc.2`\n\n## 亮点与优化 / Highlights and refinements\n\n- 历史候选版，保留应用版本、构建编号与源码提交记录。\n- An archived release candidate with its app version, build number, and source commit documented.\n\n## 兼容性与测试 / Compatibility & testing\n\n兼容性及测试见下方原始记录；未提供的测试不视为通过。 / See the original record for compatibility and testing; missing results are not passes.\n\n## 下载与校验 / Downloads & checksums\n\n历史发行附件保留在页面底部。 / Original archival assets remain below.\n\n<details>\n<summary>Technical notes, provenance &amp; credits / 技术说明、来源及署名</summary>\n\n# LilaShift 3.0.0-rc.2 · 紫序\n\n> **Pre-release / 预发布**\n> Built from branch `main` at commit `9fa4527e3e1b5f8d064ad2e9cea4e83ae8f1dd16`.\n> In-app version `3.0.0` (build `30000002`); IPA: `LilaShift_3.0.0.ipa`.\n> 由 `main` 分支构建，提交 `9fa4527e3e1b5f8d064ad2e9cea4e83ae8f1dd16`。\n> App 内版本 `3.0.0`（build `30000002`），IPA 文件 `LilaShift_3.0.0.ipa`。\n\n## Download / 下载\n\n- IPA: `LilaShift_3.0.0.ipa`（见本发布页附件）\n- SHA-256: `6172adfd331caf6884e86541b204ac1770d59a5aed7661b41cc3ab59a2f0d8c2`\n- Minimum iOS / 最低系统：`iOS 26.0`；本机 MobileGestalt 访问需要 iOS / iPadOS 27.x\n\n## What is verified / 验证情况\n\n- CI 构建通过（Build LilaShift IPA #297，https://github.com/fafa888uk/LilaShift-3.0/actions/runs/43902956155）\n- Swift 单元测试通过（Run Swift Tests #297：371 项已执行、3 项略过、0 项失败，https://github.com/fafa888uk/LilaShift-3.0/actions/runs/43902956069）\n- 许可证检查通过（Check Licenses run 115，https://github.com/fafa888uk/LilaShift-3.0/actions/runs/43902955904）\n- 真机安装验证：已验证：iPhone Air (iPhone18,4)，iOS 27.0.1\n- eSIM 开通验证：已验证：iPhone Air 一键解锁后 eSIM 已激活（中国联通，漫游中）\n- Apple Intelligence 开通验证：已验证：iPhone Air 地区码 LL 重启后仍在，Apple Intelligence 已识别\n- 还原验证：已验证：iPhone Air 恢复可还原记录的原始值\n- SwiftLint run 62 未完成：GitHub macOS runner 容量不足（内部服务器错误），与代码无关\n\n## What's new / 新增（vs 3.0.0-rc.1）\n\n- 壁纸保存到相册（PR #16）\n- 原生 Apple Intelligence 机型一键解锁只改 3 项，6 项 AI 跳过（PR #17）\n- 测试修复（PR #18）\n- README 中英文重写：快速链接、目录、验证表；验证表四项真机验证全部通过\n- 仓库已从 LilaShift-2.0 改名为 LilaShift-3.0，账号从 fafa920q-hue 改为 fafa888uk\n\n## Known issues / 已知问题\n\n- 本预发布版暂无真机截图\n- 中文新 Siri（玻璃球）暂不支持：新 Siri AI 仅支持英文等 6 种语言，与解锁无关\n\n</details>\n",
+      "asset": {
+        "id": 755599577,
+        "filename": "LilaShift_3.0.0.ipa",
+        "bytes": 5411852,
+        "sha256": "5ec502e0dceb61326a8db6f466ae71120dcfe51a212403c1cb727128aeead8f3",
+        "url": null,
+        "signing": "not-confirmed",
+        "status": "not-checked"
+      }
+    },
+    {
+      "tag": "v3.0.0-rc.1",
+      "name": "LilaShift · 紫序 v3.0.0-rc.1",
+      "prerelease": true,
+      "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v3.0.0-rc.1",
+      "publishedAt": "2026-11-15T03:08:34Z",
+      "build": null,
+      "status": "released",
+      "notes": "![Release cover / 发布封面 — LilaShift · 紫序](https://raw.githubusercontent.com/fafa888uk/LilaShift-3.0/4a8c02ee20f9c6168dadcfffba8b4586531d8e11/docs/release-brand/covers/LilaShift-3.0.svg)\n\n# LilaShift · 紫序 v3.0.0-rc.1\n\n**不止于工具，重新探索你的 iPhone。**  \n**Beyond tools. Rediscover your iPhone.**\n\n> 预发布 / Pre-release · `v3.0.0-rc.1`\n\n## 亮点与优化 / Highlights and refinements\n\n- 3.0 首个公开候选版本；安装及设备功能按原记录标为待验证。\n- The first public 3.0 release candidate; installation and device features remain unverified as documented.\n\n## 兼容性与测试 / Compatibility & testing\n\n兼容性及测试见下方原始记录；未提供的测试不视为通过。 / See the original record for compatibility and testing; missing results are not passes.\n\n## 下载与校验 / Downloads & checksums\n\n历史发行附件保留在页面底部。 / Original archival assets remain below.\n\n<details>\n<summary>Technical notes, provenance &amp; credits / 技术说明、来源及署名</summary>\n\n# LilaShift 3.0.0-rc.1 （预发布 / Pre-release）\n\n> 预发布版本，不是正式版。真机安装、eSIM、Apple Intelligence 与恢复功能尚未在真机上验证。\n\n## 构建信息\n- 分支：`feature/lilashift-3.0-dashboard`，提交 `c709ae84a697a82a2a4d51c7336e0d12d9f4d903`\n- PR #10 仍为 Draft，未合并；main 分支整合待后续\n- 应用版本：3.0.0（build 30000002），bundle `com.huami.gestultx`，最低 iOS 26.0\n- Run Swift Tests #232：通过（357 个测试，3 个跳过，0 失败）\n- Build LilaShift IPA #230：成功\n- IPA：`LilaShift_3.0.0.ipa`，5,375,470 字节，SHA-256 `4c4e3ae9a9530c33d6a36268c4ea976e14aea6e7836708cc2922a31b15f8b6bb`\n\n## 新增（相对 2.0 / 1.0.7）\n- 3.0 首页：轻量首页，真实设备读取与暂存变更状态；11 个分类、53 项功能目录；统一 8 状态兼容模型；历史/恢复视图（二次确认）；诊断缓存（HomeDiagnosticsCache，11 张诊断卡移到二级页，LazyVStack，iOS 26+ 去阴影）\n- 文档：README / README_ZH-CN 重写为 3.0.0-rc.1 首页；中文安装/使用/兼容/备份恢复/故障排除/功能/FAQ 指南（docs/）；COMMUNITY.md、SECURITY.md、CONTRIBUTING.md\n- 开源审计：16 个项目的来源记录（docs/OPEN_SOURCE_REFERENCES.md），关于页改为开源贡献中心，许可证检查脚本 + 工作流\n\n## 修复\n- AboutView 编译错误（Section header/footer 形式）\n- HomeDiagnosticsCache / 并发测试修复（真实 GestaltKeys 键，等值规则对齐 recordedAt/id/createdAt）\n- 快照比对改用 CPU 计算（tests/CPUImageDiffing.swift）：纯 Swift CIE76 Delta-E，不走 Core Image/Metal/GPU；门槛不变（precision 1，perceptualPrecision 0.98）。根源：测试库用 Metal 核（MPSImageThresholdBinary）算 Delta-E，GitHub 不同主机的 Metal 结果不一致（同样像素 Python 算最大 1.52，Metal 算 13.1）\n- CPUImageDiffing 缺 import SwiftUI 编译修复\n\n## 移除\n- NeoSpring/Ketamine WebKit 重启实现已移除（无许可证），改为手动重启设备提示\n\n## 已知未验证项\n- 真机验证：安装、eSIM 激活、Apple Intelligence 激活、恢复均未在真机上验证；安装方法步骤在 docs/INSTALL_ZH-CN.md 中标注待验证\n- Instruments 性能分析未做\n- 非中文语言与无障碍完整验证未做\n- #178 音频智能插槽在原生 AI 设备上的选择仍待决定\n- SnapshotTesting 未固定版本\n- 更新频道：https://t.me/LilaShiftUpdates\n\n## 安装\n侧载安装（AltStore / SideStore / Feather 等），详见 docs/INSTALL_ZH-CN.md。安装前请先备份（docs/BACKUP_RESTORE.md）。\n\n---\n\n# LilaShift 3.0.0-rc.1 (Pre-release)\n\n> Pre-release, not stable. Install, eSIM, Apple Intelligence and restore have not been verified on a real device.\n\n## Build info\n- Branch: `feature/lilashift-3.0-dashboard`, commit `c709ae84a697a82a2a4d51c7336e0d12d9f4d903`\n- PR #10 is still a draft, unmerged; main-branch integration is pending\n- App version: 3.0.0 (build 30000002), bundle `com.huami.gestultx`, minimum iOS 26.0\n- Run Swift Tests #232: passed (357 tests, 3 skipped, 0 failed)\n- Build LilaShift IPA #230: succeeded\n- IPA: `LilaShift_3.0.0.ipa`, 5,375,470 bytes, SHA-256 `4c4e3ae9a9530c33d6a36268c4ea976e14aea6e7836708cc2922a31b15f8b6bb`\n\n## Added (vs 2.0 / 1.0.7)\n- 3.0 dashboard: lightweight home with real device-read and staged-change status; 53-item feature catalog in 11 categories; unified 8-state compatibility model; history/restore view with second confirmations; diagnostic caching (HomeDiagnosticsCache, 11 diagnostic cards moved to secondary pages, LazyVStack, iOS 26+ shadow removal)\n- Documentation: README / README_ZH-CN rewritten as 3.0.0-rc.1 homepages; Chinese install / user / compatibility / backup-restore / troubleshooting / feature / FAQ guides under docs/; COMMUNITY.md, SECURITY.md, CONTRIBUTING.md\n- Open-source audit: per-project record for 16 projects (docs/OPEN_SOURCE_REFERENCES.md); About page rebuilt as an open-source contributor center; license check script + workflow\n\n## Fixed\n- AboutView compile errors (Section header/footer forms)\n- HomeDiagnosticsCache / concurrency test fixes (real GestaltKeys keys, equality rules aligned for recordedAt/id/createdAt)\n- Snapshot comparison switched to CPU computation (tests/CPUImageDiffing.swift): pure-Swift CIE76 Delta-E, no Core Image/Metal/GPU; thresholds unchanged (precision 1, perceptualPrecision 0.98). Root cause: the test library thresholds CILabDeltaE with a Metal kernel (MPSImageThresholdBinary); Metal results differ across GitHub hosts (same pixels: max Delta-E 1.52 in Python vs 13.1 in the harness)\n- Missing `import SwiftUI` in CPUImageDiffing compile fix\n\n## Removed\n- NeoSpring/Ketamine WebKit respring implementation removed (no license); replaced by a manual device-restart prompt\n\n## Known unverified items\n- Real-device verification: install, eSIM activation, Apple Intelligence activation and restore have not been tested on a real iPhone for this build; install steps in docs/INSTALL_ZH-CN.md are marked as unverified where applicable\n- No Instruments profiling\n- Non-Chinese localization and full accessibility verification not done\n- #178 audio-intelligence slot choice on native-AI hardware still undecided\n- SnapshotTesting version unpinned\n- Updates channel: https://t.me/LilaShiftUpdates\n\n## Install\nSideload (AltStore / SideStore / Feather, etc.); see docs/INSTALL_ZH-CN.md. Back up first (docs/BACKUP_RESTORE.md).\n\n</details>\n",
+      "asset": {
+        "id": 749648605,
+        "filename": "LilaShift_3.0.0.ipa",
+        "bytes": 5375470,
+        "sha256": "ce3207e5d233b6da8a958545ca77974440d98f6338bb2e3a37f514294acc9ae2",
+        "url": null,
+        "signing": "not-confirmed",
+        "status": "not-checked"
+      }
+    }
+  ],
+  "ota": {
+    "rootSequence": 2,
+    "rootGeneratedAt": "2026-12-02T08:28:09Z",
+    "channels": [
+      {
+        "id": "stable",
+        "channel": "stable",
+        "status": "published",
+        "version": "5.3.0",
+        "build": 53000001,
+        "sequence": 2,
+        "releaseAt": "2026-12-02T08:28:09Z",
+        "minimumIOS": "26.0",
+        "minimumSupportedVersion": "5.1.2",
+        "bytes": 10642072,
+        "sha256": "5ae9d0c46ac69d78b43def002f2efd7f26b12e26bf7fff993238b74f0b9b4f1d",
+        "signature": "verified",
+        "rollout": 100,
+        "location": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v5.3.0/LilaShift_5.3.0.ipa",
+        "notes": [
+          "新增 OTA 远程更新中心：设置页可检查更新、切换 Stable/Beta/Nightly 通道、查看中英文更新日志",
+          "下载支持进度与速度显示、暂停/继续/断点续传、SHA256 校验与 Ed25519 清单签名验证",
+          "新增远程资源中心：网络规则、设备数据库、MG 键名、教程等资源可在线更新、回滚与恢复默认",
+          "新增消息中心与远程功能开关；并入 5.1.3 性能修复（采样上限、IPA 审计空白页、静态卡片玻璃优化）"
+        ],
+        "firstObservedAt": "2026-12-07T18:07:19.129Z",
+        "packageVerified": true
+      },
+      {
+        "id": "beta",
+        "channel": "beta",
+        "status": "draft",
+        "version": "5.3.0",
+        "build": 53000001,
+        "sequence": 1,
+        "releaseAt": "2026-12-02T00:00:00Z",
+        "minimumIOS": "26.0",
+        "minimumSupportedVersion": "5.1.2",
+        "bytes": null,
+        "sha256": null,
+        "signature": "not-signed",
+        "rollout": 100,
+        "location": null,
+        "notes": [
+          "新增 OTA 远程更新中心（草案，未发布）"
+        ],
+        "firstObservedAt": null,
+        "packageVerified": false
+      },
+      {
+        "id": "nightly",
+        "channel": "nightly",
+        "status": "draft",
+        "version": "5.3.0",
+        "build": 53000001,
+        "sequence": 1,
+        "releaseAt": "2026-12-02T00:00:00Z",
+        "minimumIOS": "26.0",
+        "minimumSupportedVersion": "5.1.2",
+        "bytes": null,
+        "sha256": null,
+        "signature": "not-signed",
+        "rollout": 100,
+        "location": null,
+        "notes": [
+          "新增 OTA 远程更新中心（草案，未发布）"
+        ],
+        "firstObservedAt": null,
+        "packageVerified": false
+      },
+      {
+        "id": "aurora-beta",
+        "channel": "beta",
+        "status": "published",
+        "version": "5.5.0",
+        "build": 55000016,
+        "sequence": 5,
+        "releaseAt": "2026-12-06T10:32:20Z",
+        "minimumIOS": "26.0",
+        "minimumSupportedVersion": "5.4.0",
+        "bytes": 28554521,
+        "sha256": "3a98863a15cfd0f9ecdc0915f77c9ba63ba9760fa619a724c24507b62ea48e01",
+        "signature": "verified",
+        "rollout": 100,
+        "location": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/5.5.0-aurora-rc.6/LilaShift_Aurora_5.5.0_55000016_resign.ipa",
+        "notes": [
+          "恢复上游实时租约设备访问：拆除产品隔离与恒失败占位，引擎重新链接进主程序，读取与写入走实时访问通道",
+          "启动画面说明 iOS 访问限制，支持本地预览、保存到相册与恢复默认",
+          "桌面图标、应用内标识与启动页换上配套的浅色与深色 Aurora 图案"
+        ],
+        "firstObservedAt": "2026-12-07T18:07:19.129Z",
+        "packageVerified": true
+      }
+    ],
+    "history": [
+      {
+        "track": "aurora",
+        "channel": "beta",
+        "version": "5.5.0",
+        "build": 55000016,
+        "releaseAt": "2026-12-06T10:32:20Z",
+        "notes": [
+          "恢复上游实时租约设备访问：拆除产品隔离与恒失败占位，引擎重新链接进主程序，读取与写入走实时访问通道",
+          "启动画面说明 iOS 访问限制，支持本地预览、保存到相册与恢复默认",
+          "桌面图标、应用内标识与启动页换上配套的浅色与深色 Aurora 图案"
+        ],
+        "status": "historical-record"
+      },
+      {
+        "track": "aurora",
+        "channel": "beta",
+        "version": "5.5.0",
+        "build": 55000015,
+        "releaseAt": "2026-12-06T08:01:59Z",
+        "notes": [
+          "新版线改走 55000012 已验通的设备访问路线：上游实时租约引擎重新链接进主程序",
+          "拆除把引擎排除在包外的产品隔离，删除恒失败的占位实现",
+          "读取与写入均走实时访问通道，待真机验收"
+        ],
+        "status": "historical-record"
+      },
+      {
+        "track": "aurora",
+        "channel": "beta",
+        "version": "5.5.0",
+        "build": 55000012,
+        "releaseAt": "2026-12-05T12:52:07Z",
+        "notes": [
+          "恢复上游 MobileGestalt 实时访问引擎：读取、写入、还原重新可用（读取已真机验证）",
+          "设备访问改走上游原版获取路径，与上游 GestaltX 一致",
+          "拆除把引擎排除在包外的产品隔离，并删除占位实现"
+        ],
+        "status": "historical-record"
+      },
+      {
+        "track": "classic",
+        "channel": "stable",
+        "version": "5.3.0",
+        "build": 53000001,
+        "releaseAt": "2026-12-02T08:28:09Z",
+        "notes": [
+          "新增 OTA 远程更新中心：设置页可检查更新、切换 Stable/Beta/Nightly 通道、查看中英文更新日志",
+          "下载支持进度与速度显示、暂停/继续/断点续传、SHA256 校验与 Ed25519 清单签名验证",
+          "新增远程资源中心：网络规则、设备数据库、MG 键名、教程等资源可在线更新、回滚与恢复默认",
+          "新增消息中心与远程功能开关；并入 5.1.3 性能修复（采样上限、IPA 审计空白页、静态卡片玻璃优化）"
+        ],
+        "status": "historical-record"
+      },
+      {
+        "track": "classic",
+        "channel": "stable",
+        "version": "5.1.2",
+        "build": 51000003,
+        "releaseAt": "2026-12-01T13:18:00Z",
+        "notes": [
+          "LilaShift 5.1.2 正式版"
+        ],
+        "status": "historical-record"
+      }
+    ]
+  }
+}
