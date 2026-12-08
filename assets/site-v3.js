@@ -1,3 +1,4 @@
+import { channelGroup } from './release-policy.js';
 const menu = document.querySelector('.toggle');
 const nav = document.querySelector('#main-nav');
 const mobile = matchMedia('(max-width: 1019px)');
@@ -47,24 +48,42 @@ document.addEventListener('click',async e=>{
 });
 
 const filterBtns=[...document.querySelectorAll('[data-filter]')];
+const hashTarget=()=>{
+  const raw=location.hash.slice(1);
+  try{return document.getElementById(raw)||document.getElementById(decodeURIComponent(raw));}catch{return null;}
+};
 if(filterBtns.length){
-  const valid=new Set(['all','stable','beta']);
+  const valid=new Set(filterBtns.map(b=>b.dataset.filter));
   const releaseRows=[...document.querySelectorAll('[data-release]')];
-  const drawChoice=(checkHash=true)=>{
+  const archive=document.querySelector('.release-archive');
+  function drawChoice(checkHash=true){
     const url=new URL(location.href);
-    let choice=valid.has(url.searchParams.get('track'))?url.searchParams.get('track'):'all';
-    const destination=checkHash?document.getElementById(url.hash.slice(1)):null;
-    if(choice!=='all'&&destination?.dataset.release)choice=destination.dataset.release;
+    const track=url.searchParams.get('track');
+    let choice=valid.has(track)?track:'all';
+    const linkTarget=checkHash?hashTarget():null;
+    const rowTarget=linkTarget?.closest('[data-release]');
+    if(choice!=='all'&&valid.has(rowTarget?.dataset.release))choice=rowTarget.dataset.release;
     for(const b of filterBtns)b.setAttribute('aria-pressed',String(b.dataset.filter===choice));
-    for(const row of releaseRows)row.hidden=choice!=='all'&&row.dataset.release!==choice;
-    for(const link of document.querySelectorAll('header a[href="/ota/"],header a[href="/downloads/"],header a[data-channel-nav]')){
-      const to=new URL(link.href);link.dataset.channelNav='';if(choice==='all')to.searchParams.delete('track');else to.searchParams.set('track',choice);link.href=to.pathname+to.search+to.hash;
+    for(const row of releaseRows){
+      const group=row.dataset.channel?channelGroup(row.dataset.channel):row.dataset.release;
+      row.hidden=choice!=='all'&&group!==choice;
     }
-  };
+    if(archive&&(choice!=='all'||archive.contains(linkTarget)))archive.open=true;
+    if(linkTarget&&archive?.contains(linkTarget)){
+      requestAnimationFrame(()=>{if(hashTarget()===linkTarget)linkTarget.scrollIntoView({block:'start',behavior:'instant'});});
+    }
+    for(const link of document.querySelectorAll('header a[href="/ota/"],header a[href="/downloads/"],header a[data-channel-nav]')){
+      const to=new URL(link.href);link.dataset.channelNav='';
+      if(choice==='all'||(choice==='nightly'&&to.pathname!=='/ota/'))to.searchParams.delete('track');
+      else to.searchParams.set('track',choice);
+      link.href=to.pathname+to.search+to.hash;
+    }
+  }
   for(const btn of filterBtns)btn.addEventListener('click',()=>{
     const url=new URL(location.href);
     if(btn.dataset.filter==='all')url.searchParams.delete('track');else url.searchParams.set('track',btn.dataset.filter);
-    url.hash='';history.pushState(null,'',url);
+    url.hash='';
+    if(url.href!==location.href)history.pushState(null,'',url);
     drawChoice(false);
   });
   addEventListener('popstate',()=>drawChoice());addEventListener('hashchange',()=>drawChoice());drawChoice();
@@ -314,15 +333,36 @@ if(toTop){
  toTop.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
 }
 
-// Only the one product CTA loads the original bilalgursen renderer.
-// Content, keyboard navigation, and the mobile site never depend on canvas.
+// Opt-in only. Chrome tracing showed the original shader initialization
+// synchronously blocked input for >2s. Keep the installed engine out of all ordinary flows.
 const targetButton=document.querySelector('[data-liquid-wrapper]');
-if(targetButton&&desktop.matches&&!transparency.matches){
- const upgrade=async()=>{
-   if(!desktop.matches||transparency.matches)return;
-   try{(await import('/assets/vendor/liquid-bridge.js')).enhance(targetButton);}
-   catch{ /* The original static anchor remains usable. */ }
- };
- if('requestIdleCallback' in window)requestIdleCallback(upgrade,{timeout:1800});
- else setTimeout(upgrade,1000);
+const activateGlass=document.querySelector('[data-glass-preview]');
+if(targetButton&&activateGlass){
+ let cleanup=null,visible=false,loading=false;
+ const eligible=()=>desktop.matches&&!transparency.matches&&!document.hidden;
+ function syncGlass(){
+   activateGlass.hidden=!eligible();
+   if(!visible||!eligible()){cleanup?.();cleanup=null;activateGlass.setAttribute('aria-pressed','false');}
+ }
+ activateGlass.addEventListener('click',async()=>{
+   if(!eligible()||!visible||loading)return;
+   if(cleanup){cleanup();cleanup=null;activateGlass.setAttribute('aria-pressed','false');return;}
+   loading=true;activateGlass.setAttribute('aria-busy','true');
+   const prior=activateGlass.textContent;activateGlass.textContent='正在准备折射…';
+   // Present the loading state before waiting on the unchanged vendor shader.
+   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+   try{
+     if(eligible()&&visible){
+       const {enhance}=await import('/assets/vendor/liquid-bridge.js');
+       if(eligible()&&visible)cleanup=enhance(targetButton)||null;
+     }
+   }catch{/* The ordinary anchor remains available. */}finally{
+     activateGlass.removeAttribute('aria-busy');activateGlass.setAttribute('aria-pressed',String(!!cleanup));
+     activateGlass.textContent=prior;loading=false;
+   }
+ });
+ if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;syncGlass();}).observe(targetButton);
+ else visible=true;
+ desktop.addEventListener('change',syncGlass);transparency.addEventListener('change',syncGlass);
+ document.addEventListener('visibilitychange',syncGlass);syncGlass();
 }

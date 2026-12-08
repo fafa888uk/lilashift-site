@@ -8,7 +8,7 @@ const marker='(0,y.createRoot)(document.getElementById('+q+'root'+q+')).render';
 const index=bytes.lastIndexOf(marker);
 if(index<0||!bytes.includes('getContext('+q+'webgl2'))throw Error('Unexpected original bundle');
 const bridge=[
- '// V3 adapter for the existing React 19 / bilalgursen Liquid Glass bundle.',
+ '// V4 adapter for the existing React 19 / bilalgursen Liquid Glass bundle.',
  '// Source SHA-256 (normalized LF): '+createHash('sha256').update(code).digest('hex'),
  '// MIT notice: LICENSE-LiquidGlass.txt. The original renderer is unchanged.',
  'export function enhance(host){',
@@ -19,7 +19,13 @@ const bridge=[
  '  const label=link.textContent.trim(), href=link.getAttribute("href");',
  '  const root=(0,y.createRoot)(host);',
  '  root.render((0,K.jsx)(ul,{asChild:true,material:"tinted",size:"lg",pull:false,children:(0,K.jsx)("a",{href,className:"button primary v3-glass",children:label})}));',
- '  return true;',
+  '  return ()=>{',
+ '    const hasFocus=host.contains(document.activeElement);',
+ '    root.unmount();',
+ '    host.replaceChildren(link);',
+ '    delete host.dataset.enhanced;',
+ '    if(hasFocus)link.focus({preventScroll:true});',
+ '  };',
  '}',
  ''
 ].join('\n');

@@ -1,3 +1,4 @@
+import { channelGroup, recommendedBeta } from '../assets/release-policy.js';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { channelInfo } from './sync-release-data.mjs';
@@ -43,13 +44,30 @@ const home=read('index.html');
 // Aurora Web 3.0 IA: home carries the story acts and entry anchors only;
 // the full manual lives on /guide/ (count asserted there at full strength).
 for(const anchor of ['features','help','signing','versions','highlights','intelligence','esim','network','engine','tools','create','security','app-preview'])assert.ok(home.includes('id="'+anchor+'"'),'home anchor '+anchor);
-assert.ok(!home.includes('data-scrub-zone')&&!home.includes('data-showroom'),'home must not contain the removed pinned showroom');
+assert.deepEqual([...home.matchAll(/ data-scene="([^"]+)"/g)].map(x=>x[1]),['brand','aurora','intelligence','esim','network','create','engine','security']);
+assert.equal((home.match(/ data-story-stage/g)||[]).length,1);
+for(const [id,group] of Object.entries({stable:'stable','aurora-stable':'stable',beta:'beta','aurora-beta':'beta',nightly:'nightly'})){
+ assert.equal(channelGroup(id),group);
+ assert.ok(read('ota/index.html').includes('data-channel="'+id+'" data-release="'+group+'"'));
+}
+assert.equal(channelGroup('constructor'),null);
+assert.equal(channelGroup('unknown'),null);
+const v=(build)=>({build,status:'released',asset:{status:'verified'}});
+assert.match(recommendedBeta(v(20),v(16)),/较早测试版本/);
+assert.doesNotMatch(recommendedBeta(v(20),v(20)),/较早测试版本/);
+assert.doesNotMatch(recommendedBeta(v(20),v(22)),/较早测试版本/);
+assert.match(recommendedBeta(v(20),null),/暂无已校验/);
+const ids=[...read('downloads/index.html').matchAll(/id="(release-[^"]+)"/g)].map(x=>x[1]);
+assert.equal(ids.length,new Set(ids).size);
+assert.equal(ids.length,new Set(published.releases.map(r=>r.tag)).size);
+assert.match(read('help/index.html'),/id="feedback"/);
+assert.match(read('help/index.html'),/id="audit"/);
 assert.equal((read('guide/index.html').match(/ data-feature="/g)||[]).length,json('features.json').features.length);
 for(const [i] of json('features.json').features.entries())assert.ok(existsSync(new URL('features/'+i+'/index.html',base)),'feature page '+i);
 for(const page of ['index.html','experience/index.html','guide/index.html','help/index.html','compatibility/index.html','downloads/index.html','ota/index.html','changelog/index.html']){
  for(const ref of read(page).matchAll(/href="(https:\/\/github\.com\/[^"]+)"/g)){
     const href=ref[1];
-    assert.ok(/\/releases\/download\/[^"]+\.ipa$/i.test(href)||href==='https://github.com/fafa888uk/LilaShift-3.0'||href==='https://github.com/fafa888uk/LilaShift-3.0/issues/new/choose',page+' must not require a GitHub document page: '+href);
+    assert.ok(/\/releases\/download\/[^"]+\.ipa$/i.test(href)||href==='https://github.com/fafa888uk/LilaShift-3.0',page+' must not require a GitHub document page: '+href);
  }
 }
 assert.ok(existsSync(new URL('assets/vendor/LICENSE-LiquidGlass.txt',base)));
