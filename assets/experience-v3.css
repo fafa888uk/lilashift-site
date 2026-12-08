@@ -31,6 +31,16 @@
 .launch-hero .launch-checkpoints span,.launch-hero .launch-checkpoints small{color:var(--launch-muted)}
 .launch-checkpoints b{overflow-wrap:anywhere;font-size:clamp(.81rem,1.7vw,1.04rem)}
 .launch-checkpoints a:hover{text-decoration:underline}
+.launch-highlights{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:26px 0 0;padding:0;list-style:none}
+.launch-highlights a{display:flex;align-items:center;gap:12px;height:100%;padding:12px 14px;border:1px solid var(--launch-line);border-radius:16px;background:#291b3b;color:var(--launch-ink);text-decoration:none;outline-offset:3px;transition:border-color var(--motion-fast) ease,background var(--motion-fast) ease}
+.launch-highlights a:hover{border-color:var(--launch-accent);background:#32224a}
+.launch-highlights a:hover b{text-decoration:underline}
+.hl-thumb{flex:none;width:42px;height:66px;border-radius:9px;overflow:hidden;border:1px solid var(--launch-line);background:#1b112e}
+.hl-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+.hl-copy{min-width:0}
+.hl-copy b{display:block;font-size:.96rem;line-height:1.35}
+.hl-copy small{display:block;margin-top:3px;color:var(--launch-muted);font-size:.78rem;line-height:1.5}
+@media(max-width:899px){.launch-highlights{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:20px}.launch-highlights a{padding:10px 12px}.hl-thumb{width:36px;height:56px}}
 
 /* ---------- Device: silver titanium frame, dynamic island, real device screenshot ---------- */
 .device-stack{display:grid;justify-items:center}
