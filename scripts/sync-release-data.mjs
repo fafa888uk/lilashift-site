@@ -69,7 +69,7 @@ export function channelInfo(id,m,key,revoked,ref) {
   const revokedHere=revokedRelease(m,revoked);
   const valid=!draft&&key&&!revoked.revokedKeyIDs.includes(m.keyID)&&verifyChannel(m,key);
   let status=revokedHere?'withdrawn':draft?'draft':valid?'published':'unverified';
-  const needs=id==='aurora-beta'?'beta':id;
+  const needs=id==='aurora-beta'?'beta':id==='aurora-stable'?'stable':id;
   if(!releaseAt||!okInt(m.sequence)||!okInt(m.buildNumber)||!okInt(m.fileSize)||!link||!sha||!text(m.version)||m.channel!==needs||!Number.isInteger(m.rolloutPercentage)||m.rolloutPercentage<0||m.rolloutPercentage>100){
     if(status==='published')status='unverified';
   }
@@ -136,9 +136,9 @@ async function sync(){
     if(old?.ota?.rootSequence>root.sequence)throw Error('根清单序号回退');
     if(!Array.isArray(releases)||!Array.isArray(revoked.revoked)||!Array.isArray(revoked.revokedKeyIDs))throw Error('上游数据格式异常');
     if(revoked.revokedKeyIDs.includes(root.signing.keyID))throw Error('根签名密钥已撤回');
-    const ids=['stable','beta','nightly','aurora-beta'];
-    const manifests=await Promise.all(ids.map(id=>data(source+(id==='aurora-beta'?'aurora/channels/beta':'channels/'+id)+'.json')));
-    const channels=ids.map((id,i)=>channelInfo(id,manifests[i],pinned.get(manifests[i].keyID),revoked,root.channels.find(x=>x.channel===id)));
+    const ids=['stable','beta','nightly','aurora-beta','aurora-stable'];
+    const manifests=await Promise.all(ids.map(id=>data(source+(id==='aurora-beta'?'aurora/channels/beta':id==='aurora-stable'?'aurora/channels/stable':'channels/'+id)+'.json')));
+    const channels=ids.map((id,i)=>channelInfo(id,manifests[i],pinned.get(manifests[i].keyID),revoked,id==='aurora-stable'?undefined:root.channels.find(x=>x.channel===id)));
     for(const c of channels){
       const last=old?.ota?.channels?.find(x=>x.id===c.id);
       if(c.status==='published'&&last?.sequence>c.sequence)throw Error('已发布通道序号回退');

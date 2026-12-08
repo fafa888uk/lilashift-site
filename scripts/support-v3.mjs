@@ -21,10 +21,15 @@ const aliases=new Map([
 export const aliasFor=feature=>aliases.get(feature.title)??'';
 export const howToFor=feature=>uses.get(feature.title)??null;
 export function supportStatus(feature){
+ // Aurora Web 2.0 five-state vocabulary, mapped only from recorded
+ // verification evidence: real-device confirmed -> 正式可用; partial
+ // verification record -> 部分设备支持; no separate device record ->
+ // 测试中 (ships in the app, not separately device-verified). States
+ // without evidence （实验性/暂未开放） are never assigned here.
  const v=String(feature.verification??'');
- if(v.includes('；其中'))return {id:'conditional',label:'仅部分验证'};
- if(v.startsWith('用户真机确认'))return {id:'verified',label:'曾在测试设备验证'};
- return {id:'pending',label:'未单独真机验证'};
+ if(v.includes('；其中'))return {id:'conditional',label:'部分设备支持'};
+ if(v.startsWith('用户真机确认'))return {id:'verified',label:'正式可用'};
+ return {id:'pending',label:'测试中'};
 }
 
 export function helpContent({e,a,btn,opt,stableOTA,aurora}){

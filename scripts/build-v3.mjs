@@ -10,7 +10,7 @@ const site='https://fafa888.uk', hub='https://github.com/fafa888uk/LilaShift-3.0
 const help=hub+'/issues/new/choose', telegram='https://t.me/LilaShiftUpdates', dev='https://t.me/steam8871';
 const logo='/assets/lila-icon.webp';
 const esc = x => String(x??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
-const e=esc, safe=x=>{try{const u=new URL(x); if(u.protocol==='https:'&&['github.com','fafa888uk.github.io','t.me','fafa888.uk','developer.apple.com','liquidglass.onemorethink.dev'].includes(u.hostname)&&!u.username&&!u.password)return e(u.href);}catch{}return '#';};
+const e=esc, safe=x=>{if(typeof x==='string'&&/^mailto:[^\s<>"]+@[^\s<>"]+$/.test(x))return e(x);try{const u=new URL(x); if(u.protocol==='https:'&&['github.com','fafa888uk.github.io','t.me','fafa888.uk','developer.apple.com','liquidglass.onemorethink.dev'].includes(u.hostname)&&!u.username&&!u.password)return e(u.href);}catch{}return '#';};
 const date=x=>x?new Intl.DateTimeFormat('zh-CN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Shanghai'}).format(new Date(x))+' CST':'未公开';
 const ts=x=>x?`<time datetime="${e(x)}">${e(date(x))}</time>`:'未公开';
 const size=x=>x?`${(x/1048576).toFixed(1)} MiB`:'未公开';
@@ -22,10 +22,10 @@ const groupTitle = name=>name.split(' · ').at(-1);
 const latest = channel => catalog.releases.find(r=>r.tag===catalog.latest[channel]);
 const stable=latest('stable'),beta=latest('beta');
 const channels=catalog.ota.channels;
-const stableOTA=channels.find(x=>x.id==='stable'),aurora=channels.find(x=>x.id==='aurora-beta');
+const stableOTA=channels.find(x=>x.id==='stable'),aurora=channels.find(x=>x.id==='aurora-beta'),auroraStable=channels.find(x=>x.id==='aurora-stable');
 const available = c => Boolean(c?.status==='published'&&c.packageVerified);
-const stateMap={published:'已发布清单',draft:'草案 · 未推送',unverified:'待验证',withdrawn:'已撤回',verified:'最近同步通过',degraded:'部分数据未验证',stale:'同步异常 · 保留旧数据'};
-const channelNames={stable:'Stable 正式通道',beta:'Beta 普通测试通道',nightly:'Nightly 每夜通道','aurora-beta':'Aurora Beta 独立测试通道'};
+const stateMap={published:'已发布清单',draft:'尚未推送',unverified:'状态暂不可用',withdrawn:'已撤回',verified:'最近同步通过',degraded:'部分数据未验证',stale:'同步异常 · 保留旧数据'};
+const channelNames={stable:'Stable 经典通道',beta:'Beta 普通测试通道',nightly:'Nightly 每夜通道','aurora-beta':'Aurora Beta 独立测试通道','aurora-stable':'Aurora Stable 正式通道'};
 const status=(v,t)=>`<span class="badge ${v==='verified'?'good':v==='stale'||v==='degraded'||v==='unverified'||v==='withdrawn'?'warn':'soft'}">${e(t??stateMap[v]??v)}</span>`;
 const verifiedDownload=r=>r?.asset?.status==='verified'&&r.status==='released'&&r.asset.url;
 const releaseId=r=>'release-'+encodeURIComponent(r.tag);
@@ -39,11 +39,20 @@ const mast=(tag,title,desc)=>`<section class="mast">${opt(tag,'LILASHIFT')}<h1>$
 const copy=(val,label)=>val?`<button class="button secondary" type="button" data-copy="${e(val)}">${e(label)}</button>`:'';
 const card=(tag,title,desc,link,label)=>`<article class="card">${opt(tag)}<h3>${e(title)}</h3><p>${e(desc)}</p>${link?a(link,label??'了解更多 ↗','text-link'):''}</article>`;
 const paragraph=(s)=>e(s).replace(/\n/g,'<br>');
-const present=presentation({e,a,btn,opt,features:guide.features,stable,beta,available,stableOTA,aurora,catalogCount,logo});
+const present=presentation({e,a,btn,opt,features:guide.features,stable,beta,available,stableOTA,aurora,auroraStable,catalogCount,logo});
 const pubNotice=()=>`<aside class="notice">${status(sync.state)} <p>最后成功同步：${ts(sync.lastSuccess)}。${sync.state==='verified'?'口径为公开来源的最近一次检测，并非实时 SLA。':'部分资料可能不是最新；不把异常视为服务正常。'}${sync.warnings.length?' '+e(sync.warnings.join('；')):''}</p></aside>`;
 const packageInfo=r=>r?.asset?.signing==='requires-resigning'?'需重新签名（发布资产标注）':'IPA 签名未独立确认；安装前请核对';
+const otaPushFor=r=>{
+  if(!r?.asset?.sha256||r.status!=='released')return null;
+  return channels.find(c=>c.status==='published'&&c.packageVerified&&c.build===r.build&&c.sha256===r.asset.sha256)??null;
+};
+const otaPushText=r=>{
+  if(r.status==='withdrawn')return '已撤回';
+  const c=otaPushFor(r);
+  return c?`已推送 · ${channelNames[c.id]}（清单序号 ${c.sequence}）`:'未见公开 OTA 推送记录 · 仅 GitHub 发布';
+};
 const releaseBlock=(r,id)=>!r?`<article class="card">${status('unverified','暂无公开版本')}</article>`:`<article class="card release" id="${e(id??releaseId(r))}" data-release="${r.prerelease?'beta':'stable'}"><div class="release-head"><div>${opt(r.prerelease?'预发布 / BETA':'正式 / STABLE')}<h3>${e(r.tag)}</h3></div>${status(r.status==='withdrawn'?'withdrawn':verifiedDownload(r)?'verified':'unverified',r.status==='withdrawn'?'已撤回':verifiedDownload(r)?'IPA 已做 SHA-256 校验':'不推荐直接下载')}</div>
-  ${defs([['发布时间',ts(r.publishedAt)],['构建号',e(r.build??'未公开')],['安装包',e(r.asset?.filename??'未选择有效的单一 IPA')],['大小',e(size(r.asset?.bytes))],['签名安装',e(packageInfo(r))]])}
+  ${defs([['发布时间',ts(r.publishedAt)],['构建号',e(r.build??'未公开')],['安装包',e(r.asset?.filename??'未选择有效的单一 IPA')],['大小',e(size(r.asset?.bytes))],['签名安装',e(packageInfo(r))],['OTA 推送',e(otaPushText(r))]])}
   ${r.asset?.sha256?`<div class="hash"><span>SHA-256</span><code>${e(r.asset.sha256)}</code></div>`:''}
   <div class="actions">${verifiedDownload(r)?btn(r.asset.url,'下载此版本 IPA',true):''}${verifiedDownload(r)?copy(r.asset.url,'复制下载地址'):''}${r.asset?.sha256?copy(r.asset.sha256,'复制 SHA-256'):''}${copy(site+'/downloads/#'+releaseId(r),'分享此版本')}${a('/changelog/#'+releaseId(r),'阅读本版更新 →','text-link')}</div></article>`;
 const otaBlock=c=>`<article class="card release" data-release="${c.id==='aurora-beta'?'beta':e(c.id)}"><div class="release-head"><div>${opt('OTA / CHANNEL')}<h3>${e(channelNames[c.id])}</h3></div>${available(c)?status('verified','OTA 已推送'):status(c.status,c.status==='published'?'待验证':stateMap[c.status])}</div>
@@ -51,7 +60,7 @@ const otaBlock=c=>`<article class="card release" data-release="${c.id==='aurora-
  ${c.sha256?`<div class="hash"><span>SHA-256</span><code>${e(c.sha256)}</code></div>`:''}
  <div class="actions">${available(c)?btn(c.location,'下载对应 OTA 安装包',true):''}${c.sha256?copy(c.sha256,'复制 SHA-256'):''}${catalog.releases.filter(r=>r.build===c.build&&r.asset?.sha256===c.sha256&&r.asset?.sha256).slice(0,1).map(r=>a('/changelog/#'+releaseId(r),'查看此版本详情 →','text-link')).join('')}</div>
  ${available(c)&&c.notes.length?`<details><summary>查看该通道更新说明</summary><ul>${c.notes.map(line=>`<li>${e(line)}</li>`).join('')}</ul></details>`:''}</article>`;
-const community=()=>`<section class="section" id="community">${sectionTitle('COMMUNITY','和紫序保持联系','关注发布通知，或者反馈兼容性和使用问题。')}<div class="grid three">${card('01 / UPDATES','Telegram 更新频道','以官方频道的版本公告为准。',telegram,'打开更新频道 ↗')}${card('02 / DEVELOPERS','联系开发者','开发者 @steam8871。切勿发送 Apple ID 密码、验证码、设备识别码或私钥。',dev,'联系 @steam8871 ↗')}${card('03 / FEEDBACK','公开问题反馈','请注明 App 版本、设备型号、系统版本和可复现步骤，并先对日志脱敏。',help,'提交 Issue ↗')}</div><p class="muted">未在官方公开来源核实独立讨论群地址；不提供猜测链接。</p></section>`;
+const community=()=>`<section class="section" id="community">${sectionTitle('COMMUNITY','和紫序保持联系','关注发布通知，或者反馈兼容性和使用问题。')}<div class="grid three">${card('01 / UPDATES','Telegram 更新频道','以官方频道的版本公告为准。',telegram,'打开更新频道 ↗')}${card('02 / DEVELOPERS','联系开发者','开发者 @steam8871。证书与签名问题也可以先联系开发者。切勿发送 Apple ID 密码、验证码、设备识别码或私钥。',dev,'联系 @steam8871 ↗')}${card('03 / FEEDBACK','公开问题反馈','请注明 App 版本、设备型号、系统版本和可复现步骤，并先对日志脱敏。',help,'提交 Issue ↗')}${card('04 / EMAIL','邮箱联系','fa@fafa888.uk。适合不便公开讨论的兼容性与证书问题，同样请先对日志脱敏。','mailto:fa@fafa888.uk','发送邮件 ↗')}</div><p class="muted">紫序目前只有 Telegram 更新频道，没有官方讨论群；未在官方公开来源核实独立讨论群地址，不提供猜测链接。</p></section>`;
 const signing=()=>`<section class="section" id="signing">${sectionTitle('INSTALLATION','安装之前，先确认签名','下载后先核对文件摘要、确认签名方式，再装到你的设备上。')}<div class="grid two">${card('01 / INSTALL','下载、校验与签名','核对文件摘要，确认签名与设备条件，再选择可信方式安装。','/help/#install','打开站内安装教程 →')}${card('02 / RECOVERY','先备份，再更新','正式版和 Aurora 测试版不可默认视为同一安装轨道。','/help/#recovery','查看备份与恢复 →')}</div>${a('/help/#troubleshoot','安装失败、无法验证或闪退？ →','text-link')}</section>`;
 const categories=()=>`<section class="section" id="features">${sectionTitle('TOOLKIT',`${catalogCount} 项功能，六个领域`,`智能增强、系统管理、个性化、诊断监控……按领域找，或者去功能手册直接搜关键词。`)}<div class="grid three">${groups.map(([name,items],i)=>card(String(i+1).padStart(2,'0')+' / '+items.length+' 项',groupTitle(name),items.slice(0,3).map(x=>x.title).join(' · '),'/guide/?category='+encodeURIComponent(name)+'#guide','查看此类功能 →')).join('')}</div></section>`;
 const guidePanel=(dedicated=false)=>`<section class="section" id="guide"${dedicated?' data-guide-sheet':''}>${sectionTitle('USER GUIDE','功能手册',`搜任意一项功能：能做什么、适合什么设备、验证到哪一步，都写在条目里。`)}
@@ -59,7 +68,7 @@ const guidePanel=(dedicated=false)=>`<section class="section" id="guide"${dedica
    <div class="guide-controls" role="search" aria-label="搜索功能手册">
      <div class="guide-field"><label for="guide-query">搜索功能</label><input type="search" id="guide-query" placeholder="例如 eSIM、备份或 Siri"></div>
      <div class="guide-field guide-select-field"><label for="guide-category">按分类筛选</label><select id="guide-category"><option value="">所有分类（${catalogCount}）</option>${groups.map(([name,items])=>`<option value="${e(name)}">${e(groupTitle(name))}（${items.length}）</option>`).join('')}</select></div>
-     <div class="guide-field guide-status-field"><label for="guide-status">验证状态</label><select id="guide-status"><option value="">全部状态</option><option value="verified">曾在测试设备验证</option><option value="conditional">仅部分验证</option><option value="pending">未单独真机验证</option></select></div>
+     <div class="guide-field guide-status-field"><label for="guide-status">可用状态</label><select id="guide-status"><option value="">全部状态</option><option value="verified">正式可用</option><option value="conditional">部分设备支持</option><option value="pending">测试中</option></select></div>
    </div>
    <div class="guide-meta"><p id="guide-count" aria-live="polite">共 ${catalogCount} 项功能</p><button class="guide-clear" type="button" id="guide-clear" hidden>清除筛选</button></div>
  </div>
@@ -94,16 +103,28 @@ const guidePanel=(dedicated=false)=>`<section class="section" id="guide"${dedica
  <p class="actions">${dedicated?btn('/help/','打开使用与故障帮助'):btn('/guide/','打开独立功能手册')}</p>
 </section>`;
 const compareVersions=()=>`<div class="grid two">${[stable,beta].filter(Boolean).map(r=>card(r.prerelease?'AURORA / BETA':'STABLE',r.tag,r.notes.split('\n').find(Boolean)?.slice(0,160)??'尚未公开详细变化。','/changelog/#'+releaseId(r),'阅读完整更新 →')).join('')}</div>`;
-const downloadCenter=()=>`<section class="section" id="download-section">${sectionTitle('DOWNLOAD & UPDATES','下载与更新','正式版、测试版与 OTA 更新通道都在这里，选哪个版本、怎么安装，一页看清。')}${pubNotice()}<div class="grid three">${card('01 / STABLE',stable?.tag??'正式版待核实',verifiedDownload(stable)?'日常使用选这个：安装包已完成内容校验。':'安装包正在校验，完成后在这里开放下载。','/downloads/#stable','查看正式版 →')}${card('02 / BETA',beta?.tag??'测试版待核实',beta?'Aurora 测试版，新功能先行体验；安装前先看签名与覆盖安装说明。':'未找到公开测试版。','/downloads/?track=beta#beta','查看测试版 →')}${card('03 / OTA',available(aurora)?'Aurora Beta 正在推送':available(stableOTA)?'Stable 正在推送':'查看推送状态','正式、测试、每夜与 Aurora 四条通道分开显示，哪条在推什么版本点开就知道。','/ota/','打开 OTA 更新中心 →')}</div></section>`;
+const downloadCenter=()=>`<section class="section" id="download-section">${sectionTitle('DOWNLOAD & UPDATES','下载与更新','正式版、测试版与 OTA 更新通道都在这里，选哪个版本、怎么安装，一页看清。')}${pubNotice()}<div class="grid three">${card('01 / STABLE',stable?.tag??'正式版待核实',verifiedDownload(stable)?'日常使用选这个：安装包已完成内容校验。':'安装包正在校验，完成后在这里开放下载。','/downloads/#stable','查看正式版 →')}${card('02 / BETA',beta?.tag??'测试版待核实',beta?'Aurora 测试版，新功能先行体验；安装前先看签名与覆盖安装说明。':'未找到公开测试版。','/downloads/?track=beta#beta','查看测试版 →')}${card('03 / OTA',available(auroraStable)?'正式版 '+auroraStable.version+' 已推送':available(aurora)?'Aurora Beta 正在推送':available(stableOTA)?'Stable 正在推送':'查看推送状态','正式、测试、每夜与 Aurora 通道分开显示；GitHub 已发布与 OTA 已推送分别标注，哪条在推什么版本点开就知道。','/ota/','打开 OTA 更新中心 →')}</div></section>`;
+const versionsSection=()=>`<section class="section" id="versions">${sectionTitle('VERSION CENTER','版本下载中心','正式版、测试版与历史版本分开展示。GitHub 已发布与 OTA 已推送是两回事，这里分别标注；下载前先看签名要求。')}<div class="grid two">${releaseBlock(stable,'stable')}${releaseBlock(beta,'beta')}</div><p class="actions">${btn('/downloads/','打开完整版本下载中心')}${a('/changelog/','站内查看完整更新日志 →','text-link')}</p></section>`;
 const home=()=>`${present.hero()}
- ${present.compact()}${categories()}${guidePanel()}${downloadCenter()}
+ ${present.highlightsSection()}${present.compact()}${present.domainsSection()}${categories()}${guidePanel()}${downloadCenter()}
+ ${versionsSection()}
  <section class="section">${sectionTitle('RELEASE NOTES','最新版本有什么不同','正式版日常使用，Aurora 测试版先行体验；更新内容来自公开的版本记录。')}${compareVersions()}</section>
  <section class="section">${sectionTitle('COMPATIBILITY','你的设备适合吗','系统版本、机型与单项功能条件分开核对，别只看一项。')}${btn('/compatibility/','查看设备与系统兼容性')}</section>
  ${signing()}<section class="section" id="help">${sectionTitle('SUPPORT','遇到问题，先查指南','从安装、设备条件、网络诊断和备份恢复开始排查。')}${btn('/help/#troubleshoot','打开故障排查')} ${a('/help/#faq','常见问题 →','text-link')}</section>${community()}`;
-const ota=()=>mast('OTA UPDATE CENTER','OTA 更新中心','只有公开清单通过验签、与可访问安装包的大小和摘要一致，才标为实际 OTA 推送。')+pubNotice()+filters()+`<div class="grid two">${channels.map(otaBlock).join('')}</div>
+const phaseStrip=c=>{
+  const r=catalog.releases.find(r=>r.build===c.build&&r.asset?.sha256===c.sha256);
+  const phases=[
+   ['安装包发布',Boolean(r&&verifiedDownload(r)),r?`GitHub Release ${r.tag} · 已通过 SHA-256 在线校验`:'未找到与清单摘要一致的公开安装包'],
+   ['Manifest 更新',Boolean(c.releaseAt&&c.sequence),`清单序号 ${c.sequence??'—'} · ${c.releaseAt?date(c.releaseAt):'未公开'}`],
+   ['正式推送生效',available(c),available(c)?`状态 published · 灰度 ${c.rollout??'—'}% · 清单 Ed25519 已验签`:'尚未达到推送生效条件']
+  ];
+  return `<article class="card phase-card"><div class="release-head"><div>${opt('PUSH PHASES')}<h3>${e(channelNames[c.id])} · ${e(c.version||'')}</h3></div></div><ol class="phases">${phases.map(([name,done,desc])=>`<li class="${done?'done':''}"><b>${done?'✓':'·'} ${e(name)}</b><span>${e(desc)}</span></li>`).join('')}</ol><p class="muted">「构建完成」不在公开数据中单独披露，不由此推定；以上阶段只依据公开 Release、清单与校验结果。</p></article>`;
+};
+const ota=()=>mast('OTA UPDATE CENTER','OTA 更新中心','只有公开清单通过验签、与可访问安装包的大小和摘要一致，才标为实际 OTA 推送。GitHub 已发布不等于 OTA 已推送，两者分别核对。')+pubNotice()+filters()+`<div class="grid two">${channels.map(otaBlock).join('')}</div>
+ <section class="section">${sectionTitle('PUSH PHASES','推送四阶段，只报有据可查的三段','构建、发布、清单与推送是四个独立环节；公开数据支持到哪一步，就只显示到哪一步。')}<div class="grid two">${[auroraStable,aurora].filter(Boolean).map(phaseStrip).join('')}</div></section>
  <section class="section">${sectionTitle('HISTORY','通道历史','来自公开通道的历史目录；目录存在不代表旧包仍在推送或通过当前校验。')}<div class="timeline">${(catalog.ota.history??[]).map(h=>`<details class="card"><summary><b>${e(h.version)} · Build ${e(h.build)}</b> <small>${e(h.track==='aurora'?'Aurora / '+h.channel:h.channel)} · ${ts(h.releaseAt)}</small></summary><p>${e(h.status==='withdrawn'?'已撤回。':'历史记录；不推荐旧包。')}</p><ul>${h.notes.map(l=>`<li>${e(l)}</li>`).join('')}</ul></details>`).join('')}</div></section>
  <section class="section">${sectionTitle('VERIFICATION','状态口径','页面只公开可核验的状态，不展示内部构建队列、凭证或未发布日志。')}${defs([['根清单序号',e(catalog.ota.rootSequence)],['根清单生成时间',ts(catalog.ota.rootGeneratedAt)],['GitHub 正式版',e(stable?.tag??'未公开')],['GitHub 测试版',e(beta?.tag??'未公开')],['是否可更新','由 App 根据已安装构建、iOS 版本、通道、灰度和撤回清单判断；官网不读取设备信息。'],['开发中 / 排队中 / 构建中','不从发布记录推断；状态不公开。'],['构建成功 / 构建失败','不是已发布或可下载的判断条件。'],['待验证 / 已发布 / OTA 已推送 / 已撤回','分别依据公开资产、清单签名、下载校验及撤回清单展示。']])}<p class="muted">清单发布时间并非独立推送审计时间。首次观测时间是官网首次校验通过时间。草案不会提供下载；GitHub Release 不自动等于已 OTA 推送。</p></section>`;
-const downloads=()=>mast('DOWNLOAD CENTER','版本下载','正式版适合日常使用；测试版用于提前体验。请选与版本、通道对应的唯一已验证 IPA。')+pubNotice()+`<div class="grid two">${releaseBlock(stable,'stable')}${releaseBlock(beta,'beta')}</div><aside class="notice"><p>下载后可能需要重新签名。请先备份数据；不要默认将测试版覆盖正式版。</p>${a('/help/#install','安装与签名说明 →','text-link')}</aside><section class="section">${sectionTitle('ARCHIVE','历史版本','历史安装包仅在通过当前校验时提供直链；其他记录保留站内更新详情。')}${filters()}<div class="grid two">${catalog.releases.map(r=>releaseBlock(r)).join('')}</div></section>`;
+const downloads=()=>mast('DOWNLOAD CENTER','版本下载','正式版适合日常使用；测试版用于提前体验。请选与版本、通道对应的唯一已验证 IPA。')+pubNotice()+`<div class="grid two">${releaseBlock(stable,'stable')}${releaseBlock(beta,'beta')}</div><aside class="notice"><p>本站 IPA 为需重新签名的发布包：必须使用有效签名才能安装，不是点击即装。下载后先核对 SHA-256 并备份数据；不要默认将测试版覆盖正式版。证书与签名需求可到 Telegram 联系开发者 @steam8871。</p>${a('/help/#install','安装与签名说明 →','text-link')} ${a(dev,'联系开发者 @steam8871 ↗','text-link')}</aside><section class="section">${sectionTitle('ARCHIVE','历史版本','历史安装包仅在通过当前校验时提供直链；其他记录保留站内更新详情。')}${filters()}<div class="grid two">${catalog.releases.map(r=>releaseBlock(r)).join('')}</div></section>`;
 function filters(){return `<div class="filters" role="group" aria-label="版本通道筛选"><button type="button" class="button secondary" data-filter="all" aria-pressed="true">全部</button><button type="button" class="button secondary" data-filter="stable" aria-pressed="false">正式版</button><button type="button" class="button secondary" data-filter="beta" aria-pressed="false">测试版</button></div>`;}
 const changelog=()=>mast('RELEASE TIMELINE','更新日志','正式版与测试版分别核对。记录来自已公开发布信息，不补写未证实的功能。')+`<div class="notice"><p>当前正式版与测试版</p>${a('/experience/','探索版本体验 →','text-link')}</div>${compareVersions()}${filters()}<div class="timeline">${catalog.releases.map(r=>`<details class="card release" id="${e(releaseId(r))}" data-release="${r.prerelease?'beta':'stable'}"><summary><span><b>${e(r.tag)}</b> <small>${r.prerelease?'测试版':'正式版'}</small></span><span>${ts(r.publishedAt)}</span></summary><div class="notes">${r.notes?paragraph(r.notes):'未公开详细变化。'}</div>${a('/downloads/#'+releaseId(r),'查看此版本下载状态 →','text-link')}</details>`).join('')}</div>`;
 const service=()=>mast('SYSTEM STATUS','服务状态','这是公开数据源的最近一次同步与验证结果，不代表所有服务持续在线。')+pubNotice()+`<div class="grid three">${card('SOURCE / OTA','OTA 根清单',`最近记录的序号：${catalog.ota.rootSequence}。根清单与通道状态分开核对。`,'/ota/','查看通道详情 →')}${card('SOURCE / RELEASE','公开版本目录',`最近记录包含 ${catalog.releases.length} 个公开版本。`,'/changelog/','在站内查看发布记录 →')}${card('SOURCE / SITE','官网数据服务','官网从同源静态发布数据展示结果，不在访问者浏览器读取 GitHub API。','/data/sync.json','查看公开同步状态 →')}</div>`;
@@ -112,7 +133,7 @@ const support=()=>mast('HELP CENTER','使用与故障帮助','签名安装、备
  `<section class="section"><details class="card"><summary>公开资料核对记录</summary><p>最近核对：${ts(helpSources.lastSuccess)}。${helpSources.state==='stale'?'来源暂不可验证，保留上一份已核对摘录。':'同步范围仅限审核过的帮助要点，不镜像原始 Markdown。'}</p><ul>${helpSources.items.map(item=>`<li><strong>${e(item.title)}</strong>：${e(item.summary)} <small>来源：${e(item.file)}</small></li>`).join('')}</ul></details></section>`+community();
 const about=()=>mast('ABOUT LILASHIFT','关于紫序','紫序 LilaShift 是面向 iPhone 与 iPad 的独立开源系统工具箱，与 Apple Inc. 无关联。')+`<div class="grid two">${card('OPEN SOURCE','项目与维护', '查看项目源码、公开发布及贡献方式。',hub,'访问项目源码 ↗')}${card('DISCLOSURE','能力与风险', '功能目录不代表所有设备均已验证。请阅读适用条件，重要操作前先备份。','/legal/','隐私、条款与许可 →')}</div>${community()}`;
 const legal=()=>mast('POLICIES / LICENSE','隐私、条款与开源许可','站点行为说明、第三方服务与项目许可证。')+`<div class="grid two">${card('PRIVACY','隐私与站点设置','官网前端不请求麦克风、相机或设备识别码，不加载分析追踪脚本。主题偏好与手册临时筛选保存在浏览器本地。GitHub Pages 托管及外部站点按其政策处理访问数据。')}${card('TERMS','使用条款与免责声明','本站展示公开发布记录与文档，不提供设备支持保证。安装与配置前请备份并确认适用条件。紫序为独立项目，与 Apple Inc. 无关联。')}${card('APP LICENSE','紫序项目许可','源代码及其授权以项目仓库为准。','/assets/vendor/LICENSE-LilaShift.txt','站内查看 GPL-3.0 许可全文 →')}${card('VISUAL COMPONENTS','Liquid Glass UI · MIT','Bilal Abdullah Gürşen；保留 MIT 许可与作者署名。','/assets/vendor/LICENSE-LiquidGlass.txt','站内查看 MIT 许可全文 →')}</div>`;
-const nav=[['/','首页'],['/experience/','版本体验'],['/ota/','OTA 更新'],['/downloads/','版本下载'],['/guide/','功能手册'],['/help/#install','签名安装'],['/about/#community','官方社区']];
+const nav=[['/experience/','产品'],['/guide/','功能'],['/changelog/','更新动态'],['/downloads/','版本中心'],['/ota/','OTA 更新'],['/help/#install','安装指南'],['/about/#community','社区']];
 const routes={
   '/':['紫序 LilaShift｜iPhone 与 iPad 进阶工具箱','紫序 LilaShift 是开源的 iPhone 与 iPad 进阶工具箱：开启 Apple 智能与 eSIM 等受限能力，管理 91 项系统功能，还能做网络诊断、个性化创作与备份恢复。',home],
   '/ota/':['OTA 更新中心','查看紫序 Ed25519 验证的 OTA 通道、构建、SHA-256 和最近同步状态。',ota],
@@ -138,8 +159,8 @@ const shell=(path,title,desc,content)=>`<!doctype html><html lang="zh-CN"><head>
   </head><body><a class="skip" href="#main">跳到正文</a><header class="top"><div class="nav-shell">
   <a class="brand" href="/" aria-label="紫序 LilaShift 首页"><img src="${logo}" width="36" height="36" alt=""><span>紫序 <small>LilaShift</small></span></a>
   <nav id="main-nav" aria-label="主导航">${nav.map(([url,label])=>`<a href="${e(url)}"${url===path?' aria-current="page"':''}>${e(label)}</a>`).join('')}</nav>
-  <div class="nav-actions"><button class="icon theme" type="button" aria-label="切换主题，当前跟随系统" title="切换主题" data-theme-toggle>◐</button>${btn('/downloads/#stable','获取紫序',true)}<button class="icon toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="打开导航">☰</button></div>
-  </div></header><main id="main" tabindex="-1">${content}</main><footer><div class="footer-inner"><div><a class="brand" href="/"><img src="${logo}" width="36" height="36" alt=""><span>紫序 <small>LilaShift</small></span></a><p>独立开源项目 · 与 Apple Inc. 无关联</p></div><nav aria-label="页脚导航">${[['/status/','服务状态'],['/changelog/','更新日志'],['/compatibility/','设备兼容性'],['/help/','使用帮助'],['/legal/','隐私与许可'],['/manual/','经典官网'],[hub,'GitHub 项目']].map(([href,txt])=>a(href,txt)).join('')}</nav></div></footer><output class="toast" aria-live="polite"></output></body></html>`;
+  <div class="nav-actions"><a class="icon" href="/guide/" aria-label="搜索功能" title="搜索功能">⌕</a><button class="icon theme" type="button" aria-label="切换主题，当前跟随系统" title="切换主题" data-theme-toggle>◐</button>${btn('/downloads/#stable','下载',true)}<button class="icon toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="打开导航">☰</button></div>
+  </div></header><main id="main" tabindex="-1">${content}</main><footer><div class="footer-inner"><div><a class="brand" href="/"><img src="${logo}" width="36" height="36" alt=""><span>紫序 <small>LilaShift</small></span></a><p>独立开源项目 · 与 Apple Inc. 无关联</p></div><nav aria-label="页脚导航">${[['/status/','服务状态'],['/changelog/','更新日志'],['/compatibility/','设备兼容性'],['/help/','使用帮助'],['/legal/','隐私与许可'],['/manual/','经典官网'],[hub,'GitHub 项目']].map(([href,txt])=>a(href,txt)).join('')}</nav></div></footer><button class="to-top" type="button" data-to-top aria-label="返回顶部" hidden>↑</button><output class="toast" aria-live="polite"></output>${path==='/'?`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'SoftwareApplication',name:'紫序 LilaShift',applicationCategory:'UtilitiesApplication',operatingSystem:'iOS 26',softwareVersion:stable?.tag?.replace(/^v/,'')??undefined,url:site+'/',downloadUrl:site+'/downloads/',author:{'@type':'Person',name:'紫序 LilaShift 开发者',url:'https://t.me/steam8871'}})}</script>`:''}</body></html>`;
 for(const [path,[title,desc,fn]] of Object.entries(routes)){
   const directory=new URL('.'+path,base);
   await mkdir(directory,{recursive:true});
