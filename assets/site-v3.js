@@ -303,6 +303,17 @@ if(art&&desktop.matches&&!transparency.matches){
  });
 }
 
+/* Back-to-top: appears after two viewports, IO sentinel, no scroll math. */
+const toTop=document.querySelector('[data-to-top]');
+if(toTop){
+ const gate=document.createElement('div');
+ gate.setAttribute('aria-hidden','true');
+ gate.style.cssText='position:absolute;top:0;left:0;width:1px;height:200vh;pointer-events:none';
+ document.body.prepend(gate);
+ new IntersectionObserver(([entry])=>{toTop.hidden=entry.isIntersecting;}).observe(gate);
+ toTop.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
+}
+
 // Only the one product CTA loads the original bilalgursen renderer.
 // Content, keyboard navigation, and the mobile site never depend on canvas.
 const targetButton=document.querySelector('[data-liquid-wrapper]');

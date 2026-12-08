@@ -140,6 +140,8 @@ for (const tour of document.querySelectorAll('[data-showroom]')) {
       else picker[i].removeAttribute('aria-current');
       if (dots[i]) dots[i].toggleAttribute('data-on', on);
     }
+    /* Title ink gradient is set once per beat change, never per frame. */
+    if (copyTitles[idx]) copyTitles[idx].style.backgroundImage = titleGradient(.92);
   }
 
   /* Detail-title reveal (after the pinned zone): same ink-gradient reveal
@@ -221,7 +223,6 @@ for (const tour of document.querySelectorAll('[data-showroom]')) {
         write(copies[i], 'opacity', String(f3(cop)));
         write(copies[i], 'visibility', cop <= .01 ? 'hidden' : 'visible');
         write(copies[i], 'transform', `translateY(${f1(Math.max(-1, Math.min(1, d)) * 24)}px)`);
-        if (copyTitles[i]) write(copyTitles[i], 'backgroundImage', titleGradient(ss(pos - i, -.2, .6)));
         if (copyLinks[i]) write(copyLinks[i], 'pointerEvents', cop > .55 ? 'auto' : 'none');
         if (dotFills[i]) write(dotFills[i], 'transform', `scale(${f3(clamp01(pos - i))})`);
       }
@@ -462,11 +463,61 @@ for (const tour of document.querySelectorAll('[data-showroom]')) {
     };
   }
 
+  /* ================= static mode (mobile / small screens) =================
+     Aurora Web V4: below 900px there is NO pinned scrub zone. The stage
+     is hidden by CSS ([data-static] .scrub) and the chapters below it —
+     each with its own real screenshot — form a normal vertical flow.
+     The picker becomes plain in-page navigation; an IO reading band
+     keeps the picker highlight honest. No scroll listeners, no pinning,
+     no hijacking. */
+  function initStatic() {
+    tour.dataset.enhanced = '';
+    tour.dataset.static = '';
+    const clickHandlers = [];
+    const on = (el, fn) => { el.addEventListener('click', fn); clickHandlers.push([el, fn]); };
+    picker.forEach((link, idx) => on(link, event => {
+      event.preventDefault();
+      articles[idx].scrollIntoView({ block: 'center', behavior: reduceMQ.matches ? 'instant' : 'smooth' });
+      history.replaceState(null, '', '#' + articles[idx].id);
+    }));
+    let io = null;
+    if (hasIO) {
+      io = new IntersectionObserver(entries => {
+        let best = null, bestDist = Infinity;
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const r = entry.boundingClientRect;
+          const d = Math.abs(r.top + r.height / 2 - innerHeight * .5);
+          if (d < bestDist) { bestDist = d; best = entry.target; }
+        }
+        if (best) {
+          const idx = articles.indexOf(best);
+          syncDiscrete(idx);
+          articles.forEach((art, i) => art.toggleAttribute('data-active', i === idx));
+        }
+      }, { rootMargin: '-38% 0px -38% 0px', threshold: 0 });
+      articles.forEach(art => io.observe(art));
+    }
+    syncDiscrete(0);
+    articles.forEach((art, i) => art.toggleAttribute('data-active', i === 0));
+    return {
+      pause() {},
+      resume() {},
+      destroy() {
+        if (io) io.disconnect();
+        for (const [el, fn] of clickHandlers) el.removeEventListener('click', fn);
+        delete tour.dataset.static;
+      },
+    };
+  }
+
   /* ================= mode lifecycle ================= */
   let mode = null;
   function start() {
     current = -1;
-    mode = hasIO && !reduceMQ.matches ? initScrub() : initFallback();
+    if (hasIO && !reduceMQ.matches && desktopMQ.matches) mode = initScrub();
+    else if (!desktopMQ.matches && !reduceMQ.matches) mode = initStatic();
+    else mode = initFallback();
   }
   function stop() {
     if (mode) mode.destroy();
@@ -474,6 +525,7 @@ for (const tour of document.querySelectorAll('[data-showroom]')) {
   }
   start();
   reduceMQ.addEventListener('change', () => { stop(); start(); });
+  desktopMQ.addEventListener('change', () => { stop(); start(); });
   addEventListener('pagehide', () => { stop(); if (titleIO) titleIO.disconnect(); });
   addEventListener('pageshow', () => { if (!mode) start(); });
 

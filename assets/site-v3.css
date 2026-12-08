@@ -30,7 +30,7 @@ img{display:block;max-width:100%;height:auto}
 .skip:focus{transform:none}
 .top{position:sticky;top:0;z-index:12;padding: max(8px,env(safe-area-inset-top)) 0 5px}
 .nav-shell{width:var(--shell);min-height:63px;margin:auto;padding:6px 9px 6px 13px;border:1px solid var(--line);background:var(--glass);border-radius:20px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:var(--shadow);backdrop-filter:blur(17px) saturate(135%);-webkit-backdrop-filter:blur(17px) saturate(135%)}
-.brand{display:inline-flex;align-items:center;gap:9px;flex:none;color:var(--ink);font-weight:770;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.brand{display:inline-flex;align-items:center;gap:9px;flex:none;color:var(--ink);font-weight:770;letter-spacing:-.02em;text-decoration:none;white-space:nowrap;min-height:44px}
 .brand img{height:36px;width:36px;border-radius:10px;background:var(--tint)}
 .brand small{font-size:13px;color:var(--muted)}
 .top nav,.nav-actions{display:flex;align-items:center;gap:4px}
@@ -181,3 +181,61 @@ footer::after{content:"";position:absolute;right:-24px;bottom:-52px;width:190px;
  .rv-on{opacity:1;transform:none}
 }
 @media(prefers-reduced-transparency:reduce){body::before{display:none}.card{box-shadow:var(--shadow)}}
+
+/* ============ Aurora Web 2.0 design tokens (2026-12-08 spec) ============
+   Brand purple #8961D1 is reserved for the logo, primary actions,
+   selected states and local glows — never a full-page wash. Text-bearing
+   purple fills use a deepened derivative so small text keeps >= 4.5:1.
+   Backgrounds are flat: light #F3EFF9, dark #100D18, ink #1D1926. */
+:root{
+ --brand:#8961D1;--brand-soft:#BCA5F3;--radius-sm:12px;--radius-md:22px;--radius-lg:32px;
+ --bg:#F3EFF9;--ink:#1D1926;--muted:#5C5470;--line:#D9CFEA;--accent:#6D3FC0;--pill:#7146BD;
+ --aurora:radial-gradient(ellipse 60% 34% at 12% -6%,rgba(137,97,209,.13),transparent 62%),radial-gradient(ellipse 52% 30% at 88% -4%,rgba(188,165,243,.12),transparent 62%),linear-gradient(180deg,#F3EFF9,#F3EFF9);
+}
+:root[data-theme=dark]{
+ --bg:#100D18;--ink:#F6F1FF;--muted:#C6BAD8;--line:#3E3355;--accent:#BCA5F3;--pill:#8961D1;--on:#FFFFFF;
+ --aurora:radial-gradient(ellipse 60% 34% at 12% -6%,rgba(137,97,209,.20),transparent 62%),radial-gradient(ellipse 52% 30% at 88% -4%,rgba(120,80,200,.14),transparent 62%),linear-gradient(180deg,#100D18,#100D18);
+}
+@media(prefers-color-scheme:dark){
+ :root:not([data-theme=light]){
+  --bg:#100D18;--ink:#F6F1FF;--muted:#C6BAD8;--line:#3E3355;--accent:#BCA5F3;--pill:#8961D1;--on:#FFFFFF;
+  --aurora:radial-gradient(ellipse 60% 34% at 12% -6%,rgba(137,97,209,.20),transparent 62%),radial-gradient(ellipse 52% 30% at 88% -4%,rgba(120,80,200,.14),transparent 62%),linear-gradient(180deg,#100D18,#100D18);
+ }
+}
+.card{border-radius:var(--radius-md)}
+.button{border-radius:var(--radius-sm)}
+.button.primary{background:var(--pill);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 24px rgba(113,70,189,.30)}
+::selection{background:var(--brand)}
+.badge{border-radius:999px}
+
+/* Back to top */
+.to-top{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font-size:1.05rem;box-shadow:var(--shadow);backdrop-filter:blur(14px) saturate(130%);-webkit-backdrop-filter:blur(14px) saturate(130%)}
+@media(prefers-reduced-transparency:reduce){.to-top{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}}
+
+/* Core highlights bento */
+.bento{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:14px;margin:14px 0 20px}
+.bento .card{display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.bento-main{grid-row:span 2}
+.bento-wide{grid-column:1/-1}
+.bento-shot{display:block;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#160e29}
+.bento-shot img{width:100%;height:190px;object-fit:cover;object-position:top center}
+.bento-main .bento-shot img{height:300px}
+.bento-copy{min-width:0}
+.bento-copy h3{font-size:clamp(1.25rem,2.2vw,1.6rem);margin:.3rem 0}
+@media(max-width:740px){.bento{grid-template-columns:1fr}.bento-main{grid-row:auto}.bento-main .bento-shot img{height:220px}}
+
+/* Domain rows: alternating large image + text */
+.domain-row{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(18px,4.5vw,52px);align-items:center;margin:clamp(26px,5vw,44px) 0}
+.domain-row.flip .domain-shot{order:2}
+.domain-shot{display:grid;justify-items:center}
+.domain-shot .device-shell{width:clamp(198px,21vw,248px)}
+.domain-copy h3{font-size:clamp(1.5rem,3.2vw,2.2rem);margin:.4rem 0 .5rem}
+.domain-copy p{max-width:56ch}
+@media(max-width:740px){.domain-row{grid-template-columns:1fr}.domain-row.flip .domain-shot{order:0}.domain-shot .device-shell{width:min(46vw,176px)}}
+
+/* OTA push phases */
+.phases{list-style:none;margin:12px 0;padding:0;display:grid;gap:9px}
+.phases li{display:grid;gap:2px;border-top:1px solid var(--line);padding-top:8px}
+.phases li b{font-size:.92rem}
+.phases li span{color:var(--muted);font-size:.85rem}
+.phases li.done b{color:var(--good)}
