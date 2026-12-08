@@ -40,9 +40,12 @@ for(const p of pages){
  }
 }
 const home=read('index.html');
-for(const anchor of ['features','guide','help','signing','download-section'])assert.ok(home.includes('id="'+anchor+'"'));
-assert.equal((home.match(/ data-feature="/g)||[]).length,json('features.json').features.length);
+// Aurora Web 3.0 IA: home carries the story acts and entry anchors only;
+// the full manual lives on /guide/ (count asserted there at full strength).
+for(const anchor of ['features','help','signing','versions','highlights','intelligence','esim','network','engine','tools','create','security','app-preview'])assert.ok(home.includes('id="'+anchor+'"'),'home anchor '+anchor);
+assert.ok(!home.includes('data-scrub-zone')&&!home.includes('data-showroom'),'home must not contain the removed pinned showroom');
 assert.equal((read('guide/index.html').match(/ data-feature="/g)||[]).length,json('features.json').features.length);
+for(const [i] of json('features.json').features.entries())assert.ok(existsSync(new URL('features/'+i+'/index.html',base)),'feature page '+i);
 for(const page of ['index.html','experience/index.html','guide/index.html','help/index.html','compatibility/index.html','downloads/index.html','ota/index.html','changelog/index.html']){
  for(const ref of read(page).matchAll(/href="(https:\/\/github\.com\/[^"]+)"/g)){
     const href=ref[1];

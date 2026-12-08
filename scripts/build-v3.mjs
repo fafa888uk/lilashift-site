@@ -62,7 +62,7 @@ const otaBlock=c=>`<article class="card release" data-release="${c.id==='aurora-
  ${available(c)&&c.notes.length?`<details><summary>查看该通道更新说明</summary><ul>${c.notes.map(line=>`<li>${e(line)}</li>`).join('')}</ul></details>`:''}</article>`;
 const community=()=>`<section class="section" id="community">${sectionTitle('COMMUNITY','和紫序保持联系','关注发布通知，或者反馈兼容性和使用问题。')}<div class="grid three">${card('01 / UPDATES','Telegram 更新频道','以官方频道的版本公告为准。',telegram,'打开更新频道 ↗')}${card('02 / DEVELOPERS','联系开发者','开发者 @steam8871。证书与签名问题也可以先联系开发者。切勿发送 Apple ID 密码、验证码、设备识别码或私钥。',dev,'联系 @steam8871 ↗')}${card('03 / FEEDBACK','公开问题反馈','请注明 App 版本、设备型号、系统版本和可复现步骤，并先对日志脱敏。',help,'提交 Issue ↗')}${card('04 / EMAIL','邮箱联系','fa@fafa888.uk。适合不便公开讨论的兼容性与证书问题，同样请先对日志脱敏。','mailto:fa@fafa888.uk','发送邮件 ↗')}</div><p class="muted">紫序目前只有 Telegram 更新频道，没有官方讨论群；未在官方公开来源核实独立讨论群地址，不提供猜测链接。</p></section>`;
 const signing=()=>`<section class="section" id="signing">${sectionTitle('INSTALLATION','安装之前，先确认签名','下载后先核对文件摘要、确认签名方式，再装到你的设备上。')}<div class="grid two">${card('01 / INSTALL','下载、校验与签名','核对文件摘要，确认签名与设备条件，再选择可信方式安装。','/help/#install','打开站内安装教程 →')}${card('02 / RECOVERY','先备份，再更新','正式版和 Aurora 测试版不可默认视为同一安装轨道。','/help/#recovery','查看备份与恢复 →')}</div>${a('/help/#troubleshoot','安装失败、无法验证或闪退？ →','text-link')}</section>`;
-const categories=()=>`<section class="section" id="features">${sectionTitle('TOOLKIT',`${catalogCount} 项功能，六个领域`,`智能增强、系统管理、个性化、诊断监控……按领域找，或者去功能手册直接搜关键词。`)}<div class="grid three">${groups.map(([name,items],i)=>card(String(i+1).padStart(2,'0')+' / '+items.length+' 项',groupTitle(name),items.slice(0,3).map(x=>x.title).join(' · '),'/guide/?category='+encodeURIComponent(name)+'#guide','查看此类功能 →')).join('')}</div></section>`;
+const categories=()=>`<section class="section" id="features">${sectionTitle('TOOLKIT',`${catalogCount} 项功能，${groups.length} 个领域`,`智能增强、系统管理、个性化、诊断监控……按领域找，或者去功能手册直接搜关键词。每项功能也有独立页面，可直接分享链接。`)}<div class="grid three">${groups.map(([name,items],i)=>card(String(i+1).padStart(2,'0')+' / '+items.length+' 项',groupTitle(name),items.slice(0,3).map(x=>x.title).join(' · '),'/guide/?category='+encodeURIComponent(name)+'#guide','查看此类功能 →')).join('')}</div></section>`;
 const guidePanel=(dedicated=false)=>`<section class="section" id="guide"${dedicated?' data-guide-sheet':''}>${sectionTitle('USER GUIDE','功能手册',`搜任意一项功能：能做什么、适合什么设备、验证到哪一步，都写在条目里。`)}
  <div class="guide-toolbar">
    <div class="guide-controls" role="search" aria-label="搜索功能手册">
@@ -86,7 +86,7 @@ const guidePanel=(dedicated=false)=>`<section class="section" id="guide"${dedica
            <p class="feature-purpose">${paragraph(f.purpose)}</p>
            <dl class="feature-facts"><div><dt>适用条件</dt><dd>${paragraph(f.conditions)}</dd></div><div><dt>验证情况</dt><dd><span class="feature-support">${e(verification.label)}</span><br>${paragraph(f.verification)}</dd></div><div><dt>版本口径</dt><dd>功能目录来源 ${e(guide.sourceVersion)}；当前安装版的可用性需单独确认。</dd></div></dl>
            ${how?`<details class="guide-how"><summary>操作建议与预期</summary><ol>${how.map(x=>`<li>${e(x)}</li>`).join('')}</ol></details>`:'<p class="muted">此项以支持条件与验证记录为准。</p>'}
-           <div class="feature-actions">${a('/help/#recovery','备份与恢复说明 →','text-link')}${copy(site+'/guide/#feature-'+i,'复制条目链接')}</div>
+           <div class="feature-actions">${a('/features/'+i+'/','打开独立页面 →','text-link')}${a('/help/#recovery','备份与恢复说明 →','text-link')}${copy(site+'/guide/#feature-'+i,'复制条目链接')}</div>
          </div>
        </details>`;
      }).join('')}</div></section>`).join('')}</div>
@@ -106,9 +106,17 @@ const compareVersions=()=>`<div class="grid two">${[stable,beta].filter(Boolean)
 const downloadCenter=()=>`<section class="section" id="download-section">${sectionTitle('DOWNLOAD & UPDATES','下载与更新','正式版、测试版与 OTA 更新通道都在这里，选哪个版本、怎么安装，一页看清。')}${pubNotice()}<div class="grid three">${card('01 / STABLE',stable?.tag??'正式版待核实',verifiedDownload(stable)?'日常使用选这个：安装包已完成内容校验。':'安装包正在校验，完成后在这里开放下载。','/downloads/#stable','查看正式版 →')}${card('02 / BETA',beta?.tag??'测试版待核实',beta?'Aurora 测试版，新功能先行体验；安装前先看签名与覆盖安装说明。':'未找到公开测试版。','/downloads/?track=beta#beta','查看测试版 →')}${card('03 / OTA',available(auroraStable)?'正式版 '+auroraStable.version+' 已推送':available(aurora)?'Aurora Beta 正在推送':available(stableOTA)?'Stable 正在推送':'查看推送状态','正式、测试、每夜与 Aurora 通道分开显示；GitHub 已发布与 OTA 已推送分别标注，哪条在推什么版本点开就知道。','/ota/','打开 OTA 更新中心 →')}</div></section>`;
 const versionsSection=()=>`<section class="section" id="versions">${sectionTitle('VERSION CENTER','版本下载中心','正式版、测试版与历史版本分开展示。GitHub 已发布与 OTA 已推送是两回事，这里分别标注；下载前先看签名要求。')}<div class="grid two">${releaseBlock(stable,'stable')}${releaseBlock(beta,'beta')}</div><p class="actions">${btn('/downloads/','打开完整版本下载中心')}${a('/changelog/','站内查看完整更新日志 →','text-link')}</p></section>`;
 const home=()=>`${present.hero()}
- ${present.highlightsSection()}${present.compact()}${present.domainsSection()}${categories()}${guidePanel()}${downloadCenter()}
- ${versionsSection()}
- <section class="section">${sectionTitle('RELEASE NOTES','最新版本有什么不同','正式版日常使用，Aurora 测试版先行体验；更新内容来自公开的版本记录。')}${compareVersions()}</section>
+ ${present.highlightsRail()}
+ ${present.aiSection()}
+ ${present.esimSection()}
+ ${present.networkSection()}
+ ${present.engineSection()}
+ ${present.toolsBento()}
+ ${present.createSection()}
+ ${present.securitySection()}
+ ${present.tabsPreview()}
+ <section class="section" id="versions">${sectionTitle('VERSION & OTA','最新版本与 OTA 更新中心','正式版、测试版与 OTA 推送状态分别核对：GitHub 已发布不等于 OTA 已推送。')}<div class="grid two">${releaseBlock(stable,'stable')}${releaseBlock(beta,'beta')}</div><p class="actions">${btn('/downloads/','打开完整版本下载中心')}${a('/ota/','打开 OTA 更新中心 →','text-link')}${a('/changelog/','站内查看完整更新日志 →','text-link')}</p></section>
+ ${categories()}
  <section class="section">${sectionTitle('COMPATIBILITY','你的设备适合吗','系统版本、机型与单项功能条件分开核对，别只看一项。')}${btn('/compatibility/','查看设备与系统兼容性')}</section>
  ${signing()}<section class="section" id="help">${sectionTitle('SUPPORT','遇到问题，先查指南','从安装、设备条件、网络诊断和备份恢复开始排查。')}${btn('/help/#troubleshoot','打开故障排查')} ${a('/help/#faq','常见问题 →','text-link')}</section>${community()}`;
 const phaseStrip=c=>{
@@ -133,9 +141,28 @@ const support=()=>mast('HELP CENTER','使用与故障帮助','签名安装、备
  `<section class="section"><details class="card"><summary>公开资料核对记录</summary><p>最近核对：${ts(helpSources.lastSuccess)}。${helpSources.state==='stale'?'来源暂不可验证，保留上一份已核对摘录。':'同步范围仅限审核过的帮助要点，不镜像原始 Markdown。'}</p><ul>${helpSources.items.map(item=>`<li><strong>${e(item.title)}</strong>：${e(item.summary)} <small>来源：${e(item.file)}</small></li>`).join('')}</ul></details></section>`+community();
 const about=()=>mast('ABOUT LILASHIFT','关于紫序','紫序 LilaShift 是面向 iPhone 与 iPad 的独立开源系统工具箱，与 Apple Inc. 无关联。')+`<div class="grid two">${card('OPEN SOURCE','项目与维护', '查看项目源码、公开发布及贡献方式。',hub,'访问项目源码 ↗')}${card('DISCLOSURE','能力与风险', '功能目录不代表所有设备均已验证。请阅读适用条件，重要操作前先备份。','/legal/','隐私、条款与许可 →')}</div>${community()}`;
 const legal=()=>mast('POLICIES / LICENSE','隐私、条款与开源许可','站点行为说明、第三方服务与项目许可证。')+`<div class="grid two">${card('PRIVACY','隐私与站点设置','官网前端不请求麦克风、相机或设备识别码，不加载分析追踪脚本。主题偏好与手册临时筛选保存在浏览器本地。GitHub Pages 托管及外部站点按其政策处理访问数据。')}${card('TERMS','使用条款与免责声明','本站展示公开发布记录与文档，不提供设备支持保证。安装与配置前请备份并确认适用条件。紫序为独立项目，与 Apple Inc. 无关联。')}${card('APP LICENSE','紫序项目许可','源代码及其授权以项目仓库为准。','/assets/vendor/LICENSE-LilaShift.txt','站内查看 GPL-3.0 许可全文 →')}${card('VISUAL COMPONENTS','Liquid Glass UI · MIT','Bilal Abdullah Gürşen；保留 MIT 许可与作者署名。','/assets/vendor/LICENSE-LiquidGlass.txt','站内查看 MIT 许可全文 →')}</div>`;
-const nav=[['/experience/','产品'],['/guide/','功能'],['/changelog/','更新动态'],['/downloads/','版本中心'],['/ota/','OTA 更新'],['/help/#install','安装指南'],['/about/#community','社区']];
+const nav=[['/experience/','产品体验'],['/#intelligence','智能增强'],['/#network','网络中心'],['/#create','个性化'],['/guide/','功能中心'],['/downloads/','版本与更新'],['/help/','支持']];
+const featurePage=(f,i)=>{
+ const how=howToFor(f), verification=supportStatus(f);
+ const prev=guide.features[i-1], next=guide.features[i+1];
+ return mast('FEATURE / '+f.category,f.title,`${f.english??''} · 功能目录来源 ${guide.sourceVersion}；当前安装版的可用性需单独确认。`)+
+ `<section class="section">${defs([['所属分类',e(f.category)],['功能 ID',e(f.id??'未公开')],['支持状态',e(verification.label)],['风险等级',e(f.risk??'未公开')]])}
+ <div class="grid two">
+  <article class="card"><h3>用途</h3><p>${paragraph(f.purpose)}</p></article>
+  <article class="card"><h3>适用条件</h3><p>${paragraph(f.conditions)}</p></article>
+  <article class="card"><h3>所需权限</h3><p>${paragraph(f.permissions??'以 App 内提示为准。')}</p></article>
+  <article class="card"><h3>功能入口</h3><p>${paragraph(f.entry??'以 App 内实际界面为准。')}</p></article>
+  <article class="card"><h3>操作方式</h3><p>${paragraph(f.steps??'以 App 内实际界面为准。')}</p></article>
+  <article class="card"><h3>预期结果与确认方法</h3><p>${paragraph(f.expected??'')}</p><p>${paragraph(f.confirm??'')}</p></article>
+  <article class="card"><h3>常见失败原因</h3><p>${paragraph(f.failures??'')}</p></article>
+  <article class="card"><h3>恢复方法</h3><p>${paragraph(f.restore??'')}</p></article>
+ </div>
+ <article class="card"><h3>验证依据</h3><p>${paragraph(f.verification)}</p><p class="muted">功能目录条目存在，不等于该功能已在所有设备上真机验证；请结合适用条件与验证情况判断。</p></article>
+ ${how?`<article class="card"><h3>操作建议与预期</h3><ol>${how.map(x=>`<li>${e(x)}</li>`).join('')}</ol></article>`:''}
+ <div class="actions">${a('/guide/#feature-'+i,'在功能手册中查看此条目 →','text-link')}${copy(site+'/features/'+i+'/','复制此页链接')}${prev?a('/features/'+(i-1)+'/','← 上一项：'+prev.title,'text-link'):''}${next?a('/features/'+(i+1)+'/','下一项：'+next.title+' →','text-link'):''}</div></section>`;
+};
 const routes={
-  '/':['紫序 LilaShift｜iPhone 与 iPad 进阶工具箱','紫序 LilaShift 是开源的 iPhone 与 iPad 进阶工具箱：开启 Apple 智能与 eSIM 等受限能力，管理 91 项系统功能，还能做网络诊断、个性化创作与备份恢复。',home],
+  '/':['紫序 LilaShift｜iPhone 与 iPad 进阶工具箱',`紫序 LilaShift 是开源的 iPhone 与 iPad 进阶工具箱：开启 Apple 智能与 eSIM 等受限能力，管理 ${catalogCount} 项系统功能，还能做网络诊断、个性化创作与备份恢复。`,home],
   '/ota/':['OTA 更新中心','查看紫序 Ed25519 验证的 OTA 通道、构建、SHA-256 和最近同步状态。',ota],
   '/experience/':['版本体验','用有章节的交互示意了解最新紫序版本、获取正式版与测试版。',present.experience],
   '/guide/':['功能手册','在站内搜索紫序功能、核对适用条件、查看验证状态并分享单条功能。',()=>mast('LILASHIFT HELP','站内功能探索','用分类、验证状态和关键词查找当前需要的能力。')+guidePanel(true)],
@@ -147,6 +174,9 @@ const routes={
   '/about/':['关于紫序','了解紫序开源项目、开发者与官方社区。',about],
   '/legal/':['隐私、条款与开源许可','查看紫序的网站行为、使用边界和许可证。',legal]
 };
+for(const [i,f] of guide.features.entries()){
+  routes['/features/'+i+'/']=[f.title+'｜功能详情',String(f.purpose??'').slice(0,150),()=>featurePage(f,i)];
+}
 const shell=(path,title,desc,content)=>`<!doctype html><html lang="zh-CN"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>${e(path==='/'?title:title+' ｜ 紫序 LilaShift')}</title><meta name="description" content="${e(desc)}">

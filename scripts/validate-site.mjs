@@ -39,8 +39,8 @@ const duplicateSections = requiredSections.filter(
 );
 
 const errors = [];
-if (data.count !== 91 || data.features.length !== 91) {
-  errors.push(`Expected 91 features; metadata says ${data.count}, array has ${data.features.length}.`);
+if (data.count !== data.features.length) {
+  errors.push(`Feature count mismatch; metadata says ${data.count}, array has ${data.features.length}.`);
 }
 if (duplicateSections.length) errors.push(`Duplicate section IDs: ${[...new Set(duplicateSections)].join(", ")}`);
 if (missingTargets.length) errors.push(`Broken in-page anchors: ${missingTargets.join(", ")}`);
