@@ -35,12 +35,17 @@ export function supportStatus(feature){
 export function helpContent({e,a,btn,opt,stableOTA,aurora}){
  const minimum=x=>x?.minimumIOS?'iOS '+x.minimumIOS:'以该版本公开清单为准';
  const block=(id,tag,title,items)=>`<section id="${id}" class="section help-article">${opt(tag)}<h2>${e(title)}</h2><ol>${items.map(x=>`<li>${e(x)}</li>`).join('')}</ol></section>`;
+ const faqCats=['版本与更新','安装与签名','功能与资格','备份与数据','下载'];
  const faq=[
-  ['收到 OTA 更新就能直接安装吗？','不一定。OTA 清单签名验证发布内容，IPA 安装签名要另行核对；Aurora 和正式版不是同一个默认覆盖安装轨道。'],
-  ['安装成功，功能为什么没出现？','安装系统门槛与实际功能能力是两回事。核对设备型号、系统构建、权限和服务资格；能力标记不能增加硬件能力。'],
-  ['证书过期或 App 闪退，是否要先卸载？','不要先卸载。核对 App 来源、安装包摘要、系统版本、证书及描述文件。能打开旧版本时先导出备份，再按合法签名工具流程续签。'],
-  ['诊断报告或备份能直接发给开发者吗？','先检查并移除设备标识、账号、授权信息、密钥与网络地址。不要发送完整私密备份、证书或 Apple ID 验证码。'],
-  ['为什么某个旧版本没有下载按钮？','旧记录可以查看；只有通过当前完整性与可用性校验的 IPA 才提供直接下载，撤回或未核验的文件不会推荐。']
+  ['版本与更新','收到 OTA 更新就能直接安装吗？','不一定。OTA 清单签名验证发布内容，IPA 安装签名要另行核对；Aurora 和正式版不是同一个默认覆盖安装轨道。'],
+  ['功能与资格','安装成功，功能为什么没出现？','安装系统门槛与实际功能能力是两回事。核对设备型号、系统构建、权限和服务资格；能力标记不能增加硬件能力。'],
+  ['安装与签名','证书过期或 App 闪退，是否要先卸载？','不要先卸载。核对 App 来源、安装包摘要、系统版本、证书及描述文件。能打开旧版本时先导出备份，再按合法签名工具流程续签。'],
+  ['备份与数据','诊断报告或备份能直接发给开发者吗？','先检查并移除设备标识、账号、授权信息、密钥与网络地址。不要发送完整私密备份、证书或 Apple ID 验证码。'],
+  ['下载','为什么某个旧版本没有下载按钮？','旧记录可以查看；只有通过当前完整性与可用性校验的 IPA 才提供直接下载，撤回或未核验的文件不会推荐。'],
+  ['版本与更新','测试版比正式版旧，还能装吗？','测试版与正式版是不同通道，发布时间与版本号口径不同；官网版本中心分别标注，不把历史 RC 标为最新公开版本。'],
+  ['安装与签名','IPA 下载后点开没反应，是坏了吗？','本站 IPA 为需重新签名的发布包，不是点击即装：先核对 SHA-256，再用有效签名安装。'],
+  ['功能与资格','eSIM 开关打开了，为什么还是不能用？','软件能力开关不等于硬件与运营商资格：需要真实 eUICC 硬件、运营商支持与套餐资格同时满足。'],
+  ['备份与数据','恢复备份能把所有数据恢复吗？','不能保证。恢复以 App 内的可信记录为准，不跨通道、跨设备或跨系统版本假定可恢复；未知项目或校验失败时应停止。']
  ];
  return `<nav class="help-jumps" aria-label="帮助主题">${[['#install','下载与签名'],['#recovery','备份与恢复'],['#troubleshoot','故障排查'],['#faq','常见问题']].map(([link,label])=>`<a class="button secondary" href="${link}">${label}</a>`).join('')}</nav>
  ${block('install','01 / INSTALL','下载、校验与合法签名',[
@@ -59,5 +64,13 @@ export function helpContent({e,a,btn,opt,stableOTA,aurora}){
    'App 可打开但没有读数：先检查官方兼容性与权限提示；不要把读取失败当作可以写入的默认状态。',
    '频繁异常：记录可复现步骤、应用版本、iOS 版本和设备系列。先删除序列号、UDID、账号、私密地址和授权凭据，再反馈。'
  ])}${a('/about/#community','找官方频道或开发者 →','text-link')}
- <section class="section" id="faq">${opt('04 / FAQ')}<h2>常见问题</h2><div class="timeline">${faq.map(([q,answer])=>`<details class="card"><summary>${e(q)}</summary><p>${e(answer)}</p></details>`).join('')}</div></section>`;
+ <section class="section" id="faq">${opt('04 / FAQ')}<h2>常见问题</h2>
+ <div class="faq-tools" role="search" aria-label="搜索常见问题">
+  <div class="guide-field"><label for="faq-query">搜索问题</label><input type="search" id="faq-query" placeholder="例如 OTA、签名、eSIM、恢复"></div>
+  <div class="faq-chips" role="group" aria-label="按分类筛选常见问题"><button type="button" data-faq-cat="" aria-pressed="true">全部</button>${faqCats.map(c=>`<button type="button" data-faq-cat="${e(c)}" aria-pressed="false">${e(c)}</button>`).join('')}</div>
+  <p id="faq-count" aria-live="polite">共 ${faq.length} 条</p>
+ </div>
+ <div class="timeline">${faq.map(([cat,q,answer])=>`<details class="card" data-faq-item="${e(cat)}"><summary>${e(q)} <small>· ${e(cat)}</small></summary><p>${e(answer)}</p></details>`).join('')}</div>
+ <div class="card" id="faq-empty" hidden><h3>没有匹配的问题</h3><p>换一个关键词，或清除分类筛选后再试。</p></div>
+ </section>`;
 }
