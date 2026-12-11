@@ -422,3 +422,34 @@
 .ai-media>[data-ai-shot][data-outgoing]{opacity:1;z-index:0}
 .ai-media>[data-ai-shot][data-front]{opacity:1;z-index:1}
 .ai-shot>[data-ai-caption]{max-width:34ch;text-align:center}
+
+/* Wide-screen adaptation (2026-12-11): cap hero type and card media
+   so ultra-wide displays do not inflate the act sections. */
+@media(min-width:1024px){
+ .v5-hero h1{font-size:clamp(2.6rem,4.6vw,4.4rem)}
+ .v5-hero{padding:clamp(28px,3.5vw,52px) clamp(24px,3.5vw,52px) clamp(20px,2.5vw,32px)}
+ .bento5-media{height:140px}
+ .bento5-lg .bento5-media{height:160px}
+ .g-item{min-height:270px}
+ .g-item img{height:200px}
+ .net-topo{height:clamp(330px,32vw,440px)}
+}
+@media(min-width:1600px){
+ .bento5{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .gallery{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(min-width:1024px){
+ .visual-main{width:min(1440px,calc(100vw - 64px))}
+ .visual-main .v5-hero{min-height:clamp(520px,60svh,720px);padding:clamp(24px,3vw,52px)}
+ .story-copy h3{font-size:clamp(2rem,3.2vw,3.4rem)}
+ .story-run[data-sticky]{min-block-size:calc(clamp(430px,60svh,620px) + clamp(480px,68svh,760px))}
+ .story-run[data-sticky] .story-stage{height:clamp(430px,60svh,620px)}
+}
+@media(min-width:1024px){
+ .domain-bento{grid-auto-rows:minmax(110px,auto);gap:14px}
+ .domain-bento .card{padding:22px 24px}
+ .domain-bento h3{font-size:clamp(1.2rem,1.6vw,1.7rem)}
+ .domain-bento .card:first-child h3{font-size:clamp(1.6rem,2.6vw,2.6rem)}
+ .story-nav{flex-wrap:wrap}
+ .story-nav ol{flex-wrap:wrap;justify-content:flex-end}
+}
