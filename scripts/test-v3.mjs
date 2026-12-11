@@ -44,14 +44,17 @@ const home=read('index.html');
 // Aurora Web 3.0 IA: home carries the story acts and entry anchors only;
 // the full manual lives on /guide/ (count asserted there at full strength).
 for(const anchor of ['features','help','signing','versions','highlights','intelligence','esim','network','engine','tools','create','security','app-preview'])assert.ok(home.includes('id="'+anchor+'"'),'home anchor '+anchor);
-assert.deepEqual([...home.matchAll(/ data-scene="([^"]+)"/g)].map(x=>x[1]),['brand','aurora','intelligence','esim','network','create','engine','security']);
-assert.equal((home.match(/ data-story-stage/g)||[]).length,1);
+assert.deepEqual([...home.matchAll(/ data-story-module="([^"]+)"/g)].map(x=>x[1]),['intelligence','network','esim','tools','create','engine','security','tab-home','tab-tools','tab-network','tab-studio','tab-profile']);
+assert.ok(!home.includes('data-story-stage')&&!home.includes('data-rail')&&!home.includes('data-app-tour'),'no sticky stage / rail / tab tour on home');
 for(const [id,group] of Object.entries({stable:'stable','aurora-stable':'stable',beta:'beta','aurora-beta':'beta',nightly:'nightly'})){
  assert.equal(channelGroup(id),group);
  assert.ok(read('ota/index.html').includes('data-channel="'+id+'" data-release="'+group+'"'));
 }
-assert.equal(channelGroup('constructor'),null);
-assert.equal(channelGroup('unknown'),null);
+assert.equal(channelGroup('constructor'),'unknown');
+assert.equal(channelGroup('unknown'),'unknown');
+assert.equal(channelGroup('aurora-nightly'),'nightly');
+assert.equal(channelGroup('future-beta'),'beta');
+assert.equal(channelGroup('future-stable'),'stable');
 const v=(build)=>({build,status:'released',asset:{status:'verified'}});
 assert.match(recommendedBeta(v(20),v(16)),/较早测试版本/);
 assert.doesNotMatch(recommendedBeta(v(20),v(20)),/较早测试版本/);
@@ -72,4 +75,29 @@ for(const page of ['index.html','experience/index.html','guide/index.html','help
 }
 assert.ok(existsSync(new URL('assets/vendor/LICENSE-LiquidGlass.txt',base)));
 assert.ok(existsSync(new URL('assets/vendor/LICENSE-LilaShift.txt',base)));
+/* Aurora Web 4.1 static gates */
+{
+ const manifest=json('manifest.webmanifest');
+ assert.equal(manifest.short_name,'紫序');assert.equal(manifest.display,'standalone');
+ for(const icon of manifest.icons)assert.ok(existsSync(new URL('.'+icon.src,base)),'manifest icon '+icon.src);
+ for(const page of ['index.html','guide/index.html','compatibility/index.html','ota/index.html']){
+   const html=read(page);
+   assert.ok(html.includes('rel="manifest"'),page+' manifest link');
+   assert.ok(html.includes('apple-touch-icon'),page+' touch icon');
+   assert.ok(html.includes('/assets/aurora-4.1.css'),page+' 4.1 css');
+ }
+ assert.ok(!read('guide/index.html').includes('experience-v3.css'),'guide must not ship experience css');
+ assert.ok(!read('features/0/index.html').includes('experience-v3.js'),'feature page must not ship experience js');
+ assert.ok(!read('index.html').includes('experience-v3'),'home ships no legacy experience bundle');
+ assert.ok(read('compatibility/index.html').includes('data-compat-form'),'compat checker present');
+ assert.ok(read('compatibility/index.html').includes('不是设备检测'),'compat honest label');
+ assert.ok(read('downloads/index.html').includes('id="compare"'),'version compare table');
+ assert.ok(read('guide/index.html').includes('id="guide-copy-view"'),'guide copy view');
+ assert.ok(!read('404.html').includes('rel="canonical"'),'404 has no canonical');
+ const ld=JSON.parse(read('index.html').match(/application\/ld\+json">([^<]+)</)[1]);
+ assert.equal(ld['@type'],'SoftwareApplication');assert.ok(!('aggregateRating' in ld)&&!('offers' in ld),'no fabricated rating/price');
+ const feats=json('features.json').features;
+ assert.equal(feats.length,95);
+ for(const [i,f] of feats.entries())for(const k of ['purpose','conditions','entry','steps','expected','confirm','failures','restore','risk','verification'])assert.ok(String(f[k]??'').trim(),'feature '+i+' field '+k);
+}
 console.log('V3 routes, legacy anchors, metadata, guide count, and fail-closed release rules passed.');
