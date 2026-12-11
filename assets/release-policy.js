@@ -4,7 +4,13 @@ export const channelGroups = Object.freeze({
   nightly: 'nightly'
 });
 export function channelGroup(id) {
-  return Object.hasOwn(channelGroups,id) ? channelGroups[id] : null;
+  if (Object.hasOwn(channelGroups,id)) return channelGroups[id];
+  // Unknown future channels must never silently vanish under a filter:
+  // classify by name when obvious, otherwise 'unknown' (always visible).
+  if (typeof id==='string' && id.includes('nightly')) return 'nightly';
+  if (typeof id==='string' && id.includes('beta')) return 'beta';
+  if (typeof id==='string' && id.includes('stable')) return 'stable';
+  return 'unknown';
 }
 export function recommendedBeta(stable,beta) {
   if (!beta || beta.status !== 'released' || beta.asset?.status !== 'verified')
