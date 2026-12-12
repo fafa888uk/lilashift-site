@@ -1,0 +1,36 @@
+{
+  "captures": [
+    {
+      "version": "5.5.0",
+      "build": 55000020,
+      "device": "iPhone Air",
+      "system": "iOS 27.0.1",
+      "captured": "2026-12-08",
+      "source": "41026406e55a7cbe4ada4f8283196e3088fcdaef",
+      "dateEvidence": "12 月 8 日 15:57 原录屏与首页读数，五个标签和视频来自同一录屏。",
+      "review": "保留通用机型、系统版本、容量与状态。未展示账号、地址、订阅 URL 或唯一设备识别码。",
+      "files": [
+        "tab-home",
+        "tab-tools",
+        "tab-network",
+        "tab-studio",
+        "tab-profile",
+        "app-preview"
+      ]
+    },
+    {
+      "version": "5.5.0",
+      "build": 55000019,
+      "device": "iPhone Air",
+      "system": "iOS 27.0.1",
+      "captured": null,
+      "source": "817c6be939ae9a20f9cc5ae559c63efbea475484",
+      "dateEvidence": "原始拍摄日期缺失。2026-12-08（北京时间）为素材入库日。版本与系统取同组 system 画面。",
+      "review": "仅使用智能设置和首页快捷入口。无私人账号、号码或设备唯一标识。",
+      "files": [
+        "intelligence",
+        "system"
+      ]
+    }
+  ]
+}

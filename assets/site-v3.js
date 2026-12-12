@@ -1,7 +1,14 @@
 import { channelGroup } from './release-policy.js';
+const forwardTour=()=>{
+  if(document.getElementById('brand')&&/^#tab-(home|tools|network|studio|profile)$/.test(location.hash))
+    location.replace('/experience/'+location.hash);
+};
+addEventListener('hashchange',forwardTour);
+forwardTour();
+
 const menu = document.querySelector('.toggle');
 const nav = document.querySelector('#main-nav');
-const mobile = matchMedia('(max-width: 1019px)');
+const mobile = matchMedia('(max-width: 820px)');
 function setMenu(open, focus=false){
   if(!nav||!menu)return;
   nav.toggleAttribute('data-open',open);
@@ -17,23 +24,7 @@ document.addEventListener('pointerdown',e=>{if(menu.getAttribute('aria-expanded'
 mobile.addEventListener('change',()=>setMenu(false,nav.contains(document.activeElement)&&mobile.matches));
 }
 
-const theme=document.querySelector('[data-theme-toggle]');
-const themes=['system','light','dark'], names=['跟随系统','浅色','深色'];
-function themeStatus(){
-  const index=themes.indexOf(document.documentElement.dataset.theme||'system');
-  theme.setAttribute('aria-label','切换主题，当前'+names[index]);
-  theme.title='主题：'+names[index];
-}
-if(theme){themeStatus();
-theme.addEventListener('click',()=>{
-  const i=themes.indexOf(document.documentElement.dataset.theme||'system');
-  const next=themes[(i+1)%themes.length];
-  if(next==='system')delete document.documentElement.dataset.theme;
-  else document.documentElement.dataset.theme=next;
-  try{localStorage.setItem('lilashift-theme',next);}catch{}
-  themeStatus();
-});}
-
+document.addEventListener('focusin',e=>{if(menu?.getAttribute('aria-expanded')==='true'&&!menu.contains(e.target)&&!nav.contains(e.target))setMenu(false)});
 const live=document.querySelector('.toast');
 let timer=0;
 function announce(msg){if(!live)return;clearTimeout(timer);live.textContent=msg;timer=setTimeout(()=>{live.textContent='';},3500);}
@@ -339,6 +330,7 @@ if(query&&cat){
 const target=()=>{try{return document.getElementById(decodeURIComponent(location.hash.slice(1)));}catch{return null;}};
 function reveal(){
  const anchor=target();
+ if(anchor?.closest('details'))anchor.closest('details').open=true;
  if(anchor?.tagName==='DETAILS'){
    anchor.open=true;
    if(anchor.matches('[data-feature]')&&matchMedia('(min-width:1000px)').matches)
@@ -346,69 +338,12 @@ function reveal(){
  }
 }
 addEventListener('hashchange',reveal);reveal();
-
-const desktop=matchMedia('(min-width:1020px) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
-const transparency=matchMedia('(prefers-reduced-transparency:reduce)');
-const art=document.querySelector('.launch-hero,.hero-art');
-if(art&&desktop.matches&&!transparency.matches){
- let frame=0,latest;
- art.addEventListener('pointermove',ev=>{
-   latest=[ev.clientX,ev.clientY];
-   if(frame)return;
-   frame=requestAnimationFrame(()=>{
-     frame=0;const r=art.getBoundingClientRect();
-     art.style.setProperty('--shine-x',(latest[0]-r.left)+'px');
-     art.style.setProperty('--shine-y',(latest[1]-r.top)+'px');
-   });
- },{passive:true});
- art.addEventListener('pointerleave',()=>{
-   cancelAnimationFrame(frame);frame=0;
-   art.style.removeProperty('--shine-x');art.style.removeProperty('--shine-y');
- });
-}
-
-/* Back-to-top: appears after two viewports, IO sentinel, no scroll math. */
+// The header's point of return is focusable even when the floating control disappears.
 const toTop=document.querySelector('[data-to-top]');
-if(toTop){
- const gate=document.createElement('div');
- gate.setAttribute('aria-hidden','true');
- gate.style.cssText='position:absolute;top:0;left:0;width:1px;height:200vh;pointer-events:none';
- document.body.prepend(gate);
- if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{toTop.hidden=entry.isIntersecting;}).observe(gate);
- else toTop.hidden=false;
- toTop.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
-}
-
-// Opt-in only. Chrome tracing showed the original shader initialization
-// synchronously blocked input for >2s. Keep the installed engine out of all ordinary flows.
-const targetButton=document.querySelector('[data-liquid-wrapper]');
-const activateGlass=document.querySelector('[data-glass-preview]');
-if(targetButton&&activateGlass){
- let cleanup=null,visible=false,loading=false;
- const eligible=()=>desktop.matches&&!transparency.matches&&!document.hidden;
- function syncGlass(){
-   activateGlass.hidden=!eligible();
-   if(!visible||!eligible()){cleanup?.();cleanup=null;activateGlass.setAttribute('aria-pressed','false');}
- }
- activateGlass.addEventListener('click',async()=>{
-   if(!eligible()||!visible||loading)return;
-   if(cleanup){cleanup();cleanup=null;activateGlass.setAttribute('aria-pressed','false');return;}
-   loading=true;activateGlass.setAttribute('aria-busy','true');
-   const prior=activateGlass.textContent;activateGlass.textContent='正在准备折射…';
-   // Present the loading state before waiting on the unchanged vendor shader.
-   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-   try{
-     if(eligible()&&visible){
-       const {enhance}=await import('/assets/vendor/liquid-bridge.js');
-       if(eligible()&&visible)cleanup=enhance(targetButton)||null;
-     }
-   }catch{/* The ordinary anchor remains available. */}finally{
-     activateGlass.removeAttribute('aria-busy');activateGlass.setAttribute('aria-pressed',String(!!cleanup));
-     activateGlass.textContent=prior;loading=false;
-   }
- });
- if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;syncGlass();}).observe(targetButton);
- else visible=true;
- desktop.addEventListener('change',syncGlass);transparency.addEventListener('change',syncGlass);
- document.addEventListener('visibilitychange',syncGlass);syncGlass();
+if(toTop&&'IntersectionObserver' in window){
+  new IntersectionObserver(([entry])=>{toTop.hidden=entry.isIntersecting},{rootMargin:'700px 0px 0px'}).observe(document.querySelector('main> :first-child'));
+  toTop.addEventListener('click',()=>{
+    document.querySelector('.brand').focus({preventScroll:true});
+    scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  });
 }

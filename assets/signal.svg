@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" preserveAspectRatio="none" fill="none">
+<g stroke="#155EEF" stroke-opacity=".25" transform="rotate(-24 320 320)">
+ <circle cx="320" cy="320" r="100" />
+<circle cx="320" cy="320" r="126" stroke-dasharray="2 5"/>
+<circle cx="320" cy="320" r="152" />
+<circle cx="320" cy="320" r="178" stroke-dasharray="2 5"/>
+<circle cx="320" cy="320" r="204" />
+<circle cx="320" cy="320" r="230" stroke-dasharray="2 5"/>
+<circle cx="320" cy="320" r="256" />
+<circle cx="320" cy="320" r="282" stroke-dasharray="2 5"/>
+<circle cx="320" cy="320" r="308" />
+ </g><g fill="#155EEF"><circle cx="211" cy="43" r="5"/><circle cx="539" cy="448" r="6"/><circle cx="97" cy="334" r="4"/></g>
+</svg>

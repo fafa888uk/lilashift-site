@@ -1,0 +1,48 @@
+{
+  "scope": "仅收录可定位到公开版本、构建号、设备、完整系统、销售地区和具体功能的真机记录。历史目录中的局部确认不作推断。",
+  "records": [],
+  "features": [
+    {
+      "key": "ai",
+      "title": "仅开启 AI",
+      "label": "仅开启 AI",
+      "condition": "检查 Apple 智能设置、模型和账号资格。"
+    },
+    {
+      "key": "apple",
+      "title": "Apple 智能",
+      "label": "Apple 智能",
+      "condition": "设备能力、模型下载和服务可用性需要分别确认。"
+    },
+    {
+      "key": "siri",
+      "title": "仅 Siri AI 模式",
+      "label": "Siri AI 模式",
+      "condition": "Siri 有独立的设备、语言与服务要求。"
+    },
+    {
+      "key": "esim",
+      "title": "eSIM 与地区",
+      "label": "eSIM 与地区 · 入口",
+      "condition": "需要具备 eUICC 的机型。"
+    },
+    {
+      "key": "plan",
+      "title": "eSIM",
+      "label": "eSIM · 添加套餐",
+      "condition": "需向运营商确认套餐与设备资格。"
+    },
+    {
+      "key": "cellular",
+      "title": "eSIM",
+      "label": "eSIM · 蜂窝联网",
+      "condition": "需已激活的套餐和当地网络覆盖。"
+    },
+    {
+      "key": "launch",
+      "title": "App 启动图／壁纸管理",
+      "label": "App 启动图／壁纸管理",
+      "condition": "仅部分 App 可读取启动图，iOS 可能刷新画面。"
+    }
+  ]
+}
