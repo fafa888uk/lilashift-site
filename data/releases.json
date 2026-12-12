@@ -1,11 +1,30 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-12T08:12:45.151Z",
+  "checkedAt": "2026-12-12T11:50:55.912Z",
   "latest": {
-    "stable": "v5.5.1",
+    "stable": "v5.5.2",
     "beta": "5.5.0-aurora-rc.6"
   },
   "releases": [
+    {
+      "tag": "v5.5.2",
+      "name": "紫序 LilaShift 5.5.2（Build 55020001）正式版",
+      "prerelease": false,
+      "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v5.5.2",
+      "publishedAt": "2026-12-12T11:48:55Z",
+      "build": 55020001,
+      "status": "released",
+      "notes": "Build 55020001 · 正式版\n\n# 紫序 LilaShift 5.5.2（Build 55020001）正式版\n\n紫序 LilaShift 5.5.2 Aurora 正式版，构建号 55020001，Bundle ID `com.fafa.lilashift.aurora`，最低系统 iOS 26.0。\n\n## 本版更新\n\n- **备份增强**：恢复前预览改动并再次校验文件；显示备份来源与完整性；可加备注、收藏，多个备份打包 ZIP 导出。\n- **更新更听话**：尊重关闭自动检查/下载，忽略版本按通道分开，已验证下载与安装状态分开。\n- **首页四宫格**：可自定义排序、隐藏、重置，最近使用更准。\n- **虚拟定位**：切回前台重新确认位置，拒绝旧数据。\n- **订阅刷新**：等刷新真正完成再结束下拉刷新。\n- **其他**：新手引导可中断续看；设备页数据更准并可跳实时诊断；节点列表大数量流畅；繁体中文补齐；安装教程链接修复。\n\n## CI 验证结论\n\nGitHub Actions run 48958048836（提交 07af0c9）：validate、portable（含 iOS 26 兼容套件）、unsigned-ipa 全部通过。\n\n## 安装包\n\n- 文件：`LilaShift_Aurora_5.5.2_55020001_unsigned.ipa`\n- 大小：23,059,385 字节\n- SHA-256：`12775fecfa7446ace63b2f34d88b402d862d8360dccd995a5eebd976952de085`\n\n## 安装说明\n\n本包为未签名包，安装时需使用你自己的证书重签后侧载安装。OTA 用户可通过应用内更新中心切换到 Stable 通道获取本版。\n",
+      "asset": {
+        "id": 869887472,
+        "filename": "LilaShift_Aurora_5.5.2_55020001_unsigned.ipa",
+        "bytes": 23059385,
+        "sha256": "12775fecfa7446ace63b2f34d88b402d862d8360dccd995a5eebd976952de085",
+        "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v5.5.2/LilaShift_Aurora_5.5.2_55020001_unsigned.ipa",
+        "signing": "requires-resigning",
+        "status": "verified"
+      }
+    },
     {
       "tag": "v5.5.1",
       "name": "紫序 LilaShift 5.5.1（Build 55010001）正式版",
@@ -20,9 +39,9 @@
         "filename": "LilaShift_Aurora_5.5.1_55010001_unsigned.ipa",
         "bytes": 22891703,
         "sha256": "dc62d903f441f506d7dc949130f4c9354e142d07b5dbdcff5a5ff81ab5e191ac",
-        "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v5.5.1/LilaShift_Aurora_5.5.1_55010001_unsigned.ipa",
+        "url": null,
         "signing": "requires-resigning",
-        "status": "verified"
+        "status": "not-checked"
       }
     },
     {
@@ -498,25 +517,25 @@
         "id": "aurora-stable",
         "channel": "stable",
         "status": "published",
-        "version": "5.5.1",
-        "build": 55010001,
-        "sequence": 2,
-        "releaseAt": "2026-12-12T06:21:03Z",
+        "version": "5.5.2",
+        "build": 55020001,
+        "sequence": 3,
+        "releaseAt": "2026-12-12T11:49:44Z",
         "minimumIOS": "26.0",
         "minimumSupportedVersion": "5.4.0",
-        "bytes": 22891703,
-        "sha256": "dc62d903f441f506d7dc949130f4c9354e142d07b5dbdcff5a5ff81ab5e191ac",
+        "bytes": 23059385,
+        "sha256": "12775fecfa7446ace63b2f34d88b402d862d8360dccd995a5eebd976952de085",
         "signature": "verified",
         "rollout": 100,
-        "location": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v5.5.1/LilaShift_Aurora_5.5.1_55010001_unsigned.ipa",
+        "location": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v5.5.2/LilaShift_Aurora_5.5.2_55020001_unsigned.ipa",
         "notes": [
-          "虚拟定位端口发现修复，重新检查更容易连上",
-          "装包管线改进",
-          "OTA 续传校验加强，避免坏包",
-          "诊断日志脱敏，敏感信息不乱记",
-          "本地化补齐，少出现英文残留"
+          "备份恢复前预览改动并校验，可加备注收藏、打包 ZIP 导出",
+          "更新尊重关闭自动检查，忽略版本按通道分开",
+          "首页四宫格可自定义排序隐藏",
+          "虚拟定位切回前台重新确认，不用旧数据",
+          "订阅刷新等完成再结束，繁体中文补齐"
         ],
-        "firstObservedAt": "2026-12-12T06:21:56.663Z",
+        "firstObservedAt": "2026-12-12T11:50:55.912Z",
         "packageVerified": true
       }
     ],
