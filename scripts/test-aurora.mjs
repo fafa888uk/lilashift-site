@@ -300,8 +300,11 @@ for (const w of widths) {
   await p.tap('[data-watch]');
   await p.waitForFunction(()=>document.querySelector('video').currentTime>0,{},{timeout:7000});
   assert.ok(await p.locator('video').evaluate(v=>v.muted&&v.controls&&!v.paused));
-  await p.locator('video').evaluate(v=>{v.muted=false;v.pause()});
+  await p.tap('[data-mute]');
+  await p.locator('video').evaluate(v=>v.pause());
   assert.ok(await p.locator('video').evaluate(v=>!v.muted&&v.paused));
+  await p.tap('[data-mute]');
+  assert.ok(await p.locator('video').evaluate(v=>v.muted&&v.paused));
   await p.keyboard.press('Escape');
   assert.ok(await p.locator('[data-watch]').evaluate(el=>el===document.activeElement));
   await p.tap('.hero-actions a[href="#compatibility"]');
