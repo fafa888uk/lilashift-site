@@ -120,6 +120,14 @@ if(movie){
   movie.addEventListener('close',()=>{player.pause();trigger.focus({preventScroll:true})});
 }
 if(player){
+  const mute=document.querySelector('[data-mute]');
+    const soundState=()=>{
+      mute.setAttribute('aria-pressed',String(player.muted));
+      mute.textContent=player.muted?'取消静音':'静音';
+    };
+    mute.addEventListener('click',()=>{player.muted=!player.muted});
+    player.addEventListener('volumechange',soundState);
+    soundState();
   document.addEventListener('visibilitychange',()=>{if(document.hidden)player.pause()});
   if(!movie){
     document.querySelector('[data-play]')?.addEventListener('click',()=>player.play().catch(()=>{}));

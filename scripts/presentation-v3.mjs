@@ -38,9 +38,9 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
     <div class="lightbox-bar"><p data-lightbox-caption></p><button class="icon" type="button" data-lightbox-close aria-label="关闭预览" autofocus>${icon('close')}</button></div>
     <div class="lightbox-stage"><button type="button" aria-pressed="false" aria-label="切换原图大小" data-zoom><img data-lightbox-img alt=""></button></div>
   </dialog>`;
-  const video=()=>`<video controls muted playsinline preload="none" poster="/assets/app-preview-poster.jpg" width="720" height="1564" aria-label="紫序五个页面的真机录屏，无旁白">
+  const video=()=>`<div class="playback"><video controls muted playsinline preload="none" poster="/assets/app-preview-poster.jpg" width="720" height="1564" aria-label="紫序五个页面的真机录屏，无旁白">
     <source src="/assets/app-preview.mp4" type="video/mp4"><source src="/assets/app-preview.webm" type="video/webm">
-    <a href="/assets/app-preview.mp4">打开原视频</a></video>`;
+    <a href="/assets/app-preview.mp4">打开原视频</a></video><div class="audio-line"><span>原录屏无音轨</span><button type="button" aria-label="视频静音" aria-pressed="true" data-mute>取消静音</button></div></div>`;
   const hero=()=>`<section class="hero" id="brand"><span id="aurora"></span>
    <div class="wrap hero-grid">
     <div class="hero-copy"><p class="kicker">国行 AI · eSIM · App 启动画面</p>
@@ -56,7 +56,7 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
       <p>${e(install.short)}</p>
     </div>
    </div>
-   <dialog class="movie" aria-label="真机演示"><button class="icon" aria-label="关闭视频" type="button" autofocus>${icon('close')}</button>${video()}<p>${source('app-preview')}</p></dialog>
+   <dialog class="movie" aria-label="真机演示"><button class="icon" aria-label="关闭视频" type="button" autofocus>${icon('close')}</button>${video()}</dialog>
   </section>`;
 
   const compare=()=>`<div class="art-compare" data-art>

@@ -117,11 +117,12 @@
 .video-block .wrap{display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:40px;padding-block:64px}
 .video-block h2{margin-bottom:22px}
 .video-block video{width:min(100%,290px);margin-inline:auto;border-radius:28px}
+.audio-line{display:flex;align-items:center;justify-content:center;gap:14px;font-size:13px;color:#d9dce5}
+.audio-line button{min-height:44px;min-width:62px;color:#a7c8ff}
 .movie,.lightbox{background:#14161c;color:white}
-.movie{width:min(88vw,39dvh,450px);overflow:visible}
+.movie{width:min(88vw,37dvh,450px);overflow:visible}
 .movie video{width:100%;border-radius:20px}
-.movie button{position:absolute;right:8px;top:8px;z-index:1;background:#151922dc}
-.movie p{padding:8px 0;text-align:center;font-size:12px;color:#ddd}
+.movie>.icon{position:absolute;right:8px;top:8px;z-index:1;background:#151922dc}
 .lightbox[open]{display:flex;flex-direction:column;max-width:min(96vw,1000px);width:100%;height:92dvh;padding:12px}
 .lightbox-bar{display:flex;align-items:center;justify-content:space-between;padding:0 6px 10px 10px;gap:12px}
 .lightbox-bar p{font-size:14px;color:#e1e3e8}
@@ -197,6 +198,8 @@
  .story-media figcaption{margin-top:15px;font-size:12px}
  .esim .device,.create .device{width:94%;border-radius:19px}
  .esim .stage{padding-block:35px}
+ .esim .stage:before{width:min(105%,440px);mask-image:linear-gradient(transparent 2%,black 18%,black 81%,transparent 98%)}
+ #compatibility h2{word-break:keep-all}
  .create .stage{padding:26px 9px;border-radius:22px}
  .story-action{margin-top:12px;text-align:center}
  .art-compare{padding-top:16px}
@@ -213,6 +216,7 @@
  .support-grid #community{margin-top:20px}
  .support-grid #community a{font-size:15px}
  .video-block .wrap{display:flex;flex-direction:column;align-items:start}
+ .video-block .playback{margin-inline:auto}
  .video-block video{max-width:70vw}
  .lightbox[open]{padding:8px}
 }
