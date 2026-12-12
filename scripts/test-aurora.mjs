@@ -45,6 +45,8 @@ for (const w of widths) {
     const mods=[...document.querySelectorAll('[data-story-module]')];
     return {
       ids:mods.map(x=>x.dataset.storyModule),
+      duplicateIDs:Array.from(document.querySelectorAll('[id]'), el=>el.id)
+        .filter((id, index, ids)=>id && ids.indexOf(id)!==index),
       oneImg:mods.every(x=>x.querySelectorAll('.story-media img').length===1),
       captions:mods.every(x=>x.querySelector('figcaption')?.textContent.length>4),
       alts:mods.every(x=>x.querySelector('.story-media img').alt.length>4),
@@ -67,6 +69,7 @@ for (const w of widths) {
   check('every module has a detail link',()=>assert.ok(m.links.every(Boolean)));
   check('legacy sticky/rail/tab stage removed',()=>assert.equal(m.legacy,false));
   check('legacy anchors still resolve',()=>assert.deepEqual(m.anchors,[]));
+  check('home anchors are unique',()=>assert.deepEqual(m.duplicateIDs,[]));
   // image leaves with scroll: module image top moves up by scroll delta
   const before=await page.evaluate(()=>document.querySelector('#intelligence .story-media img').getBoundingClientRect().top);
   await page.evaluate(()=>scrollTo(0,1200));await page.waitForTimeout(150);
