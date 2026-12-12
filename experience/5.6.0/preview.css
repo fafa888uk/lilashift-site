@@ -1,0 +1,106 @@
+/* The development preview stays independent of published download metadata. */
+:root {
+  color-scheme: light;
+  font: 100%/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --canvas:#f7f5ff;
+  --surface:#fff;
+  --ink:#241c32;
+  --muted:#6e637d;
+  --accent:#7241c0;
+  --line:#e9e2f5;
+  --wash:#ede5ff;
+  background:var(--canvas);
+  color:var(--ink);
+  -webkit-text-size-adjust:100%;
+}
+* { box-sizing:border-box }
+html { scroll-behavior:smooth; scroll-padding-top:1rem }
+body, h1, h2, p, figure { margin:0 }
+a { text-decoration:none; color:var(--accent) }
+a:hover { text-decoration:underline; text-underline-offset:.25em }
+a:focus-visible, button:focus-visible { outline:3px solid var(--accent); outline-offset:5px }
+button { font:inherit; cursor:pointer }
+header, main, footer { width:min(70rem, calc(100% - clamp(2rem, 8vw, 8rem))); margin-inline:auto }
+header, .brand, nav, .tools { display:flex; align-items:center; flex-wrap:wrap; gap:.55rem }
+header { justify-content:space-between; padding-block:1.35rem; border-bottom:1px solid var(--line) }
+.brand { font-size:1.15rem; font-weight:680; letter-spacing:-.02em }
+.brand img { width:2.4rem; height:2.4rem; display:block }
+nav { gap:.2rem }
+nav a, button, .top { display:inline-flex; align-items:center; justify-content:center; min-width:44px; min-height:44px; font-weight:600 }
+nav a { padding:0 .9em; border-radius:2rem; color:var(--ink); font-size:.95rem }
+nav a:hover, nav a:focus-visible { background:var(--wash); text-decoration:none }
+.pair { display:grid; grid-template-columns:1fr 1fr; gap:clamp(1.6rem, 6vw, 6rem); align-items:center; padding:clamp(3rem,6.5vw,6rem) 5%; border-bottom:1px solid var(--line) }
+.pair:nth-child(even) figure { grid-column:1; grid-row:1 }
+.pair:first-child { padding-top:clamp(2rem,4.2vw,4rem) }
+.eyebrow { display:flex; flex-wrap:wrap; align-items:center; gap:.7em; color:var(--accent); font-weight:650; font-size:.88rem; margin-bottom:1.15rem; letter-spacing:.05em }
+.eyebrow::before { content:""; height:2px; width:2.4em; background:currentColor }
+h1,h2 { letter-spacing:-.045em; line-height:1.2; text-wrap:balance }
+h1 { font-size:clamp(2.5rem,4.55vw,4.1rem); font-weight:750 }
+h1 span { display:block; color:var(--accent) }
+h2 { font-size:clamp(2rem,3.4vw,3.2rem) }
+.summary { font-size:clamp(1.025rem,1.5vw,1.18rem); line-height:1.85; margin-top:1.25rem; max-width:25em }
+.note { line-height:1.75; color:var(--muted); border-inline-start:3px solid #d4bfef; padding-inline-start:1rem; margin-top:1.5rem; max-width:31em; font-size:.94rem }
+figure { text-align:center }
+.shot { display:inline-block; max-width:100%; border-radius:clamp(1rem,3vw,2.25rem); box-shadow:0 12px 35px #4c246119,0 0 0 1px #dfd6f3; background:var(--canvas); overflow:hidden; line-height:0; vertical-align:middle; cursor:zoom-in }
+.shot img { display:block; width:100%; height:auto }
+.pair .shot { width:clamp(15rem,min(28vw,36vh),21rem) }
+figcaption { font-size:.84rem; color:var(--muted); margin-top:1rem }
+.details { padding:clamp(3rem,6.5vw,6rem) 3% }
+.more { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:start; gap:clamp(1rem,3vw,3rem); margin-top:2.8rem }
+.more figure { border-radius:1.8rem; background:var(--surface); padding:clamp(.9rem,2vw,1.8rem); border:1px solid var(--line); height:100% }
+.more .shot { width:100%; border-radius:1.1rem; box-shadow:0 0 0 1px var(--line) }
+.more figcaption { text-align:left; font-size:.94rem }
+.more strong { display:block; font-size:1.1rem; color:var(--ink); margin-bottom:.35rem }
+footer { display:flex; flex-wrap:wrap; align-items:start; justify-content:space-between; gap:1rem; border-top:1px solid var(--line); padding:2rem 0 3.75rem }
+footer p { color:var(--muted); font-size:.9rem; max-width:54em }
+footer code { font-size:.85rem; overflow-wrap:anywhere }
+footer a { text-decoration:underline; text-underline-offset:.25em }
+dialog { color:var(--ink); background:var(--canvas); border:none; padding:.75rem; border-radius:1.5rem; max-width:calc(100% - 1rem); max-height:calc(100% - 1rem); overscroll-behavior:contain }
+dialog::backdrop { background:rgb(29 18 48 / .68) }
+html:has(dialog[open]) { overflow:hidden }
+dialog img { display:block; height:auto; width:auto; max-height:calc(100dvh - 9rem); max-width:100%; margin-inline:auto; border-radius:1rem }
+.tools { justify-content:space-between; gap:.5rem; margin-bottom:.6rem }
+.tools strong { padding-inline-start:.65rem; font-size:.94rem }
+.tools button { border:none; background:var(--wash); color:var(--accent); border-radius:50%; font-size:1.5rem; line-height:1 }
+.tools a { margin-left:auto; display:inline-flex; align-items:center; justify-content:center; min-height:44px; min-width:44px; font-size:.9rem; font-weight:600 }
+dialog [data-position] { display:block; font-variant-numeric:tabular-nums; font-size:.85rem; text-align:center; color:var(--muted); margin-top:.4rem }
+.tools button:hover { color:white; background:var(--accent) }
+@media (max-width:56rem) {
+  .pair { padding-inline:1%; gap:2rem }
+  .more { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  nav a { padding:0 .68em }
+  header { justify-content:center; flex-direction:column; gap:.35rem; padding-block:.9rem }
+}
+@media (max-width:42rem) {
+  .pair { display:flex; flex-direction:column; align-items:stretch; gap:1.75rem }
+  nav { justify-content:center }
+  nav a { padding:0 .53rem; font-size:.9rem }
+  .pair .shot { width:min(78vw,19rem) }
+  .details { padding-inline:0 }
+  .summary { margin-top:1rem; font-size:1.04rem }
+  .note { margin-top:1.1rem }
+  .more figure { padding:.85rem; border-radius:1.3rem }
+  .more figcaption { font-size:.875rem }
+}
+@media (max-width:32rem) {
+  .more { grid-template-columns:1fr }
+  .more figure { padding:1.3rem }
+  .more .shot { max-width:16rem }
+  .tools { gap:.25rem }
+  .tools strong { font-size:.86rem }
+  .tools { min-width:min(77vw,17rem) }
+}
+@media (max-width:24rem) {
+  nav { gap:.1rem }
+  nav a { padding-inline:.28rem }
+  .tools strong { padding-inline-start:0; width:100%; text-align:center }
+  .tools a { margin-left:0 }
+  dialog img { max-height:calc(100dvh - 10rem) }
+}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } }
+@media print {
+  header nav, dialog, .top { display:none }
+  .pair,.more figure { break-inside:avoid; padding-block:1rem }
+  .pair .shot { width:6cm }
+  .more { grid-template-columns:repeat(3,1fr) }
+}

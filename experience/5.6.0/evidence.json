@@ -1,0 +1,121 @@
+{
+  "version": "5.6.0",
+  "build": 56000001,
+  "commit": "0bb65217bbec50b06b6e13ff087b38f6c45350a7",
+  "workflowCommit": "0bb65217bbec50b06b6e13ff087b38f6c45350a7",
+  "run": "https://github.com/fafa888uk/LilaShift-3.0/actions/runs/49018877369",
+  "images": {
+    "home": {
+      "width": 1206,
+      "height": 2622,
+      "sha256": "90cb7476d5ea96afaab61448a21e14d85524f806842d41b827ec451e3b75d092",
+      "xctest": "InterfaceJourneyTests/testNetworkRetainsItsPageAfterTabSwitchAndBackground()",
+      "source": "flow-home",
+      "form": "iphone"
+    },
+    "tools": {
+      "width": 1206,
+      "height": 2622,
+      "sha256": "77005696ce22ef185ba22e34a628b128138ea74891dbb27bfd514427f9fea3a6",
+      "xctest": "InterfaceJourneyTests/testNetworkRetainsItsPageAfterTabSwitchAndBackground()",
+      "source": "flow-tools",
+      "form": "iphone"
+    },
+    "network": {
+      "width": 1206,
+      "height": 2622,
+      "sha256": "b8aab9a698beea881cb2160ca8684b060052927a84e10d8f64b9747de9288575",
+      "xctest": "InterfaceJourneyTests/testNetworkRetainsItsPageAfterTabSwitchAndBackground()",
+      "source": "flow-network",
+      "form": "iphone"
+    },
+    "studio": {
+      "width": 1206,
+      "height": 2622,
+      "sha256": "39f8265891ed415bca514de9cabcb00bf2cadb1f36b4893f64e82b0b964d648f",
+      "xctest": "InterfaceJourneyTests/testNetworkRetainsItsPageAfterTabSwitchAndBackground()",
+      "source": "flow-studio",
+      "form": "iphone"
+    },
+    "profile": {
+      "width": 1206,
+      "height": 2622,
+      "sha256": "047b50b6a88eb33ea3f2a85a3e0394272d5f7a974c8de827bf69ccf9340b0985",
+      "xctest": "InterfaceJourneyTests/testNetworkRetainsItsPageAfterTabSwitchAndBackground()",
+      "source": "flow-profile",
+      "form": "iphone"
+    },
+    "device": {
+      "width": 804,
+      "height": 1748,
+      "sha256": "777156b2895319d8c904aeb011db55fe7b7a981934ddac0ea5fc7a6940921601",
+      "xctest": "PresentationTests/testFiveTabScreensAndPreferenceDetails()",
+      "source": "device",
+      "form": "iphone"
+    },
+    "settings": {
+      "width": 804,
+      "height": 1748,
+      "sha256": "692027df5cf557876f0ffff3fa67a84c02df5b5f1ffc4ba4bd5e5baf7b9b6a5e",
+      "xctest": "PresentationTests/testFiveTabScreensAndPreferenceDetails()",
+      "source": "settings",
+      "form": "iphone"
+    },
+    "flow-tools-search": {
+      "width": 1206,
+      "height": 2622,
+      "sha256": "9e87820673fd631163c5365b0bb26f315afd599c032200845294d1e86e905317",
+      "xctest": "InterfaceJourneyTests/testKeyboardSearchOpensTheNetworkTab()",
+      "source": "flow-tools-search",
+      "form": "iphone"
+    },
+    "flow-returned-to-subscriptions": {
+      "width": 1206,
+      "height": 2622,
+      "sha256": "e6325a3679afdaf4ec331f92e2733cb03312800099b5f36b2f853fffc4a26484",
+      "xctest": "InterfaceJourneyTests/testNetworkRetainsItsPageAfterTabSwitchAndBackground()",
+      "source": "flow-returned-to-subscriptions",
+      "form": "iphone"
+    },
+    "network-backup-error": {
+      "width": 804,
+      "height": 1748,
+      "sha256": "bb11205ffb0bf1b9df8f52a0acace166cf5c7e530e1be1c013c75db11be7b06c",
+      "xctest": "PresentationTests/testNetworkToolsAndFailedBackupSelection()",
+      "source": "network-backup-error",
+      "form": "iphone"
+    },
+    "flow-preferences-actions": {
+      "width": 1206,
+      "height": 2622,
+      "sha256": "57be2ba8feefad2328f7d3e0d83c61f0637bedb7565e549363dc360f9481fdaa",
+      "xctest": "InterfaceJourneyTests/testLocalPreferenceCopyCanBeSavedReviewedAndKept()",
+      "source": "flow-preferences-actions",
+      "form": "iphone"
+    },
+    "flow-preferences-confirm": {
+      "width": 1206,
+      "height": 2622,
+      "sha256": "36d5bad69ae9640094a889cc344d5f6be2e11ce0dd578ea08cdce5f8e7dd8f9b",
+      "xctest": "InterfaceJourneyTests/testLocalPreferenceCopyCanBeSavedReviewedAndKept()",
+      "source": "flow-preferences-confirm",
+      "form": "iphone"
+    },
+    "artwork-detail": {
+      "width": 804,
+      "height": 1748,
+      "sha256": "811d7975a6b90e205e5f317c45ea6937341ac4d620944c9895f39e779992152c",
+      "xctest": "PresentationTests/testImportedArtworkCanBeReopenedInTheGalleryAndEditor()",
+      "source": "artwork-detail",
+      "form": "iphone"
+    },
+    "ipad-studio": {
+      "width": 1640,
+      "height": 2360,
+      "sha256": "18d428ab06e2ecdb3c06d53d76c7354ed33769883c76df8350fe400ad6407339",
+      "xctest": "PresentationTests/testFiveTabScreensAndPreferenceDetails()",
+      "source": "ipad-studio",
+      "form": "ipad"
+    }
+  }
+}
