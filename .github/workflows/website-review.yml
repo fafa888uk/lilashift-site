@@ -23,6 +23,12 @@ jobs:
           node scripts/build-v3.mjs
           node scripts/validate-site.mjs
           git diff --stat | tail
+          node --version
+          google-chrome --version
+          fc-list :lang=zh | head
+          ls .github/workflows
+          ls assets/shots
+          ls -lh assets/app*
       - name: Check published responses
         run: |
           curl --max-time 25 -sSI https://fafa888.uk/
