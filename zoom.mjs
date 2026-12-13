@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 import { serve } from './scripts/serve-local.mjs';
 import { writeFile } from 'node:fs/promises';
-const server=await serve();
+const server={url:'https://fafa888.uk/',close:async()=>{}};
 const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:false,args:['--window-size=1440,900']});
 const out='../evidence/review/';
 try{
@@ -25,7 +25,10 @@ try{
    results.pages[route||'/']=info;
    assert.ok(info.overflow<=1);
    assert.ok(Math.abs(info.dpr/original.dpr-2)<.02);
-   if(!route){await p.waitForTimeout(650);await p.screenshot({path:out+'zoom.jpg',quality:91})}
+   if(!route){await p.waitForTimeout(1100);
+    const rect=await p.evaluate(()=>({x:screenX,y:screenY+outerHeight-innerHeight*devicePixelRatio,w:innerWidth*devicePixelRatio,h:innerHeight*devicePixelRatio}));
+    console.log('Browser content area',rect);
+    execFileSync('ffmpeg',['-v','error','-f','x11grab','-video_size',rect.w+'x'+rect.h,'-i',process.env.DISPLAY+'+'+rect.x+','+rect.y,'-frames:v','1','-q:v','2','-y',out+'zoom.jpg']);}
  }
  await writeFile(out+'zoom.json',JSON.stringify(results,null,2));
 }finally{await b.close();await server.close()}

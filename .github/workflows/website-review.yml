@@ -27,20 +27,32 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 22
-      - name: Verify the deployed site, QR, downloads and playback on three browser sizes
+      - name: Prepare Chrome with a display and the recorder
         working-directory: site
         run: |
-          sudo apt-get install -y --no-install-recommends fonts-noto-cjk zbar-tools > /tmp/apt.log || (sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends fonts-noto-cjk zbar-tools > /tmp/apt.log)
-          npm install --ignore-scripts --no-save --no-package-lock playwright-core@1.61.1
-          cp ../review-source/production.mjs ./
-          node production.mjs
-          curl -fsSL --max-time 30 https://fafa888.uk/assets/site-qr.png -o /tmp/website-qr.png
-          test "$(zbarimg --quiet --raw /tmp/website-qr.png)" = 'https://fafa888.uk/'
-      - name: Save production browser results outside Pages
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk ffmpeg xvfb xdotool xauth > /tmp/apt.txt || (sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends fonts-noto-cjk ffmpeg xvfb xdotool xauth > /tmp/apt.txt)
+          npm install --no-save --no-package-lock playwright-core@1.61.1
+          cp ../review-source/zoom.mjs ./
+      - name: Check 200 percent in a browser window
+        working-directory: site
+        run: xvfb-run -a -s "-screen 0 1600x1050x24" node zoom.mjs
+      - name: Verify the recording and user-facing evidence links
         working-directory: evidence
+        run: |
+          for f in interaction.mp4 desktop.jpg mobile.jpg tablet.jpg; do
+            curl --max-time 60 --fail --silent --show-error -L "https://raw.githubusercontent.com/fafa888uk/lilashift-site/$(git rev-parse HEAD)/review/$f" -o "/tmp/$f"
+            cmp "/tmp/$f" "review/$f"
+            sha256sum "review/$f"
+          done
+          ffmpeg -v error -i review/interaction.mp4 -f null -
+      - name: Keep the recording and display measurements with the website review
+        working-directory: evidence
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add review/
-          git commit -m "Check public site for ac4a69b5c in Chrome"
-          git push origin HEAD:refs/heads/review/site-evidence-20261213
+          if ! git diff --cached --quiet; then
+            git commit -m "Capture the full browser viewport at 200 percent on fafa888.uk"
+            git push origin HEAD:refs/heads/review/site-evidence-20261213
+          fi
