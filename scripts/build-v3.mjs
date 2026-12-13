@@ -16,7 +16,7 @@ const [catalog, sync, guide, helpSources] = await Promise.all(['data/releases.js
 // The archived guide includes installation floors from older releases. Keep historical evidence intact.
 for(const f of guide.features) f.conditions=f.conditions.replace(/可运行紫序 [\d.]+ 的 iPhone／iPad（最低系统以安装页[^）]*）/g,'符合当前安装要求的 iPhone 或 iPad');
 const site='https://fafa888.uk', hub='https://github.com/fafa888uk/LilaShift-3.0';
-const help='/help/#feedback', telegram='https://t.me/LilaShiftUpdates', dev='mailto:fa@fafa888.uk';
+const help='/help/#feedback', telegram='https://t.me/LilaShiftUpdates', dev='https://t.me/steam8871';
 const logo='/assets/lila-icon.webp';
 const esc = x => String(x??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
 const e=esc, safe=x=>{if(typeof x==='string'&&/^mailto:[^\s<>"]+@[^\s<>"]+$/.test(x))return e(x);try{const u=new URL(x); if(u.protocol==='https:'&&['github.com','fafa888uk.github.io','t.me','fafa888.uk','vip.fafa888.uk','ai.fafa888.uk','developer.apple.com','liquidglass.onemorethink.dev'].includes(u.hostname)&&!u.username&&!u.password)return e(u.href);}catch{}return '#';};
@@ -86,7 +86,7 @@ const otaBlock=c=>`<article class="card release" id="channel-${e(c.id)}" data-ch
  ${c.sha256?`<div class="hash"><span>SHA-256</span><code>${e(c.sha256)}</code></div>`:''}
  <div class="actions">${available(c)?btn(c.location,'下载对应 OTA 安装包',true):''}${c.sha256?copy(c.sha256,'复制 SHA-256'):''}${catalog.releases.filter(r=>r.build===c.build&&r.asset?.sha256===c.sha256&&r.asset?.sha256).slice(0,1).map(r=>a(releaseHref(r),'查看此版本详情 →','text-link')).join('')}</div>
  ${available(c)&&channelNotes(c).length?`<details><summary>查看该通道更新说明</summary><ul>${channelNotes(c).map(line=>`<li>${e(line)}</li>`).join('')}</ul></details>`:''}</article>`;
-const community=()=>`<section class="section" id="community">${sectionTitle('COMMUNITY','和紫序保持联系','关注发布通知，或者反馈兼容性和使用问题。')}<div class="grid two">${card('01 / UPDATES','Telegram 更新频道','以官方频道的版本公告为准。',telegram,'打开更新频道 ↗')}${card('02 / DEVELOPERS','联系开发者','域名邮箱 fa@fafa888.uk，点击即可发送邮件。证书与签名问题也可以先联系开发者。切勿发送 Apple ID 密码、验证码、设备识别码或私钥。',dev,'发送邮件 fa@fafa888.uk ↗')}${card('03 / FEEDBACK','问题反馈','请注明 App 版本、设备型号、系统版本和可复现步骤，并先对日志脱敏。',help,'打开站内反馈指引 →')}${card('04 / EMAIL','邮箱联系','fa@fafa888.uk。适合不便公开讨论的兼容性与证书问题，同样请先对日志脱敏。','mailto:fa@fafa888.uk','发送邮件 ↗')}</div></section>`;
+const community=()=>`<section class="section" id="community">${sectionTitle('COMMUNITY','和紫序保持联系','关注发布通知，或者反馈兼容性和使用问题。')}<div class="grid two">${card('01 / UPDATES','Telegram 更新频道','以官方频道的版本公告为准。',telegram,'打开更新频道 ↗')}${card('02 / DEVELOPERS','联系开发者','通过 Telegram 账户联系开发者，证书与签名问题也可以先在这里沟通。切勿发送 Apple ID 密码、验证码、设备识别码或私钥。',dev,'Telegram 联系开发者 ↗')}${card('03 / FEEDBACK','问题反馈','请注明 App 版本、设备型号、系统版本和可复现步骤，并先对日志脱敏。',help,'打开站内反馈指引 →')}${card('04 / EMAIL','邮箱联系','fa@fafa888.uk。适合不便公开讨论的兼容性与证书问题，同样请先对日志脱敏。','mailto:fa@fafa888.uk','发送邮件 ↗')}</div></section>`;
 const signingHelp=()=>`<section class="section" id="signing">${sectionTitle('INSTALLATION','安装之前，先确认签名','下载后先核对文件摘要、确认签名方式，再装到你的设备上。')}<div class="grid two">${card('01 / INSTALL','下载、校验与签名','核对文件摘要，确认签名与设备条件，再选择可信方式安装。','/help/#install','打开站内安装教程 →')}${card('02 / RECOVERY','先备份，再更新','切换版本前核对应用标识和签名是否一致。','/help/#recovery','查看备份与恢复 →')}</div>${a('/help/#troubleshoot','安装失败、无法验证或闪退？ →','text-link')}</section>`;
 
 const guidePanel=(dedicated=false)=>`<section id="guide" data-guide-sheet>
@@ -209,7 +209,7 @@ const footer=()=>`<footer><div class="wrap footer-inner"><div>${brand}<p>独立�
  ${[
   ['产品',[['/experience/','产品体验'],['/guide/','功能手册'],['/compatibility/','兼容性'],['/downloads/','下载紫序']]],
   ['服务与支持',[['/help/','帮助中心'],['/ota/','OTA 更新'],['/changelog/','更新日志'],['/status/','服务状态']]],
-  ['社区',[['/about/','关于紫序'],[telegram,'Telegram 频道 ↗'],[dev,'联系开发者 fa@fafa888.uk ↗'],[hub,'GitHub ↗']]],
+  ['社区',[['/about/','关于紫序'],[telegram,'Telegram 频道 ↗'],[dev,'联系开发者 Telegram ↗'],[hub,'GitHub ↗']]],
   ['相关服务',[['https://vip.fafa888.uk','高速原生家庭节点 ↗'],['https://vip.fafa888.uk/shop','节点商店 ↗'],['https://ai.fafa888.uk','AI 中转站 ↗'],['/legal/','隐私与许可']]]
  ].map(([title,links])=>`<nav aria-label="页脚${title}"><b>${title}</b>${links.map(([u,s])=>a(u,s)).join('')}</nav>`).join('')}</div></footer>`;
 
