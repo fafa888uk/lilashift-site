@@ -14,21 +14,68 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          fetch-depth: 1
+          path: review-source
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          path: site
+          ref: 6841858f7d4a580bc1a658ee6f355b8fb3de8ce8
+      - uses: actions/checkout@v6
+        with:
+          path: evidence
+          ref: review/site-evidence-20261213
       - uses: actions/setup-node@v6
         with:
           node-version: 22
-      - name: Check video metadata and produce a scannable link to the official website
+      - name: Build the static site twice and check all generated pages
+        working-directory: site
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -qq -y --no-install-recommends qrencode zbar-tools ffmpeg fonts-noto-cjk > /tmp/apt.log
-          mkdir -p review
-          qrencode -o review/site-qr.png -m 4 -s 8 'https://fafa888.uk/'
-          test "$(zbarimg --quiet --raw review/site-qr.png)" = 'https://fafa888.uk/'
-          ffprobe -hide_banner assets/app-preview.mp4
-          ffmpeg -loglevel error -i assets/app-preview.mp4 -vf 'fps=1,scale=200:-2,tile=4x2' -frames:v 1 review/video-contact.jpg
+          node scripts/build-v3.mjs
+          node scripts/validate-site.mjs
+          git add index.html '*/index.html' 404.html robots.txt manifest.webmanifest sitemap.xml
+          node scripts/build-v3.mjs
+          git diff --exit-code --stat
+      - name: Prepare browser and fonts
+        working-directory: site
+        run: |
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk > /tmp/fonts.log || (sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends fonts-noto-cjk > /tmp/fonts.log)
+          fc-match "sans:lang=zh-cn"
+          npm install --ignore-scripts --no-save --no-package-lock playwright-core@1.61.1
+          cp ../review-source/review-browser.mjs ./
+          google-chrome --version
+      - name: Render and capture this build
+        working-directory: site
+        env:
+          BROWSER_EXE: /usr/bin/google-chrome
+        run: |
+          node scripts/render-share.mjs
+          node review-browser.mjs
+          cp assets/lila-share.jpg ../evidence/review/share.jpg
+      - name: Retain screenshots separately from Pages
+        working-directory: evidence
+        if: always()
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add review/site-qr.png review/video-contact.jpg
-          git commit -m "Verify the website QR destination and archive the source film contact sheet"
-          git push origin HEAD:refs/heads/review/site-evidence-20261213
+          git add review/
+          if ! git diff --cached --quiet; then
+            git commit -m "Browser captures for 6841858f"
+            git push origin HEAD:refs/heads/review/site-evidence-20261213
+          fi
+      - name: Run navigation, touch, video, document and performance checks
+        working-directory: site
+        env:
+          BROWSER_EXE: /usr/bin/google-chrome
+        run: |
+          node scripts/test-aurora.mjs > /tmp/checks.txt 2>&1 || (grep -Ei 'fail|error|overflow [0-9]+px' /tmp/checks.txt; tail -42 /tmp/checks.txt; exit 1)
+          tail -12 /tmp/checks.txt
+      - name: Commit reproducible static pages to the source branch
+        working-directory: site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/lila-share.jpg
+          if ! git diff --cached --quiet; then
+            git commit -m "Regenerate the website and social preview from the tested templates"
+            git push origin HEAD:refs/heads/site/software-showcase-20261213
+          fi
