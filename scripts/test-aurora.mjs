@@ -333,6 +333,9 @@ for (const w of widths) {
   await p.selectOption('#compat-feature','all');
   await p.tap('.compat-submit button');
   assert.equal(await p.locator('[data-compat-result] strong').count(),3);
+  await p.locator('.dock').waitFor({state:'hidden',timeout:2500});
+  const lastResult=await p.locator('[data-compat-result] > div').last().boundingBox();
+  assert.ok(lastResult.y>=60&&lastResult.y+lastResult.height<=845,'all of the last result is visible');
   assert.match(await p.innerText('[data-compat-result]'),/低于正式版安装要求/);
   await p.goto(B+'/#create');
   const capture=p.locator('#create .device img');
