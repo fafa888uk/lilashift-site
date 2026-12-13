@@ -32,7 +32,7 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
   const zoom=(name,label,cls='',eager=false)=>{
     const src=`/assets/shots/${name}.webp`;
     return `<button type="button" class="device ${cls}" data-lightbox data-full="${src}" data-caption="${e(label+' · '+source(name,true))}" aria-label="放大${e(label)}">
-      <img src="${src}" srcset="/assets/shots/360/${name}.webp 360w, ${src} 720w" sizes="(max-width: 700px) ${eager?'68vw':'84vw'}, ${eager?'250px':'460px'}" width="720" height="${({intelligence:1109,system:514,dvt:983})[name]??(name.startsWith('tab-')?1564:1563)}" alt="${e(label)}" ${eager?'loading="eager"'+(name==='tab-home'?' fetchpriority="high"':''):'loading="lazy"'} decoding="async">
+      <img src="${src}" srcset="/assets/shots/360/${name}.webp 360w, ${src} 720w" sizes="(max-width: 700px) ${eager?'68vw':'84vw'}, ${eager?'250px':'460px'}" width="720" height="${({intelligence:1109,system:514,dvt:983,launch:1314})[name]??(name.startsWith('tab-')?1564:1563)}" alt="${e(label)}" ${eager?'loading="eager"'+(name==='tab-home'?' fetchpriority="high"':''):'loading="lazy"'} decoding="async">
       <span class="zoom-hint">${icon('zoom')}</span></button>`;
   };
   const lightbox=()=>`<dialog class="lightbox" data-lightbox-dialog aria-label="查看真机截图">
@@ -98,13 +98,13 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
   const topics=[
     {id:'intelligence',no:'01',label:'Apple Intelligence',icon:'ai',title:'国行 AI，打开更多可能。',file:'intelligence',alt:'「仅 AI」中的 Apple 智能就绪检查 4/4 界面',caption:'仅 AI · Apple 智能就绪检查 4/4 · 5.6 真机截图',desc:'国行 AI 强开 Apple Intelligence：在「仅 AI」里查看 Apple 智能的就绪检查，图中地区代码、监管型号、eSIM 门控与本机 AI 资格四项均已就绪。模型下载和 Siri 的可用性仍需分别核对。',condition:'AI 预设标注 iOS 27 起，需核对机型、地区与账号资格。',href:'Apple 智能',action:'了解国行 AI'},
     {id:'esim',no:'02',label:'eSIM',icon:'sim',title:'eSIM，连接更多选择。',file:'system',alt:'「eSIM 与地区」已设定、地区代码 LL 的真机界面',caption:'eSIM 与地区 · 已设定 LL · 5.6 真机截图',desc:'突破国行 eSIM 两张限制：图中 eSIM 已设定，地区代码为 LL。添加套餐、激活和蜂窝联网仍需分别确认。',condition:'地区预设标注 iOS 27 起，需内置 eUICC 和适用套餐。',href:'eSIM 与地区',action:'了解 eSIM'},
-    {id:'create',no:'03',label:'App 启动图',icon:'photo',title:'启动画面，换成你的风格。',file:'tab-studio',alt:'「创作」页中的创作工具入口',caption:'创作 · App 启动图／壁纸管理入口，暂无实拍对比',desc:'在「创作」里为支持的 App 选择并预览启动图，也可以去壁纸工坊管理图片。只针对所选 App 的启动画面。',condition:'测试中 · 仅限可读取启动图的 App，iOS 可能刷新画面。',href:'App 启动图／壁纸管理',action:'了解启动图修改'}
+    {id:'create',no:'03',label:'App 启动图',icon:'photo',title:'启动画面，换成你的风格。',file:'launch',alt:'美团自定义启动图真机预览，提示启动画面已储存',caption:'美团 · 自定义启动图已储存 · 5.6 真机截图',desc:'自定义启动图真机效果：为美团选好照片并预览，图中提示启动画面已储存，关闭并重新打开该 App 即可查看。也可以去壁纸工坊管理图片，只针对所选 App 的启动画面。',condition:'仅限可读取启动图的 App，套用前请先关闭目标 App，iOS 可能刷新画面。',href:'App 启动图／壁纸管理',action:'了解启动图修改'}
   ];
   const overview=()=>`<section class="wrap overview" id="highlights">
     <h2>你关心的功能，直接看效果。</h2>
     <div class="grid three">${topics.map((t,i)=>`<a href="#${t.id}" class="overview-link">
       <span class="tile-icon">${icon(t.icon)}</span><h3>${['国行 AI 强开 Apple Intelligence','突破国行 eSIM 两张限制','App 启动图'][i]}</h3>
-      <p>${['查看 Apple 智能的就绪检查。','eSIM 与地区已设定，查看实机效果。','预览打开 App 时的第一帧。'][i]}</p>
+      <p>${['查看 Apple 智能的就绪检查。','eSIM 与地区已设定，查看实机效果。','美团启动图已储存，看真机效果。'][i]}</p>
       <span class="jump">${icon('arrow')}</span></a>`).join('')}</div>
   </section>`;
   const topic=t=>`<section id="${t.id}" class="story-module ${t.id}" data-story-module="${t.id}">
