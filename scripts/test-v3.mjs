@@ -78,9 +78,9 @@ assert.ok(existsSync(new URL('assets/vendor/LICENSE-LilaShift.txt',base)));
 const experience=read('experience/index.html');
 assert.deepEqual([...experience.matchAll(/id="tab-([^"]+)"/g)].map(m=>m[1]),['home','tools','network','studio','profile']);
 assert.ok(!/id="tab-/.test(home));
-const order=['brand','intelligence','esim','create','tools','compatibility','versions','help','community'].map(id=>home.indexOf(`id="${id}"`));
+const order=['brand','highlights','intelligence','esim','create','video','tools','compatibility','versions','help','community'].map(id=>home.indexOf(`id="${id}"`));
 assert.ok(order.every((v,i)=>v>=0&&(!i||v>order[i-1])));
-for(const k of ['国行 AI · eSIM · App 启动画面','你的 iPhone。','由你定义。','国行 AI，打开更多可能。','eSIM，让连接多一种选择。','启动画面，换成你喜欢的样子。'])assert.ok(home.replaceAll('<br>','').includes(k),k);
+for(const k of ['iPhone 进阶工具','开启更多能力，定制你的体验。','国行 AI、eSIM 与 App 启动画面，集中在一个 App 里。','你关心的功能，直接看效果。','国行 AI，打开更多可能。','eSIM，连接更多选择。','启动画面，换成你的风格。','先看一遍，再开始。'])assert.ok(home.replaceAll('<br>','').includes(k),k);
 for(const id of ['device','ios','region','feature'])assert.ok(home.includes(`id="compat-${id}"`));
 for(const html of [home,read('ota/index.html'),read('changelog/index.html')])assert.doesNotMatch(html,/CI 验证结论|XCTest|真机验收|占位桩|装包管线/);
 assert.ok(read('manual/index.html').includes('href="/guide/"'));
@@ -103,7 +103,7 @@ for(const [path,html] of htmlPages){
  const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
  assert.equal(ids.length,new Set(ids).size,'Duplicate ID on '+path);
  assert.equal((html.match(/<h1[\s>]/g)||[]).length,1);
- assert.ok(html.includes('content="#F6F5F2"')&&!html.includes('theme-v3.js'));
+ assert.ok(html.includes('content="#F7F8FA"')&&!html.includes('theme-v3.js'));
  for(const m of html.matchAll(/\s(?:href|src|poster|data-full)="([^"]+)"/g)){
   const url=new URL(m[1].replaceAll('&amp;','&'),`https://fafa888.uk/${path}`);
   if(url.origin!=='https://fafa888.uk')continue;

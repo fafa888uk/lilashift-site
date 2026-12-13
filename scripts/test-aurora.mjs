@@ -13,7 +13,7 @@ try {
 let failures = 0;
 const check = (name, fn) => { try { fn(); console.log('ok -', name); } catch (e) { failures++; console.error('FAIL -', name, e.message); } };
 
-const widths = [320, 360, 375, 390, 402, 430, 440, 768, 1024, 1440, 1920, 2560, 3840];
+const widths = [320, 360, 375, 390, 402, 430, 440, 768, 820, 1024, 1280, 1440, 1920, 2560, 3840];
 const pages = ['/', '/ota/', '/downloads/', '/guide/', '/experience/', '/changelog/', '/help/', '/compatibility/', '/features/0/', '/features/51/', '/404.html', '/about/', '/legal/', '/status/', '/features/' + (total - 1) + '/'];
 for (const w of widths) {
   const ctx = await browser.newContext({ viewport: { width: w, height: w < 600 ? 844 : 900 } });
@@ -203,14 +203,14 @@ for (const w of widths) {
   await ctx.close();
 }
 
-/* Fixed warm white theme and reduced motion */
+/* Fixed silver white theme and reduced motion */
 {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   const page = await ctx.newPage();
   await page.goto(B + '/', { waitUntil: 'load' });
   await page.emulateMedia({colorScheme:'dark'});
   const t = await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
-  check('fixed warm white across system preferences', () => assert.equal(t,'rgb(246, 245, 242)'));
+  check('fixed silver white across system preferences', () => assert.equal(t,'rgb(247, 248, 250)'));
   await ctx.close();
   const rm = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
   const rp = await rm.newPage();
@@ -292,11 +292,18 @@ for (const w of widths) {
   p.on('request',r=>{if(/^https:/.test(r.url()))external.push(r.url())});
   await p.goto(B+'/');
   await p.tap('.toggle');
-  assert.deepEqual(await p.locator('#main-nav a').allTextContents(),['功能','兼容性','下载','支持']);
+  assert.deepEqual(await p.locator('#main-nav a').allTextContents(),['产品体验','功能中心','兼容性','更新日志','帮助']);
   await p.tap('#main-nav a[href="/compatibility/"]');
   await p.waitForURL('**/compatibility/');
   await p.goto(B+'/');
   assert.equal(await p.locator('video').evaluate(v=>v.paused),true);
+  const gallery=p.locator('.gallery');
+  const height=(await gallery.boundingBox()).height;
+  for(const tab of ['tools','network','home']){
+    await p.tap('[data-preview="'+tab+'"]');
+    assert.equal(await p.locator('.gallery .device:visible').getAttribute('data-screen'),tab);
+    assert.ok(Math.abs((await gallery.boundingBox()).height-height)<1);
+  }
   await p.tap('[data-watch]');
   await p.waitForFunction(()=>document.querySelector('video').currentTime>0,{},{timeout:7000});
   assert.ok(await p.locator('video').evaluate(v=>v.muted&&v.controls&&!v.paused));
@@ -323,7 +330,9 @@ for (const w of widths) {
   await p.fill('#compat-ios','27');
   assert.equal(await p.locator('form').evaluate(el=>el.checkValidity()),false);
   await p.fill('#compat-ios','17.0');
+  await p.selectOption('#compat-feature','all');
   await p.tap('.compat-submit button');
+  assert.equal(await p.locator('[data-compat-result] strong').count(),3);
   assert.match(await p.innerText('[data-compat-result]'),/低于正式版安装要求/);
   await p.goto(B+'/#create');
   const capture=p.locator('#create .device img');
