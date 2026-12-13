@@ -214,6 +214,7 @@ footer{background:#eef1f6;border-top:var(--hair);padding-bottom:var(--bottom)}
  .guide-controls{grid-template-columns:1fr 1fr}
  .guide-field:first-child{grid-column:1/-1}
  .inner .mast{padding-block:40px 32px}
+ .mast h1{font-size:clamp(33px,8.8vw,48px);text-wrap:pretty}
  .timeline summary{flex-wrap:wrap}
  .compare th,.compare td{padding:9px 4px;font-size:13px}
 }

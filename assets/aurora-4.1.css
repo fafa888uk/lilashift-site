@@ -33,6 +33,7 @@
 .switches button{min-height:44px;min-width:56px;padding:6px clamp(13px,1.55vw,24px);border-radius:var(--pill);font-weight:540;font-size:15px;color:#545965;transition:background-color var(--move),box-shadow var(--move)}
 .switches button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:0 2px 5px #17203e1c}
 .hero-media .switches{margin-top:26px}
+[data-previews][inert]{visibility:hidden}
 .hero-media .source{text-align:center;margin-top:12px}
 @keyframes arrive{from{opacity:.78;transform:translateY(7px)}to{opacity:1;transform:none}}
 @keyframes choose{from{opacity:.8;transform:translateY(3px)}to{opacity:1;transform:none}}
@@ -70,8 +71,8 @@
 .intelligence,.create{--side:2;--opposite:1;background:var(--paper)}
 .esim .stage{background:linear-gradient(125deg,#eaf3ff,#dbe9ff 70%,#e5eaf5)}
 .create .stage{background:linear-gradient(125deg,#efeafa,#f9eaf4 70%,#f6eff9)}
-.focus-shot{aspect-ratio:1.89;width:100%;max-width:450px}
-.focus-shot img{object-fit:cover;object-position:50% 78.6%}
+.focus-shot{aspect-ratio:2.2;width:100%;max-width:450px}
+.focus-shot img{object-fit:cover;object-position:50% 75.8%}
 .intelligence .focus-shot{aspect-ratio:1.01}
 .intelligence .focus-shot img{object-position:50% 77.4%}
 .create .focus-shot{aspect-ratio:1.55}
@@ -224,8 +225,6 @@
  .story-inner{padding-block:var(--space)}
  .story-copy .eyebrow{margin-bottom:15px}
  .story-copy h2{font-size:clamp(29px,8vw,44px);max-width:none}
- .story-copy h2 br{display:none}
- .story-copy h2{text-wrap:pretty}
  .story-copy p.story-lead{margin-top:17px;font-size:17px}
  .condition{font-size:15px}
  .story-media{margin-top:26px}

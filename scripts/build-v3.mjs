@@ -1,9 +1,16 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { channelGroup, recommendedBeta } from '../assets/release-policy.js';
 import { presentation, icon } from './presentation-v3.mjs';
 import { aliasFor, howToFor, supportStatus, helpContent } from './support-v3.mjs';
 
 const base = new URL('../', import.meta.url);
+// A new generated document must never reuse a cached stylesheet or module from an older layout.
+const bundles=['site-v3.css','aurora-4.1.css','site-v3.js','aurora-4.1.js'];
+const asset=Object.fromEntries(await Promise.all(bundles.map(async name=>{
+  const bytes=await readFile(new URL('assets/'+name,base));
+  return [name,'/assets/'+name+'?v='+createHash('sha256').update(bytes).digest('hex').slice(0,12)];
+})));
 const load = async name => JSON.parse(await readFile(new URL(name,base),'utf8'));
 const [catalog, sync, guide, helpSources] = await Promise.all(['data/releases.json','data/sync.json','features.json','data/help-sources.json'].map(load));
 // The archived guide includes installation floors from older releases. Keep historical evidence intact.
@@ -178,7 +185,7 @@ const channelNotes=c=>{
 
 const changelog=()=>mast('RELEASE TIMELINE','更新日志','按通道查看各版变化、发布时间和安装包。')+`<div class="notice"><p>当前正式版与测试版</p>${a('/experience/','探索版本体验 →','text-link')}</div>${compareVersions()}${filters()}<div class="timeline">${distinctReleases.map(r=>`<details class="card release" id="${e(releaseId(r))}" data-release="${r.prerelease?'beta':'stable'}"><summary><span><b>${e(r.tag)}</b> <small>${r.prerelease?'测试版':'正式版'}</small></span><span>${ts(r.publishedAt)}</span></summary><div class="notes">${publicNotes(r)}</div>${a('/downloads/#'+releaseId(r),'查看此版本下载状态 →','text-link')}</details>`).join('')}</div>`;
 const service=()=>mast('SYSTEM STATUS','服务状态','这是公开数据源的最近一次同步与验证结果，不代表所有服务持续在线。')+pubNotice()+`<div class="grid three">${card('SOURCE / OTA','OTA 根清单',`最近记录的序号：${catalog.ota.rootSequence}。根清单与通道状态分开核对。`,'/ota/','查看通道详情 →')}${card('SOURCE / RELEASE','公开版本目录',`最近记录包含 ${catalog.releases.length} 个公开版本。`,'/changelog/','在站内查看发布记录 →')}${card('SOURCE / SITE','官网数据服务','查看最近一次更新的时间与同步结果。','/data/sync.json','查看公开同步状态 →')}</div>`;
-const compatibility=()=>mast('兼容性','查一查，能用哪些功能。','这是公开适配记录查询，不是设备检测。请按「设置 → 通用 → 关于本机」中的名称和版本填写。')+
+const compatibility=()=>mast('兼容性','查询设备兼容性','这是公开适配记录查询，不是设备检测。请按「设置 → 通用 → 关于本机」中的名称和版本填写。')+
  `<section id="checker">${present.checker()}</section>
  <section class="section grid three">${card('01','安装要求',install.short+'。安装要求与单项功能的适用范围不同。','/downloads/','查看下载 →')}${card('02','功能条件','Apple 智能需检查机型和账号资格。eSIM 还要核对运营商、套餐以及当地网络。','/guide/','查阅功能手册 →')}${card('03','缺少记录','没有完全匹配的记录时，我们会保留未知状态。你可以提供已脱敏的使用反馈。','/help/#feedback','提交反馈 →')}</section>${signingHelp()}`;
 
@@ -224,10 +231,10 @@ const featurePage=(f,i)=>{
  <div class="actions">${f.title==='IPA 安全审计'?a('/help/#audit','怎样阅读 IPA 审计 →','text-link'):''}${a('/guide/#feature-'+i,'在功能手册中查看此条目 →','text-link')}${copy(site+'/features/'+i+'/','复制此页链接')}${prev?a('/features/'+(i-1)+'/','← 上一项：'+prev.title,'text-link'):''}${next?a('/features/'+(i+1)+'/','下一项：'+next.title+' →','text-link'):''}</div></section>`;
 };
 const routes={
-  '/':['紫序 LilaShift｜国行 AI、eSIM 与 App 启动画面','紫序是 iPhone 进阶工具。查看国行 AI、eSIM 与 App 启动画面的真实界面，查询兼容性，下载需要自行签名的 IPA。',home],
+  '/':['紫序 LilaShift｜国行 AI、eSIM 与 App 启动画面','紫序是 iPhone 进阶工具。查看国行 AI、eSIM 与 App 启动画面的真实界面，查询兼容性、下载 IPA 并了解签名要求。',home],
   '/ota/':['OTA 更新中心','查看紫序 Ed25519 验证的 OTA 通道、构建、SHA-256 和最近同步状态。',ota],
   '/experience/':['App 产品体验','浏览五大真机界面、功能专题及版本信息。',present.experience],
-  '/guide/':['功能手册','在站内搜索紫序功能、核对适用条件、查看验证状态并分享单条功能。',()=>mast('功能索引','功能中心',`共 ${catalogCount} 项。目录来自 ${guide.sourceVersion}，当前正式版 ${stable?.tag??'待确认'} 的适配情况请按设备查询。`)+guidePanel(true)],
+  '/guide/':['功能中心','在站内搜索紫序功能、核对适用条件、查看验证状态并分享单条功能。',()=>mast('功能索引','功能中心',`共 ${catalogCount} 项。目录来自 ${guide.sourceVersion}，当前正式版 ${stable?.tag??'待确认'} 的适配情况请按设备查询。`)+guidePanel(true)],
   '/downloads/':['版本下载','下载对应通道已校验的紫序 IPA，区分正式版和 Aurora 测试版。',downloads],
   '/changelog/':['更新日志','查看紫序公开版本和 Aurora 测试版的更新记录。',changelog],
   '/status/':['服务状态','查看公开发布数据与 OTA 清单的最近一次同步结果。',service],
@@ -248,7 +255,7 @@ const shell=(path,title,desc,content)=>{const visual=path==='/'||path==='/experi
   <meta property="og:image" content="${site}/assets/lila-share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="紫序 LilaShift · 开启更多能力，定制你的体验。"><meta name="twitter:card" content="summary_large_image">
   ${path==='/404/'?'<meta name="robots" content="noindex">':`<link rel="canonical" href="${site+path}">`}<link rel="icon" href="${logo}" type="image/webp"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
   <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="紫序"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="stylesheet" href="/assets/site-v3.css"><link rel="stylesheet" href="/assets/aurora-4.1.css"><script type="module" src="/assets/site-v3.js"></script><script type="module" src="/assets/aurora-4.1.js"></script>
+  <link rel="stylesheet" href="${asset['site-v3.css']}"><link rel="stylesheet" href="${asset['aurora-4.1.css']}"><script type="module" src="${asset['site-v3.js']}"></script><script type="module" src="${asset['aurora-4.1.js']}"></script>
   </head><body><a class="skip" href="#main">跳到正文</a>${siteHeader(path)}<main id="main" tabindex="-1" class="${visual?'visual-main':'wrap inner'}${path.startsWith('/features/')?' detail':''}">${content}</main>${footer()}
 <button class="to-top" type="button" data-to-top aria-label="返回顶部" hidden>↑</button><output class="toast" aria-live="polite"></output>${path==='/'?`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'SoftwareApplication',name:'紫序 LilaShift',applicationCategory:'UtilitiesApplication',operatingSystem:minimum?'iOS '+minimum:'iOS',softwareVersion:stable?.tag?.replace(/^v/,'')??undefined,url:site+'/',downloadUrl:site+'/downloads/',author:{'@type':'Person',name:'紫序 LilaShift 开发者',url:'https://t.me/steam8871'},image:site+'/assets/lila-share.jpg',sameAs:[hub,telegram]})}</script>`:''}</body></html>`;};
 for(const [path,[title,desc,fn]] of Object.entries(routes)){

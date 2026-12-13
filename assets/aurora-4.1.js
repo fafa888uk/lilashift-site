@@ -103,7 +103,7 @@ if(form){
 const gallery=document.querySelector('.gallery');
 if(gallery){
   const group=document.querySelector('[data-previews]');
-  group.hidden=false;
+  group.removeAttribute('inert');
   const options=[...group.querySelectorAll('button')];
   function choose(button){
     gallery.dataset.selected=button.dataset.preview;
@@ -174,8 +174,7 @@ if(player){
   async function start(retry=false){
     const id=++attempt;
     ready();
-    if(retry&&player.error)player.load();
-    if(retry&&player.networkState===HTMLMediaElement.NETWORK_NO_SOURCE)player.load();
+    if(retry&&(player.error||player.networkState===HTMLMediaElement.NETWORK_NO_SOURCE||player.readyState<2))player.load();
     pending();
     try{await player.play()}
     catch(err){

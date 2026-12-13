@@ -40,7 +40,7 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
     <div class="lightbox-stage"><button type="button" aria-pressed="false" aria-label="切换原图大小" data-zoom><img data-lightbox-img alt=""></button></div>
   </dialog>`;
   const video=()=>`<div class="playback" data-player>
-    <video controls muted playsinline preload="none" poster="/assets/app-preview-poster.jpg" width="720" height="1564" aria-label="紫序首页、工具和网络的真机录屏，无旁白">
+    <video controls muted playsinline loading="lazy" preload="none" poster="/assets/app-preview-poster.jpg" width="720" height="1564" aria-label="紫序首页、工具和网络的真机录屏，无旁白">
       <source src="/assets/app-preview.mp4" type="video/mp4"><source src="/assets/app-preview.webm" type="video/webm">
       <a href="/assets/app-preview.mp4">打开原视频</a>
     </video>
@@ -72,7 +72,7 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
       <div class="gallery" data-selected="home">
         ${previews.map(([id,label,alt],i)=>zoom('tab-'+id,alt,'shot-'+id,!i).replace('data-lightbox',`data-screen="${id}" data-lightbox`)).join('')}
       </div>
-      <div class="switches glass" role="group" aria-label="界面预览" data-previews hidden>
+      <div class="switches glass" role="group" aria-label="界面预览" data-previews inert>
         ${previews.map(([id,label],i)=>`<button type="button" aria-pressed="${!i}" data-preview="${id}">${label}</button>`).join('')}
       </div>
       <p class="source" aria-live="polite"><span data-current-screen>首页</span> · 紫序 ${capture('tab-home').version} 真机截图 · 点按放大</p>
@@ -156,7 +156,7 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
     <div id="community"><h3>与紫序保持联系</h3>${a(telegram,'Telegram 更新频道 ↗')}${a(dev,'联系开发者 ↗')}${a('/help/#feedback','反馈问题 →')}</div>
     </section>`;
   const home=()=>`${hero()}<div id="features">${overview()}${topics.map(topic).join('')}${film()}${tools()}</div>
-    <section id="compatibility"><div class="wrap section"><p class="eyebrow">兼容性查询</p><h2>你的设备，支持哪些功能？</h2>${checker()}</div></section>
+    <section id="compatibility"><div class="wrap section"><p class="eyebrow">兼容性查询</p><h2>你的设备支持哪些功能？</h2>${checker()}</div></section>
     <section class="wrap section" id="versions"><span id="download-section"></span><div class="download-panel" id="signing"><div><p class="eyebrow">下载安装</p><h2>下载紫序 <span>${e(stable?.tag??'')}</span></h2>
     <p>${e([install.minimum&&'iOS '+install.minimum+' 起',install.signing].filter(Boolean).join(' · '))}。${e(install.direct)}</p></div>${qr()}<div class="actions">${primaryDownload()}${a('/downloads/','版本与校验 →','text-link')}</div></div>
     <div class="install-links"><span>${e(install.ota)}</span>${a('/ota/','App 内 OTA')}${a('/help/#install','签名安装指南')}</div></section>${faq()}${lightbox()}${dock()}`;
