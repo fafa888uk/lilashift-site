@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           path: site
-          ref: 314e78e9c6d1db40e9c14f655b421465122768ce
+          ref: ac4a69b5c16ccdc7f7166c08f5df3cd388b04dbe
       - uses: actions/checkout@v6
         with:
           path: evidence
@@ -27,40 +27,20 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 22
-      - name: Build the static site twice and check all generated pages
+      - name: Verify the deployed site, QR, downloads and playback on three browser sizes
         working-directory: site
         run: |
-          node scripts/build-v3.mjs
-          node scripts/validate-site.mjs
-          git add index.html '*/index.html' 404.html robots.txt manifest.webmanifest sitemap.xml
-          node scripts/build-v3.mjs
-          git diff --exit-code --stat
-      - name: Prepare Chrome with a display and the recorder
-        working-directory: site
-        run: |
-          sudo apt-get install -y --no-install-recommends fonts-noto-cjk ffmpeg xvfb xdotool xauth > /tmp/apt.txt || (sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends fonts-noto-cjk ffmpeg xvfb xdotool xauth > /tmp/apt.txt)
-          npm install --no-save --no-package-lock playwright-core@1.61.1
-          npx playwright-core install ffmpeg
-          cp ../review-source/zoom.mjs ../review-source/record.mjs ./
-      - name: Check 200 percent in a browser window
-        working-directory: site
-        run: xvfb-run -a -s "-screen 0 1600x1050x24" node zoom.mjs
-      - name: Record the interaction path
-        working-directory: site
-        if: always()
-        run: |
-          node record.mjs
-          ffmpeg -v error -i ../capture/interaction.webm -c:v libx264 -crf 17 -preset fast -pix_fmt yuv420p -movflags +faststart ../evidence/review/interaction.mp4
-          ffprobe -hide_banner ../evidence/review/interaction.mp4
-          ffmpeg -loglevel error -i ../evidence/review/interaction.mp4 -vf 'fps=1/2,scale=320:-2,tile=4x5' -frames:v 1 ../evidence/review/filmstrip.jpg
-      - name: Keep the recording and display measurements with the website review
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk zbar-tools > /tmp/apt.log || (sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends fonts-noto-cjk zbar-tools > /tmp/apt.log)
+          npm install --ignore-scripts --no-save --no-package-lock playwright-core@1.61.1
+          cp ../review-source/production.mjs ./
+          node production.mjs
+          curl -fsSL --max-time 30 https://fafa888.uk/assets/site-qr.png -o /tmp/website-qr.png
+          test "$(zbarimg --quiet --raw /tmp/website-qr.png)" = 'https://fafa888.uk/'
+      - name: Save production browser results outside Pages
         working-directory: evidence
-        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add review/
-          if ! git diff --cached --quiet; then
-            git commit -m "Capture the website journey and measured browser zoom on 314e78e9c"
-            git push origin HEAD:refs/heads/review/site-evidence-20261213
-          fi
+          git commit -m "Check public site for ac4a69b5c in Chrome"
+          git push origin HEAD:refs/heads/review/site-evidence-20261213
