@@ -30,7 +30,9 @@ const featureIndex = new Map(guide.features.map((f,i)=>[f,i]));
 const groupTitle = name=>name.split(' · ').at(-1);
 const latest = channel => catalog.releases.find(r=>r.tag===catalog.latest[channel]);
 const stable=latest('stable'),beta=latest('beta');
-const channels=catalog.ota.channels;
+// 正式版置顶：Aurora Stable 正式通道永远排第一，其余通道随后（用户 2026-12-13 定版）
+const channelOrder={'aurora-stable':0,'aurora-beta':1,stable:2,beta:3,nightly:4};
+const channels=[...catalog.ota.channels].sort((a,b)=>(channelOrder[a.id]??99)-(channelOrder[b.id]??99));
 const aurora=channels.find(x=>x.id==='aurora-beta'),auroraStable=channels.find(x=>x.id==='aurora-stable');
 const available = c => Boolean(c?.status==='published'&&c.signature==='verified'&&c.packageVerified&&c.location&&catalog.releases.some(r=>r.status==='released'&&r.asset?.status==='verified'&&r.asset.url===c.location&&r.asset.sha256===c.sha256&&r.asset.bytes===c.bytes&&r.build===c.build));
 const stateMap={published:'已发布清单',draft:'尚未推送',unverified:'状态暂不可用',withdrawn:'已撤回',verified:'最近同步通过',degraded:'部分数据未验证',stale:'同步异常 · 保留旧数据'};
