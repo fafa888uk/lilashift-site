@@ -36,6 +36,9 @@ try{
    await p.click('[data-side=after]');assert.equal(await p.getAttribute('[data-side=after]','aria-pressed'),'true');
    await p.fill('#compat-device','iPhone Air');await p.fill('#compat-ios','27.0.1');await p.selectOption('#compat-region','cn');await p.click('.compat-submit button');
    assert.equal(await p.locator('[data-compat-result] strong').count(),3);
+   await p.waitForSelector('.dock',{state:'hidden'});
+   const end=await p.locator('[data-compat-result] > div').last().boundingBox();
+   assert.ok(end.y>=60&&end.y+end.height<=845,engine+' last result below fold '+JSON.stringify(end));
    assert.ok(await p.getAttribute('[data-ipa]','href'));
    await p.click('[data-watch]');
    await p.waitForFunction(()=>document.querySelector('video').currentTime>.2);
