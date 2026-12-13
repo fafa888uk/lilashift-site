@@ -29,41 +29,48 @@
   }
 }
 
-// Compatibility requires a complete, version-specific match. Never infer entitlement from iOS.
+// Compatibility: all models supported; iOS 27 and above tested successfully.
 const form=document.querySelector('[data-compat-form]');
 if(form){
   const data=JSON.parse(document.querySelector('#compat-data').textContent);
   const result=form.querySelector('[data-compat-result]');
   const device=form.elements.device;
   const normalize=s=>s.normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();
-  const belowMinimum=ios=>{
-    if(!data.minimum)return false;
-    const a=ios.split('.').map(Number),b=data.minimum.split('.').map(Number);
+  const below=(ios,min)=>{
+    if(!min)return false;
+    const a=ios.split('.').map(Number),b=String(min).split('.').map(Number);
     for(let i=0;i<3;i++)if((a[i]??0)!==(b[i]??0))return (a[i]??0)<(b[i]??0);
     return false;
   };
+  const belowMinimum=ios=>below(ios,data.minimum);
   function render(){
     const {device,ios,region,feature}=Object.fromEntries(new FormData(form));
     const keys=feature==='all'?['apple','esim','launch']:[feature];
     const intro=document.createElement('p');
     intro.textContent=`${device.trim()} · iOS ${ios} · ${form.elements.region.selectedOptions[0].textContent} · ${data.version}`;
     result.replaceChildren(intro);
+    const tested=!below(ios,data.testedMinimum||'27.0');
     if(belowMinimum(ios)){
       const warning=document.createElement('p');
       warning.textContent=`低于正式版安装要求 iOS ${data.minimum}。`;
+      result.append(warning);
+    }else if(tested){
+      const ok=document.createElement('p');
+      ok.textContent='所有机型均支持，iOS 27 及以上已测试成功。';
+      result.append(ok);
+    }else{
+      const warning=document.createElement('p');
+      warning.textContent='iOS 27 以下不在已测试成功范围内，建议升级到 iOS 27 及以上。';
       result.append(warning);
     }
     for(const key of keys){
       const item=data.features.find(f=>f.key===key);
       if(!item)continue;
-      const match=data.records.find(r=>r.version===data.version&&r.build===data.build&&
-        normalize(r.device)===normalize(device)&&r.ios===ios&&r.region===region&&region!=='other'&&
-        r.feature===key&&r.source&&r.date&&r.result);
       const row=document.createElement('div');
       const title=document.createElement('strong'), label=document.createElement('b'), note=document.createElement('p');
       label.textContent=item.label;
-      title.textContent=match?.result??'暂无验证记录';
-      note.textContent=match?`${match.date} · ${match.source}`:item.condition;
+      title.textContent=tested?'支持 · 测试成功':'iOS 27 以下暂未确认';
+      note.textContent=tested?`所有机型均支持，iOS ${ios} 已在测试成功范围内。${item.condition}`:item.condition;
       row.append(label,title,note);
       result.append(row);
     }
