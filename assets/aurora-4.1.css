@@ -73,8 +73,12 @@
 .create .stage{background:linear-gradient(125deg,#efeafa,#f9eaf4 70%,#f6eff9)}
 .focus-shot{aspect-ratio:2.2;width:100%;max-width:450px}
 .focus-shot img{object-fit:cover;object-position:50% 75.8%}
-.intelligence .focus-shot{aspect-ratio:1.01}
-.intelligence .focus-shot img{object-position:50% 77.4%}
+.intelligence .focus-shot{aspect-ratio:.8}
+.intelligence .focus-shot img{object-position:50% 72%}
+.esim .focus-shot{aspect-ratio:1.4}
+.esim .focus-shot img{object-position:50% 50%}
+.dvt-shot{width:min(100%,450px);aspect-ratio:720/983}
+.dvt-shot img{object-fit:cover}
 .create .focus-shot{aspect-ratio:1.55}
 .create .focus-shot img{object-position:50% 15.5%}
 .focus-shot img[data-local]{object-fit:contain;background:#f5f5f8}
