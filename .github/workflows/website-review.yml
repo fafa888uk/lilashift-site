@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           path: site
-          ref: 5c0ae8f785bfcd092992eb61a9d7c11be3f32654
+          ref: 161ed6e014a7d9e2b2f61e1e021a92244f10e547
       - uses: actions/checkout@v6
         with:
           path: evidence
@@ -27,32 +27,20 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 22
-      - name: Build the static site twice and check all generated pages
+      - name: Verify the deployed site, QR, downloads and playback on three browser sizes
         working-directory: site
         run: |
-          node scripts/build-v3.mjs
-          node scripts/validate-site.mjs
-          git add index.html '*/index.html' 404.html robots.txt manifest.webmanifest sitemap.xml
-          node scripts/build-v3.mjs
-          git diff --exit-code --stat
-      - name: Prepare browser and fonts
-        working-directory: site
-        run: |
-          sudo apt-get install -y --no-install-recommends fonts-noto-cjk > /tmp/fonts.log || (sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends fonts-noto-cjk > /tmp/fonts.log)
-          fc-match "sans:lang=zh-cn"
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk zbar-tools > /tmp/apt.log || (sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends fonts-noto-cjk zbar-tools > /tmp/apt.log)
           npm install --ignore-scripts --no-save --no-package-lock playwright-core@1.61.1
-          cp ../review-source/check-query.mjs ./
-          google-chrome --version
-      - name: Check the mobile action bar and the lower edge of the result
-        working-directory: site
-        run: node check-query.mjs
-      - name: Commit reproducible static pages to the source branch
-        working-directory: site
+          cp ../review-source/production.mjs ./
+          node production.mjs
+          curl -fsSL --max-time 30 https://fafa888.uk/assets/site-qr.png -o /tmp/website-qr.png
+          test "$(zbarimg --quiet --raw /tmp/website-qr.png)" = 'https://fafa888.uk/'
+      - name: Save production browser results outside Pages
+        working-directory: evidence
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/lila-share.jpg
-          if ! git diff --cached --quiet; then
-            git commit -m "Refresh generated pages with the mobile action bar fix"
-            git push origin HEAD:refs/heads/fix/mobile-compatibility-visibility
-          fi
+          git add review/
+          git commit -m "Check public site for 161ed6e01 in Chrome"
+          git push origin HEAD:refs/heads/review/site-evidence-20261213

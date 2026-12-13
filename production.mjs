@@ -10,10 +10,12 @@ const results={time:new Date().toISOString(),release:stable.tag,build:stable.bui
 const nap=ms=>new Promise(done=>setTimeout(done,ms));
 const request=(url,options={})=>fetch(url,{signal:AbortSignal.timeout(25000),...options});
 const get=(url,options)=>request(new URL(url,base),options);
+const liveScript=(await readFile('index.html','utf8')).match(/\/assets\/site-v3\.js\?v=[a-f0-9]+/)[0];
+console.log('Waiting for script',liveScript);
 let ready=false;
 for(let i=0;i<25;i++){
   const r=await get(''),html=await r.text();
-  if(r.ok&&html.includes('data-previews inert')&&html.includes('开启更多能力')&&html.includes('data-ipa href="'+stable.asset.url+'"')){
+  if(r.ok&&html.includes(liveScript)&&html.includes('data-previews inert')&&html.includes('开启更多能力')&&html.includes('data-ipa href="'+stable.asset.url+'"')){
     ready=true;break;
   }
   console.log('Waiting for Pages propagation',i+1,r.status);await nap(14000);
@@ -81,11 +83,38 @@ try{
   await page.fill('#compat-device','iPhone Air');await page.fill('#compat-ios','27.0.1');await page.selectOption('#compat-region','cn');
   await click('.compat-submit button');
   assert.equal(await page.locator('[data-compat-result] strong').count(),3);
+  await page.waitForTimeout(350);
+  assert.equal(await page.isVisible('.dock'),false);
+  const last=await page.locator('[data-compat-result]>div').last().boundingBox();
+  console.log('Full result',name,last.y,last.height,last.y+last.height);
+  assert.ok(last.y+last.height<=height+1);
   await page.screenshot({path:dir+name+'-result.jpg',quality:92});
   assert.equal(await page.getAttribute('[data-ipa]','href'),stable.asset.url);
   console.log('Live playback',name,JSON.stringify({net,clip,errors}));assert.deepEqual(errors,[]);
   results.tests.push({name,width,height,lab,clip,net,errors});
   await context.close();
  }
+ const emulator=await browser.newContext({locale:'zh-CN',isMobile:true,hasTouch:true,viewport:{width:390,height:844},reducedMotion:'reduce'});
+ const p=await emulator.newPage();
+ await p.goto(base);
+ const session=await emulator.newCDPSession(p);
+ const areas=[];
+ for(const [width,height,top,bottom,left,right] of [[390,844,47,34,0,0],[844,390,0,21,47,47],[512,780,20,20,0,0]]){
+   await p.setViewportSize({width,height});
+   const insets={top,bottom,left,right};
+   try{await session.send('Emulation.setSafeAreaInsetsOverride',{insets})}catch(e){console.log('Insets API unavailable',e.message);break}
+   await p.locator('#intelligence').evaluate(e=>e.scrollIntoView());
+   await p.waitForTimeout(250);
+   const metrics=await p.evaluate(()=>{
+     const h=document.querySelector('.top'),bar=document.querySelector('.dock');
+     return {top:parseFloat(getComputedStyle(h).paddingTop),left:parseFloat(getComputedStyle(document.body).paddingLeft),gap:bar.offsetWidth?innerHeight-bar.getBoundingClientRect().bottom:null,overflow:document.scrollingElement.scrollWidth-innerWidth}
+   });
+   console.log('Safe area emulation',width,JSON.stringify(metrics));
+   assert.ok(metrics.overflow<=1&&metrics.top>=top&&metrics.left>=left);
+   if(metrics.gap!=null)assert.ok(metrics.gap>=bottom);
+   areas.push({width,height,insets,metrics});
+ }
+ results.safeAreas=areas;
+ await emulator.close();
 }finally{await browser.close()}
 await writeFile(dir+'production.json',JSON.stringify(results,null,2)+'\n');
