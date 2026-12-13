@@ -111,7 +111,7 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
     <div class="wrap story-inner">
       <div class="story-copy">
         <p class="eyebrow">${icon(t.icon)} ${t.no} <i></i> ${t.label}</p>
-        <h2>${t.title}</h2>
+        <h2>${t.title.replace('，','，<br>')}</h2>
         <p class="story-lead">${t.desc}</p>
         <p class="condition">${t.condition}</p>
       </div>

@@ -15,7 +15,9 @@ function updateChrome(){
   header?.toggleAttribute('data-scrolled',scrollY>8);
   if(!dock)return;
   const editing=document.activeElement?.matches('input,select,textarea,[contenteditable=true]');
-  const visible=primary.getBoundingClientRect().bottom<=header.getBoundingClientRect().bottom
+  const playing=document.querySelector('.screening video');
+  const overVideo=playing&&playing.getBoundingClientRect().top<innerHeight&&playing.getBoundingClientRect().bottom>0;
+  const visible=!overVideo&&primary.getBoundingClientRect().bottom<=header.getBoundingClientRect().bottom
     && versions.getBoundingClientRect().top>innerHeight && !editing
     && !document.querySelector('dialog[open],#main-nav[data-open]')
     && !document.fullscreenElement && (!window.visualViewport || window.visualViewport.height>innerHeight*.72);
@@ -30,7 +32,7 @@ document.addEventListener('close',scheduleChrome,true);
 document.addEventListener('toggle',scheduleChrome,true);
 if(window.ResizeObserver&&dock)new ResizeObserver(scheduleChrome).observe(document.querySelector('main'));
 updateChrome();
-if(/MicroMessenger|\\bQQ\\//i.test(navigator.userAgent)){
+if(/MicroMessenger|QQ\//i.test(navigator.userAgent)){
   for(const hint of document.querySelectorAll('.browser-tip'))hint.hidden=false;
 }
 

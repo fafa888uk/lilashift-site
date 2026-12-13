@@ -21,8 +21,8 @@
 .gallery{display:grid;grid-template-columns:28fr 37fr 28fr;column-gap:2.25%;width:100%;align-items:center;min-width:0}
 .device{min-width:0;display:block;overflow:hidden;border-radius:19px;position:relative;box-shadow:var(--elevation);background:#191925;color:white;outline:1px solid #ffffff52;outline-offset:-1px;cursor:zoom-in}
 .device img{width:100%;height:100%;object-fit:contain}
-.gallery .device{aspect-ratio:720/1452;align-self:center;width:100%;grid-row:1;box-shadow:0 12px 35px -12px #171c3059,0 2px 4px #2a2e4019}
-.gallery img{object-fit:cover;object-position:50% 100%}
+.gallery .device{aspect-ratio:720/1432;align-self:center;width:100%;grid-row:1;box-shadow:0 12px 35px -12px #171c3059,0 2px 4px #2a2e4019}
+.gallery img{object-fit:cover;object-position:50% 80%}
 .gallery[data-selected=home] .shot-tools,.gallery[data-selected=tools] .shot-home,.gallery[data-selected=network] .shot-home{grid-column:1}
 .gallery[data-selected=home] .shot-network,.gallery[data-selected=tools] .shot-network,.gallery[data-selected=network] .shot-tools{grid-column:3}
 .gallery[data-selected=home] .shot-home,.gallery[data-selected=tools] .shot-tools,.gallery[data-selected=network] .shot-network{grid-column:2;box-shadow:0 21px 36px -14px #25204350,0 2px 7px #130f2219;animation:choose .22s var(--ease)}
@@ -57,9 +57,9 @@
 .story-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;align-items:center;gap:0 7%;padding-block:clamp(52px,6.5vw,96px)}
 .story-copy,.story-action{grid-column:var(--side);position:relative}
 .story-copy{grid-row:2}
-.story-copy .eyebrow{margin-bottom:18px;letter-spacing:.05em}
+.story-copy .eyebrow{margin-bottom:18px;letter-spacing:.03em;text-transform:none}
 .story-copy .glyph{width:24px;height:24px}
-.story-copy h2{font-size:clamp(32px,3.5vw,51px);letter-spacing:-.035em;line-height:1.21;max-width:10em}
+.story-copy h2{font-size:clamp(32px,3.5vw,51px);letter-spacing:-.035em;line-height:1.21;max-width:13em}
 .story-lead{font-size:clamp(17px,1.36vw,20px);line-height:1.75;margin-top:22px;max-width:26em}
 .condition{font-size:15px;line-height:1.7;color:var(--muted);margin-top:15px}
 .story-action{grid-row:3;margin-top:16px}
@@ -70,12 +70,12 @@
 .intelligence,.create{--side:2;--opposite:1;background:var(--paper)}
 .esim .stage{background:linear-gradient(125deg,#eaf3ff,#dbe9ff 70%,#e5eaf5)}
 .create .stage{background:linear-gradient(125deg,#efeafa,#f9eaf4 70%,#f6eff9)}
-.focus-shot{aspect-ratio:1.34;width:100%;max-width:450px}
-.focus-shot img{object-fit:cover;object-position:50% 84.5%}
+.focus-shot{aspect-ratio:1.89;width:100%;max-width:450px}
+.focus-shot img{object-fit:cover;object-position:50% 78.6%}
 .intelligence .focus-shot{aspect-ratio:1.01}
-.intelligence .focus-shot img{object-position:50% 80%}
-.create .focus-shot{aspect-ratio:1.42}
-.create .focus-shot img{object-position:50% 15%}
+.intelligence .focus-shot img{object-position:50% 77.4%}
+.create .focus-shot{aspect-ratio:1.55}
+.create .focus-shot img{object-position:50% 15.5%}
 .focus-shot img[data-local]{object-fit:contain;background:#f5f5f8}
 .art-compare{margin:0 0 12px;padding:16px 0 8px;border-block:var(--hair)}
 .art-compare small{display:block;font-size:14px;margin-block:7px}
@@ -208,7 +208,7 @@
  .hero .lead{font-size:clamp(15px,4.15vw,19px);margin:16px auto 0;line-height:1.6}
  .hero-actions .actions{justify-content:center;gap:12px 16px}
  .hero-actions .button,.watch{font-size:15px}
- .gallery{display:block;width:min(70vw,274px);aspect-ratio:720/1452}
+ .gallery{display:block;width:min(70vw,274px);aspect-ratio:720/1432}
  .gallery .device{display:none;border-radius:21px}
  .gallery[data-selected=home] .shot-home,.gallery[data-selected=tools] .shot-tools,.gallery[data-selected=network] .shot-network{display:block;animation:choose .2s var(--ease)}
  .hero-media .switches{order:-1;margin-block:0 20px}
@@ -224,6 +224,8 @@
  .story-inner{padding-block:var(--space)}
  .story-copy .eyebrow{margin-bottom:15px}
  .story-copy h2{font-size:clamp(29px,8vw,44px);max-width:none}
+ .story-copy h2 br{display:none}
+ .story-copy h2{text-wrap:pretty}
  .story-copy p.story-lead{margin-top:17px;font-size:17px}
  .condition{font-size:15px}
  .story-media{margin-top:26px}
