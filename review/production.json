@@ -1,0 +1,322 @@
+{
+  "time": "2026-12-13T00:29:28.413Z",
+  "release": "v5.5.2",
+  "build": 55020001,
+  "routes": [
+    {
+      "path": "",
+      "status": 200
+    },
+    {
+      "path": "guide/",
+      "status": 200
+    },
+    {
+      "path": "experience/",
+      "status": 200
+    },
+    {
+      "path": "compatibility/",
+      "status": 200
+    },
+    {
+      "path": "features/1/",
+      "status": 200
+    },
+    {
+      "path": "downloads/",
+      "status": 200
+    },
+    {
+      "path": "ota/",
+      "status": 200
+    },
+    {
+      "path": "help/",
+      "status": 200
+    },
+    {
+      "path": "changelog/",
+      "status": 200
+    },
+    {
+      "path": "about/",
+      "status": 200
+    },
+    {
+      "path": "legal/",
+      "status": 200
+    },
+    {
+      "path": "status/",
+      "status": 200
+    },
+    {
+      "path": "sitemap.xml",
+      "status": 200
+    },
+    {
+      "path": "manifest.webmanifest",
+      "status": 200
+    },
+    {
+      "path": "missing-route-website-check/",
+      "status": 404
+    }
+  ],
+  "assets": [
+    {
+      "path": "/assets/lila-icon.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 10876,
+      "identical": true
+    },
+    {
+      "path": "/assets/apple-touch-icon.png",
+      "status": 200,
+      "mime": "image/png",
+      "bytes": 15691,
+      "identical": true
+    },
+    {
+      "path": "/assets/site-v3.css?v=3a9b8f8cbccf",
+      "status": 200,
+      "mime": "text/css; charset=utf-8",
+      "bytes": 16356,
+      "identical": true
+    },
+    {
+      "path": "/assets/aurora-4.1.css?v=b9a594cc9ed0",
+      "status": 200,
+      "mime": "text/css; charset=utf-8",
+      "bytes": 18483,
+      "identical": true
+    },
+    {
+      "path": "/assets/site-v3.js?v=c3437f7e8be1",
+      "status": 200,
+      "mime": "application/javascript; charset=utf-8",
+      "bytes": 17850,
+      "identical": true
+    },
+    {
+      "path": "/assets/aurora-4.1.js?v=7b9654ebffa3",
+      "status": 200,
+      "mime": "application/javascript; charset=utf-8",
+      "bytes": 12842,
+      "identical": true
+    },
+    {
+      "path": "/assets/lila-icon-72.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 970,
+      "identical": true
+    },
+    {
+      "path": "/assets/shots/tab-home.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 42050,
+      "identical": true
+    },
+    {
+      "path": "/assets/shots/tab-tools.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 61400,
+      "identical": true
+    },
+    {
+      "path": "/assets/shots/tab-network.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 35436,
+      "identical": true
+    },
+    {
+      "path": "/assets/shots/intelligence.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 44222,
+      "identical": true
+    },
+    {
+      "path": "/assets/shots/system.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 39928,
+      "identical": true
+    },
+    {
+      "path": "/assets/shots/tab-studio.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "bytes": 51260,
+      "identical": true
+    },
+    {
+      "path": "/assets/app-preview.mp4",
+      "status": 200,
+      "mime": "video/mp4",
+      "bytes": 1740415,
+      "identical": true
+    },
+    {
+      "path": "/assets/app-preview-poster.jpg",
+      "status": 200,
+      "mime": "image/jpeg",
+      "bytes": 52582,
+      "identical": true
+    },
+    {
+      "path": "/assets/app-preview.webm",
+      "status": 200,
+      "mime": "video/webm",
+      "bytes": 1127335,
+      "identical": true
+    },
+    {
+      "path": "/assets/site-qr.png",
+      "status": 200,
+      "mime": "image/png",
+      "bytes": 332,
+      "identical": true
+    },
+    {
+      "path": "/assets/lila-share.jpg",
+      "status": 200,
+      "mime": "image/jpeg",
+      "bytes": 104332,
+      "identical": true
+    },
+    {
+      "path": "/assets/vendor/LICENSE-LiquidGlass.txt",
+      "status": 200,
+      "mime": "text/plain; charset=utf-8",
+      "bytes": 1080,
+      "identical": true
+    },
+    {
+      "path": "/assets/vendor/LICENSE-LilaShift.txt",
+      "status": 200,
+      "mime": "text/plain; charset=utf-8",
+      "bytes": 35149,
+      "identical": true
+    },
+    {
+      "path": "/assets/release-policy.js",
+      "status": 200,
+      "mime": "application/javascript; charset=utf-8",
+      "bytes": 1299,
+      "identical": true
+    }
+  ],
+  "tests": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "lab": {
+        "lcp": 276,
+        "cls": 0.0005,
+        "size": 231302,
+        "overflow": 0
+      },
+      "clip": {
+        "url": "https://fafa888.uk/assets/app-preview.mp4",
+        "time": 4.317,
+        "duration": 7.5,
+        "width": 720,
+        "height": 1564
+      },
+      "net": [
+        206
+      ],
+      "errors": []
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "lab": {
+        "lcp": 128,
+        "cls": 0,
+        "size": 106248,
+        "overflow": 0
+      },
+      "clip": {
+        "url": "https://fafa888.uk/assets/app-preview.mp4",
+        "time": 4.3201,
+        "duration": 7.5,
+        "width": 720,
+        "height": 1564
+      },
+      "net": [
+        206
+      ],
+      "errors": []
+    },
+    {
+      "name": "tablet",
+      "width": 820,
+      "height": 1180,
+      "lab": {
+        "lcp": 580,
+        "cls": 0,
+        "size": 323090,
+        "overflow": 0
+      },
+      "clip": {
+        "url": "https://fafa888.uk/assets/app-preview.mp4",
+        "time": 4.3201,
+        "duration": 7.5,
+        "width": 720,
+        "height": 1564
+      },
+      "net": [
+        206
+      ],
+      "errors": []
+    }
+  ],
+  "external": [
+    {
+      "url": "https://vip.fafa888.uk/",
+      "status": 200
+    },
+    {
+      "url": "https://vip.fafa888.uk/shop",
+      "status": 200
+    },
+    {
+      "url": "https://ai.fafa888.uk/",
+      "status": 200
+    },
+    {
+      "url": "https://t.me/LilaShiftUpdates",
+      "status": 200
+    },
+    {
+      "url": "https://t.me/steam8871",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/fafa888uk/LilaShift-3.0",
+      "status": 200
+    }
+  ],
+  "range": {
+    "status": 206,
+    "type": "video/mp4",
+    "contentRange": "bytes 1048576-1049599/1740415",
+    "bytes": 1024
+  },
+  "download": {
+    "status": 200,
+    "bytes": 23059385,
+    "sha256": "12775fecfa7446ace63b2f34d88b402d862d8360dccd995a5eebd976952de085"
+  },
+  "browser": "158.0.8127.88"
+}
