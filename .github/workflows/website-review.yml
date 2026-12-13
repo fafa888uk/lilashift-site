@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           path: site
-          ref: 6841858f7d4a580bc1a658ee6f355b8fb3de8ce8
+          ref: c6a80b4c5e8137556e2ccff1861cbfc38eabefba
       - uses: actions/checkout@v6
         with:
           path: evidence
@@ -59,7 +59,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add review/
           if ! git diff --cached --quiet; then
-            git commit -m "Browser captures for 6841858f"
+            git commit -m "Browser captures for c6a80b4c"
             git push origin HEAD:refs/heads/review/site-evidence-20261213
           fi
       - name: Run navigation, touch, video, document and performance checks
