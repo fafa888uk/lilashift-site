@@ -48,7 +48,7 @@ if (missingSections.length) errors.push(`Missing required sections: ${missingSec
 if (!corpus.includes("./features.json")) errors.push("The homepage does not load the searchable feature data.");
 if (!corpus.includes("releases/latest")) errors.push("The homepage does not link to the latest stable release fallback.");
 if (!corpus.includes("https://t.me/LilaShiftUpdates")) errors.push("Telegram update channel link is missing.");
-if (!generatedHome.includes("mailto:fa@fafa888.uk")) errors.push("Developer email contact link is missing.");
+if (!generatedHome.includes("https://t.me/steam8871")) errors.push("Developer Telegram contact link is missing.");
 if (!corpus.includes("Apple ID 密码")) errors.push("Signing security warning is missing.");
 if (!corpus.includes("自备证书") || !corpus.includes("电脑和自己的 Apple ID")) errors.push("Both documented signing methods must be present.");
 

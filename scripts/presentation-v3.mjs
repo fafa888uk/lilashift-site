@@ -153,7 +153,7 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
       ['可以修改任意 App 的启动画面吗？','仅支持列表内有可读启动图的 App。建议先保存原图，iOS 更新或重新生成画面可能影响结果。'],
       ['下载 IPA 后怎么安装？',install.signing+'。先核对校验值并备份数据，再使用自己的有效证书签名安装。']
     ].map(([q,answer])=>`<details><summary>${q}</summary><p>${e(answer)}</p></details>`).join('')}</div>
-    <div id="community"><h3>与紫序保持联系</h3>${a(telegram,'Telegram 更新频道 ↗')}${a(dev,'联系开发者 fa@fafa888.uk ↗')}${a('/help/#feedback','反馈问题 →')}</div>
+    <div id="community"><h3>与紫序保持联系</h3>${a(telegram,'Telegram 更新频道 ↗')}${a(dev,'联系开发者 Telegram ↗')}${a('/help/#feedback','反馈问题 →')}</div>
     </section>`;
   const home=()=>`${hero()}<div id="features">${overview()}${topics.map(topic).join('')}${film()}${tools()}</div>
     <section id="compatibility"><div class="wrap section"><p class="eyebrow">兼容性查询</p><h2>所有机型都支持，iOS 27 及以上测试成功。</h2>${checker()}</div></section>
