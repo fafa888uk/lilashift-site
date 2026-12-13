@@ -1,0 +1,46 @@
+name: Browser coverage
+on:
+  push:
+    branches: [review/site-platforms-20261213]
+permissions:
+  contents: read
+jobs:
+  engines:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            engines: chrome msedge firefox
+          - os: macos-latest
+            engines: chrome webkit
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          ref: c6a80b4c5e8137556e2ccff1861cbfc38eabefba
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          path: checks
+          sparse-checkout: |
+            cross.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Build and install test browsers
+        shell: bash
+        run: |
+          node scripts/build-v3.mjs
+          cp checks/cross.mjs .
+          npm install --no-save --no-package-lock playwright-core@1.61.1
+          if [[ "$RUNNER_OS" == "Windows" ]]; then
+            npx playwright-core install firefox
+          else
+            npx playwright-core install webkit
+          fi
+      - name: Test navigation, compatibility, layout, playback and seeking
+        run: node cross.mjs ${{ matrix.engines }}
