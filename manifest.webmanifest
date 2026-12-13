@@ -1,13 +1,13 @@
 {
   "name": "紫序 LilaShift",
   "short_name": "紫序",
-  "description": "紫序 LilaShift 官方网站：功能手册、版本下载与 OTA 状态。",
+  "description": "查看紫序的真实界面，查询设备兼容性并下载 IPA。",
   "lang": "zh-CN",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#100d18",
-  "theme_color": "#130d23",
+  "background_color": "#F7F8FA",
+  "theme_color": "#F7F8FA",
   "icons": [
     {
       "src": "/assets/icon-192.png",

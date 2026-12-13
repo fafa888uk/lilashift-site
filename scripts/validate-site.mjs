@@ -1,10 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 
-// 2026-12-08 起官网为 React 构建产物：根目录 index.html 只剩入口壳，
-// 页面内容在 assets/ 的 JS/CSS 包里。本校验器把 index.html + assets/
-// 视为一个整体语料，沿用原静态版的全部内容检查（91 项功能字段、
-// 必备栏目、页内锚点、正式版与签名安全文案），检查对象随构建方式更新，
-// 检查要求不变。
+// Retain the original bundle and manual content checks. test-v3 separately checks
+// every generated document, its destinations, assets and current release data.
 const root = new URL("../", import.meta.url);
 const html = readFileSync(new URL("manual/index.html", root), "utf8");
 const data = JSON.parse(readFileSync(new URL("features.json", root), "utf8"));

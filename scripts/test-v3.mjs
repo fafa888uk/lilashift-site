@@ -44,7 +44,7 @@ const home=read('index.html');
 // Aurora Web 3.0 IA: home carries the story acts and entry anchors only;
 // the full manual lives on /guide/ (count asserted there at full strength).
 for(const anchor of ['features','help','signing','versions','highlights','intelligence','esim','network','engine','tools','create','security','app-preview'])assert.ok(home.includes('id="'+anchor+'"'),'home anchor '+anchor);
-assert.deepEqual([...home.matchAll(/ data-story-module="([^"]+)"/g)].map(x=>x[1]),['intelligence','network','esim','tools','create','engine','security','tab-home','tab-tools','tab-network','tab-studio','tab-profile']);
+assert.deepEqual([...home.matchAll(/ data-story-module="([^"]+)"/g)].map(x=>x[1]),['intelligence','esim','create']);
 assert.ok(!home.includes('data-story-stage')&&!home.includes('data-rail')&&!home.includes('data-app-tour'),'no sticky stage / rail / tab tour on home');
 for(const [id,group] of Object.entries({stable:'stable','aurora-stable':'stable',beta:'beta','aurora-beta':'beta',nightly:'nightly'})){
  assert.equal(channelGroup(id),group);
@@ -75,7 +75,54 @@ for(const page of ['index.html','experience/index.html','guide/index.html','help
 }
 assert.ok(existsSync(new URL('assets/vendor/LICENSE-LiquidGlass.txt',base)));
 assert.ok(existsSync(new URL('assets/vendor/LICENSE-LilaShift.txt',base)));
-/* Aurora Web 4.1 static gates */
+const experience=read('experience/index.html');
+assert.deepEqual([...experience.matchAll(/id="tab-([^"]+)"/g)].map(m=>m[1]),['home','tools','network','studio','profile']);
+assert.ok(!/id="tab-/.test(home));
+const order=['brand','highlights','intelligence','esim','create','video','tools','compatibility','versions','help','community'].map(id=>home.indexOf(`id="${id}"`));
+assert.ok(order.every((v,i)=>v>=0&&(!i||v>order[i-1])));
+for(const k of ['iPhone 进阶工具','开启更多能力，定制你的体验。','国行 AI、eSIM 与 App 启动画面，集中在一个 App 里。','你关心的功能，直接看效果。','国行 AI，打开更多可能。','eSIM，连接更多选择。','启动画面，换成你的风格。','先看一遍，再开始。'])assert.ok(home.replaceAll('<br>','').includes(k),k);
+for(const id of ['device','ios','region','feature'])assert.ok(home.includes(`id="compat-${id}"`));
+for(const html of [home,read('ota/index.html'),read('changelog/index.html')])assert.doesNotMatch(html,/CI 验证结论|XCTest|真机验收|占位桩|装包管线/);
+assert.ok(read('manual/index.html').includes('href="/guide/"'));
+for(const text of ['自备证书','电脑和自己的 Apple ID','Apple ID 密码'])assert.ok(read('help/index.html').includes(text));
+const matrix=json('data/compatibility.json');
+for(const r of matrix.records){
+  assert.ok(['device','ios','region','feature','source','date','version','build','result'].every(key=>r[key]));
+  assert.match(r.ios,/^\d+\.\d+(\.\d+)?$/);
+  assert.ok(r.region!=='other'&&matrix.features.some(f=>f.key===r.feature));
+}
+const release=published.releases.find(r=>r.tag===published.latest.stable);
+for(const html of [home,read('downloads/index.html')]){
+  assert.equal(html.match(/data-ipa href="([^"]+)"/)?.[1],release?.asset?.url);
+  if(release?.asset?.signing==='requires-resigning')assert.match(html,/需重新签名/);
+}
+const files=[...pages.map(p=>(p?p+'/':'')+'index.html'),'404.html',...json('features.json').features.map((_,i)=>`features/${i}/index.html`)];
+const captures=json('data/captures.json').captures;
+const htmlPages=new Map(files.map(path=>[path,read(path)]));
+for(const [path,html] of htmlPages){
+ const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
+ assert.equal(ids.length,new Set(ids).size,'Duplicate ID on '+path);
+ assert.equal((html.match(/<h1[\s>]/g)||[]).length,1);
+ assert.ok(html.includes('content="#F7F8FA"')&&!html.includes('theme-v3.js'));
+ for(const m of html.matchAll(/\s(?:href|src|poster|data-full)="([^"]+)"/g)){
+  const url=new URL(m[1].replaceAll('&amp;','&'),`https://fafa888.uk/${path}`);
+  if(url.origin!=='https://fafa888.uk')continue;
+  const dest=url.pathname.slice(1)+(url.pathname.endsWith('/')?'index.html':'');
+  assert.ok(existsSync(new URL(dest,base)),`${path} → ${dest}`);
+  if(!url.hash)continue;
+  const target=htmlPages.get(dest);
+  assert.ok(target?.includes(`id="${decodeURIComponent(url.hash.slice(1))}"`)||target?.includes(`id="${url.hash.slice(1)}"`),`${path} → ${m[1]}`);
+ }
+ for(const m of html.matchAll(/(?:src|poster)="\/assets\/(?:shots\/)?([^".]+)\./g)){
+   const name=m[1].replace('app-preview-poster','app-preview');
+   if(!m[0].includes('/shots/')&&name!=='app-preview')continue;
+   const c=captures.find(c=>c.files.includes(name));
+   assert.ok(c?.device&&c.version&&c.system&&c.build&&c.source&&c.review&&('captured' in c)&&(c.captured||c.dateEvidence),name);
+ }
+}
+console.log(`Verified ${files.length} generated documents, release destinations, capture records and all internal fragments.`);
+
+/* Shared metadata and release gates */
 {
  const manifest=json('manifest.webmanifest');
  assert.equal(manifest.short_name,'紫序');assert.equal(manifest.display,'standalone');

@@ -1,10 +1,4 @@
-/* Aurora Web 4.1 — FAQ filter (help) + compatibility checker.
-   Small page-scoped module loaded site-wide; each block no-ops when
-   its markup is absent. No device detection is performed: the
-   compatibility result is a lookup over published data only. */
-
-/* FAQ search + category filter (moved out of experience-v3.js so the
-   help page no longer ships the whole experience bundle). */
+/* Searchable FAQ */
 {
   const input = document.querySelector('#faq-query');
   const items = [...document.querySelectorAll('[data-faq-item]')];
@@ -35,148 +29,247 @@
   }
 }
 
-/* Compatibility checker: form -> published-data lookup.
-   Data comes from the JSON embedded by the build (channel minimum
-   iOS, release/OTA state, feature-condition summaries). Anything
-   without a real-device record is labelled 未验证. */
-{
-  const form = document.querySelector('[data-compat-form]');
-  const dataEl = document.querySelector('#compat-data');
-  if (form && dataEl) {
-    let data = null;
-    try { data = JSON.parse(dataEl.textContent); } catch { data = null; }
-    const out = document.querySelector('[data-compat-result]');
-    const fields = {
-      device: form.querySelector('[name=device]'),
-      ios: form.querySelector('[name=ios]'),
-      region: form.querySelector('[name=region]'),
-      install: form.querySelector('[name=install]'),
-      channel: form.querySelector('[name=channel]'),
-    };
-    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const cmpVer = (a, b) => {
-      const pa = String(a).split('.').map(Number), pb = String(b).split('.').map(Number);
-      for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
-        if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) - (pb[i] || 0);
-      }
-      return 0;
-    };
-    function render() {
-      if (!data) { out.innerHTML = '<p>兼容性数据暂不可用，请以版本中心与功能条目为准。</p>'; return; }
-      const ch = data.channels[fields.channel.value] || data.channels.stable;
-      const ios = fields.ios.value;
-      const meets = ios && ch.minimumIOS ? cmpVer(ios, ch.minimumIOS) >= 0 : null;
-      const lines = [];
-      if (meets === true) lines.push(`系统版本 iOS ${ios} 达到${ch.label}清单标注的最低系统 iOS ${ch.minimumIOS}。`);
-      else if (meets === false) lines.push(`系统版本 iOS ${ios} 低于${ch.label}清单标注的最低系统 iOS ${ch.minimumIOS}，该通道版本不适用；请勿强行安装。`);
-      else lines.push(`${ch.label}最低系统：${ch.minimumIOS ? 'iOS ' + ch.minimumIOS : '未公开'}（以对应版本清单为准）。`);
-      lines.push(`推荐版本：${ch.recommendation}`);
-      lines.push(`GitHub 发布状态：${ch.releaseState}；OTA 推送状态：${ch.otaState}（两者分开核对，发布不等于已推送）。`);
-      if (fields.device.value === 'ipad') lines.push('iPad：功能目录以 iPhone 真机素材为主，iPad 逐项真机验证记录未公开，标注为未验证；布局与能力可用性以 App 内兼容性页读数为准。');
-      else lines.push('iPhone：正式版已经过发布方真机验收（见版本发布说明）；但每一项功能并非都在所有机型上逐项验证，单项以功能条目的验证情况为准。');
-      if (fields.region.value === 'cn') lines.push('地区（中国大陆）：Apple 智能、Siri AI、eSIM 等能力受地区、账户与服务资格限制，能力开关开启不等于服务必然可用。');
-      else if (fields.region.value === 'other') lines.push('地区（其他）：部分能力仍受 Apple 服务地区与账户资格限制，以 App 内就绪检查为准。');
-      if (fields.install.value === 'ota') lines.push('安装方式（App 内 OTA）：是否可更新由 App 按已安装构建、iOS 版本、通道与灰度判断；官网不读取设备信息。');
-      else if (fields.install.value === 'ipa') lines.push('安装方式（IPA 自行签名）：下载后先核对 SHA-256，再用可信方式为自己的设备签名；不要将测试版直接覆盖正式版。');
-      lines.push('硬件条件：eSIM 需要带真实 eUICC 的机型，Apple 智能需要满足 Apple 公布的机型条件；软件开关不能增加不存在的硬件。');
-      lines.push('已知限制：功能目录中多数条目标注「未单独真机验证」；不支持、读取失败或校验不通过时应停止操作并保留备份。');
-      const verdict = meets === false ? '不适用该通道' : meets === true ? '系统条件满足，功能仍需逐项核对' : '请补齐系统版本后判断';
-      out.innerHTML = `<div class="compat-verdict"><strong>${esc(verdict)}</strong><span class="badge soft">数据查询 · 非设备检测</span></div>` +
-        `<ul class="compat-list">${lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` +
-        `<p class="compat-src">数据来源：${esc(data.source)}。本页不会读取你的设备型号、系统版本或任何标识；以上结论只依据你选择的条件与公开数据。</p>`;
-      const url = new URL(location.href);
-      for (const [k, el] of Object.entries(fields)) {
-        if (el.value) url.searchParams.set(k, el.value); else url.searchParams.delete(k);
-      }
-      history.replaceState(null, '', url);
+// Compatibility requires a complete, version-specific match. Never infer entitlement from iOS.
+const form=document.querySelector('[data-compat-form]');
+if(form){
+  const data=JSON.parse(document.querySelector('#compat-data').textContent);
+  const result=form.querySelector('[data-compat-result]');
+  const device=form.elements.device;
+  const normalize=s=>s.normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();
+  const belowMinimum=ios=>{
+    if(!data.minimum)return false;
+    const a=ios.split('.').map(Number),b=data.minimum.split('.').map(Number);
+    for(let i=0;i<3;i++)if((a[i]??0)!==(b[i]??0))return (a[i]??0)<(b[i]??0);
+    return false;
+  };
+  function render(){
+    const {device,ios,region,feature}=Object.fromEntries(new FormData(form));
+    const keys=feature==='all'?['apple','esim','launch']:[feature];
+    const intro=document.createElement('p');
+    intro.textContent=`${device.trim()} · iOS ${ios} · ${form.elements.region.selectedOptions[0].textContent} · ${data.version}`;
+    result.replaceChildren(intro);
+    if(belowMinimum(ios)){
+      const warning=document.createElement('p');
+      warning.textContent=`低于正式版安装要求 iOS ${data.minimum}。`;
+      result.append(warning);
     }
-    const params = new URLSearchParams(location.search);
-    for (const [k, el] of Object.entries(fields)) {
-      const v = params.get(k);
-      if (v && [...el.options].some(o => o.value === v)) el.value = v;
-      el.addEventListener('change', render);
+    for(const key of keys){
+      const item=data.features.find(f=>f.key===key);
+      if(!item)continue;
+      const match=data.records.find(r=>r.version===data.version&&r.build===data.build&&
+        normalize(r.device)===normalize(device)&&r.ios===ios&&r.region===region&&region!=='other'&&
+        r.feature===key&&r.source&&r.date&&r.result);
+      const row=document.createElement('div');
+      const title=document.createElement('strong'), label=document.createElement('b'), note=document.createElement('p');
+      label.textContent=item.label;
+      title.textContent=match?.result??'暂无验证记录';
+      note.textContent=match?`${match.date} · ${match.source}`:item.condition;
+      row.append(label,title,note);
+      result.append(row);
     }
-    form.addEventListener('submit', e => { e.preventDefault(); render(); });
+    result.hidden=false;
+  }
+  for(const a of document.querySelectorAll('[data-target]')){
+    a.addEventListener('click',()=>{
+      form.elements.feature.value=a.dataset.target;
+      result.hidden=true;
+    });
+  }
+  function loadQuery(){
+    const url=new URL(location.href);
+    form.reset();result.hidden=true;
+    for(const field of ['device','ios','region','feature']){
+      if(url.searchParams.has(field))form.elements[field].value=url.searchParams.get(field).slice(0,60);
+    }
+    if(form.checkValidity()&&device.value.trim())render();
+  }
+  form.addEventListener('input',()=>{device.setCustomValidity('');result.hidden=true});
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    if(!device.value.trim()){device.setCustomValidity('请输入完整型号');device.reportValidity();return;}
     render();
+    if(location.protocol!=='file:'){
+      const url=new URL(location.href);
+      for(const [k,v] of new FormData(form))url.searchParams.set(k,v.trim());
+      url.hash=form.closest('#compatibility')?'compatibility':'checker';
+      history.replaceState(null,'',url);
+    }
+    if(result.getBoundingClientRect().bottom>innerHeight)result.scrollIntoView({block:'nearest'});
+  });
+  addEventListener('popstate',loadQuery);
+  loadQuery();
+}
+
+const gallery=document.querySelector('.gallery');
+if(gallery){
+  const group=document.querySelector('[data-previews]');
+  group.removeAttribute('inert');
+  const options=[...group.querySelectorAll('button')];
+  function choose(button){
+    gallery.dataset.selected=button.dataset.preview;
+    for(const b of options)b.setAttribute('aria-pressed',String(b===button));
+    document.querySelector('[data-current-screen]').textContent=button.textContent;
+  }
+  options.forEach((button,i)=>{
+    button.addEventListener('click',()=>choose(button));
+    button.addEventListener('keydown',event=>{
+      const next={ArrowLeft:i+2,ArrowRight:i+1,Home:0,End:2}[event.key];
+      if(next===undefined)return;
+      event.preventDefault();
+      const target=options[next%options.length];
+      choose(target);target.focus();
+    });
+  });
+}
+const box=document.querySelector('[data-lightbox-dialog]');
+if(box){
+  const image=box.querySelector('img'),area=box.querySelector('.lightbox-stage'),zoom=box.querySelector('[data-zoom]');
+  let opener;
+  document.querySelectorAll('[data-lightbox]').forEach(button=>button.addEventListener('click',()=>{
+    if(!box.showModal){location.href=button.dataset.full;return;}
+    opener=button;
+    image.alt=button.querySelector('img').alt;
+    image.src=button.dataset.full;
+    box.querySelector('[data-lightbox-caption]').textContent=button.dataset.caption;
+    zoom.setAttribute('aria-pressed','false');
+    box.showModal();area.scrollTo(0,0);
+  }));
+  zoom.addEventListener('click',()=>{
+    const on=zoom.getAttribute('aria-pressed')!=='true';
+    zoom.setAttribute('aria-pressed',String(on));
+    area.scrollLeft=(area.scrollWidth-area.clientWidth)/2;
+  });
+  box.querySelector('[data-lightbox-close]').onclick=()=>box.close();
+  box.addEventListener('close',()=>{image.removeAttribute('src');opener?.focus({preventScroll:true})});
+}
+for(const dialog of document.querySelectorAll('.lightbox,.movie')){
+  dialog.addEventListener('click',event=>{
+    const r=dialog.getBoundingClientRect();
+    if(event.target===dialog&&(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom))dialog.close();
+  });
+}
+// A single native player keeps the time and source when it moves in or out of the dialog.
+const movie=document.querySelector('.movie'), player=document.querySelector('video');
+if(player){
+  const frame=player.closest('[data-player]'), inline=frame.parentElement;
+  const mute=frame.querySelector('[data-mute]'), control=frame.querySelector('[data-toggle-play]');
+  const recovery=frame.querySelector('.media-recovery');
+  const trigger=document.querySelector('[data-watch]');
+  let timer,attempt=0;
+  function trouble(message){
+    clearTimeout(timer);
+    recovery.hidden=false;
+    recovery.querySelector('p').textContent=message;
+    frame.toggleAttribute('data-failed',true);
+    control.textContent='播放';
+  }
+  const failed=()=>trouble('视频未能载入，请重试或直接打开原片。');
+  function pending(){
+    clearTimeout(timer);
+    timer=setTimeout(()=>{if(!player.paused&&player.readyState<3)trouble('网络较慢，可稍候或重试。')},10000);
+  }
+  function ready(){
+    clearTimeout(timer);recovery.hidden=true;frame.removeAttribute('data-failed');
+  }
+  async function start(retry=false){
+    const id=++attempt;
+    ready();
+    if(retry&&(player.error||player.networkState===HTMLMediaElement.NETWORK_NO_SOURCE||player.readyState<2))player.load();
+    pending();
+    try{await player.play()}
+    catch(err){
+      if(id!==attempt||err.name==='AbortError')return;
+      trouble(err.name==='NotAllowedError'?'浏览器已暂停播放，请点按重试。':'无法播放，请重试或打开原片。');
+    }
+  }
+  const toggle=()=>{if(player.paused||player.ended)start(!recovery.hidden);else player.pause()};
+  const sound=()=>{
+    mute.setAttribute('aria-pressed',String(player.muted));
+    mute.textContent=player.muted?'取消静音':'静音';
+  };
+  mute.onclick=()=>{player.muted=!player.muted};
+  player.addEventListener('volumechange',sound);
+  sound();
+  control.onclick=toggle;
+  frame.querySelector('[data-retry]').onclick=()=>start(true);
+  player.addEventListener('error',failed);
+  player.querySelector('source:last-of-type')?.addEventListener('error',failed);
+  player.addEventListener('waiting',pending);
+  player.addEventListener('playing',()=>{ready();control.textContent='暂停'});
+  player.addEventListener('pause',()=>{clearTimeout(timer);control.textContent='播放'});
+  player.addEventListener('ended',()=>{control.textContent='重播'});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)player.pause()});
+  for(const a of document.querySelectorAll('[data-play],[data-jump-film]')){
+    a.onclick=event=>{
+      event.preventDefault();
+      frame.scrollIntoView({block:'center'});
+      control.focus({preventScroll:true});
+      start(!recovery.hidden);
+    };
+  }
+  if(trigger&&movie?.showModal){
+    trigger.onclick=event=>{
+      event.preventDefault();
+      movie.querySelector('[data-screening]').append(frame);
+      movie.showModal();start(!recovery.hidden);
+    };
+    movie.querySelector('.icon').onclick=()=>movie.close();
+    movie.addEventListener('close',()=>{
+      attempt++;clearTimeout(timer);player.pause();inline.append(frame);
+      trigger.focus({preventScroll:true});
+    });
   }
 }
 
-/* Editorial story: one-shot entrance + lazy video + lightbox.
-   Everything is in normal flow; nothing is pinned or scrubbed. */
-{
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const modules = [...document.querySelectorAll('[data-story-module] .story-inner, .story-hero-inner')];
-  if (modules.length && 'IntersectionObserver' in window && !reduced.matches) {
-    const io = new IntersectionObserver(entries => {
-      for (const en of entries) if (en.isIntersecting) { en.target.classList.add('reveal-in'); io.unobserve(en.target); }
-    }, { threshold: 0.12 });
-    for (const m of modules) { m.classList.add('reveal-init'); io.observe(m); }
+// Local object URLs only. Keep the labelled capture in place until the visitor provides each image.
+const compare=document.querySelector('[data-art]');
+if(compare){
+  const preview=document.querySelector('#create [data-lightbox]'),image=preview.querySelector('img');
+  const caption=document.querySelector('#create figcaption'),pick=compare.querySelector('[data-pick]');
+  const input=compare.querySelector('input'),clear=compare.querySelector('[data-clear]');
+  const hint=compare.querySelector('[data-side-text]'),buttons=compare.querySelectorAll('[data-side]');
+  const original={src:image.getAttribute('src'),srcset:image.srcset,alt:image.alt,caption:caption.textContent,full:preview.dataset.full,info:preview.dataset.caption};
+  const images=new Map();
+  let side='before',revision=0;
+  function show(){
+    const src=images.get(side),label=side==='before'?'修改前':'修改后';
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(side===b.dataset.side)));
+    hint.textContent=side==='before'?'先保存目标 App 的原始启动画面。':'重新打开同一 App，截取第一帧与原图比较。';
+    compare.querySelector('[data-sample]').hidden=images.size>0;
+    compare.querySelector('[data-sample-note]').hidden=images.size>0;
+    compare.dataset.sideSelected=side;
+    caption.textContent=src?`你的${label}截图 · 仅本机可见`:original.caption;
+    image.toggleAttribute('data-local',!!src);
+    image.srcset=src?'':original.srcset;image.src=src||original.src;
+    image.alt=src?`你选择的${label}截图`:original.alt;
+    preview.dataset.full=src||original.full;
+    preview.dataset.caption=src?caption.textContent:original.info;
+    preview.setAttribute('aria-label','放大'+image.alt);
+    if(!images.size)hint.textContent=side==='before'?'浅色背景 · 先保存目标 App 的原图。':'浅紫背景 · 应用后重新打开同一个 App 核对。';
+    pick.textContent=(src?'更换':'选择')+label+'截图';
+    clear.hidden=!images.size;
   }
-  for (const video of document.querySelectorAll('[data-lazy-video]')) {
-    let loaded = false;
-    const load = () => { if (!loaded) { loaded = true; video.querySelectorAll('source[data-src]').forEach(s => { s.src = s.dataset.src; }); video.load(); } };
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([en]) => {
-        if (en.isIntersecting) { load(); if (!reduced.matches && !document.hidden) video.play().catch(() => {}); }
-        else if (!video.paused) video.pause();
-      }, { threshold: 0.25 }).observe(video);
-    } else {
-      video.addEventListener('play', load, { once: true });
+  show();
+  buttons.forEach(button=>button.addEventListener('click',()=>{side=button.dataset.side;show()}));
+  pick.addEventListener('click',()=>input.click());
+  input.addEventListener('change',async()=>{
+    const file=input.files[0],key=side,seq=++revision;
+    input.value='';
+    if(!file)return;
+    if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>16*1024*1024){
+      hint.textContent='请选择 16 MB 以内的 PNG、JPEG 或 WebP 图片。';return;
     }
-    document.addEventListener('visibilitychange', () => { if (document.hidden && !video.paused) video.pause(); });
-  }
-  const dialog = document.querySelector('[data-lightbox-dialog]');
-  if (dialog && typeof dialog.showModal === 'function') {
-    const img = dialog.querySelector('[data-lightbox-img]');
-    const caption = dialog.querySelector('[data-lightbox-caption]');
-    const stage = dialog.querySelector('[data-lightbox-stage]');
-    let scale = 1, tx = 0, ty = 0;
-    const pointers = new Map();
-    let startDist = 0, startScale = 1, lastX = 0, lastY = 0;
-    const apply = () => { img.style.transform = `translate(${tx}px,${ty}px) scale(${scale})`; };
-    const reset = () => { scale = 1; tx = 0; ty = 0; apply(); };
-    let opener = null;
-    document.addEventListener('click', e => {
-      const btn = e.target.closest('[data-lightbox]');
-      if (!btn) return;
-      opener = btn;
-      img.src = btn.dataset.full;
-      img.alt = btn.dataset.caption || '';
-      caption.textContent = btn.dataset.caption || '';
-      reset();
-      dialog.showModal();
-    });
-    dialog.querySelector('[data-lightbox-close]').addEventListener('click', () => dialog.close());
-    dialog.addEventListener('close', () => { img.removeAttribute('src'); opener?.focus({ preventScroll: true }); });
-    stage.addEventListener('pointerdown', e => {
-      stage.setPointerCapture(e.pointerId);
-      pointers.set(e.pointerId, [e.clientX, e.clientY]);
-      lastX = e.clientX; lastY = e.clientY;
-      if (pointers.size === 2) {
-        const [p1, p2] = [...pointers.values()];
-        startDist = Math.hypot(p1[0] - p2[0], p1[1] - p2[1]); startScale = scale;
-      }
-    });
-    stage.addEventListener('pointermove', e => {
-      if (!pointers.has(e.pointerId)) return;
-      pointers.set(e.pointerId, [e.clientX, e.clientY]);
-      if (pointers.size === 2) {
-        const [p1, p2] = [...pointers.values()];
-        const d = Math.hypot(p1[0] - p2[0], p1[1] - p2[1]);
-        if (startDist > 0) { scale = Math.min(4, Math.max(1, startScale * d / startDist)); apply(); }
-      } else if (scale > 1) {
-        tx += e.clientX - lastX; ty += e.clientY - lastY; apply();
-      }
-      lastX = e.clientX; lastY = e.clientY;
-    });
-    const endPointer = e => { pointers.delete(e.pointerId); if (scale <= 1) reset(); };
-    stage.addEventListener('pointerup', endPointer);
-    stage.addEventListener('pointercancel', endPointer);
-    stage.addEventListener('dblclick', () => { scale = scale > 1 ? 1 : 2; if (scale === 1) { tx = 0; ty = 0; } apply(); });
-    dialog.addEventListener('keydown', e => {
-      if (e.key === '+' || e.key === '=') { scale = Math.min(4, scale * 1.25); apply(); }
-      else if (e.key === '-') { scale = Math.max(1, scale / 1.25); if (scale === 1) { tx = 0; ty = 0; } apply(); }
-      else if (e.key === '0') reset();
-    });
-  }
+    const url=URL.createObjectURL(file);
+    const probe=new Image();probe.src=url;
+    try{await probe.decode()}catch{
+      URL.revokeObjectURL(url);hint.textContent='这张图片无法打开，请重新选择。';return;
+    }
+    if(seq!==revision){URL.revokeObjectURL(url);return;}
+    if(images.has(key))URL.revokeObjectURL(images.get(key));
+    images.set(key,url);show();
+  });
+  clear.addEventListener('click',()=>{
+    revision++;for(const url of images.values())URL.revokeObjectURL(url);
+    images.clear();side='before';show();pick.focus();
+  });
 }

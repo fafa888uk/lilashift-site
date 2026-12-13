@@ -1,4 +1,4 @@
-// Aurora Web 4.1 editorial + emulated touch regression (real Safari is a separate release gate).
+// Website layout + emulated touch regression (real Safari is a separate release gate).
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
@@ -13,8 +13,8 @@ try {
 let failures = 0;
 const check = (name, fn) => { try { fn(); console.log('ok -', name); } catch (e) { failures++; console.error('FAIL -', name, e.message); } };
 
-const widths = [320, 375, 390, 402, 430, 440, 768, 1024, 1440, 1920, 2560, 3840];
-const pages = ['/', '/ota/', '/downloads/', '/guide/', '/experience/', '/changelog/', '/help/', '/compatibility/', '/features/0/', '/features/' + (total - 1) + '/'];
+const widths = [320, 360, 375, 390, 402, 430, 440, 768, 820, 1024, 1280, 1440, 1920, 2560, 3840];
+const pages = ['/', '/ota/', '/downloads/', '/guide/', '/experience/', '/changelog/', '/help/', '/compatibility/', '/features/0/', '/features/51/', '/404.html', '/about/', '/legal/', '/status/', '/features/' + (total - 1) + '/'];
 for (const w of widths) {
   const ctx = await browser.newContext({ viewport: { width: w, height: w < 600 ? 844 : 900 } });
   const page = await ctx.newPage();
@@ -53,13 +53,13 @@ for (const w of widths) {
       positions:mods.map(x=>{const img=x.querySelector('.story-media img');const copy=x.querySelector('.story-copy');return {img:getComputedStyle(img).position,mod:getComputedStyle(x).position,imgLeft:img.getBoundingClientRect().left<copy.getBoundingClientRect().left};}),
       tops:mods.map(x=>x.getBoundingClientRect().top+scrollY),
       lazy:mods.map(x=>x.querySelector('.story-media img').loading),
-      links:mods.map(x=>x.querySelector('.story-copy a')?.getAttribute('href')),
+      links:mods.map(x=>x.querySelector('.story-action a')?.getAttribute('href')),
       legacy:!!document.querySelector('[data-story-stage],[data-rail],[data-app-tour]'),
       anchors:['brand','aurora','highlights','intelligence','network','esim','tools','create','engine','security','app-preview','features','versions','help','signing','community'].filter(id=>!document.getElementById(id)),
       srcs:mods.map(x=>x.querySelector('.story-media img').getAttribute('src')),
     };
   });
-  check('12 editorial modules in order',()=>assert.deepEqual(m.ids,['intelligence','network','esim','tools','create','engine','security','tab-home','tab-tools','tab-network','tab-studio','tab-profile']));
+  check('three featured tools in order',()=>assert.deepEqual(m.ids,['intelligence','esim','create']));
   check('each module has exactly one main image with caption+alt',()=>{assert.ok(m.oneImg);assert.ok(m.captions);assert.ok(m.alts);});
   check('no image repeats across home modules',()=>assert.equal(new Set(m.srcs).size,m.srcs.length));
   check('images in normal flow, never sticky/fixed',()=>{for(const p of m.positions){assert.ok(!['sticky','fixed'].includes(p.img));assert.ok(!['sticky','fixed'].includes(p.mod));}});
@@ -76,8 +76,8 @@ for (const w of widths) {
   const after=await page.evaluate(()=>document.querySelector('#intelligence .story-media img').getBoundingClientRect().top);
   check('image scrolls away naturally (not pinned)',()=>assert.ok(Math.abs((before-after)-1200)<80,`${before} -> ${after}`));
   // lightbox: click opens, ESC closes, focus returns
-  await page.evaluate(()=>document.querySelector('#network').scrollIntoView());
-  await page.click('#network [data-lightbox]');
+  await page.evaluate(()=>document.querySelector('#intelligence').scrollIntoView());
+  await page.click('#intelligence [data-lightbox]');
   await page.waitForTimeout(200);
   const open=await page.evaluate(()=>document.querySelector('[data-lightbox-dialog]').open);
   check('lightbox opens on user click',()=>assert.equal(open,true));
@@ -88,7 +88,7 @@ for (const w of widths) {
   await ctx.close();
 }
 
-/* Mobile: single column, title->image->copy, no horizontal scroll needed. */
+/* Mobile: single column, title/copy -> image -> action, no horizontal scroll needed. */
 {
   const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
   const page=await ctx.newPage();
@@ -97,9 +97,9 @@ for (const w of widths) {
     const mod=document.querySelector('#intelligence');
     const img=mod.querySelector('.story-media img').getBoundingClientRect();
     const copy=mod.querySelector('.story-copy').getBoundingClientRect();
-    return {imgAboveCopy:img.top<copy.top,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,height:document.documentElement.scrollHeight};
+    return {inOrder:img.top>copy.bottom&&img.bottom<mod.querySelector('.story-action a').getBoundingClientRect().top,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,height:document.documentElement.scrollHeight};
   });
-  check('mobile module stacks image above copy',()=>assert.ok(m.imgAboveCopy));
+  check('mobile title and copy precede image and action',()=>assert.ok(m.inOrder));
   check('mobile no horizontal overflow',()=>assert.ok(m.overflow<=1));
   console.log('info - mobile home height',m.height);
   await ctx.close();
@@ -111,7 +111,7 @@ for (const w of widths) {
   const page=await ctx.newPage();
   await page.goto(B+'/',{waitUntil:'load'});
   const m=await page.evaluate(()=>({mods:document.querySelectorAll('[data-story-module]').length,visible:[...document.querySelectorAll('[data-story-module] img')].every(i=>getComputedStyle(i).opacity==='1')}));
-  check('no-JS home shows all modules',()=>{assert.equal(m.mods,12);assert.ok(m.visible);});
+  check('no-JS home shows all modules',()=>{assert.equal(m.mods,3);assert.ok(m.visible);});
   await ctx.close();
 }
 
@@ -119,10 +119,10 @@ for (const w of widths) {
 {
   const ctx=await browser.newContext({viewport:{width:1280,height:900}});
   const page=await ctx.newPage();
-  await page.route('**/assets/shots/connectivity.webp',r=>r.abort());
-  await page.route('**/assets/shots/360/connectivity.webp',r=>r.abort());
+  await page.route('**/assets/shots/intelligence.webp',r=>r.abort());
+  await page.route('**/assets/shots/360/intelligence.webp',r=>r.abort());
   await page.goto(B+'/',{waitUntil:'load'});await page.waitForTimeout(400);
-  const m=await page.evaluate(()=>{const img=document.querySelector('#network .story-media img');return {alt:img.alt,h:img.getBoundingClientRect().height,cap:document.querySelector('#network figcaption').textContent};});
+  const m=await page.evaluate(()=>{const img=document.querySelector('#intelligence .story-media img');return {alt:img.alt,h:img.getBoundingClientRect().height,cap:document.querySelector('#intelligence figcaption').textContent};});
   check('failed image keeps alt, caption and reserved box',()=>{assert.ok(m.alt.length>4);assert.ok(m.cap.length>4);assert.ok(m.h>50);});
   await ctx.close();
 }
@@ -147,9 +147,9 @@ for (const w of widths) {
   await p2.goto(B+'/guide/#feature-3',{waitUntil:'load'});await p2.waitForTimeout(300);
   const sheet=await p2.evaluate(()=>document.querySelector('#guide-sheet')?.open??false);
   check('guide deep link does not auto-open modal sheet',()=>assert.equal(sheet,false));
-  await p2.goto(B+'/compatibility/?device=ipad&ios=17.0&channel=stable',{waitUntil:'load'});await p2.waitForTimeout(300);
+  await p2.goto(B+'/compatibility/?device=iPad%20Pro&ios=17.0&region=cn&feature=apple',{waitUntil:'load'});await p2.waitForTimeout(300);
   const compat=await p2.evaluate(()=>document.querySelector('[data-compat-result]').textContent);
-  check('compat checker labels unverified + not device detection',()=>{assert.match(compat,/未验证/);assert.match(compat,/非设备检测|不是设备检测/);});
+  check('compat checker labels unverified + not device detection',()=>{assert.match(compat,/暂无验证记录/);assert.match(compat,/低于正式版安装要求/);});
   await ctx2.close();
 }
 
@@ -203,20 +203,20 @@ for (const w of widths) {
   await ctx.close();
 }
 
-/* Theme toggle + reduced motion */
+/* Fixed silver white theme and reduced motion */
 {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   const page = await ctx.newPage();
   await page.goto(B + '/', { waitUntil: 'load' });
-  await page.click('[data-theme-toggle]');
-  const t = await page.evaluate(() => document.documentElement.dataset.theme || 'system');
-  check('theme toggle sets explicit theme', () => assert.ok(['light', 'dark'].includes(t)));
+  await page.emulateMedia({colorScheme:'dark'});
+  const t = await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
+  check('fixed silver white across system preferences', () => assert.equal(t,'rgb(247, 248, 250)'));
   await ctx.close();
   const rm = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
   const rp = await rm.newPage();
   await rp.goto(B + '/', { waitUntil: 'load' });
   await rp.waitForTimeout(400);
-  const op = await rp.evaluate(() => getComputedStyle(document.querySelector('#network')).opacity);
+  const op = await rp.evaluate(() => getComputedStyle(document.querySelector('#intelligence')).opacity);
   check('reduced motion keeps acts fully visible', () => assert.equal(op, '1'));
   await rm.close();
 }
@@ -231,6 +231,7 @@ for (const w of widths) {
     assert.match(otaText, /Aurora Stable/); const c=data.ota.channels.find(x=>x.id==='aurora-stable'); if(c.packageVerified&&c.signature==='verified'){assert.ok(otaText.includes(String(c.build)));assert.match(otaText,/OTA 已推送/);}
   });
   await page.goto(B + '/downloads/', { waitUntil: 'load' });
+  await page.locator('.verification summary').click();
   const dlText = await page.evaluate(() => document.body.innerText);
   check('downloads distinguish GitHub release vs OTA push', () => {
     const r=data.releases.find(r=>r.tag===data.latest.stable); if(r?.asset?.sha256)assert.ok(dlText.includes(r.asset.sha256));
@@ -241,7 +242,7 @@ for (const w of widths) {
   await page.goto(B + '/experience/');
   const experienceText = await page.evaluate(() => document.body.innerText);
   check('experience states network truthfully (VPN 未设定, no fake connection)', () => {
-    assert.match(experienceText, /未设定/); assert.match(experienceText, /不声称已建立代理连接/);
+    assert.match(experienceText, /未设定/); assert.match(experienceText, /订阅和节点均为 0/);
   });
   await page.goto(B + '/');
   const homeText=await page.locator('body').innerText();
@@ -283,6 +284,92 @@ for (const w of widths) {
   await ctx.close();
 }
 
+/* Real navigation, focus, media, local comparisons and exact matching. */
+{
+  const ctx=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,reducedMotion:'reduce'});
+  const p=await ctx.newPage(),errors=[],external=[];
+  p.on('pageerror',e=>errors.push(String(e)));
+  p.on('request',r=>{if(/^https:/.test(r.url()))external.push(r.url())});
+  await p.goto(B+'/');
+  await p.tap('.toggle');
+  assert.deepEqual(await p.locator('#main-nav a').allTextContents(),['产品体验','功能中心','兼容性','更新日志','帮助']);
+  await p.tap('#main-nav a[href="/compatibility/"]');
+  await p.waitForURL('**/compatibility/');
+  await p.goto(B+'/');
+  assert.equal(await p.locator('video').evaluate(v=>v.paused),true);
+  const gallery=p.locator('.gallery');
+  const height=(await gallery.boundingBox()).height;
+  for(const tab of ['tools','network','home']){
+    await p.tap('[data-preview="'+tab+'"]');
+    assert.equal(await p.locator('.gallery .device:visible').getAttribute('data-screen'),tab);
+    assert.ok(Math.abs((await gallery.boundingBox()).height-height)<1);
+  }
+  await p.tap('[data-watch]');
+  await p.waitForFunction(()=>document.querySelector('video').currentTime>0,{},{timeout:7000});
+  assert.ok(await p.locator('video').evaluate(v=>v.muted&&v.controls&&!v.paused));
+  await p.tap('[data-mute]');
+  await p.locator('video').evaluate(v=>v.pause());
+  assert.ok(await p.locator('video').evaluate(v=>!v.muted&&v.paused));
+  await p.tap('[data-mute]');
+  assert.ok(await p.locator('video').evaluate(v=>v.muted&&v.paused));
+  await p.keyboard.press('Escape');
+  assert.ok(await p.locator('[data-watch]').evaluate(el=>el===document.activeElement));
+  await p.tap('.hero-actions a[href="#compatibility"]');
+  await p.waitForURL('**/#compatibility');
+  const bounds=await p.locator('#compatibility').boundingBox();
+  assert.ok(bounds.y>=60&&bounds.y<110,`anchored at ${bounds.y}`);
+  for(const [key,value] of Object.entries({device:'iPhone Air',ios:'27.0.1',region:'cn',feature:'plan'})){
+   const item=p.locator('#compat-'+key);
+   if(key==='device'||key==='ios')await item.fill(value);else await item.selectOption(value);
+  }
+  await p.tap('.compat-submit button');
+  assert.match(await p.innerText('[data-compat-result]'),/暂无验证记录/);
+  await p.reload();
+  assert.equal(await p.inputValue('#compat-ios'),'27.0.1');
+  assert.match(await p.innerText('[data-compat-result]'),/运营商/);
+  await p.fill('#compat-ios','27');
+  assert.equal(await p.locator('form').evaluate(el=>el.checkValidity()),false);
+  await p.fill('#compat-ios','17.0');
+  await p.selectOption('#compat-feature','all');
+  await p.tap('.compat-submit button');
+  assert.equal(await p.locator('[data-compat-result] strong').count(),3);
+  assert.match(await p.innerText('[data-compat-result]'),/低于正式版安装要求/);
+  await p.goto(B+'/#create');
+  const capture=p.locator('#create .device img');
+  const imageName=()=>capture.getAttribute('src');
+  const orig=await imageName();
+  await p.tap('[data-side=after]');
+  assert.equal(await imageName(),orig);
+  assert.match(await p.innerText('#create figcaption'),/暂无实拍对比/);
+  for(const [state,name] of [['after','tab-home'],['before','tab-tools']]){
+   await p.tap(`[data-side=${state}]`);
+   await p.locator('[data-art] input').setInputFiles({name:name+'.webp',mimeType:'image/webp',buffer:readFileSync(new URL(`../assets/shots/360/${name}.webp`,import.meta.url))});
+   await p.waitForFunction(state=>document.querySelector('#create .device img').hasAttribute('data-local')&&document.querySelector('#create figcaption').textContent.includes(state==='after'?'修改后':'修改前'),state);
+   await capture.evaluate(el=>el.decode());
+   assert.match(await imageName(),/^blob:/);
+  }
+  const first=await imageName();
+  await p.tap('[data-side=after]');
+  assert.notEqual(await imageName(),first);
+  await p.tap('[data-clear]');assert.equal(await imageName(),orig);
+  await p.tap('#create [data-lightbox]');
+  await p.tap('[data-zoom]');
+  assert.equal(await p.getAttribute('[data-zoom]','aria-pressed'),'true');
+  await p.tap('[data-lightbox-close]');
+  await p.tap('#help summary:first-of-type >> nth=0');
+  assert.equal(await p.locator('#help details[open]').count(),1);
+  await p.goto(B+'/');
+  await p.tap('.hero-actions a[href="#versions"]');
+  assert.equal(await p.getAttribute('[data-ipa]','href'),data.releases.find(r=>r.tag===data.latest.stable).asset.url);
+  await p.goto(B+'/manual/#feature-51');
+  await p.waitForURL('**/guide/#feature-51');
+  await p.goto(B+'/#tab-studio');
+  await p.waitForURL('**/experience/#tab-studio');
+  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
+  await ctx.close();
+  console.log('ok - touch, video controls, navigation, image privacy, comparison, queries and IPA link');
+}
+
 /* Lab performance (headless Chromium; not real-device figures) */
 for (const [name, vp] of [['desktop', { width: 1440, height: 900 }], ['mobile', { width: 390, height: 844 }]]) {
   const ctx = await browser.newContext({ viewport: vp });
@@ -300,13 +387,13 @@ for (const [name, vp] of [['desktop', { width: 1440, height: 900 }], ['mobile', 
   await page.evaluate(v => { window.__lcp = v; }, lcpBeforeScroll);
   const perf = await page.evaluate(() => ({ lcp: Math.round(window.__lcp), cls: +window.__cls.toFixed(3) }));
   console.log(`info - lab perf ${name}: LCP ${perf.lcp}ms CLS ${perf.cls} (headless Chromium; not Safari)`);
-  check(`lab ${name} LCP <= 2500ms`, () => assert.ok(perf.lcp <= 2500, `LCP ${perf.lcp}`));
+  check(`lab ${name} LCP <= 2500ms`, () => assert.ok(perf.lcp > 0 && perf.lcp <= 2500, `LCP ${perf.lcp}`));
   check(`lab ${name} CLS <= 0.1`, () => assert.ok(perf.cls <= 0.1, `CLS ${perf.cls}`));
   await ctx.close();
 }
 
 
 if (failures) { console.error(`\n${failures} check(s) failed`); process.exitCode=1; }
-if(!failures)console.log('\nAll Aurora Web 4.1 acceptance checks passed.');
+if(!failures)console.log('\nAll website acceptance checks passed.');
 
 }finally{await browser.close();await server.close();}

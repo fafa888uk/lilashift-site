@@ -1,0 +1,50 @@
+{
+  "captures": [
+    {
+      "version": "5.5.0",
+      "build": 55000020,
+      "device": "iPhone Air",
+      "system": "iOS 27.0.1",
+      "captured": "2026-12-08",
+      "source": "41026406e55a7cbe4ada4f8283196e3088fcdaef",
+      "dateEvidence": "12 月 8 日 15:57 原录屏与首页读数，五个标签和视频来自同一录屏。",
+      "review": "保留通用机型、系统版本、容量与状态。未展示账号、地址、订阅 URL 或唯一设备识别码。",
+      "files": [
+        "tab-home",
+        "tab-tools",
+        "tab-network",
+        "tab-studio",
+        "tab-profile",
+        "app-preview"
+      ],
+      "environment": "真机，繁体中文界面",
+      "type": "原始录屏或截图，非概念图",
+      "scope": "五个标签截图。7.5 秒无声短片展示首页、工具和网络中心。没有启动图修改前后实拍。"
+    },
+    {
+      "version": "5.5.0",
+      "build": 55000019,
+      "device": "iPhone Air",
+      "system": "iOS 27.0.1",
+      "captured": null,
+      "source": "817c6be939ae9a20f9cc5ae559c63efbea475484",
+      "dateEvidence": "原始拍摄日期缺失。2026-12-08（北京时间）为素材入库日。版本与系统取同组 system 画面。",
+      "review": "仅使用智能设置和首页快捷入口。无私人账号、号码或设备唯一标识。",
+      "files": [
+        "intelligence",
+        "system"
+      ],
+      "environment": "真机，繁体中文界面",
+      "type": "原始录屏或截图，非概念图",
+      "scope": "Apple Intelligence 就绪检查与 eSIM 快捷入口。未展示完整 AI 输入与输出、添加套餐、激活或联网结果。"
+    }
+  ],
+  "samples": [
+    {
+      "name": "启动图对比配色示例",
+      "source": "assets/lila-icon.webp + CSS",
+      "created": "2026-12-13",
+      "type": "网页交互示例，不对应任何 App 构建或真机结果"
+    }
+  ]
+}
