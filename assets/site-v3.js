@@ -8,17 +8,18 @@ forwardTour();
 
 const header=document.querySelector('.top');
 const dock=document.querySelector('.dock');
-const primary=document.querySelector('[data-primary]'), versions=document.getElementById('versions');
+const primary=document.querySelector('[data-primary]');
+const dockEnd=document.getElementById('compatibility')||document.getElementById('versions');
 let queued=false;
 function updateChrome(){
   queued=false;
   header?.toggleAttribute('data-scrolled',scrollY>8);
-  if(!dock)return;
+  if(!dock||!primary||!dockEnd)return;
   const editing=document.activeElement?.matches('input,select,textarea,[contenteditable=true]');
   const playing=document.querySelector('.screening video');
   const overVideo=playing&&playing.getBoundingClientRect().top<innerHeight&&playing.getBoundingClientRect().bottom>0;
   const visible=!overVideo&&primary.getBoundingClientRect().bottom<=header.getBoundingClientRect().bottom
-    && versions.getBoundingClientRect().top>innerHeight && !editing
+    && dockEnd.getBoundingClientRect().top>=innerHeight && !editing
     && !document.querySelector('dialog[open],#main-nav[data-open]')
     && !document.fullscreenElement && (!window.visualViewport || window.visualViewport.height>innerHeight*.72);
   dock.hidden=!visible;
