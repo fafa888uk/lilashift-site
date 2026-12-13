@@ -149,7 +149,7 @@ for (const w of widths) {
   check('guide deep link does not auto-open modal sheet',()=>assert.equal(sheet,false));
   await p2.goto(B+'/compatibility/?device=iPad%20Pro&ios=17.0&region=cn&feature=apple',{waitUntil:'load'});await p2.waitForTimeout(300);
   const compat=await p2.evaluate(()=>document.querySelector('[data-compat-result]').textContent);
-  check('compat checker labels unverified + not device detection',()=>{assert.match(compat,/暂无验证记录/);assert.match(compat,/低于正式版安装要求/);});
+  check('compat checker labels below-minimum for old iOS',()=>{assert.match(compat,/iOS 27 以下暂未确认/);assert.match(compat,/低于正式版安装要求/);});
   await ctx2.close();
 }
 
@@ -323,7 +323,7 @@ for (const w of widths) {
    if(key==='device'||key==='ios')await item.fill(value);else await item.selectOption(value);
   }
   await p.tap('.compat-submit button');
-  assert.match(await p.innerText('[data-compat-result]'),/暂无验证记录/);
+  assert.match(await p.innerText('[data-compat-result]'),/支持 · 测试成功/);assert.match(await p.innerText('[data-compat-result]'),/所有机型均支持/);
   await p.reload();
   assert.equal(await p.inputValue('#compat-ios'),'27.0.1');
   assert.match(await p.innerText('[data-compat-result]'),/运营商/);

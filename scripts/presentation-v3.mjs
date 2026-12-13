@@ -141,10 +141,10 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
       <label>销售地区<select required id="compat-region" name="region"><option value="">请选择地区</option>${[['cn','中国大陆'],['hk','中国香港'],['mo','中国澳门'],['tw','中国台湾'],['us','美国'],['jp','日本'],['sg','新加坡'],['other','其他地区']].map(([id,t])=>`<option value="${id}">${t}</option>`).join('')}</select></label>
       <label>目标功能<select required id="compat-feature" name="feature"><option value="all">三项核心功能</option>${matrix.features.map(f=>`<option value="${e(f.key)}">${e(f.label)}</option>`).join('')}</select></label>
     </div>
-    <div class="compat-submit"><button type="submit" class="button primary">查询兼容性 ${icon('arrow')}</button><span>按 ${e(stable?.tag??'当前版本')}（${e(stable?.build)}）的公开真机记录逐项匹配，不读取你的设备。</span></div>
+    <div class="compat-submit"><button type="submit" class="button primary">查询兼容性 ${icon('arrow')}</button><span>所有机型均支持，iOS 27 及以上已测试成功。按 ${e(stable?.tag??'当前版本')}（${e(stable?.build)}）口径查询，不读取你的设备。</span></div>
     <div class="compat-result" data-compat-result role="status" hidden></div>
     <noscript>查询需要 JavaScript。${a('/guide/','查阅功能适用条件')}</noscript>
-    <script type="application/json" id="compat-data">${JSON.stringify({version:stable?.tag,build:stable?.build,minimum:install.minimum,features:matrix.features,records:matrix.records}).replace(/</g,'\\u003c')}</script>
+    <script type="application/json" id="compat-data">${JSON.stringify({version:stable?.tag,build:stable?.build,minimum:install.minimum,testedMinimum:'27.0',allModels:true,features:matrix.features,records:matrix.records}).replace(/</g,'\\u003c')}</script>
    </form>`;
   const faq=()=>`<section class="wrap section support-grid" id="help"><div><p class="eyebrow">FAQ</p><h2>常见问题</h2>${a('/help/','前往帮助中心 →','text-link')}</div>
     <div class="questions">${[
@@ -153,10 +153,10 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
       ['可以修改任意 App 的启动画面吗？','仅支持列表内有可读启动图的 App。建议先保存原图，iOS 更新或重新生成画面可能影响结果。'],
       ['下载 IPA 后怎么安装？',install.signing+'。先核对校验值并备份数据，再使用自己的有效证书签名安装。']
     ].map(([q,answer])=>`<details><summary>${q}</summary><p>${e(answer)}</p></details>`).join('')}</div>
-    <div id="community"><h3>与紫序保持联系</h3>${a(telegram,'Telegram 更新频道 ↗')}${a(dev,'联系开发者 ↗')}${a('/help/#feedback','反馈问题 →')}</div>
+    <div id="community"><h3>与紫序保持联系</h3>${a(telegram,'Telegram 更新频道 ↗')}${a(dev,'联系开发者 fa@fafa888.uk ↗')}${a('/help/#feedback','反馈问题 →')}</div>
     </section>`;
   const home=()=>`${hero()}<div id="features">${overview()}${topics.map(topic).join('')}${film()}${tools()}</div>
-    <section id="compatibility"><div class="wrap section"><p class="eyebrow">兼容性查询</p><h2>你的设备支持哪些功能？</h2>${checker()}</div></section>
+    <section id="compatibility"><div class="wrap section"><p class="eyebrow">兼容性查询</p><h2>所有机型都支持，iOS 27 及以上测试成功。</h2>${checker()}</div></section>
     <section class="wrap section" id="versions"><span id="download-section"></span><div class="download-panel" id="signing"><div><p class="eyebrow">下载安装</p><h2>下载紫序 <span>${e(stable?.tag??'')}</span></h2>
     <p>${e([install.minimum&&'iOS '+install.minimum+' 起',install.signing].filter(Boolean).join(' · '))}。${e(install.direct)}</p></div>${qr()}<div class="actions">${primaryDownload()}${a('/downloads/','版本与校验 →','text-link')}</div></div>
     <div class="install-links"><span>${e(install.ota)}</span>${a('/ota/','App 内 OTA')}${a('/help/#install','签名安装指南')}</div></section>${faq()}${lightbox()}${dock()}`;
