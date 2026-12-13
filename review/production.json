@@ -1,5 +1,5 @@
 {
-  "time": "2026-12-13T00:29:28.413Z",
+  "time": "2026-12-13T00:35:10.956Z",
   "release": "v5.5.2",
   "build": 55020001,
   "routes": [
@@ -94,10 +94,10 @@
       "identical": true
     },
     {
-      "path": "/assets/site-v3.js?v=c3437f7e8be1",
+      "path": "/assets/site-v3.js?v=eb8f2f6ddd33",
       "status": 200,
       "mime": "application/javascript; charset=utf-8",
-      "bytes": 17850,
+      "bytes": 17917,
       "identical": true
     },
     {
@@ -219,14 +219,14 @@
       "width": 1440,
       "height": 900,
       "lab": {
-        "lcp": 276,
+        "lcp": 668,
         "cls": 0.0005,
-        "size": 231302,
+        "size": 231322,
         "overflow": 0
       },
       "clip": {
         "url": "https://fafa888.uk/assets/app-preview.mp4",
-        "time": 4.317,
+        "time": 4.3135,
         "duration": 7.5,
         "width": 720,
         "height": 1564
@@ -241,9 +241,9 @@
       "width": 390,
       "height": 844,
       "lab": {
-        "lcp": 128,
+        "lcp": 164,
         "cls": 0,
-        "size": 106248,
+        "size": 106268,
         "overflow": 0
       },
       "clip": {
@@ -263,14 +263,14 @@
       "width": 820,
       "height": 1180,
       "lab": {
-        "lcp": 580,
+        "lcp": 184,
         "cls": 0,
-        "size": 323090,
+        "size": 323110,
         "overflow": 0
       },
       "clip": {
         "url": "https://fafa888.uk/assets/app-preview.mp4",
-        "time": 4.3201,
+        "time": 4.3203,
         "duration": 7.5,
         "width": 720,
         "height": 1564
@@ -318,5 +318,55 @@
     "bytes": 23059385,
     "sha256": "12775fecfa7446ace63b2f34d88b402d862d8360dccd995a5eebd976952de085"
   },
-  "browser": "158.0.8127.88"
+  "browser": "158.0.8127.88",
+  "safeAreas": [
+    {
+      "width": 390,
+      "height": 844,
+      "insets": {
+        "top": 47,
+        "bottom": 34,
+        "left": 0,
+        "right": 0
+      },
+      "metrics": {
+        "top": 47,
+        "left": 0,
+        "gap": 44,
+        "overflow": 0
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "insets": {
+        "top": 0,
+        "bottom": 21,
+        "left": 47,
+        "right": 47
+      },
+      "metrics": {
+        "top": 0,
+        "left": 47,
+        "gap": null,
+        "overflow": 0
+      }
+    },
+    {
+      "width": 512,
+      "height": 780,
+      "insets": {
+        "top": 20,
+        "bottom": 20,
+        "left": 0,
+        "right": 0
+      },
+      "metrics": {
+        "top": 20,
+        "left": 0,
+        "gap": 30,
+        "overflow": 0
+      }
+    }
+  ]
 }
