@@ -1,0 +1,64 @@
+{
+  "original": {
+    "outerWidth": 1440,
+    "innerWidth": 1440,
+    "dpr": 1,
+    "overflow": -15
+  },
+  "pages": {
+    "/": {
+      "outerWidth": 1440,
+      "innerWidth": 720,
+      "dpr": 2,
+      "overflow": -8
+    },
+    "guide/": {
+      "outerWidth": 1440,
+      "innerWidth": 720,
+      "dpr": 2,
+      "overflow": -8
+    },
+    "downloads/": {
+      "outerWidth": 1440,
+      "innerWidth": 720,
+      "dpr": 2,
+      "overflow": -8
+    },
+    "compatibility/": {
+      "outerWidth": 1440,
+      "innerWidth": 720,
+      "dpr": 2,
+      "overflow": -8
+    },
+    "experience/": {
+      "outerWidth": 1440,
+      "innerWidth": 720,
+      "dpr": 2,
+      "overflow": -8
+    },
+    "features/1/": {
+      "outerWidth": 1440,
+      "innerWidth": 720,
+      "dpr": 2,
+      "overflow": -8
+    },
+    "help/": {
+      "outerWidth": 1440,
+      "innerWidth": 720,
+      "dpr": 2,
+      "overflow": -8
+    },
+    "legal/": {
+      "outerWidth": 1440,
+      "innerWidth": 720,
+      "dpr": 2,
+      "overflow": -8
+    },
+    "changelog/": {
+      "outerWidth": 1440,
+      "innerWidth": 720,
+      "dpr": 2,
+      "overflow": -8
+    }
+  }
+}

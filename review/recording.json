@@ -1,0 +1,79 @@
+{
+  "site": "http://127.0.0.1:44445/",
+  "browser": "158.0.8127.88",
+  "size": {
+    "width": 1440,
+    "height": 900
+  },
+  "events": [
+    [
+      1797121667719,
+      "[data-preview=tools]"
+    ],
+    [
+      1797121668634,
+      "[data-preview=network]"
+    ],
+    [
+      1797121669582,
+      "[data-preview=home]"
+    ],
+    [
+      1797121670533,
+      "[data-watch]"
+    ],
+    [
+      1797121677985,
+      ".overview-link"
+    ],
+    [
+      1797121682097,
+      "[data-side=after]"
+    ],
+    [
+      1797121683750,
+      "[data-side=before]"
+    ],
+    [
+      1797121684691,
+      "[data-side=after]"
+    ],
+    [
+      1797121689222,
+      "#compat-device"
+    ],
+    [
+      1797121690750,
+      "#compat-ios"
+    ],
+    [
+      1797121692215,
+      "#compat-region"
+    ],
+    [
+      1797121693678,
+      ".compat-submit button"
+    ],
+    [
+      1797121697988,
+      "[data-ipa]"
+    ],
+    [
+      1797121700588,
+      "#main-nav a[href=\"/guide/\"]"
+    ],
+    [
+      1797121701544,
+      "#guide-query"
+    ],
+    [
+      1797121704903,
+      ".nav-actions a[href=\"/downloads/\"]"
+    ],
+    [
+      1797121705823,
+      ".featured [data-ipa]"
+    ]
+  ],
+  "errors": []
+}
