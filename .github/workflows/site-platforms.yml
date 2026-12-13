@@ -20,13 +20,14 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-          ref: c6a80b4c5e8137556e2ccff1861cbfc38eabefba
+          ref: 5836d1f07d4a3225af0f8bc50e8e32ca3d6dd959
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
           path: checks
           sparse-checkout: |
             cross.mjs
+            safari-check.mjs
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v6
         with:
@@ -35,7 +36,7 @@ jobs:
         shell: bash
         run: |
           node scripts/build-v3.mjs
-          cp checks/cross.mjs .
+          cp checks/cross.mjs checks/safari-check.mjs .
           npm install --no-save --no-package-lock playwright-core@1.61.1
           if [[ "$RUNNER_OS" == "Windows" ]]; then
             npx playwright-core install firefox
@@ -44,3 +45,6 @@ jobs:
           fi
       - name: Test navigation, compatibility, layout, playback and seeking
         run: node cross.mjs ${{ matrix.engines }}
+      - name: Safari browser smoke test when available
+        if: runner.os == 'macOS'
+        run: node safari-check.mjs
