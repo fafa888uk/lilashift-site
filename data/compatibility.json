@@ -39,6 +39,12 @@
       "condition": "需已激活的套餐和当地网络覆盖。"
     },
     {
+      "key": "activation",
+      "title": "eSIM",
+      "label": "eSIM · 套餐激活",
+      "condition": "添加套餐后仍需运营商完成激活。"
+    },
+    {
       "key": "launch",
       "title": "App 启动图／壁纸管理",
       "label": "App 启动图／壁纸管理",

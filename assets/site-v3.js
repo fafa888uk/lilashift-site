@@ -6,14 +6,43 @@ const forwardTour=()=>{
 addEventListener('hashchange',forwardTour);
 forwardTour();
 
+const header=document.querySelector('.top');
+const dock=document.querySelector('.dock');
+const primary=document.querySelector('[data-primary]'), versions=document.getElementById('versions');
+let queued=false;
+function updateChrome(){
+  queued=false;
+  header?.toggleAttribute('data-scrolled',scrollY>8);
+  if(!dock)return;
+  const editing=document.activeElement?.matches('input,select,textarea,[contenteditable=true]');
+  const visible=primary.getBoundingClientRect().bottom<=header.getBoundingClientRect().bottom
+    && versions.getBoundingClientRect().top>innerHeight && !editing
+    && !document.querySelector('dialog[open],#main-nav[data-open]')
+    && !document.fullscreenElement && (!window.visualViewport || window.visualViewport.height>innerHeight*.72);
+  dock.hidden=!visible;
+}
+function scheduleChrome(){
+  if(!queued){queued=true;requestAnimationFrame(updateChrome)}
+}
+for(const name of ['pageshow','scroll','resize','focusin','focusout','fullscreenchange'])addEventListener(name,scheduleChrome,{passive:true});
+window.visualViewport?.addEventListener('resize',scheduleChrome);
+document.addEventListener('close',scheduleChrome,true);
+document.addEventListener('toggle',scheduleChrome,true);
+if(window.ResizeObserver&&dock)new ResizeObserver(scheduleChrome).observe(document.querySelector('main'));
+updateChrome();
+if(/MicroMessenger|\\bQQ\\//i.test(navigator.userAgent)){
+  for(const hint of document.querySelectorAll('.browser-tip'))hint.hidden=false;
+}
+
 const menu = document.querySelector('.toggle');
 const nav = document.querySelector('#main-nav');
-const mobile = matchMedia('(max-width: 820px)');
+const mobile = matchMedia('(max-width: 960px)');
 function setMenu(open, focus=false){
   if(!nav||!menu)return;
   nav.toggleAttribute('data-open',open);
   menu.setAttribute('aria-expanded',String(open));
   menu.setAttribute('aria-label',open?'关闭导航':'打开导航');
+  scheduleChrome();
   if(focus)menu.focus();
 }
 if(menu&&nav){

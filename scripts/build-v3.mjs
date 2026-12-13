@@ -1,4 +1,3 @@
-import { illustrations } from './illustrations.mjs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { channelGroup, recommendedBeta } from '../assets/release-policy.js';
 import { presentation, icon } from './presentation-v3.mjs';
@@ -9,7 +8,6 @@ const load = async name => JSON.parse(await readFile(new URL(name,base),'utf8'))
 const [catalog, sync, guide, helpSources] = await Promise.all(['data/releases.json','data/sync.json','features.json','data/help-sources.json'].map(load));
 // The archived guide includes installation floors from older releases. Keep historical evidence intact.
 for(const f of guide.features) f.conditions=f.conditions.replace(/可运行紫序 [\d.]+ 的 iPhone／iPad（最低系统以安装页[^）]*）/g,'符合当前安装要求的 iPhone 或 iPad');
-for (const [name,svg] of Object.entries(illustrations())) await writeFile(new URL(`assets/${name}.svg`,base),svg);
 const site='https://fafa888.uk', hub='https://github.com/fafa888uk/LilaShift-3.0';
 const help='/help/#feedback', telegram='https://t.me/LilaShiftUpdates', dev='https://t.me/steam8871';
 const logo='/assets/lila-icon.webp';
@@ -64,8 +62,9 @@ const install={
   ota:stableChannel?`App 内 OTA 已推送 · ${channelNames[stableChannel.id]} · ${stable.tag}`:'当前版本暂无已确认的 App 内 OTA 推送。',
   direct:'网站仅提供安装包下载，暂不支持直接安装。'
 };
-const primaryDownload=()=>verifiedDownload(stable)?`<a class="button primary" data-ipa href="${safe(stable.asset.url)}">${icon('down')}下载 IPA · ${size(stable.asset.bytes)}</a>`:'<span>暂无可下载的正式版</span>';
-const present=presentation({e,a,btn,features:guide.features,stable,media,matrix,install,primaryDownload,telegram,dev});
+const primaryDownload=()=>verifiedDownload(stable)?`<a class="button primary" data-ipa href="${safe(stable.asset.url)}">${icon('down')}下载 IPA · ${size(stable.asset.bytes)}</a><p class="browser-tip" hidden role="status">请从右上角菜单选择「在浏览器中打开」，再下载 IPA。安装请使用符合要求的 iOS 设备。</p>`:'<span>暂无可下载的正式版</span>';
+const qr=()=>`<a class="qr" href="${site}/"><img loading="lazy" width="132" height="132" src="/assets/site-qr.png" alt="打开紫序官网 fafa888.uk"><span>手机扫码打开官网</span></a>`;
+const present=presentation({e,a,btn,features:guide.features,stable,media,matrix,install,primaryDownload,telegram,dev,qr,supportStatus});
 const pubNotice=()=>`<aside class="notice">${status(sync.state)} <p>发布数据更新于 ${ts(sync.lastSuccess)}。${sync.state==='verified'?'':'部分信息可能已过期，请稍后重试。'}</p></aside>`;
 
 const distinctReleases=[...new Map(catalog.releases.map(r=>[r.tag,r])).values()];
@@ -78,7 +77,7 @@ const otaBlock=c=>`<article class="card release" id="channel-${e(c.id)}" data-ch
  ${c.sha256?`<div class="hash"><span>SHA-256</span><code>${e(c.sha256)}</code></div>`:''}
  <div class="actions">${available(c)?btn(c.location,'下载对应 OTA 安装包',true):''}${c.sha256?copy(c.sha256,'复制 SHA-256'):''}${catalog.releases.filter(r=>r.build===c.build&&r.asset?.sha256===c.sha256&&r.asset?.sha256).slice(0,1).map(r=>a(releaseHref(r),'查看此版本详情 →','text-link')).join('')}</div>
  ${available(c)&&channelNotes(c).length?`<details><summary>查看该通道更新说明</summary><ul>${channelNotes(c).map(line=>`<li>${e(line)}</li>`).join('')}</ul></details>`:''}</article>`;
-const community=()=>`<section class="section" id="community">${sectionTitle('COMMUNITY','和紫序保持联系','关注发布通知，或者反馈兼容性和使用问题。')}<div class="grid three">${card('01 / UPDATES','Telegram 更新频道','以官方频道的版本公告为准。',telegram,'打开更新频道 ↗')}${card('02 / DEVELOPERS','联系开发者','开发者 @steam8871。证书与签名问题也可以先联系开发者。切勿发送 Apple ID 密码、验证码、设备识别码或私钥。',dev,'联系 @steam8871 ↗')}${card('03 / FEEDBACK','问题反馈','请注明 App 版本、设备型号、系统版本和可复现步骤，并先对日志脱敏。',help,'打开站内反馈指引 →')}${card('04 / EMAIL','邮箱联系','fa@fafa888.uk。适合不便公开讨论的兼容性与证书问题，同样请先对日志脱敏。','mailto:fa@fafa888.uk','发送邮件 ↗')}</div></section>`;
+const community=()=>`<section class="section" id="community">${sectionTitle('COMMUNITY','和紫序保持联系','关注发布通知，或者反馈兼容性和使用问题。')}<div class="grid two">${card('01 / UPDATES','Telegram 更新频道','以官方频道的版本公告为准。',telegram,'打开更新频道 ↗')}${card('02 / DEVELOPERS','联系开发者','开发者 @steam8871。证书与签名问题也可以先联系开发者。切勿发送 Apple ID 密码、验证码、设备识别码或私钥。',dev,'联系 @steam8871 ↗')}${card('03 / FEEDBACK','问题反馈','请注明 App 版本、设备型号、系统版本和可复现步骤，并先对日志脱敏。',help,'打开站内反馈指引 →')}${card('04 / EMAIL','邮箱联系','fa@fafa888.uk。适合不便公开讨论的兼容性与证书问题，同样请先对日志脱敏。','mailto:fa@fafa888.uk','发送邮件 ↗')}</div></section>`;
 const signingHelp=()=>`<section class="section" id="signing">${sectionTitle('INSTALLATION','安装之前，先确认签名','下载后先核对文件摘要、确认签名方式，再装到你的设备上。')}<div class="grid two">${card('01 / INSTALL','下载、校验与签名','核对文件摘要，确认签名与设备条件，再选择可信方式安装。','/help/#install','打开站内安装教程 →')}${card('02 / RECOVERY','先备份，再更新','切换版本前核对应用标识和签名是否一致。','/help/#recovery','查看备份与恢复 →')}</div>${a('/help/#troubleshoot','安装失败、无法验证或闪退？ →','text-link')}</section>`;
 
 const guidePanel=(dedicated=false)=>`<section id="guide" data-guide-sheet>
@@ -150,7 +149,7 @@ const compareTable=()=>{const row=(label,fn)=>`<tr><th scope="row">${e(label)}</
 const downloads=()=>mast('下载与安装','下载紫序',install.short)+`
  <section class="release-featured">${stable?`<article class="card featured" data-release="stable" id="${e(releaseId(stable))}">
  <span id="stable"></span><div class="release-head"><h2>${e(stable.tag)} <small>Build ${e(stable.build)}</small></h2>${primaryDownload()}</div>
- <p>${e(install.direct)} ${e(install.ota)}</p>
+ <p>${e(install.direct)} ${e(install.ota)}</p>${qr()}
  <div class="actions">${a('/help/#install','如何签名安装 →','text-link')}${a('/ota/','App 内 OTA →','text-link')}${a('/changelog/#'+releaseId(stable),'本版更新 →','text-link')}</div>
  <details class="verification"><summary>文件信息与 SHA-256 校验</summary>
  ${defs([['发布时间',ts(stable.publishedAt)],['文件名',e(stable.asset?.filename)],['文件大小',e(stable.asset?.bytes)+' 字节'],['签名',e(packageInfo(stable))]])}
@@ -188,21 +187,21 @@ const audit=()=>`<section class="section" id="audit">${sectionTitle('IPA AUDIT',
 const support=()=>mast('HELP CENTER','使用与故障帮助','签名安装、备份恢复和常见问题都可以直接在站内查看。')+helpContent({e,a,btn,opt,stableOTA:stableChannel,aurora})+feedback()+audit()+
  `<section class="section"><details class="card"><summary>更多安装提示</summary><ul>${helpSources.items.map(item=>`<li><strong>${e(item.title)}</strong>：${e(item.summary)}</li>`).join('')}</ul></details></section>`+community();
 const about=()=>mast('ABOUT LILASHIFT','关于紫序','紫序 LilaShift 是面向 iPhone 与 iPad 的独立开源系统工具箱，与 Apple Inc. 无关联。')+`<div class="grid two">${card('OPEN SOURCE','项目与维护', '查看项目源码、公开发布及贡献方式。',hub,'访问项目源码 ↗')}${card('DISCLOSURE','能力与风险', '功能目录不代表所有设备均已验证。请阅读适用条件，重要操作前先备份。','/legal/','隐私、条款与许可 →')}</div>${community()}`;
-const legal=()=>mast('POLICIES / LICENSE','隐私、条款与开源许可','站点行为说明、第三方服务与项目许可证。')+`<div class="grid two">${card('PRIVACY','隐私与站点设置','官网前端不请求麦克风、相机或设备识别码，不加载分析追踪脚本。功能手册筛选保存在当前浏览器。启动图对比使用本地临时图片，刷新或清除即释放。GitHub Pages 托管及外部站点按其政策处理访问数据。')}${card('TERMS','使用条款与免责声明','本站展示公开发布记录与文档，不提供设备支持保证。安装与配置前请备份并确认适用条件。紫序为独立项目，与 Apple Inc. 无关联。')}${card('APP LICENSE','紫序项目许可','源代码及其授权以项目仓库为准。','/assets/vendor/LICENSE-LilaShift.txt','站内查看 GPL-3.0 许可全文 →')}${card('VISUAL COMPONENTS','Liquid Glass UI · MIT','Bilal Abdullah Gürşen；保留 MIT 许可与作者署名。','/assets/vendor/LICENSE-LiquidGlass.txt','站内查看 MIT 许可全文 →')}</div>`;
-const nav=[['/guide/','功能'],['/compatibility/','兼容性'],['/downloads/','下载'],['/help/','支持']];
+const legal=()=>mast('POLICIES / LICENSE','隐私、条款与开源许可','站点行为说明、第三方服务与项目许可证。网页线性图标由本站绘制，沿用紫序品牌图标。')+`<div class="grid two">${card('PRIVACY','隐私与站点设置','官网前端不请求麦克风、相机或设备识别码，不加载分析追踪脚本。功能手册筛选保存在当前浏览器。查询条件会写入页面网址，分享链接时请先检查。启动图对比使用本地临时图片，刷新或清除即释放。GitHub Pages 托管及外部站点按其政策处理访问数据。')}${card('TERMS','使用条款与免责声明','本站展示公开发布记录与文档，不提供设备支持保证。安装与配置前请备份并确认适用条件。紫序为独立项目，与 Apple Inc. 无关联。')}${card('APP LICENSE','紫序项目许可','源代码及其授权以项目仓库为准。','/assets/vendor/LICENSE-LilaShift.txt','站内查看 GPL-3.0 许可全文 →')}${card('VISUAL COMPONENTS','Liquid Glass UI · MIT','Bilal Abdullah Gürşen；保留 MIT 许可与作者署名。','/assets/vendor/LICENSE-LiquidGlass.txt','站内查看 MIT 许可全文 →')}</div>`;
+const nav=[['/experience/','产品体验'],['/guide/','功能中心'],['/compatibility/','兼容性'],['/changelog/','更新日志'],['/help/','帮助']];
 const brand=`<a class="brand" href="/" aria-label="紫序 LilaShift 首页"><img src="/assets/lila-icon-72.webp" width="36" height="36" alt=""><span>紫序 <small>LilaShift</small></span></a>`;
-const siteHeader=path=>`<header class="top"><div class="nav-shell wrap">
+const siteHeader=path=>`<header class="top glass"><div class="nav-shell wrap">
   ${brand}
   <button type="button" class="icon toggle" aria-label="打开导航" aria-expanded="false" aria-controls="main-nav">${icon('menu')}${icon('close')}</button>
   <nav id="main-nav" aria-label="主导航">${nav.map(([href,t])=>`<a href="${href}"${path===href?' aria-current="page"':''}>${t}</a>`).join('')}</nav>
   <div class="nav-actions"><a href="${hub}" class="icon github" aria-label="GitHub 项目"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.9 2.7 1.4 3.4 1.1.1-.7.4-1.2.8-1.5-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.5 4.7 18.5 5 18.5 5c.7 1.6.3 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .5Z"/></svg></a>
-   <a href="/experience/" class="button dark">产品体验 ${icon('out')}</a></div></div></header>`;
-const footer=()=>`<footer><div class="wrap footer-inner"><div>${brand}<p>独立开源项目 · 与 Apple Inc. 无关联</p></div>
+   <a href="/downloads/" class="button primary">下载紫序</a></div></div></header>`;
+const footer=()=>`<footer><div class="wrap footer-inner"><div>${brand}<p>独立开源项目 · 与 Apple Inc. 无关联</p><a class="text-link" href="/">fafa888.uk</a></div>
  ${[
   ['产品',[['/experience/','产品体验'],['/guide/','功能手册'],['/compatibility/','兼容性'],['/downloads/','下载紫序']]],
   ['服务与支持',[['/help/','帮助中心'],['/ota/','OTA 更新'],['/changelog/','更新日志'],['/status/','服务状态']]],
   ['社区',[['/about/','关于紫序'],[telegram,'Telegram 频道 ↗'],[dev,'联系开发者 ↗'],[hub,'GitHub ↗']]],
-  ['更多',[['https://vip.fafa888.uk','高速原生家庭节点 ↗'],['https://vip.fafa888.uk/shop','节点商店 ↗'],['https://ai.fafa888.uk','AI 中转站 ↗'],['/legal/','隐私与许可']]]
+  ['相关服务',[['https://vip.fafa888.uk','节点订阅 ↗'],['https://vip.fafa888.uk/shop','节点商店 ↗'],['https://ai.fafa888.uk','AI 中转站 ↗'],['/legal/','隐私与许可']]]
  ].map(([title,links])=>`<nav aria-label="页脚${title}"><b>${title}</b>${links.map(([u,s])=>a(u,s)).join('')}</nav>`).join('')}</div></footer>`;
 
 const featurePage=(f,i)=>{
@@ -225,10 +224,10 @@ const featurePage=(f,i)=>{
  <div class="actions">${f.title==='IPA 安全审计'?a('/help/#audit','怎样阅读 IPA 审计 →','text-link'):''}${a('/guide/#feature-'+i,'在功能手册中查看此条目 →','text-link')}${copy(site+'/features/'+i+'/','复制此页链接')}${prev?a('/features/'+(i-1)+'/','← 上一项：'+prev.title,'text-link'):''}${next?a('/features/'+(i+1)+'/','下一项：'+next.title+' →','text-link'):''}</div></section>`;
 };
 const routes={
-  '/':['紫序 LilaShift｜你的 iPhone。由你定义。','从国行 AI、eSIM 到 App 启动画面，把你关心的设备能力与个性化工具，集中到紫序。查询设备支持情况，下载正式版 IPA。',home],
+  '/':['紫序 LilaShift｜国行 AI、eSIM 与 App 启动画面','紫序是 iPhone 进阶工具。查看国行 AI、eSIM 与 App 启动画面的真实界面，查询兼容性，下载需要自行签名的 IPA。',home],
   '/ota/':['OTA 更新中心','查看紫序 Ed25519 验证的 OTA 通道、构建、SHA-256 和最近同步状态。',ota],
   '/experience/':['App 产品体验','浏览五大真机界面、功能专题及版本信息。',present.experience],
-  '/guide/':['功能手册','在站内搜索紫序功能、核对适用条件、查看验证状态并分享单条功能。',()=>mast('功能索引','功能手册',`共 ${catalogCount} 项。目录来自 ${guide.sourceVersion}，当前正式版 ${stable?.tag??'待确认'} 的适配情况请按设备查询。`)+guidePanel(true)],
+  '/guide/':['功能手册','在站内搜索紫序功能、核对适用条件、查看验证状态并分享单条功能。',()=>mast('功能索引','功能中心',`共 ${catalogCount} 项。目录来自 ${guide.sourceVersion}，当前正式版 ${stable?.tag??'待确认'} 的适配情况请按设备查询。`)+guidePanel(true)],
   '/downloads/':['版本下载','下载对应通道已校验的紫序 IPA，区分正式版和 Aurora 测试版。',downloads],
   '/changelog/':['更新日志','查看紫序公开版本和 Aurora 测试版的更新记录。',changelog],
   '/status/':['服务状态','查看公开发布数据与 OTA 清单的最近一次同步结果。',service],
@@ -243,14 +242,14 @@ for(const [i,f] of guide.features.entries()){
 const shell=(path,title,desc,content)=>{const visual=path==='/'||path==='/experience/';return `<!doctype html><html lang="zh-CN"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>${e(path==='/'?title:title+' ｜ 紫序 LilaShift')}</title><meta name="description" content="${e(desc)}">
-  <meta name="color-scheme" content="light"><meta name="theme-color" content="#F6F5F2">
+  <meta name="color-scheme" content="light"><meta name="theme-color" content="#F7F8FA">
 <meta property="og:type" content="website"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="紫序 LilaShift">
   <meta property="og:title" content="${e(title)}"><meta property="og:description" content="${e(desc)}"><meta property="og:url" content="${site+path}">
-  <meta property="og:image" content="${site}/assets/lila-share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="紫序 LilaShift · 你的 iPhone。由你定义。"><meta name="twitter:card" content="summary_large_image">
-  ${path==='/404/'?'':`<link rel="canonical" href="${site+path}">`}<link rel="icon" href="${logo}" type="image/webp"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
+  <meta property="og:image" content="${site}/assets/lila-share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="紫序 LilaShift · 开启更多能力，定制你的体验。"><meta name="twitter:card" content="summary_large_image">
+  ${path==='/404/'?'<meta name="robots" content="noindex">':`<link rel="canonical" href="${site+path}">`}<link rel="icon" href="${logo}" type="image/webp"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
   <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="紫序"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="stylesheet" href="/assets/site-v3.css"><link rel="stylesheet" href="/assets/aurora-4.1.css"><script type="module" src="/assets/site-v3.js"></script><script type="module" src="/assets/aurora-4.1.js"></script>
-  </head><body><a class="skip" href="#main">跳到正文${siteHeader(path)}<main id="main" tabindex="-1" class="${visual?'visual-main':'wrap inner'}${path.startsWith('/features/')?' detail':''}">${content}</main>${footer()}
+  </head><body><a class="skip" href="#main">跳到正文</a>${siteHeader(path)}<main id="main" tabindex="-1" class="${visual?'visual-main':'wrap inner'}${path.startsWith('/features/')?' detail':''}">${content}</main>${footer()}
 <button class="to-top" type="button" data-to-top aria-label="返回顶部" hidden>↑</button><output class="toast" aria-live="polite"></output>${path==='/'?`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'SoftwareApplication',name:'紫序 LilaShift',applicationCategory:'UtilitiesApplication',operatingSystem:minimum?'iOS '+minimum:'iOS',softwareVersion:stable?.tag?.replace(/^v/,'')??undefined,url:site+'/',downloadUrl:site+'/downloads/',author:{'@type':'Person',name:'紫序 LilaShift 开发者',url:'https://t.me/steam8871'},image:site+'/assets/lila-share.jpg',sameAs:[hub,telegram]})}</script>`:''}</body></html>`;};
 for(const [path,[title,desc,fn]] of Object.entries(routes)){
   const directory=new URL('.'+path,base);
@@ -259,6 +258,6 @@ for(const [path,[title,desc,fn]] of Object.entries(routes)){
 }
 await writeFile(new URL('robots.txt',base),'User-agent: *\nAllow: /\nSitemap: https://fafa888.uk/sitemap.xml\n');
 await writeFile(new URL('sitemap.xml',base),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Object.keys(routes).map(path=>`<url><loc>${site+path}</loc><lastmod>${e(String(sync.lastSuccess??'').slice(0,10))}</lastmod></url>`).join('')}</urlset>\n`);
-await writeFile(new URL('manifest.webmanifest',base),JSON.stringify({name:'紫序 LilaShift',short_name:'紫序',description:'紫序 LilaShift 官方网站：功能手册、版本下载与 OTA 状态。',lang:'zh-CN',start_url:'/',scope:'/',display:'standalone',background_color:'#F6F5F2',theme_color:'#F6F5F2',icons:[{src:'/assets/icon-192.png',sizes:'192x192',type:'image/png'},{src:'/assets/icon-512.png',sizes:'512x512',type:'image/png'},{src:'/assets/icon-maskable-512.png',sizes:'512x512',type:'image/png',purpose:'maskable'}]},null,2)+'\n');
-await writeFile(new URL('404.html',base),shell('/404/','未找到页面','紫序官方网站。',mast('404','没找到这个页面','可能是旧链接或地址有误。')+btn('/','返回首页',true)));
+await writeFile(new URL('manifest.webmanifest',base),JSON.stringify({name:'紫序 LilaShift',short_name:'紫序',description:'查看紫序的真实界面，查询设备兼容性并下载 IPA。',lang:'zh-CN',start_url:'/',scope:'/',display:'standalone',background_color:'#F7F8FA',theme_color:'#F7F8FA',icons:[{src:'/assets/icon-192.png',sizes:'192x192',type:'image/png'},{src:'/assets/icon-512.png',sizes:'512x512',type:'image/png'},{src:'/assets/icon-maskable-512.png',sizes:'512x512',type:'image/png',purpose:'maskable'}]},null,2)+'\n');
+await writeFile(new URL('404.html',base),shell('/404/','未找到页面','紫序官方网站。',mast('404','没找到这个页面','可能是旧链接或地址有误。')+`<div class="actions">${btn('/','返回首页',true)}${btn('/guide/','查找功能')}${btn('/help/','前往帮助中心')}</div>`));
 console.log(`Generated ${Object.keys(routes).length} pages and a 404 from ${catalog.releases.length} releases and ${catalogCount} guide records.`);

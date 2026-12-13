@@ -8,19 +8,13 @@ try{
   const page=await browser.newPage({viewport:{width:1200,height:630},reducedMotion:'reduce'});
   await page.goto(server.url);
   await page.addStyleTag({content:`
-    .top,.hero-actions,.watch,.lead,main>:not(.hero),footer{display:none}
-    .hero-grid{height:630px;min-height:0;grid-template-columns:50% 50%}
-    .hero-copy .brand{font-size:28px;margin-bottom:42px;gap:14px}
-    .hero-copy .brand img{width:52px;height:52px}
-    .brand small{font-size:26px}
-    .hero h1{font-size:82px}
-    .hero-copy{display:flex;flex-direction:column}
-    .hero .kicker{font-size:22px;order:3;margin:35px 0 0}
+    .top,.hero-actions,.switches,.source,main>:not(.hero),footer{display:none!important}
+    .hero-grid{height:630px;padding-block:0}
+    .product strong{font-size:28px}
+    .hero h1{font-size:61px}
     .hero-media{justify-content:center}
-    .pair{width:98%}
   `});
   await page.evaluate(async()=>{
-    document.querySelector('.hero-copy').prepend(document.querySelector('.brand'));
     await document.fonts.ready;
     await Promise.all([...document.querySelectorAll('.hero img')].map(i=>i.decode()));
   });

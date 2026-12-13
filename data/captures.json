@@ -16,7 +16,10 @@
         "tab-studio",
         "tab-profile",
         "app-preview"
-      ]
+      ],
+      "environment": "真机，繁体中文界面",
+      "type": "原始录屏或截图，非概念图",
+      "scope": "五个标签截图。7.5 秒无声短片展示首页、工具和网络中心。没有启动图修改前后实拍。"
     },
     {
       "version": "5.5.0",
@@ -30,7 +33,18 @@
       "files": [
         "intelligence",
         "system"
-      ]
+      ],
+      "environment": "真机，繁体中文界面",
+      "type": "原始录屏或截图，非概念图",
+      "scope": "Apple Intelligence 就绪检查与 eSIM 快捷入口。未展示完整 AI 输入与输出、添加套餐、激活或联网结果。"
+    }
+  ],
+  "samples": [
+    {
+      "name": "启动图对比配色示例",
+      "source": "assets/lila-icon.webp + CSS",
+      "created": "2026-12-13",
+      "type": "网页交互示例，不对应任何 App 构建或真机结果"
     }
   ]
 }
