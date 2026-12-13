@@ -32,7 +32,7 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
   const zoom=(name,label,cls='',eager=false)=>{
     const src=`/assets/shots/${name}.webp`;
     return `<button type="button" class="device ${cls}" data-lightbox data-full="${src}" data-caption="${e(label+' · '+source(name,true))}" aria-label="放大${e(label)}">
-      <img src="${src}" srcset="/assets/shots/360/${name}.webp 360w, ${src} 720w" sizes="(max-width: 700px) ${eager?'68vw':'84vw'}, ${eager?'250px':'460px'}" width="720" height="${name.startsWith('tab-')?1564:1563}" alt="${e(label)}" ${eager?'loading="eager"'+(name==='tab-home'?' fetchpriority="high"':''):'loading="lazy"'} decoding="async">
+      <img src="${src}" srcset="/assets/shots/360/${name}.webp 360w, ${src} 720w" sizes="(max-width: 700px) ${eager?'68vw':'84vw'}, ${eager?'250px':'460px'}" width="720" height="${({intelligence:1109,system:514,dvt:983})[name]??(name.startsWith('tab-')?1564:1563)}" alt="${e(label)}" ${eager?'loading="eager"'+(name==='tab-home'?' fetchpriority="high"':''):'loading="lazy"'} decoding="async">
       <span class="zoom-hint">${icon('zoom')}</span></button>`;
   };
   const lightbox=()=>`<dialog class="lightbox" data-lightbox-dialog aria-label="查看真机截图">
@@ -40,7 +40,7 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
     <div class="lightbox-stage"><button type="button" aria-pressed="false" aria-label="切换原图大小" data-zoom><img data-lightbox-img alt=""></button></div>
   </dialog>`;
   const video=()=>`<div class="playback" data-player>
-    <video controls muted playsinline loading="lazy" preload="none" poster="/assets/app-preview-poster.jpg" width="720" height="1564" aria-label="紫序首页、工具和网络的真机录屏，无旁白">
+    <video controls muted playsinline loading="lazy" preload="none" poster="/assets/app-preview-poster.jpg" width="720" height="1564" aria-label="紫序 5.6 首页、工具、网络、创作和我的真机录屏，无旁白">
       <source src="/assets/app-preview.mp4" type="video/mp4"><source src="/assets/app-preview.webm" type="video/webm">
       <a href="/assets/app-preview.mp4">打开原视频</a>
     </video>
@@ -49,8 +49,8 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
   </div>`;
   const film=()=>`<section id="video" class="video-block"><div class="wrap">
     <div><p class="eyebrow">${icon('play')} 界面、操作与功能演示</p><h2>先看一遍，再开始。</h2>
-    <p>从首页查看设备概览，切换到工具页，再进入网络中心查看订阅和节点。</p>
-    <p class="source">${e(source('app-preview',true))}<br>7.5 秒 · 无声 · 界面导览</p>
+    <p>从首页查看设备概览，切换到工具和网络中心，再看创作与我的页面。</p>
+    <p class="source">${e(source('app-preview',true))}<br>23 秒 · 无声 · 5.6 真机界面导览</p>
     <div class="actions"><a href="/assets/app-preview.mp4" class="button primary" data-play>${icon('play')}播放真机录屏</a>
     ${a('/experience/#tab-home','浏览五个界面 →','text-link')}</div></div>
     <div class="screening">${video()}</div>
@@ -96,15 +96,15 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
     <small>也可选择同一个 App 的两张截图，在本机对比。</small>
   </div>`;
   const topics=[
-    {id:'intelligence',no:'01',label:'Apple Intelligence',icon:'ai',title:'国行 AI，打开更多可能。',file:'intelligence',alt:'「仅 AI」中的 Apple 智能检查界面',caption:'仅 AI · 设备条件检查',desc:'在「仅 AI」里查看 Apple Intelligence 的就绪检查。图中有一项仍待确认，模型下载和 Siri 的可用性也要分别核对。',condition:'AI 预设标注 iOS 27 起，需核对机型、地区与账号资格。',href:'Apple 智能',action:'了解国行 AI'},
-    {id:'esim',no:'02',label:'eSIM',icon:'sim',title:'eSIM，连接更多选择。',file:'system',alt:'首页快捷功能中的「eSIM 与地区」入口',caption:'eSIM 与地区 · 功能入口',desc:'从首页的「eSIM 与地区」进入设置。图中仅展示入口。添加套餐、激活和蜂窝联网需要分别确认。',condition:'地区预设标注 iOS 27 起，需内置 eUICC 和适用套餐。',href:'eSIM 与地区',action:'了解 eSIM'},
-    {id:'create',no:'03',label:'App 启动图',icon:'photo',title:'启动画面，换成你的风格。',file:'tab-studio',alt:'「个性」页中的 App 启动画面入口',caption:'App 启动图／壁纸管理 · 入口，暂无实拍对比',desc:'在「个性」里为支持的 App 选择并预览启动图，也可以去壁纸工坊管理图片。只针对所选 App 的启动画面。',condition:'测试中 · 仅限可读取启动图的 App，iOS 可能刷新画面。',href:'App 启动图／壁纸管理',action:'了解启动图修改'}
+    {id:'intelligence',no:'01',label:'Apple Intelligence',icon:'ai',title:'国行 AI，打开更多可能。',file:'intelligence',alt:'「仅 AI」中的 Apple 智能就绪检查 4/4 界面',caption:'仅 AI · Apple 智能就绪检查 4/4 · 5.6 真机截图',desc:'国行 AI 强开 Apple Intelligence：在「仅 AI」里查看 Apple 智能的就绪检查，图中地区代码、监管型号、eSIM 门控与本机 AI 资格四项均已就绪。模型下载和 Siri 的可用性仍需分别核对。',condition:'AI 预设标注 iOS 27 起，需核对机型、地区与账号资格。',href:'Apple 智能',action:'了解国行 AI'},
+    {id:'esim',no:'02',label:'eSIM',icon:'sim',title:'eSIM，连接更多选择。',file:'system',alt:'「eSIM 与地区」已设定、地区代码 LL 的真机界面',caption:'eSIM 与地区 · 已设定 LL · 5.6 真机截图',desc:'突破国行 eSIM 两张限制：图中 eSIM 已设定，地区代码为 LL。添加套餐、激活和蜂窝联网仍需分别确认。',condition:'地区预设标注 iOS 27 起，需内置 eUICC 和适用套餐。',href:'eSIM 与地区',action:'了解 eSIM'},
+    {id:'create',no:'03',label:'App 启动图',icon:'photo',title:'启动画面，换成你的风格。',file:'tab-studio',alt:'「创作」页中的创作工具入口',caption:'创作 · App 启动图／壁纸管理入口，暂无实拍对比',desc:'在「创作」里为支持的 App 选择并预览启动图，也可以去壁纸工坊管理图片。只针对所选 App 的启动画面。',condition:'测试中 · 仅限可读取启动图的 App，iOS 可能刷新画面。',href:'App 启动图／壁纸管理',action:'了解启动图修改'}
   ];
   const overview=()=>`<section class="wrap overview" id="highlights">
     <h2>你关心的功能，直接看效果。</h2>
     <div class="grid three">${topics.map((t,i)=>`<a href="#${t.id}" class="overview-link">
-      <span class="tile-icon">${icon(t.icon)}</span><h3>${['国行 AI','eSIM','App 启动图'][i]}</h3>
-      <p>${['查看 Apple 智能的就绪检查。','找到地区设置和套餐条件。','预览打开 App 时的第一帧。'][i]}</p>
+      <span class="tile-icon">${icon(t.icon)}</span><h3>${['国行 AI 强开 Apple Intelligence','突破国行 eSIM 两张限制','App 启动图'][i]}</h3>
+      <p>${['查看 Apple 智能的就绪检查。','eSIM 与地区已设定，查看实机效果。','预览打开 App 时的第一帧。'][i]}</p>
       <span class="jump">${icon('arrow')}</span></a>`).join('')}</div>
   </section>`;
   const topic=t=>`<section id="${t.id}" class="story-module ${t.id}" data-story-module="${t.id}">
@@ -163,15 +163,16 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
   const tour=[
     ['home','首页','查看机型、系统版本和设备状态。','设备诊断'],
     ['tools','工具','从设备诊断到日志与报告，按需选用。','智能故障诊断'],
-    ['network','网络','录制时系统 VPN 未设定，订阅和节点均为 0。','网络中心'],
-    ['studio','个性','在这里找到 App 启动画面与壁纸工坊。','App 启动图／壁纸管理'],
+    ['network','网络','查看网络概览、订阅与节点，系统 VPN 状态一目了然。','网络中心'],
+    ['studio','创作','在这里找到 App 启动画面、壁纸与创作工具。','App 启动图／壁纸管理'],
     ['profile','我的','检查更新，查看备份和已修改值。','备份管理']
   ];
   const experience=()=>`<section class="mast wrap" id="app-preview"><p class="eyebrow">产品体验</p><h1>紫序的五个常用页面。</h1>
-    <p>${source('tab-home',true)}。当前正式版为 ${e(stable?.tag)}，界面可能略有不同。</p>
+    <p>${source('tab-home',true)}。以下均为 5.6 真机截图，图内繁体文字保留原样。</p>
     <div class="actions"><a class="button primary" href="#video" data-jump-film>播放真机录屏</a>${btn('/guide/','查看功能手册')}</div></section>
     <div class="wrap tour">${tour.map(([id,label,desc,title],i)=>`<figure id="tab-${id}">${zoom('tab-'+id,'紫序'+label+'页','tour-shot',i<2)}
       <figcaption><h2>${label}</h2><p>${desc}</p>${a(link(title),'查看功能 →','text-link')}</figcaption></figure>`).join('')}</div>
+    <section class="wrap section"><h2>DVT 虚拟定位</h2><figure>${zoom('dvt','DVT 虚拟定位配对成功真机界面','dvt-shot')}<figcaption><p>DVT 虚拟定位 · 配对成功 · 5.6 真机截图。地图定位效果以实际地图 App 为准。</p></figcaption></figure></section>
     ${film()}
     <section class="section wrap"><h2>继续了解</h2><div class="domain-bento">${[...topics.map(t=>[t.id,t.href]),['network','网络中心'],['tools','IPA 安全审计'],['engine','智能故障诊断'],['security','备份管理']].map(([id,t])=>`<a id="${id}" class="tool" href="${link(t)}">${t} ${icon('arrow')}</a>`).join('')}</div></section>${lightbox()}`;
   return {home,experience,checker};
