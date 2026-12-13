@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           path: site
-          ref: 5836d1f07d4a3225af0f8bc50e8e32ca3d6dd959
+          ref: 314e78e9c6d1db40e9c14f655b421465122768ce
       - uses: actions/checkout@v6
         with:
           path: evidence
@@ -35,24 +35,25 @@ jobs:
           git add index.html '*/index.html' 404.html robots.txt manifest.webmanifest sitemap.xml
           node scripts/build-v3.mjs
           git diff --exit-code --stat
-      - name: Prepare browser and fonts
+      - name: Prepare Chrome with a display and the recorder
         working-directory: site
         run: |
-          sudo apt-get install -y --no-install-recommends fonts-noto-cjk > /tmp/fonts.log || (sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends fonts-noto-cjk > /tmp/fonts.log)
-          fc-match "sans:lang=zh-cn"
-          npm install --ignore-scripts --no-save --no-package-lock playwright-core@1.61.1
-          cp ../review-source/review-browser.mjs ../review-source/media-check.mjs ./
-          google-chrome --version
-      - name: Render and capture this build
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk ffmpeg xvfb xdotool xauth > /tmp/apt.txt || (sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends fonts-noto-cjk ffmpeg xvfb xdotool xauth > /tmp/apt.txt)
+          npm install --no-save --no-package-lock playwright-core@1.61.1
+          npx playwright-core install ffmpeg
+          cp ../review-source/zoom.mjs ../review-source/record.mjs ./
+      - name: Check 200 percent in a browser window
         working-directory: site
-        env:
-          BROWSER_EXE: /usr/bin/google-chrome
+        run: xvfb-run -a -s "-screen 0 1600x1050x24" node zoom.mjs
+      - name: Record the interaction path
+        working-directory: site
+        if: always()
         run: |
-          node scripts/render-share.mjs
-          node review-browser.mjs
-          cp assets/lila-share.jpg ../evidence/review/share.jpg
-          node media-check.mjs
-      - name: Retain screenshots separately from Pages
+          node record.mjs
+          ffmpeg -v error -i ../capture/interaction.webm -c:v libx264 -crf 17 -preset fast -pix_fmt yuv420p -movflags +faststart ../evidence/review/interaction.mp4
+          ffprobe -hide_banner ../evidence/review/interaction.mp4
+          ffmpeg -loglevel error -i ../evidence/review/interaction.mp4 -vf 'fps=1/2,scale=320:-2,tile=4x5' -frames:v 1 ../evidence/review/filmstrip.jpg
+      - name: Keep the recording and display measurements with the website review
         working-directory: evidence
         if: always()
         run: |
@@ -60,23 +61,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add review/
           if ! git diff --cached --quiet; then
-            git commit -m "Browser captures for 5836d1f0"
+            git commit -m "Capture the website journey and measured browser zoom on 314e78e9c"
             git push origin HEAD:refs/heads/review/site-evidence-20261213
-          fi
-      - name: Run navigation, touch, video, document and performance checks
-        working-directory: site
-        env:
-          BROWSER_EXE: /usr/bin/google-chrome
-        run: |
-          node scripts/test-aurora.mjs > /tmp/checks.txt 2>&1 || (grep -Ei 'fail|error|overflow [0-9]+px' /tmp/checks.txt; tail -42 /tmp/checks.txt; exit 1)
-          tail -12 /tmp/checks.txt
-      - name: Commit reproducible static pages to the source branch
-        working-directory: site
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/lila-share.jpg
-          if ! git diff --cached --quiet; then
-            git commit -m "Regenerate the website and social preview from the tested templates"
-            git push origin HEAD:refs/heads/site/software-showcase-20261213
           fi
