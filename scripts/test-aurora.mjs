@@ -240,9 +240,14 @@ for (const w of widths) {
   });
   await page.goto(B + '/', { waitUntil: 'load' });
   await page.goto(B + '/experience/');
-  const experienceText = await page.evaluate(() => document.body.innerText);
-  check('experience states network truthfully (VPN 未设定, no fake connection)', () => {
-    assert.match(experienceText, /未设定/); assert.match(experienceText, /订阅和节点均为 0/);
+  const network=page.locator('#tab-network');
+  const caption=await network.locator('figcaption').innerText();
+  const shot=await network.locator('img').getAttribute('src');
+  check('network example uses the reviewed 5.6 capture, without a simulated live status', () => {
+    assert.equal(shot,'/assets/shots/tab-network.webp');
+    assert.match(caption,/订阅与节点/);
+    assert.match(caption,/系统 VPN 状态/);
+    assert.doesNotMatch(caption,/已连接|未设定|订阅和节点均为 0/);
   });
   await page.goto(B + '/');
   const homeText=await page.locator('body').innerText();
@@ -343,13 +348,17 @@ for (const w of widths) {
   const orig=await imageName();
   await p.tap('[data-side=after]');
   assert.equal(await imageName(),orig);
-  assert.match(await p.innerText('#create figcaption'),/暂无实拍对比/);
+  assert.equal(orig,'/assets/shots/launch.webp');
+  assert.match(await p.innerText('#create figcaption'),/美团.*启动图已储存.*真机截图/);
+  assert.equal(await p.locator('[data-sample-note]').isVisible(),true);
+  assert.match(await p.innerText('[data-sample-note]'),/仅演示对比操作，非 App 实拍/);
   for(const [state,name] of [['after','tab-home'],['before','tab-tools']]){
    await p.tap(`[data-side=${state}]`);
    await p.locator('[data-art] input').setInputFiles({name:name+'.webp',mimeType:'image/webp',buffer:readFileSync(new URL(`../assets/shots/360/${name}.webp`,import.meta.url))});
    await p.waitForFunction(state=>document.querySelector('#create .device img').hasAttribute('data-local')&&document.querySelector('#create figcaption').textContent.includes(state==='after'?'修改后':'修改前'),state);
    await capture.evaluate(el=>el.decode());
    assert.match(await imageName(),/^blob:/);
+   assert.equal(await p.locator('[data-sample-note]').isVisible(),false);
   }
   const first=await imageName();
   await p.tap('[data-side=after]');
