@@ -1,5 +1,6 @@
 const paths={
   arrow:'M4 12h16m-7-7 7 7-7 7',out:'M5 19 19 5M6 5h13v13',down:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
+  computer:'M3 4h18v13H3ZM1 20h22M9 17l-1 3m7-3 1 3',certificate:'M14 16H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v7M6 7h8M6 11h4M20 14a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0ZM14 17v5l2.5-1.6L19 22v-5',
   menu:'M3 8h18M3 16h18',close:'m6 6 12 12M6 18 18 6',zoom:'M19 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2.5 6.5L22 22M8 10h6m-3-3v6',
   play:'M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0ZM10 8l6 4-6 4Z',
   ai:'M10 4c0 6-3 9-8 9 5 0 8 3 8 9 0-6 3-9 8-9-5 0-8-3-8-9ZM19 1v7m-3.5-3.5h7',
@@ -66,7 +67,7 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
         <a class="button primary" href="#versions" data-primary>${icon('down')}下载紫序</a>
         <a class="text-link watch" href="#video" data-watch>${icon('play')}观看功能演示</a>
       </div><p class="install-note">${e(install.short)}</p>
-      <a class="text-link compatibility-link" href="#compatibility">查看兼容性 ${icon('arrow')}</a></div>
+      <a class="text-link" href="/help/#install">安装教程 ${icon('arrow')}</a>　<a class="text-link compatibility-link" href="#compatibility">查看兼容性 ${icon('arrow')}</a></div>
     </div>
     <div class="hero-media" id="hero-preview">
       <div class="gallery" data-selected="home">
@@ -151,15 +152,15 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
       ['开启国行 AI 后，所有功能都能用吗？','Apple 智能和 Siri AI 模式分别设置。各项服务还受机型、账号、语言、地区和模型下载状态影响。'],
       ['能看到 eSIM 入口，就能添加套餐吗？','入口只说明可以查看设置。请向运营商确认设备和套餐资格，添加后再检查激活与蜂窝数据连接。'],
       ['可以修改任意 App 的启动画面吗？','仅支持列表内有可读启动图的 App。建议先保存原图，iOS 更新或重新生成画面可能影响结果。'],
-      ['下载 IPA 后怎么安装？',install.signing+'。先核对校验值并备份数据，再使用自己的有效证书签名安装。']
-    ].map(([q,answer])=>`<details><summary>${q}</summary><p>${e(answer)}</p></details>`).join('')}</div>
+      ['下载 IPA 后怎么安装？',install.signing+'。有电脑可以用自己的 Apple 账户。手机安装需要可用的签名工具和证书。','/help/#install']
+    ].map(([q,answer,href])=>`<details><summary>${q}</summary><p>${e(answer)}</p>${href?a(href,'打开安装与使用教程 →','text-link'):''}</details>`).join('')}</div>
     <div id="community"><h3>与紫序保持联系</h3>${a(telegram,'Telegram 更新频道 ↗')}${a(dev,'联系开发者 Telegram ↗')}${a('/help/#feedback','反馈问题 →')}</div>
     </section>`;
   const home=()=>`${hero()}<div id="features">${overview()}${topics.map(topic).join('')}${film()}${tools()}</div>
     <section id="compatibility"><div class="wrap section"><p class="eyebrow">兼容性查询</p><h2>所有机型都支持，iOS 27 及以上测试成功。</h2>${checker()}</div></section>
     <section class="wrap section" id="versions"><span id="download-section"></span><div class="download-panel" id="signing"><div><p class="eyebrow">下载安装</p><h2>下载紫序 <span>${e(stable?.tag??'')}</span></h2>
     <p>${e([install.minimum&&'iOS '+install.minimum+' 起',install.signing].filter(Boolean).join(' · '))}。${e(install.direct)}</p></div>${qr()}<div class="actions">${primaryDownload()}${a('/downloads/','版本与校验 →','text-link')}</div></div>
-    <div class="install-links"><span>${e(install.ota)}</span>${a('/ota/','App 内 OTA')}${a('/help/#install','签名安装指南')}</div></section>${faq()}${lightbox()}${dock()}`;
+    <div class="install-links"><span>${e(install.ota)}</span>${a('/ota/','App 内 OTA')}${a('/help/#install','安装与使用教程 →','text-link')}${a(dev,'没有证书？联系开发者购买 ↗','text-link')}</div></section>${faq()}${lightbox()}${dock()}`;
   const tour=[
     ['home','首页','查看机型、系统版本和设备状态。','设备诊断'],
     ['tools','工具','从设备诊断到日志与报告，按需选用。','智能故障诊断'],

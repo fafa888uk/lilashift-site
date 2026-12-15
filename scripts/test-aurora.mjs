@@ -191,6 +191,74 @@ for (const w of widths) {
   await ctx.close();
 }
 
+/* Installation on a narrow screen, including local checksum verification. */
+{
+  const ctx=await browser.newContext({viewport:{width:320,height:800},isMobile:true,hasTouch:true});
+  const p=await ctx.newPage();
+  const errors=[],unexpected=[];
+  p.on('pageerror',e=>errors.push(String(e)));
+  p.on('request',r=>{if(r.method()!=='GET'||!r.url().startsWith(B+'/'))unexpected.push(r.url());});
+  const account='https://t.me/steam8871';
+  const noOverflow=async()=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  await p.goto(B+'/');
+  await p.tap('.hero-actions a[href="/help/#install"]');
+  await p.waitForURL('**/help/#install');
+  assert.equal(await p.getAttribute('#certificate .primary','href'),account);
+  assert.equal(await p.getAttribute('#certificate [data-copy]','data-copy'),'@steam8871');
+  assert.match(await p.innerText('#certificate'),/联系开发者购买证书/);
+  assert.equal(await p.locator('#first-use img').count(),3);
+  for(const [id,label] of [['computer','AltStore Classic'],['phone','Feather'],['other','SideStore']]){
+    await p.goto(B+'/downloads/');
+    assert.equal(await p.getAttribute('.release-featured a[href^="https://t.me/"]','href'),account);
+    await p.tap('.waypoints a[href="/help/#install-'+id+'"]');
+    await p.waitForURL('**/help/#install-'+id);
+    const method=p.locator('#install-'+id);
+    await method.locator('.method-body').waitFor({state:'visible'});
+    assert.ok((await method.innerText()).includes(label));
+    if(id==='phone')assert.equal(await method.locator('.method-contact a').getAttribute('href'),account);
+    await noOverflow();
+    await method.locator('summary').tap();
+    assert.equal(await method.evaluate(x=>x.open),false);
+  }
+  await p.goto(B+'/help/#install-check');
+  const release=data.releases.find(r=>r.tag===data.latest.stable);
+  const panel=p.locator('[data-ipa-check]');
+  const file=p.locator('#ipa-file');
+  const choose=async (name,body)=>file.setInputFiles({name,mimeType:'application/octet-stream',buffer:Buffer.from(body)});
+  if(release?.status==='released'&&release.asset?.status==='verified'&&release.asset.sha256){
+    assert.equal(await panel.getAttribute('data-sha256'),release.asset.sha256);
+    assert.equal(await panel.getAttribute('data-bytes'),String(release.asset.bytes));
+    assert.equal(await p.getAttribute('#install [data-ipa]','href'),release.asset.url);
+    await choose('short.ipa','abc');
+    assert.match(await panel.innerText(),/大小不符/);
+    await noOverflow();
+
+    // Inject a known three-byte fixture in the test browser only. Exercise real Web Crypto.
+    const sample='ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad';
+    await p.route('**/help/',async route=>{
+      const r=await route.fetch();
+      const html=(await r.text()).replace('data-bytes="'+release.asset.bytes+'" data-sha256="'+release.asset.sha256+'"','data-bytes="3" data-sha256="'+sample+'"');
+      await route.fulfill({status:200,contentType:'text/html; charset=utf-8',body:html});
+    });
+    await p.reload();
+    await choose('valid.ipa','abc');
+    await panel.locator('[data-result="match"]').waitFor();
+    await choose('changed.ipa','abd');
+    await panel.locator('[data-result="error"]').waitFor();
+    assert.match(await panel.innerText(),/SHA-256 不一致/);
+    await choose('wrong-type.txt','abc');
+    assert.match(await panel.innerText(),/请选择从官网下载/);
+  }else{
+    assert.equal(await panel.count(),0);
+  }
+  await p.tap('.help-jumps [href="#first-use"]');
+  await p.waitForURL('**/help/#first-use');
+  await noOverflow();
+  assert.deepEqual(errors,[]);assert.deepEqual(unexpected,[]);
+  await ctx.close();
+  console.log('ok - installation deep links, direct purchase contact, offline IPA size and digest checks');
+}
+
 /* Feature detail page carries the full field set */
 {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
@@ -240,9 +308,14 @@ for (const w of widths) {
   });
   await page.goto(B + '/', { waitUntil: 'load' });
   await page.goto(B + '/experience/');
-  const experienceText = await page.evaluate(() => document.body.innerText);
-  check('experience states network truthfully (VPN 未设定, no fake connection)', () => {
-    assert.match(experienceText, /未设定/); assert.match(experienceText, /订阅和节点均为 0/);
+  const network=page.locator('#tab-network');
+  const caption=await network.locator('figcaption').innerText();
+  const shot=await network.locator('img').getAttribute('src');
+  check('network example uses the reviewed 5.6 capture, without a simulated live status', () => {
+    assert.equal(shot,'/assets/shots/tab-network.webp');
+    assert.match(caption,/订阅与节点/);
+    assert.match(caption,/系统 VPN 状态/);
+    assert.doesNotMatch(caption,/已连接|未设定|订阅和节点均为 0/);
   });
   await page.goto(B + '/');
   const homeText=await page.locator('body').innerText();
@@ -343,13 +416,17 @@ for (const w of widths) {
   const orig=await imageName();
   await p.tap('[data-side=after]');
   assert.equal(await imageName(),orig);
-  assert.match(await p.innerText('#create figcaption'),/暂无实拍对比/);
+  assert.equal(orig,'/assets/shots/launch.webp');
+  assert.match(await p.innerText('#create figcaption'),/美团.*启动图已储存.*真机截图/);
+  assert.equal(await p.locator('[data-sample-note]').isVisible(),true);
+  assert.match(await p.innerText('[data-sample-note]'),/仅演示对比操作，非 App 实拍/);
   for(const [state,name] of [['after','tab-home'],['before','tab-tools']]){
    await p.tap(`[data-side=${state}]`);
    await p.locator('[data-art] input').setInputFiles({name:name+'.webp',mimeType:'image/webp',buffer:readFileSync(new URL(`../assets/shots/360/${name}.webp`,import.meta.url))});
    await p.waitForFunction(state=>document.querySelector('#create .device img').hasAttribute('data-local')&&document.querySelector('#create figcaption').textContent.includes(state==='after'?'修改后':'修改前'),state);
    await capture.evaluate(el=>el.decode());
    assert.match(await imageName(),/^blob:/);
+   assert.equal(await p.locator('[data-sample-note]').isVisible(),false);
   }
   const first=await imageName();
   await p.tap('[data-side=after]');

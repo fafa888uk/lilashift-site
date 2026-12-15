@@ -1,0 +1,63 @@
+/* Installation guide, scoped to the help page. */
+.install-heading,.install-layout,.install-methods,.contact-tools,.method-symbol{display:grid}
+.install-heading{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;margin-bottom:26px}
+.install-heading h2{font-size:clamp(28px,3vw,42px)}
+.install-heading p{margin-top:12px}
+.install-heading .actions{margin:0;max-width:360px}
+.install-heading .browser-tip{flex-basis:100%;order:3}
+.install-layout{grid-template-columns:minmax(280px, .85fr) minmax(0,1.55fr);align-items:start;gap:var(--gap)}
+.install-layout>*{min-width:0}
+#certificate,.install-method{border:var(--hair);border-radius:var(--r);box-shadow:0 4px 18px #192b4d05}
+#certificate{padding:clamp(20px,2.1vw,32px);background:linear-gradient(145deg,#f1f5ff,white 60%);border-color:#d6e3f7}
+#certificate:target,.install-method:target{border-color:#83b4ec}
+#certificate>.glyph{color:var(--blue);width:34px;height:34px;margin-bottom:18px}
+#certificate p{margin-top:12px;font-size:15px}
+#certificate>.primary{width:100%;margin:22px 0 6px}
+.contact-tools{grid-template-columns:auto auto;align-items:center;justify-content:space-between;gap:6px}
+.contact-tools .button,.contact-tools .text-link{color:var(--link);font-size:14px;background:transparent;padding:0;border:0}
+#certificate .method-note,.method-note,.install-limits{color:var(--muted);font-size:14px;line-height:1.75}
+.method-note{border-top:var(--hair);padding-top:16px;margin-top:16px}
+.install-limits{margin-top:20px;max-width:960px}
+.install-methods{gap:14px}
+.install-method{background:white;min-width:0;overflow-wrap:anywhere;--inset:clamp(18px,2vw,30px)}
+.install-method>summary{font-size:clamp(17px,1.5vw,20px);line-height:1.4;padding:20px var(--inset);gap:16px;justify-content:flex-start;border-radius:inherit}
+.install-method>summary small{display:block;font-weight:450;margin-top:5px;line-height:1.5}
+.method-symbol{width:44px;height:44px;flex:0 0 auto;border-radius:14px;background:#eff5ff;color:var(--blue);place-items:center}
+.install-method[open] .method-symbol{background:var(--blue);color:white}
+.method-body{padding:0 var(--inset) 24px;line-height:1.8}
+.method-body .actions{gap:6px 18px;margin-top:12px}
+.method-body .actions+.actions{margin-top:0}
+.method-body li a,.method-body p a{text-decoration:underline;text-decoration-color:#abcdf2}
+.method-contact{display:flex;align-items:center;flex-wrap:wrap;gap:0 6px;margin:16px 0;background:#f2f7ff;border-radius:var(--sm);padding:6px 14px}
+.install-steps{padding:0;margin:0;counter-reset:step;list-style:none}
+.install-steps li{display:block;counter-increment:step;margin-top:20px;padding:0 0 0 42px;position:relative}
+.install-steps li:first-child{margin-top:14px}
+.install-steps li:before{content:counter(step);position:absolute;top:0;left:0;width:29px;height:29px;text-align:center;font-size:14px;line-height:29px;font-weight:650;border-radius:50%;background:#eef4ff;color:#0759ad}
+.install-steps strong{display:block;color:var(--ink);margin-bottom:5px}
+.platforms{background:var(--paper);border-radius:var(--sm);margin-top:12px;padding:14px 18px;font-size:15px}
+.platforms b{color:var(--ink)}
+[data-ipa-check]{background:#f0f6ff;padding:16px;border-radius:var(--sm);margin:16px 0}
+[data-ipa-check] label{font-weight:620}
+#ipa-file{display:block;width:100%;max-width:100%;font-size:14px;min-height:44px;margin:10px 0}
+#ipa-file::file-selector-button{color:var(--ink);font:inherit;background:white;border:var(--hair);border-radius:var(--pill);padding:10px 16px;min-height:44px;cursor:pointer}
+[data-ipa-check] [role=status]:not(:empty){margin-top:12px;font-weight:590}
+[data-ipa-check] [data-result=match]{color:#106536}
+[data-ipa-check] [data-result=error]{color:#a63616}
+.first-look .screen-sample{display:block;aspect-ratio:1.55;overflow:hidden;border-radius:14px;background:var(--lavender);margin-bottom:24px}
+.first-look img{width:100%;height:auto}
+@media(max-width:850px){
+  .install-layout,.install-heading{grid-template-columns:minmax(0,1fr)}
+  .install-heading .actions{max-width:none}
+  #certificate>.glyph{float:left;width:28px;height:28px;margin:0 10px 0 0}
+  #certificate>.primary,.contact-tools{max-width:350px}
+}
+@media(max-width:540px){
+  .install-method>summary{gap:10px;padding:17px 14px}
+  .install-method>summary small{font-size:13px}
+  .method-symbol{width:36px;height:36px;border-radius:11px}
+  .install-steps li{padding:0;font-size:15px}
+  .install-steps li:before{width:25px;height:25px;line-height:25px}
+  .install-steps strong{padding-left:33px;margin-bottom:9px;min-height:25px}
+  .platforms{padding:12px}
+  .method-body .actions{gap:4px 14px}
+}
