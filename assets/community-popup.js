@@ -44,8 +44,7 @@ function hintText() {
   return '打开微信扫一扫，扫码加入官方群。';
 }
 
-// 保存二维码：转成照片格式（JPG）再保存，手机上可直接存入相册。
-// 手机优先系统分享（选「存储影像」进相册），电脑直接下载照片文件。
+// 保存二维码：转成照片格式（JPG）。手机打开照片视图长按直存相册，电脑直接下载照片文件。
 async function qrPhotoFile() {
   const img = new Image();
   await new Promise((resolve, reject) => { img.onload = resolve; img.onerror = reject; img.src = qrImage; });
@@ -62,15 +61,56 @@ async function qrPhotoFile() {
   if (!blob) throw new Error('jpeg encode failed');
   return new File([blob], 'lilashift-official-group-qr.jpg', { type: 'image/jpeg' });
 }
+// iOS 不允许网页直接写入相册：打开二维码照片视图，长按图片选「存储到照片」即直存相册。
+function showPhotoView(file, status) {
+  const url = URL.createObjectURL(file);
+  const dialog = document.createElement('dialog');
+  dialog.className = 'community-popup community-photo-view';
+  dialog.setAttribute('aria-labelledby', 'community-photo-title');
+  dialog.tabIndex = -1;
+  dialog.innerHTML = `
+    <div class="community-popup-card">
+      <button class="community-popup-close" type="button" data-photo-close aria-label="关闭">✕</button>
+      <h2 id="community-photo-title">保存到相册</h2>
+      <p class="community-popup-sub">长按下方二维码图片，选择「存储到照片」，即可直接保存到手机相册。</p>
+      <img class="community-photo-img" alt="紫序 LilaShift 官方交流群微信群二维码照片">
+      <div class="community-actions">
+        <button class="community-btn community-btn-wechat" type="button" data-photo-open>${WECHAT_ICON}打开微信</button>
+        <button class="community-btn community-btn-continue" type="button" data-photo-close>完成</button>
+      </div>
+      <p class="community-status" data-photo-status aria-live="polite"></p>
+    </div>`;
+  dialog.querySelector('.community-photo-img').src = url;
+  document.body.append(dialog);
+  const photoStatus = dialog.querySelector('[data-photo-status]');
+  dialog.querySelector('[data-photo-open]').addEventListener('click', () => openWeChat(photoStatus));
+  let closed = false;
+  const close = () => {
+    if (closed) return;
+    closed = true;
+    dialog.classList.remove('is-open');
+    dialog.classList.add('is-closing');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setTimeout(() => { dialog.close(); dialog.remove(); URL.revokeObjectURL(url); }, reduced ? 0 : 300);
+    if (status) status.textContent = '保存到相册后，打开微信「扫一扫」，从相册选择这张二维码即可加入。';
+  };
+  dialog.addEventListener('click', e => {
+    if (e.target.closest('[data-photo-close]')) close();
+    else if (e.target === dialog) {
+      const r = dialog.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) close();
+    }
+  });
+  dialog.addEventListener('cancel', e => { e.preventDefault(); close(); });
+  dialog.showModal();
+  requestAnimationFrame(() => dialog.classList.add('is-open'));
+  dialog.focus({ preventScroll: true });
+}
 async function saveQr(status) {
   if (qrExpired()) { status.textContent = '二维码已过期，正在更新，请稍后再来。'; return; }
   try {
     const file = await qrPhotoFile();
-    if (isTouchDevice && navigator.canShare?.({ files: [file] })) {
-      await navigator.share({ files: [file] });
-      status.textContent = '选择「存储影像」保存到相册后，打开微信「扫一扫」，从相册选择这张二维码即可加入。';
-      return;
-    }
+    if (isTouchDevice) { showPhotoView(file, status); return; }
     const url = URL.createObjectURL(file);
     const a = document.createElement('a');
     a.href = url; a.download = file.name;
@@ -78,7 +118,7 @@ async function saveQr(status) {
     setTimeout(() => URL.revokeObjectURL(url), 4000);
     status.textContent = '二维码照片已开始保存。保存后打开微信「扫一扫」，从相册识别即可加入。';
   } catch (err) {
-    if (err?.name === 'AbortError') return; // 用户取消分享，不报错
+    if (err?.name === 'AbortError') return;
     status.textContent = '保存失败，可以长按二维码保存，或截图后用微信扫一扫识别。';
   }
 }
