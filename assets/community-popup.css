@@ -1,0 +1,82 @@
+/* 官方社群首次访问弹窗与社群页按钮。独立组件，不影响其他弹窗逻辑。 */
+.community-popup{
+  width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;
+  margin:auto;padding:0;border:1px solid rgb(255 255 255 / 65%);border-radius:28px;color:var(--ink);
+  background:linear-gradient(160deg,rgb(255 255 255 / 92%),rgb(238 240 245 / 88%));
+  -webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
+  box-shadow:0 28px 70px -18px rgb(18 24 48 / 38%),0 6px 22px rgb(18 24 48 / 14%),inset 0 1px 0 #fff;
+  opacity:0;transform:translateY(14px) scale(.965);
+  transition:opacity .32s var(--ease),transform .32s var(--ease);
+}
+.community-popup.is-open{opacity:1;transform:none}
+.community-popup.is-closing{opacity:0;transform:translateY(10px) scale(.97)}
+.community-popup::backdrop{background:rgb(16 19 28 / 42%);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transition:opacity .32s var(--ease)}
+.community-popup.is-open::backdrop{opacity:1}
+.community-popup.is-closing::backdrop{opacity:0}
+.community-popup:focus{outline:none}
+.community-popup-card{position:relative;padding:30px 30px 24px;text-align:center}
+.community-popup-logo{display:block;margin:0 auto;width:54px;height:54px;border-radius:15px;box-shadow:0 6px 18px rgb(80 50 160 / 22%)}
+.community-popup-close{
+  position:absolute;top:14px;right:14px;width:36px;height:36px;border:0;border-radius:50%;cursor:pointer;
+  display:grid;place-items:center;background:rgb(120 128 145 / 16%);color:#4a5160;font-size:17px;line-height:1;
+  transition:background-color var(--move),transform var(--move);
+}
+.community-popup-close:hover{background:rgb(120 128 145 / 26%)}
+.community-popup-close:active{transform:scale(.92)}
+.community-popup h2{margin:16px 0 8px;font-size:25px;letter-spacing:-.02em}
+.community-popup-sub{margin:0 auto;color:var(--sub);font-size:15px;line-height:1.65;max-width:330px}
+.community-popup-qr{
+  display:block;width:min(238px,64vw);height:auto;margin:20px auto 14px;background:#fff;
+  border-radius:18px;box-shadow:0 10px 30px rgb(18 24 48 / 13%),inset 0 0 0 1px rgb(18 24 48 / 6%);
+  -webkit-touch-callout:default;user-select:auto;
+}
+.community-popup-hint{margin:0;color:var(--sub);font-size:14px;line-height:1.6}
+.community-actions{display:grid;gap:10px;margin-top:18px}
+.community-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:12px 22px;
+  border:1px solid transparent;border-radius:999px;font:inherit;font-size:16px;font-weight:600;cursor:pointer;
+  transition:background-color var(--move),border-color var(--move),transform var(--move),filter var(--move);
+}
+.community-btn:active{transform:scale(.975);filter:brightness(.96)}
+.community-btn-save{background:var(--blue);color:#fff;box-shadow:0 6px 18px rgb(6 105 212 / 28%),inset 0 1px 0 rgb(255 255 255 / 35%)}
+.community-btn-save:hover{background:#0a5cbd}
+.community-btn-wechat{background:#07c160;color:#fff;box-shadow:0 6px 18px rgb(7 193 96 / 30%),inset 0 1px 0 rgb(255 255 255 / 35%)}
+.community-btn-wechat:hover{background:#06ad57}
+.community-btn-wechat svg{width:23px;height:23px;flex:none}
+.community-btn-continue{background:rgb(255 255 255 / 72%);border-color:var(--line);color:var(--ink)}
+.community-btn-continue:hover{border-color:#b9c4da;color:var(--blue)}
+.community-btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;filter:none}
+.community-status{min-height:0;margin:0;color:var(--sub);font-size:13.5px;line-height:1.6}
+.community-status:not(:empty){margin-top:12px}
+.community-popup-foot{margin:16px 0 0;color:var(--muted);font-size:13px}
+body.community-scroll-lock{overflow:hidden}
+/* 社群页复用同一组按钮，左对齐排布 */
+.official-group .community-actions{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));max-width:560px}
+.official-group .community-hint{margin-top:14px;color:var(--sub);font-size:15px;line-height:1.7}
+.official-group-expired{
+  margin-top:18px;padding:16px 18px;border:1px dashed #d8b25c;border-radius:16px;
+  background:#fff8e8;color:#6b5518;font-size:15px;line-height:1.7;
+}
+@media(max-width:640px){
+  .community-popup{
+    width:calc(100vw - 20px);max-height:calc(100dvh - 20px);
+    margin:auto auto calc(10px + var(--bottom));
+    transform:translateY(42px) scale(.99);
+  }
+  .community-popup.is-closing{transform:translateY(30px) scale(.99)}
+  .community-popup-card{padding:22px 22px calc(18px + var(--bottom))}
+  .community-popup-logo{width:46px;height:46px;border-radius:13px}
+  .community-popup h2{font-size:23px;margin-top:12px}
+  .community-popup-qr{width:min(202px,56vw);margin-top:14px;margin-bottom:12px}
+  .community-actions{gap:9px;margin-top:14px}
+  .community-btn{min-height:48px}
+  .official-group .community-actions{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .community-popup,.community-popup::backdrop,.community-btn,.community-popup-close{transition:none}
+  .community-popup{transform:none}
+}
+@media(prefers-reduced-transparency:reduce){
+  .community-popup{background:#f4f5f8;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .community-popup::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none}
+}

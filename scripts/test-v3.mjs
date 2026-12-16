@@ -148,3 +148,27 @@ console.log(`Verified ${files.length} generated documents, release destinations,
  for(const [i,f] of feats.entries())for(const k of ['purpose','conditions','entry','steps','expected','confirm','failures','restore','risk','verification'])assert.ok(String(f[k]??'').trim(),'feature '+i+' field '+k);
 }
 console.log('V3 routes, legacy anchors, metadata, guide count, and fail-closed release rules passed.');
+
+/* 官方社群弹窗与二维码统一配置 */
+{
+  const cfg=json('data/community.json');
+  assert.ok(cfg.qrImage.startsWith('/assets/')&&existsSync(new URL('.'+cfg.qrImage,base)),'community QR asset exists');
+  assert.ok(Number.isFinite(Date.parse(cfg.qrExpiresAt))&&cfg.qrExpiresLabel,'community QR expiry configured');
+  const popupJs=read('assets/community-popup.js'),popupCss=read('assets/community-popup.css');
+  assert.ok(popupJs.includes("lilashift_community_popup_seen"),'popup seen key');
+  assert.ok(!popupJs.includes('sessionStorage'),'popup must not rely on sessionStorage');
+  assert.ok(popupJs.includes('weixin://'),'open WeChat scheme');
+  assert.ok(popupJs.includes('navigator.locks'),'multi-tab lock');
+  assert.ok(popupCss.includes('#07c160'),'WeChat green button');
+  for(const page of ['index.html','community/index.html','downloads/index.html']){
+    const html=read(page);
+    assert.ok(html.includes('id="lilashift-community-config"'),page+' community config embedded');
+    assert.ok(html.includes(cfg.qrImage)||page!=='community/index.html',page+' uses shared QR');
+    assert.ok(html.includes('官方社群'),page+' nav renamed');
+    assert.ok(!html.includes('官方群组'),page+' old nav name removed');
+  }
+  const communityPage=read('community/index.html');
+  assert.ok(communityPage.includes('data-community-save')&&communityPage.includes('data-community-open'),'community page actions');
+  assert.ok(communityPage.includes(cfg.qrExpiresLabel),'community page expiry label from config');
+}
+console.log('Community popup, shared QR config and nav rename passed.');
