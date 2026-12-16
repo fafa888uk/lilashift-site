@@ -1,11 +1,49 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-16T07:29:09.792Z",
+  "checkedAt": "2026-12-16T18:24:04.694Z",
   "latest": {
     "stable": "v5.6.0",
-    "beta": "5.5.0-aurora-rc.6"
+    "beta": "v5.7.0-beta.57000006"
   },
   "releases": [
+    {
+      "tag": "v5.7.0-beta.57000006",
+      "name": "紫序 LilaShift v5.7.0 测试版 (57000006)",
+      "prerelease": true,
+      "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v5.7.0-beta.57000006",
+      "publishedAt": "2026-12-16T10:58:45Z",
+      "build": null,
+      "status": "released",
+      "notes": "测试版，未真机验收通过。修复：语言跟随系统（重置旧自动繁体锁定，设置页有语言来源诊断）、Apple ID 登录错误分类（保留错误码与阶段）。本包无 VPN 隧道扩展，网络代理不可用；Facet 需通配描述文件重签，免费 Apple ID 不能用。SHA-256: 27bd0964e7d3a16351e1bd988fb42c38361ca589fd88f60d89a3424d84964d2d",
+      "asset": {
+        "id": 890033508,
+        "filename": "LilaShift_Aurora_5.7.0_57000006_resign.ipa",
+        "bytes": 18599720,
+        "sha256": "27bd0964e7d3a16351e1bd988fb42c38361ca589fd88f60d89a3424d84964d2d",
+        "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v5.7.0-beta.57000006/LilaShift_Aurora_5.7.0_57000006_resign.ipa",
+        "signing": "requires-resigning",
+        "status": "verified"
+      }
+    },
+    {
+      "tag": "v5.7.0-beta.57000005",
+      "name": "紫序 LilaShift 5.7.0 测试版（Build 57000005）",
+      "prerelease": true,
+      "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v5.7.0-beta.57000005",
+      "publishedAt": "2026-12-16T08:01:29Z",
+      "build": null,
+      "status": "released",
+      "notes": "紫序 LilaShift 5.7.0 测试版（Build 57000005），未真机验收通过，可能有问题。正式版仍为 v5.6.0。\n\n重要：本包无 VPN 隧道扩展，网络代理功能不可用，其余功能可测。\n\n证书要求：Facet 功能（状态栏、图标、角标、钱包卡面）要求用通配描述文件重签：p12 与 mobileprovision 必须配对、未过期，描述文件的 application-identifier 必须是通配（TeamID.*）能覆盖 com.fafa.lilashift.aurora；或付费开发者账号为 com.fafa.lilashift.aurora 及扩展签发的显式描述文件。绑其他包名的证书不能用，签名标识不匹配时 Facet 辅助服务会拒绝。免费 Apple ID（Personal Team）签发的是显式 App ID 且无 packet-tunnel 权限，用它签 Facet 和 VPN 都用不了，只能签其他应用。企业通配证书可用 Facet，但通常不带应用组和隧道权限，VPN 仍不可用。完整功能（Facet、VPN 隧道、应用组）需要付费开发者团队显式描述文件，并开通 App Groups 与 Network Extensions（packet-tunnel-provider）权限。Ad Hoc 和开发描述文件还须包含本机 UDID，企业内部分发描述文件不查 UDID。\n\n已知问题：部分界面可能仍显示繁体；Apple ID 登录可能验证失败；证书 p12 导入仍在修复中。\n\nSHA-256：2074e1ad44841e1c89f9c79d0a99f334908b326d96a3a804aea66509b7e8fd04\n文件大小：18622537 字节\n",
+      "asset": {
+        "id": 889436541,
+        "filename": "LilaShift_Aurora_5.7.0_57000005_resign.ipa",
+        "bytes": 18625656,
+        "sha256": "925a9984f9297c82694fa20dfda56ac7083aaaf3bdb5104d304b40506398d543",
+        "url": null,
+        "signing": "requires-resigning",
+        "status": "not-checked"
+      }
+    },
     {
       "tag": "v5.6.0",
       "name": "紫序 LilaShift 5.6.0（Build 56000001）正式版",
