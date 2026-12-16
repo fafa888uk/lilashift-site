@@ -86,7 +86,8 @@ const otaBlock=c=>`<article class="card release" id="channel-${e(c.id)}" data-ch
  ${c.sha256?`<div class="hash"><span>SHA-256</span><code>${e(c.sha256)}</code></div>`:''}
  <div class="actions">${available(c)?btn(c.location,'下载对应 OTA 安装包',true):''}${c.sha256?copy(c.sha256,'复制 SHA-256'):''}${catalog.releases.filter(r=>r.build===c.build&&r.asset?.sha256===c.sha256&&r.asset?.sha256).slice(0,1).map(r=>a(releaseHref(r),'查看此版本详情 →','text-link')).join('')}</div>
  ${available(c)&&channelNotes(c).length?`<details><summary>查看该通道更新说明</summary><ul>${channelNotes(c).map(line=>`<li>${e(line)}</li>`).join('')}</ul></details>`:''}</article>`;
-const community=()=>`<section class="section" id="community">${sectionTitle('COMMUNITY','和紫序保持联系','关注发布通知，或者反馈兼容性和使用问题。')}<div class="grid two">${card('01 / UPDATES','Telegram 更新频道','以官方频道的版本公告为准。',telegram,'打开更新频道 ↗')}${card('02 / DEVELOPERS','联系开发者','通过 Telegram 账户联系开发者，证书与签名问题也可以先在这里沟通。切勿发送 Apple ID 密码、验证码、设备识别码或私钥。',dev,'Telegram 联系开发者 ↗')}${card('03 / FEEDBACK','问题反馈','请注明 App 版本、设备型号、系统版本和可复现步骤，并先对日志脱敏。',help,'打开站内反馈指引 →')}${card('04 / EMAIL','邮箱联系','fa@fafa888.uk。适合不便公开讨论的兼容性与证书问题，同样请先对日志脱敏。','mailto:fa@fafa888.uk','发送邮件 ↗')}</div></section>`;
+const community=()=>`<section class="section" id="community">${sectionTitle('COMMUNITY','和紫序保持联系','加入官方交流群，或者关注发布通知、反馈兼容性和使用问题。')}<div class="grid two">${card('01 / WECHAT GROUP','紫序官方交流群','微信扫码加入，交流版本更新、使用方法与问题反馈。当前二维码有效期至 2026 年 12 月 23 日，过期后请以本页更新的二维码为准。','/community/','扫码加入官方群组 →')}${card('02 / UPDATES','Telegram 更新频道','以官方频道的版本公告为准。',telegram,'打开更新频道 ↗')}${card('03 / DEVELOPERS','联系开发者','通过 Telegram 账户联系开发者，证书与签名问题也可以先在这里沟通。切勿发送 Apple ID 密码、验证码、设备识别码或私钥。',dev,'Telegram 联系开发者 ↗')}${card('04 / FEEDBACK','问题反馈','请注明 App 版本、设备型号、系统版本和可复现步骤，并先对日志脱敏。',help,'打开站内反馈指引 →')}</div></section>`;
+const officialGroup=()=>mast('OFFICIAL COMMUNITY','紫序 LilaShift 官方交流群','版本更新、使用交流与问题反馈，都可以在官方群组里聊。')+`<section class="section official-group"><article class="card official-group-card"><div><span class="eyebrow">WECHAT <span>/</span> 官方群组</span><h2>微信扫码加入</h2><p>打开微信「扫一扫」，扫描右侧二维码即可加入「紫序 LilaShift 官方交流群」。在手机上浏览本页时，可以长按二维码识别，或先保存图片再从微信相册扫码。</p><ul class="official-group-notes"><li>当前二维码 7 天内有效，至 <time datetime="2026-12-23">2026 年 12 月 23 日</time>前可用；过期后本页会换新二维码。</li><li>请勿在群里发送 Apple ID 密码、验证码、证书私钥、订阅链接等敏感信息。</li><li>反馈问题时请带上紫序版本、设备型号和 iOS 版本，方便定位。</li></ul><div class="actions">${btn(telegram,'Telegram 更新频道 ↗')}${btn('/help/#feedback','问题反馈指引')}</div></div><figure class="official-group-qr"><img src="/assets/wechat-official-group-20261216.png" width="341" height="443" alt="紫序 LilaShift 官方交流群微信群二维码，有效期至 2026 年 12 月 23 日"><figcaption>紫序 LilaShift 官方交流群 · 微信扫码加入</figcaption></figure></article></section>`;
 const signingHelp=()=>`<section class="section" id="signing">${sectionTitle('INSTALLATION','安装之前，先确认签名','下载后先核对文件摘要、确认签名方式，再装到你的设备上。')}<div class="grid two">${card('01 / INSTALL','下载、校验与签名','核对文件摘要，确认签名与设备条件，再选择可信方式安装。','/help/#install','打开站内安装教程 →')}${card('02 / RECOVERY','先备份，再更新','切换版本前核对应用标识和签名是否一致。','/help/#recovery','查看备份与恢复 →')}</div>${a('/help/#troubleshoot','安装失败、无法验证或闪退？ →','text-link')}</section>`;
 
 const guidePanel=(dedicated=false)=>`<section id="guide" data-guide-sheet>
@@ -197,19 +198,19 @@ const support=()=>mast('HELP CENTER','安装与使用教程','从下载 IPA 到�
  `<section class="section"><details class="card"><summary>更多安装提示</summary><ul>${helpSources.items.map(item=>`<li><strong>${e(item.title)}</strong>：${e(item.summary)}</li>`).join('')}</ul></details></section>`+community();
 const about=()=>mast('ABOUT LILASHIFT','关于紫序','紫序 LilaShift 是面向 iPhone 与 iPad 的独立开源系统工具箱，与 Apple Inc. 无关联。')+`<div class="grid two">${card('OPEN SOURCE','项目与维护', '查看项目源码、公开发布及贡献方式。',hub,'访问项目源码 ↗')}${card('DISCLOSURE','能力与风险', '功能目录不代表所有设备均已验证。请阅读适用条件，重要操作前先备份。','/legal/','隐私、条款与许可 →')}</div>${community()}`;
 const legal=()=>mast('POLICIES / LICENSE','隐私、条款与开源许可','站点行为说明、第三方服务与项目许可证。网页线性图标由本站绘制，沿用紫序品牌图标。')+`<div class="grid two">${card('PRIVACY','隐私与站点设置','官网前端不请求麦克风、相机或设备识别码，不加载分析追踪脚本。功能手册筛选保存在当前浏览器。查询条件会写入页面网址，分享链接时请先检查。启动图对比使用本地临时图片，刷新或清除即释放。GitHub Pages 托管及外部站点按其政策处理访问数据。')}${card('TERMS','使用条款与免责声明','本站展示公开发布记录与文档，不提供设备支持保证。安装与配置前请备份并确认适用条件。紫序为独立项目，与 Apple Inc. 无关联。')}${card('APP LICENSE','紫序项目许可','源代码及其授权以项目仓库为准。','/assets/vendor/LICENSE-LilaShift.txt','站内查看 GPL-3.0 许可全文 →')}${card('VISUAL COMPONENTS','Liquid Glass UI · MIT','Bilal Abdullah Gürşen；保留 MIT 许可与作者署名。','/assets/vendor/LICENSE-LiquidGlass.txt','站内查看 MIT 许可全文 →')}</div>`;
-const nav=[['/experience/','产品体验'],['/guide/','功能中心'],['/compatibility/','兼容性'],['/changelog/','更新日志'],['/help/','帮助'],['https://vip.fafa888.uk','高速原生家庭节点'],['https://ai.fafa888.uk','AI 中转站']];
+const nav=[['/experience/','产品体验'],['/guide/','功能中心'],['/compatibility/','兼容性'],['/changelog/','更新日志'],['/help/','帮助'],['/community/','官方群组'],['https://vip.fafa888.uk','高速原生家庭节点'],['https://ai.fafa888.uk','AI 中转站']];
 const brand=`<a class="brand" href="/" aria-label="紫序 LilaShift 首页"><img src="/assets/lila-icon-72.webp" width="36" height="36" alt=""><span>紫序 <small>LilaShift</small></span></a>`;
 const siteHeader=path=>`<header class="top glass"><div class="nav-shell wrap">
   ${brand}
   <button type="button" class="icon toggle" aria-label="打开导航" aria-expanded="false" aria-controls="main-nav">${icon('menu')}${icon('close')}</button>
-  <nav id="main-nav" aria-label="主导航">${nav.map(([href,t])=>`<a href="${href}"${path===href?' aria-current="page"':''}>${t}</a>`).join('')}</nav>
+  <nav id="main-nav" aria-label="主导航">${nav.map(([href,t])=>`<a href="${href}"${href==='/community/'?' class="nav-community"':''}${path===href?' aria-current="page"':''}>${t}</a>`).join('')}</nav>
   <div class="nav-actions"><a href="${hub}" class="icon github" aria-label="GitHub 项目"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.9 2.7 1.4 3.4 1.1.1-.7.4-1.2.8-1.5-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.5 4.7 18.5 5 18.5 5c.7 1.6.3 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .5Z"/></svg></a>
    <a href="/downloads/" class="button primary">下载紫序</a></div></div></header>`;
 const footer=()=>`<footer><div class="wrap footer-inner"><div>${brand}<p>独立开源项目 · 与 Apple Inc. 无关联</p><a class="text-link" href="/">fafa888.uk</a></div>
  ${[
   ['产品',[['/experience/','产品体验'],['/guide/','功能手册'],['/compatibility/','兼容性'],['/downloads/','下载紫序']]],
   ['服务与支持',[['/help/','帮助中心'],['/ota/','OTA 更新'],['/changelog/','更新日志'],['/status/','服务状态']]],
-  ['社区',[['/about/','关于紫序'],[telegram,'Telegram 频道 ↗'],[dev,'联系开发者 Telegram ↗'],[hub,'GitHub ↗']]],
+  ['社区',[['/community/','官方群组'],['/about/','关于紫序'],[telegram,'Telegram 频道 ↗'],[dev,'联系开发者 Telegram ↗'],[hub,'GitHub ↗']]],
   ['相关服务',[['https://vip.fafa888.uk','高速原生家庭节点 ↗'],['https://vip.fafa888.uk/shop','节点商店 ↗'],['https://ai.fafa888.uk','AI 中转站 ↗'],['/legal/','隐私与许可']]]
  ].map(([title,links])=>`<nav aria-label="页脚${title}"><b>${title}</b>${links.map(([u,s])=>a(u,s)).join('')}</nav>`).join('')}</div></footer>`;
 
@@ -242,6 +243,7 @@ const routes={
   '/status/':['服务状态','查看公开发布数据与 OTA 清单的最近一次同步结果。',service],
   '/compatibility/':['设备兼容性','了解紫序设备、iOS 版本和签名的适用条件。',compatibility],
   '/help/':['安装与使用教程','用 Windows、Mac 或 iPhone 安装紫序，了解如何购买证书、校验 IPA、续签、备份和排查安装问题。',support],
+  '/community/':['官方群组','微信扫码加入紫序 LilaShift 官方交流群，交流版本更新、使用方法与问题反馈。当前二维码有效期至 2026 年 12 月 23 日。',officialGroup],
   '/about/':['关于紫序','了解紫序开源项目、开发者与官方社区。',about],
   '/legal/':['隐私、条款与开源许可','查看紫序的网站行为、使用边界和许可证。',legal]
 };
