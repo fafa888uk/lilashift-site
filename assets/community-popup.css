@@ -2,7 +2,7 @@
 .community-popup{
   width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;
   margin:auto;padding:0;border:1px solid rgb(255 255 255 / 65%);border-radius:28px;color:var(--ink);
-  background:linear-gradient(160deg,rgb(255 255 255 / 92%),rgb(238 240 245 / 88%));
+  background:linear-gradient(160deg,rgb(255 255 255 / 80%),rgb(238 240 245 / 68%));
   -webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
   box-shadow:0 28px 70px -18px rgb(18 24 48 / 38%),0 6px 22px rgb(18 24 48 / 14%),inset 0 1px 0 #fff;
   opacity:0;transform:translateY(14px) scale(.965);
@@ -38,10 +38,20 @@
   transition:background-color var(--move),border-color var(--move),transform var(--move),filter var(--move);
 }
 .community-btn:active{transform:scale(.975);filter:brightness(.96)}
-.community-btn-save{background:var(--blue);color:#fff;box-shadow:0 6px 18px rgb(6 105 212 / 28%),inset 0 1px 0 rgb(255 255 255 / 35%)}
-.community-btn-save:hover{background:#0a5cbd}
-.community-btn-wechat{background:#07c160;color:#fff;box-shadow:0 6px 18px rgb(7 193 96 / 30%),inset 0 1px 0 rgb(255 255 255 / 35%)}
-.community-btn-wechat:hover{background:#06ad57}
+.community-btn-save,.community-btn-wechat{
+  color:#fff;border-color:rgb(255 255 255 / 55%);
+  -webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);
+}
+.community-btn-save{
+  background:linear-gradient(180deg,rgb(64 156 255 / 78%),rgb(6 105 212 / 72%));
+  box-shadow:0 8px 22px rgb(6 105 212 / 30%),inset 0 1px 0 rgb(255 255 255 / 65%),inset 0 -1px 0 rgb(255 255 255 / 18%);
+}
+.community-btn-save:hover{background:linear-gradient(180deg,rgb(64 156 255 / 88%),rgb(6 105 212 / 82%))}
+.community-btn-wechat{
+  background:linear-gradient(180deg,rgb(38 214 128 / 78%),rgb(7 193 96 / 72%));
+  box-shadow:0 8px 22px rgb(7 193 96 / 30%),inset 0 1px 0 rgb(255 255 255 / 65%),inset 0 -1px 0 rgb(255 255 255 / 18%);
+}
+.community-btn-wechat:hover{background:linear-gradient(180deg,rgb(38 214 128 / 88%),rgb(7 193 96 / 82%))}
 .community-btn-wechat svg{width:23px;height:23px;flex:none}
 .community-btn-continue{background:rgb(255 255 255 / 72%);border-color:var(--line);color:var(--ink)}
 .community-btn-continue:hover{border-color:#b9c4da;color:var(--blue)}

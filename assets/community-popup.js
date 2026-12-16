@@ -44,25 +44,39 @@ function hintText() {
   return '打开微信扫一扫，扫码加入官方群。';
 }
 
-// 保存二维码：手机优先系统分享（可存入相册），否则直接下载图片。
+// 保存二维码：转成照片格式（JPG）再保存，手机上可直接存入相册。
+// 手机优先系统分享（选「存储影像」进相册），电脑直接下载照片文件。
+async function qrPhotoFile() {
+  const img = new Image();
+  await new Promise((resolve, reject) => { img.onload = resolve; img.onerror = reject; img.src = qrImage; });
+  const scale = Math.max(1, Math.round(1080 / img.naturalWidth));
+  const canvas = document.createElement('canvas');
+  canvas.width = img.naturalWidth * scale;
+  canvas.height = img.naturalHeight * scale;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.imageSmoothingEnabled = false; // 整数倍放大，二维码模块保持锐利
+  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+  const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.95));
+  if (!blob) throw new Error('jpeg encode failed');
+  return new File([blob], 'lilashift-official-group-qr.jpg', { type: 'image/jpeg' });
+}
 async function saveQr(status) {
   if (qrExpired()) { status.textContent = '二维码已过期，正在更新，请稍后再来。'; return; }
   try {
-    const res = await fetch(qrImage);
-    if (!res.ok) throw new Error('qr fetch failed');
-    const blob = await res.blob();
-    const file = new File([blob], 'lilashift-official-group-qr.png', { type: blob.type || 'image/png' });
+    const file = await qrPhotoFile();
     if (isTouchDevice && navigator.canShare?.({ files: [file] })) {
-      await navigator.share({ files: [file], title: config.groupName || '紫序官方交流群二维码' });
-      status.textContent = '保存到相册后，打开微信「扫一扫」，从相册选择这张二维码即可加入。';
+      await navigator.share({ files: [file] });
+      status.textContent = '选择「存储影像」保存到相册后，打开微信「扫一扫」，从相册选择这张二维码即可加入。';
       return;
     }
-    const url = URL.createObjectURL(blob);
+    const url = URL.createObjectURL(file);
     const a = document.createElement('a');
     a.href = url; a.download = file.name;
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 4000);
-    status.textContent = '二维码图片已开始保存。保存后打开微信「扫一扫」，从相册识别即可加入。';
+    status.textContent = '二维码照片已开始保存。保存后打开微信「扫一扫」，从相册识别即可加入。';
   } catch (err) {
     if (err?.name === 'AbortError') return; // 用户取消分享，不报错
     status.textContent = '保存失败，可以长按二维码保存，或截图后用微信扫一扫识别。';

@@ -159,7 +159,8 @@ console.log('V3 routes, legacy anchors, metadata, guide count, and fail-closed r
   assert.ok(!popupJs.includes('sessionStorage'),'popup must not rely on sessionStorage');
   assert.ok(popupJs.includes('weixin://'),'open WeChat scheme');
   assert.ok(popupJs.includes('navigator.locks'),'multi-tab lock');
-  assert.ok(popupCss.includes('#07c160'),'WeChat green button');
+  assert.ok(popupCss.includes('rgb(7 193 96'),'WeChat green glass button');
+  assert.ok(popupJs.includes("'image/jpeg'")&&popupJs.includes('lilashift-official-group-qr.jpg'),'save as photo jpg');
   for(const page of ['index.html','community/index.html','downloads/index.html']){
     const html=read(page);
     assert.ok(html.includes('id="lilashift-community-config"'),page+' community config embedded');
