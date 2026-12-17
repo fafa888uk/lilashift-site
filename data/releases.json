@@ -1,11 +1,49 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-16T18:24:04.694Z",
+  "checkedAt": "2026-12-17T00:37:06.883Z",
   "latest": {
     "stable": "v5.6.0",
-    "beta": "v5.7.0-beta.57000006"
+    "beta": "v5.7.0-beta.57000008"
   },
   "releases": [
+    {
+      "tag": "v5.7.0-beta.57000008",
+      "name": "紫序 LilaShift 5.7.0 测试版 57000008",
+      "prerelease": true,
+      "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v5.7.0-beta.57000008",
+      "publishedAt": "2026-12-16T21:45:11Z",
+      "build": null,
+      "status": "released",
+      "notes": "iPhone Duo 内屏布局适配（regular 宽度内容拉宽、首页快捷网格增列、支持横屏）+ blobswap 令牌入口。无 VPN 隧道测试包，未标正式。注意：本包仍为 Xcode 26.6/iOS 26.5 SDK 构建，Duo 内屏黑边需 Xcode 27.2 SDK 包才能消除（待 workflow AURORA_BUILD 同步后出 unsigned 包）。SHA-256 aaab6596b067eed73865646a91864c03292d8f35a7ee0a76f6ee1fca14238adf",
+      "asset": {
+        "id": 892604279,
+        "filename": "LilaShift_Aurora_5.7.0_57000008_resign.ipa",
+        "bytes": 18628859,
+        "sha256": "aaab6596b067eed73865646a91864c03292d8f35a7ee0a76f6ee1fca14238adf",
+        "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v5.7.0-beta.57000008/LilaShift_Aurora_5.7.0_57000008_resign.ipa",
+        "signing": "requires-resigning",
+        "status": "verified"
+      }
+    },
+    {
+      "tag": "v5.7.0-beta.57000007",
+      "name": "紫序 LilaShift v5.7.0 测试版 (57000007)",
+      "prerelease": true,
+      "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v5.7.0-beta.57000007",
+      "publishedAt": "2026-12-16T19:20:53Z",
+      "build": null,
+      "status": "released",
+      "notes": "测试版，未真机验收通过。新增：Facet blobswap 沙盒令牌粘贴导入入口——无通配证书、用随机包名证书签名的用户，可装 blobswap 助手生成令牌后，在紫序 Facet 工具的不可用页粘贴导入，令牌保存在本机、重启自动生效。本包无 VPN 隧道扩展，网络代理不可用。SHA-256: 214f63087b94f51e8bb47bed641fa5924ca4c488054fe50d4703e145a0d9cece",
+      "asset": {
+        "id": 892049369,
+        "filename": "LilaShift_Aurora_5.7.0_57000007_resign.ipa",
+        "bytes": 18624806,
+        "sha256": "214f63087b94f51e8bb47bed641fa5924ca4c488054fe50d4703e145a0d9cece",
+        "url": null,
+        "signing": "requires-resigning",
+        "status": "not-checked"
+      }
+    },
     {
       "tag": "v5.7.0-beta.57000006",
       "name": "紫序 LilaShift v5.7.0 测试版 (57000006)",
@@ -20,9 +58,9 @@
         "filename": "LilaShift_Aurora_5.7.0_57000006_resign.ipa",
         "bytes": 18599720,
         "sha256": "27bd0964e7d3a16351e1bd988fb42c38361ca589fd88f60d89a3424d84964d2d",
-        "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v5.7.0-beta.57000006/LilaShift_Aurora_5.7.0_57000006_resign.ipa",
+        "url": null,
         "signing": "requires-resigning",
-        "status": "verified"
+        "status": "not-checked"
       }
     },
     {
