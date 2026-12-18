@@ -1,11 +1,30 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-18T15:45:10.103Z",
+  "checkedAt": "2026-12-18T22:16:21Z",
   "latest": {
     "stable": "v5.6.0",
-    "beta": "v5.7.0-beta.57000008"
+    "beta": "v5.7.0-beta.57000011"
   },
   "releases": [
+    {
+      "tag": "v5.7.0-beta.57000011",
+      "name": "紫序 LilaShift 5.7.0 测试版 RC（57000011 Full）",
+      "prerelease": true,
+      "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v5.7.0-beta.57000011",
+      "publishedAt": "2026-12-18T22:16:21Z",
+      "build": 57000011,
+      "status": "released",
+      "notes": "测试版 RC，未真机验收通过，正式版仍 v5.6.0。本版 Full 含 VPN 隧道：Apple ID 登录、VPN、主页新功能重排（Facet 四项上主页）修复尝试。已知问题：界面繁体未修好；导入 IPA 签名安装可能报未知错误，57000012 修复中。证书要求：需带 packet-tunnel 权限的证书签名；随机包名证书须改包名签名，Facet 须装助手贴 blobswap 令牌；免费 Apple ID 不能装 Full。OTA beta 已推送。SHA-256: 883e558c29ce193100a3342ea04e9ef29cc451b036658cabf8f5ec95c6911add",
+      "asset": {
+        "id": 903270948,
+        "filename": "LilaShift_Full_5.7.0_57000011_unsigned.ipa",
+        "bytes": 29754767,
+        "sha256": "883e558c29ce193100a3342ea04e9ef29cc451b036658cabf8f5ec95c6911add",
+        "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v5.7.0-beta.57000011/LilaShift_Full_5.7.0_57000011_unsigned.ipa",
+        "signing": "requires-resigning",
+        "status": "verified"
+      }
+    },
     {
       "tag": "v5.7.0-beta.57000008",
       "name": "紫序 LilaShift 5.7.0 测试版 57000008",
