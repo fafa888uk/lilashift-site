@@ -396,7 +396,7 @@ for (const w of widths) {
    if(key==='device'||key==='ios')await item.fill(value);else await item.selectOption(value);
   }
   await p.tap('.compat-submit button');
-  assert.match(await p.innerText('[data-compat-result]'),/支持 · 测试成功/);assert.match(await p.innerText('[data-compat-result]'),/所有机型均支持/);
+  assert.match(await p.innerText('[data-compat-result]'),/最佳范围内/);assert.match(await p.innerText('[data-compat-result]'),/27\.3 beta 2/);
   await p.reload();
   assert.equal(await p.inputValue('#compat-ios'),'27.0.1');
   assert.match(await p.innerText('[data-compat-result]'),/运营商/);

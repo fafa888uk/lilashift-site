@@ -32,6 +32,7 @@ export function supportStatus(feature){
  const v=String(feature.verification??'');
  if(v.includes('；其中'))return {id:'conditional',label:'部分设备支持'};
  if(v.startsWith('用户真机确认'))return {id:'verified',label:'正式可用'};
+ if(v.startsWith('正式版包含'))return {id:'verified',label:'正式版包含'};
  return {id:'pending',label:'测试中'};
 }
 

@@ -62,7 +62,7 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
     <div class="hero-copy">
       <div class="product"><img width="72" height="72" src="/assets/lila-icon.webp" alt=""><div><p class="kicker">iPhone 进阶工具</p><strong>紫序 LilaShift</strong></div></div>
       <h1>开启更多能力，<br>定制你的体验。</h1>
-      <p class="lead">国行 AI、eSIM 与 App 启动画面，<br>集中在一个 App 里。</p>
+      <p class="lead">国行 AI、eSIM、签名续签、内置 VPN 与系统美化，<br>集中在一个 App 里。</p>
       <div class="hero-actions"><div class="actions">
         <a class="button primary" href="#versions" data-primary>${icon('down')}下载紫序</a>
         <a class="text-link watch" href="#video" data-watch>${icon('play')}观看功能演示</a>
@@ -123,15 +123,29 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
       <div class="story-action">${t.id==='create'?compare():''}<a href="${link(t.href)}" class="text-link">${t.action}${icon('arrow')}</a>
         <a class="text-link" data-target="${({intelligence:'apple',esim:'esim',create:'launch'})[t.id]}" href="#compatibility">查看适配</a></div>
     </div></section>`;
+  const formalGroups=[
+      ['unlock','ai','解锁与适配','国行 AI 强开 Apple Intelligence、突破国行 eSIM 两张限制、120Hz 流畅优化。'],
+      ['sign','certificate','签名与安装','Apple ID 签名、证书导入、自动续签、到期提醒、给其他 App 签名。'],
+      ['network','wifi','网络与代理','内置 VPN、订阅与节点导入、VPN 规则配置导入。'],
+      ['apps','pulse','应用增强','微信液态玻璃、QQ 液态玻璃容器识别、Siri 大模型配置；抖音为只读探查，开关尚未实现。'],
+      ['beauty','photo','美化与系统','Facet 状态栏与图标、视频壁纸、桌面布局备份、字体安装器、通话录音提示音。'],
+      ['cleanup','box','文件与清理','真清缓存排行、应用容器管理、重复文件查找、数据迁移、Wi-Fi 文件分享。']
+    ];
+  const previewItems=[
+      ['Duo 全屏适配','逐应用开关，重启后内屏铺满。代码已实现、真机列表可读，卡顿修复与抖音内屏铺满待确认；强制适配不等于官方原生。'],
+      ['网络环境检测','风控值、IP 类型、DNS/STUN/IPv6 泄露与一致性检查；本地评估，非官方分。'],
+      ['应用液态玻璃扩展','淘宝、小红书、哔哩哔哩写入测试中；微博、X、企业微信补齐中。'],
+      ['首页重排','实用功能前置、收藏置顶、最近使用、俗称搜索。'],
+      ['全局高刷','帮助被限制约 80Hz 的应用恢复最高 120Hz 自适应，不保证锁死 120 帧。'],
+      ['温控实验、禁止系统升级、签名体检','实验与高风险功能，温控可能写不进，失败会明确报错。']
+    ];
   const tools=()=>`<section class="wrap section more" id="tools">
-    <div class="section-heading"><h2>更多工具</h2>
-      <a class="text-link" href="/guide/">浏览全部 ${features.length} 项功能 ${icon('arrow')}</a></div>
-    <div class="domain-bento utilities">${[
-      ['network','wifi','网络管理','管理订阅与节点资料，查看网络状态与诊断。','网络中心'],
-      ['engine','pulse','设备工具','核对设备信息与诊断读数，排查异常。','设备诊断'],
-      ['security','backup','备份与恢复','查找备份、预览要恢复的内容，核对恢复结果。','备份管理'],
-      ['personal','photo','个性化','在壁纸工坊处理图片，整理自己的壁纸。','壁纸工坊']
-    ].map(([id,g,name,d,title])=>`<a class="tool" id="${id}" href="${link(title)}">${icon(g)}<h3>${name}</h3><p>${d}</p><small>${title} · 目录状态为${state(title)}</small>${icon('out')}</a>`).join('')}</div>
+    <div class="section-heading"><h2>正式版 v5.8.0 已包含</h2>
+      <a class="text-link" href="/guide/">浏览功能中心 ${icon('arrow')}</a></div>
+    <span id="engine"></span><span id="security"></span><div class="domain-bento utilities">${formalGroups.map(([id,g,name,d])=>`<a class="tool" id="${id}" href="/guide/">${icon(g)}<h3>${name}</h3><p>${d}</p><small>正式版包含</small>${icon('out')}</a>`).join('')}</div>
+    <div class="section-heading" style="margin-top:48px"><h2>下一版预告 · 测试中</h2></div>
+    <p>以下功能正在测试，未进入正式版 v5.8.0，效果与发布时间以正式发布为准。</p>
+    <div class="domain-bento utilities">${previewItems.map(([name,d])=>`<article class="tool"><h3>${name}</h3><p>${d}</p><small>测试中 · 待确认</small></article>`).join('')}</div>
     <div id="app-preview"><a class="text-link" href="/experience/">浏览完整 App 界面 ${icon('arrow')}</a></div>
   </section>`;
   const checker=()=>`<form class="compat-form" data-compat-form action="/compatibility/#checker">
@@ -142,10 +156,10 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
       <label>销售地区<select required id="compat-region" name="region"><option value="">请选择地区</option>${[['cn','中国大陆'],['hk','中国香港'],['mo','中国澳门'],['tw','中国台湾'],['us','美国'],['jp','日本'],['sg','新加坡'],['other','其他地区']].map(([id,t])=>`<option value="${id}">${t}</option>`).join('')}</select></label>
       <label>目标功能<select required id="compat-feature" name="feature"><option value="all">三项核心功能</option>${matrix.features.map(f=>`<option value="${e(f.key)}">${e(f.label)}</option>`).join('')}</select></label>
     </div>
-    <div class="compat-submit"><button type="submit" class="button primary">查询兼容性 ${icon('arrow')}</button><span>所有机型均支持，iOS 27 及以上已测试成功。按 ${e(stable?.tag??'当前版本')}（${e(stable?.build)}）口径查询，不读取你的设备。</span></div>
+    <div class="compat-submit"><button type="submit" class="button primary">查询兼容性 ${icon('arrow')}</button><span>最低 iOS 26.0，核心功能最佳范围 iOS 27.0–27.2.1。按 ${e(stable?.tag??'当前版本')}（${e(stable?.build)}）口径查询，不读取你的设备。</span></div>
     <div class="compat-result" data-compat-result role="status" hidden></div>
     <noscript>查询需要 JavaScript。${a('/guide/','查阅功能适用条件')}</noscript>
-    <script type="application/json" id="compat-data">${JSON.stringify({version:stable?.tag,build:stable?.build,minimum:install.minimum,testedMinimum:'27.0',allModels:true,features:matrix.features,records:matrix.records}).replace(/</g,'\\u003c')}</script>
+    <script type="application/json" id="compat-data">${JSON.stringify({version:stable?.tag,build:stable?.build,minimum:install.minimum,testedMinimum:'27.0',allModels:false,features:matrix.features,records:matrix.records}).replace(/</g,'\\u003c')}</script>
    </form>`;
   const faq=()=>`<section class="wrap section support-grid" id="help"><div><p class="eyebrow">FAQ</p><h2>常见问题</h2>${a('/help/','前往帮助中心 →','text-link')}</div>
     <div class="questions">${[
@@ -157,7 +171,7 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
     <div id="community"><h3>与紫序保持联系</h3>${a(telegram,'Telegram 更新频道 ↗')}${a(dev,'联系开发者 Telegram ↗')}${a('/help/#feedback','反馈问题 →')}</div>
     </section>`;
   const home=()=>`${hero()}<div id="features">${overview()}${topics.map(topic).join('')}${film()}${tools()}</div>
-    <section id="compatibility"><div class="wrap section"><p class="eyebrow">兼容性查询</p><h2>所有机型都支持，iOS 27 及以上测试成功。</h2>${checker()}</div></section>
+    <section id="compatibility"><div class="wrap section"><p class="eyebrow">兼容性查询</p><h2>最低 iOS 26.0，核心功能最佳 iOS 27.0–27.2.1。</h2>${checker()}</div></section>
     <section class="wrap section" id="versions"><span id="download-section"></span><div class="download-panel" id="signing"><div><p class="eyebrow">下载安装</p><h2>下载紫序 <span>${e(stable?.tag??'')}</span></h2>
     <p>${e([install.minimum&&'iOS '+install.minimum+' 起',install.signing].filter(Boolean).join(' · '))}。${e(install.direct)}</p></div>${qr()}<div class="actions">${primaryDownload()}${a('/downloads/','版本与校验 →','text-link')}</div></div>
     <div class="install-links"><span>${e(install.ota)}</span>${a('/ota/','App 内 OTA')}${a('/help/#install','安装与使用教程 →','text-link')}${a(dev,'没有证书？联系开发者购买 ↗','text-link')}</div></section>${faq()}${lightbox()}${dock()}`;

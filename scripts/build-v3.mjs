@@ -148,7 +148,7 @@ const phaseStrip=c=>{
 };
 const ota=()=>mast('OTA UPDATE CENTER','OTA 更新中心','只有公开清单通过验签、与可访问安装包的大小和摘要一致，才标为实际 OTA 推送。GitHub 已发布不等于 OTA 已推送，两者分别核对。')+pubNotice()+filters(true)+`<div class="grid two">${channels.map(otaBlock).join('')}</div>
  <section class="section">${sectionTitle('PUSH PHASES','安装包与推送进度','在应用内检查更新时，请确认所选通道与版本。')}<div class="grid two">${[auroraStable,aurora].filter(Boolean).map(phaseStrip).join('')}</div></section>
- <section class="section">${sectionTitle('HISTORY','通道历史','旧版本仅供查阅。请在 App 中确认当前可用的更新。')}<div class="timeline">${(catalog.ota.history??[]).map(h=>`<details class="card" data-release="${e(channelGroup(h.track==='aurora'?'aurora-'+h.channel:h.channel))}"><summary><b>${e(h.version)} · Build ${e(h.build)}</b> <small>${e(h.track==='aurora'?'Aurora / '+h.channel:h.channel)} · ${ts(h.releaseAt)}</small></summary><p>${e(h.status==='withdrawn'?'已撤回。':'历史记录；不推荐旧包。')}</p><ul>${channelNotes(h).map(l=>`<li>${e(l)}</li>`).join('')}</ul></details>`).join('')}</div></section>
+ <section class="section">${sectionTitle('HISTORY','通道历史','旧版本仅供查阅。请在 App 中确认当前可用的更新。')}<div class="timeline">${[...new Map((catalog.ota.history??[]).map(h=>[h.version+'|'+h.build+'|'+h.channel+'|'+h.track,h])).values()].map(h=>`<details class="card" data-release="${e(channelGroup(h.track==='aurora'?'aurora-'+h.channel:h.channel))}"><summary><b>${e(h.version)} · Build ${e(h.build)}</b> <small>${e(h.track==='aurora'?'Aurora / '+h.channel:h.channel)} · ${ts(h.releaseAt)}</small></summary><p>${e(h.status==='withdrawn'?'已撤回。':'历史记录；不推荐旧包。')}</p><ul>${channelNotes(h).map(l=>`<li>${e(l)}</li>`).join('')}</ul></details>`).join('')}</div></section>
 `;
 
 const compareTable=()=>{const row=(label,fn)=>`<tr><th scope="row">${e(label)}</th>${[stable,beta].map(r=>`<td>${r?fn(r):'暂无公开版本'}</td>`).join('')}</tr>`;
@@ -172,6 +172,10 @@ const downloads=()=>mast('下载与安装','下载紫序',install.short)+`
  ${stable.asset?.sha256?`<div class="hash"><code>${e(stable.asset.sha256)}</code></div>`:''}
  <div class="actions">${copy(stable.asset?.sha256,'复制 SHA-256')}${verifiedDownload(stable)?copy(stable.asset.url,'复制下载地址'):''}${copy(site+releaseHref(stable),'分享此版本')}${a('/help/#install-check','在本机校验 IPA →','text-link')}</div></details>
  </article>`:primaryDownload()}</section>
+ <section class="section"><div class="section-head"><span class="eyebrow">FULL / FREE</span><h2>Full 与 Free 怎么选</h2><p>正式版 v5.8.0（Build 58000005）置顶不变，按签名条件选择。</p></div><div class="grid two">
+ <article class="card"><span class="eyebrow">FULL · 主推</span><h3>Full 版</h3><p>含 VPN 隧道，功能完整；需带 packet-tunnel 权限的证书签名。随机包名证书使用 Facet 时，按说明装助手生成 blobswap 令牌后贴入。</p><div class="actions"><a class="button primary" data-ipa href="https://github.com/fafa888uk/LilaShift-3.0/releases/download/v5.8.0/LilaShift_Full_5.8.0_58000005_unsigned.ipa">下载 Full · 29.1 MiB</a></div></article>
+ <article class="card"><span class="eyebrow">FREE</span><h3>Free 版</h3><p>无 VPN 隧道，适合免费 Apple ID 签名；可给其他 App 签名续签，紫序自身续签受免费账号权限限制。</p><div class="actions"><a class="button secondary" data-ipa href="https://github.com/fafa888uk/LilaShift-3.0/releases/download/v5.8.0/LilaShift_Free_5.8.0_58000005_unsigned.ipa">下载 Free · 20.5 MiB</a></div></article>
+ </div></section>
  <div class="grid three waypoints">
  ${card('01','电脑安装','用 Windows 或 Mac 配合自己的 Apple 账户，在 iPhone 上安装紫序。','/help/#install-computer','查看电脑教程 →')}
  ${card('02','手机安装','已有证书和签名工具？在手机上导入证书、签名，安装到主屏幕。','/help/#install-phone','查看手机教程 →')}
@@ -194,9 +198,9 @@ const channelNotes=c=>{
 
 const changelog=()=>mast('RELEASE TIMELINE','更新日志','按通道查看各版变化、发布时间和安装包。')+`<div class="notice"><p>当前正式版与测试版</p>${a('/experience/','探索版本体验 →','text-link')}</div>${compareVersions()}${filters()}<div class="timeline">${distinctReleases.map(r=>`<details class="card release" id="${e(releaseId(r))}" data-release="${r.prerelease?'beta':'stable'}"><summary><span><b>${e(r.tag)}</b> <small>${r.prerelease?'测试版':'正式版'}</small></span><span>${ts(r.publishedAt)}</span></summary><div class="notes">${publicNotes(r)}</div>${a('/downloads/#'+releaseId(r),'查看此版本下载状态 →','text-link')}</details>`).join('')}</div>`;
 const service=()=>mast('SYSTEM STATUS','服务状态','这是公开数据源的最近一次同步与验证结果，不代表所有服务持续在线。')+pubNotice()+`<div class="grid three">${card('SOURCE / OTA','OTA 根清单',`最近记录的序号：${catalog.ota.rootSequence}。根清单与通道状态分开核对。`,'/ota/','查看通道详情 →')}${card('SOURCE / RELEASE','公开版本目录',`最近记录包含 ${catalog.releases.length} 个公开版本。`,'/changelog/','在站内查看发布记录 →')}${card('SOURCE / SITE','官网数据服务','查看最近一次更新的时间与同步结果。','/data/sync.json','查看公开同步状态 →')}</div>`;
-const compatibility=()=>mast('兼容性','所有机型都支持，iOS 27 及以上测试成功。','任意机型升级到 iOS 27 及以上均在已测试成功范围内。这不是设备检测，请按「设置 → 通用 → 关于本机」中的名称和版本填写。')+
+const compatibility=()=>mast('兼容性','最低 iOS 26.0，核心功能最佳 iOS 27.0–27.2.1。','紫序 v5.8.0 最低 iOS 26.0；iOS 27.3 beta 2 起部分核心写入被系统封堵。单项功能仍受机型硬件、地区、账号、证书与运营商资格影响。这不是设备检测，请按「设置 → 通用 → 关于本机」中的名称和版本填写。')+
  `<section id="checker">${present.checker()}</section>
- <section class="section grid three">${card('01','安装要求',install.short+'。安装要求与单项功能的适用范围不同。','/downloads/','查看下载 →')}${card('02','功能条件','所有机型均支持，iOS 27 及以上已测试成功。Apple 智能仍需检查账号资格，eSIM 还要核对运营商、套餐以及当地网络。','/guide/','查阅功能手册 →')}${card('03','系统版本','iOS 27 以下不在已测试成功范围内，建议升级到 iOS 27 及以上再使用。','/help/#feedback','提交反馈 →')}</section>${signingHelp()}`;
+ <section class="section grid three">${card('01','安装要求',install.short+'。安装要求与单项功能的适用范围不同。','/downloads/','查看下载 →')}${card('02','功能条件','Apple 智能需检查账号资格，eSIM 要核对运营商、套餐与当地网络；核心功能最佳范围 iOS 27.0–27.2.1。','/guide/','查阅功能手册 →')}${card('03','系统版本','iOS 26.0 起可安装；iOS 27.3 beta 2 起部分核心写入被系统封堵，升级前请先确认。','/help/#feedback','提交反馈 →')}</section>${signingHelp()}`;
 
 const feedback=()=>`<section class="section" id="feedback">${sectionTitle('FEEDBACK','反馈与兼容性问题','先查站内指南。若仍需帮助，请只提供复现所需的信息。')}<ol><li>记录 App 构建号、设备型号与 iOS 版本。</li><li>列出操作步骤、预期结果和实际结果。只附脱敏截图或日志，不提供账号、验证码、设备识别码、私钥或订阅。</li><li>准备好后，可通过官方邮箱联系开发者。本站不会自动上传或保存你的报告。</li></ol><div class="actions">${btn('mailto:fa@fafa888.uk','使用邮件发送反馈',true)}${a('/help/#troubleshoot','先查看故障排查 →','text-link')}</div></section>`;
 const audit=()=>`<section class="section" id="audit">${sectionTitle('IPA AUDIT','怎样阅读 IPA 审计','审计是对安装包的本地静态检查，不安装、不执行文件，也不保证安全。')}<p>先核对分发渠道和发布方公布的 SHA-256；再检查报告中的包内构成、签名信息和风险说明。不一致、来源不明或风险无法判断时，不要安装。</p>${a('/downloads/','核对公开安装包与摘要 →','text-link')}</section>`;
@@ -240,10 +244,10 @@ const featurePage=(f,i)=>{
  <div class="actions">${f.title==='IPA 安全审计'?a('/help/#audit','怎样阅读 IPA 审计 →','text-link'):''}${a('/guide/#feature-'+i,'在功能手册中查看此条目 →','text-link')}${copy(site+'/features/'+i+'/','复制此页链接')}${prev?a('/features/'+(i-1)+'/','← 上一项：'+prev.title,'text-link'):''}${next?a('/features/'+(i+1)+'/','下一项：'+next.title+' →','text-link'):''}</div></section>`;
 };
 const routes={
-  '/':['紫序 LilaShift｜国行 AI、eSIM 与 App 启动画面','紫序是 iPhone 进阶工具。查看国行 AI、eSIM 与 App 启动画面的真实界面，查询兼容性、下载 IPA 并了解签名要求。',home],
+  '/':['紫序 LilaShift｜国行 AI、eSIM、签名续签与内置 VPN','紫序是 iPhone 进阶工具。国行 AI 强开 Apple Intelligence、突破国行 eSIM 两张限制，另有签名续签、内置 VPN、应用液态玻璃与系统美化；查询兼容性、下载 IPA 并了解签名要求。',home],
   '/ota/':['OTA 更新中心','查看紫序 Ed25519 验证的 OTA 通道、构建、SHA-256 和最近同步状态。',ota],
   '/experience/':['App 产品体验','浏览五大真机界面、功能专题及版本信息。',present.experience],
-  '/guide/':['功能中心','在站内搜索紫序功能、核对适用条件、查看验证状态并分享单条功能。',()=>mast('功能索引','功能中心',`共 ${catalogCount} 项。目录来自 ${guide.sourceVersion}，当前正式版 ${stable?.tag??'待确认'} 的适配情况请按设备查询。`)+guidePanel(true)],
+  '/guide/':['功能中心','在站内搜索紫序功能、核对适用条件、查看验证状态并分享单条功能。',()=>mast('功能索引','功能中心',`共 ${catalogCount} 项。含正式版 ${stable?.tag??'待确认'} 功能与下一版测试中预告，状态以条目标注为准；单项适配请按设备查询。`)+guidePanel(true)],
   '/downloads/':['版本下载','下载对应通道已校验的紫序 IPA，区分正式版和 Aurora 测试版。',downloads],
   '/changelog/':['更新日志','查看紫序公开版本和 Aurora 测试版的更新记录。',changelog],
   '/status/':['服务状态','查看公开发布数据与 OTA 清单的最近一次同步结果。',service],

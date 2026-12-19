@@ -29,7 +29,7 @@
   }
 }
 
-// Compatibility: all models supported; iOS 27 and above tested successfully.
+// Compatibility: minimum iOS 26.0; core features best on iOS 27.0-27.2.1.
 const form=document.querySelector('[data-compat-form]');
 if(form){
   const data=JSON.parse(document.querySelector('#compat-data').textContent);
@@ -56,11 +56,11 @@ if(form){
       result.append(warning);
     }else if(tested){
       const ok=document.createElement('p');
-      ok.textContent='所有机型均支持，iOS 27 及以上已测试成功。';
+      ok.textContent='已达到核心功能最佳范围起点。单项功能仍受机型硬件、地区、账号、证书与运营商资格影响；iOS 27.3 beta 2 起部分核心写入被系统封堵。';
       result.append(ok);
     }else{
       const warning=document.createElement('p');
-      warning.textContent='iOS 27 以下不在已测试成功范围内，建议升级到 iOS 27 及以上。';
+      warning.textContent='可安装正式版，但核心功能最佳范围为 iOS 27.0–27.2.1。';
       result.append(warning);
     }
     for(const key of keys){
@@ -69,8 +69,8 @@ if(form){
       const row=document.createElement('div');
       const title=document.createElement('strong'), label=document.createElement('b'), note=document.createElement('p');
       label.textContent=item.label;
-      title.textContent=tested?'支持 · 测试成功':'iOS 27 以下暂未确认';
-      note.textContent=tested?`所有机型均支持，iOS ${ios} 已在测试成功范围内。${item.condition}`:item.condition;
+      title.textContent=tested?'最佳范围内 · 仍需核对条件':'可安装 · 核心功能待核对';
+      note.textContent=item.condition;
       row.append(label,title,note);
       result.append(row);
     }

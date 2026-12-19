@@ -80,7 +80,7 @@ assert.deepEqual([...experience.matchAll(/id="tab-([^"]+)"/g)].map(m=>m[1]),['ho
 assert.ok(!/id="tab-/.test(home));
 const order=['brand','highlights','intelligence','esim','create','video','tools','compatibility','versions','help','community'].map(id=>home.indexOf(`id="${id}"`));
 assert.ok(order.every((v,i)=>v>=0&&(!i||v>order[i-1])));
-for(const k of ['iPhone 进阶工具','开启更多能力，定制你的体验。','国行 AI、eSIM 与 App 启动画面，集中在一个 App 里。','你关心的功能，直接看效果。','国行 AI，打开更多可能。','eSIM，连接更多选择。','启动画面，换成你的风格。','先看一遍，再开始。'])assert.ok(home.replaceAll('<br>','').includes(k),k);
+for(const k of ['iPhone 进阶工具','开启更多能力，定制你的体验。','国行 AI、eSIM、签名续签、内置 VPN 与系统美化，集中在一个 App 里。','你关心的功能，直接看效果。','国行 AI，打开更多可能。','eSIM，连接更多选择。','启动画面，换成你的风格。','先看一遍，再开始。'])assert.ok(home.replaceAll('<br>','').includes(k),k);
 for(const id of ['device','ios','region','feature'])assert.ok(home.includes(`id="compat-${id}"`));
 for(const html of [home,read('ota/index.html'),read('changelog/index.html')])assert.doesNotMatch(html,/CI 验证结论|XCTest|真机验收|占位桩|装包管线/);
 assert.ok(read('manual/index.html').includes('href="/guide/"'));
@@ -144,7 +144,7 @@ console.log(`Verified ${files.length} generated documents, release destinations,
  const ld=JSON.parse(read('index.html').match(/application\/ld\+json">([^<]+)</)[1]);
  assert.equal(ld['@type'],'SoftwareApplication');assert.ok(!('aggregateRating' in ld)&&!('offers' in ld),'no fabricated rating/price');
  const feats=json('features.json').features;
- assert.equal(feats.length,95);
+ assert.equal(feats.length,106);
  for(const [i,f] of feats.entries())for(const k of ['purpose','conditions','entry','steps','expected','confirm','failures','restore','risk','verification'])assert.ok(String(f[k]??'').trim(),'feature '+i+' field '+k);
 }
 console.log('V3 routes, legacy anchors, metadata, guide count, and fail-closed release rules passed.');
