@@ -154,6 +154,7 @@ console.log('V3 routes, legacy anchors, metadata, guide count, and fail-closed r
   const cfg=json('data/community.json');
   assert.ok(cfg.qrImage.startsWith('/assets/')&&existsSync(new URL('.'+cfg.qrImage,base)),'community QR asset exists');
   assert.ok(Number.isFinite(Date.parse(cfg.qrExpiresAt))&&cfg.qrExpiresLabel,'community QR expiry configured');
+  assert.ok(/^https:\/\/weixin\.qq\.com\/g\/[\w-]+$/.test(cfg.joinUrl||''),'community joinUrl is WeChat group apply link');
   const popupJs=read('assets/community-popup.js'),popupCss=read('assets/community-popup.css');
   assert.ok(popupJs.includes("lilashift_community_popup_seen"),'popup seen key');
   assert.ok(!popupJs.includes('sessionStorage'),'popup must not rely on sessionStorage');
@@ -170,6 +171,8 @@ console.log('V3 routes, legacy anchors, metadata, guide count, and fail-closed r
   }
   const communityPage=read('community/index.html');
   assert.ok(communityPage.includes('data-community-save')&&communityPage.includes('data-community-open'),'community page actions');
+  assert.ok(communityPage.includes('data-community-join')&&communityPage.includes(cfg.joinUrl)&&communityPage.includes('点击申请加入'),'community page join apply button');
+  assert.ok(popupJs.includes('data-community-join')&&popupJs.includes('点击申请加入'),'popup join apply button');
   assert.ok(communityPage.includes(cfg.qrExpiresLabel),'community page expiry label from config');
 }
 console.log('Community popup, shared QR config and nav rename passed.');

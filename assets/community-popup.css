@@ -35,10 +35,10 @@
 .community-btn{
   display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:12px 22px;
   border:1px solid transparent;border-radius:999px;font:inherit;font-size:16px;font-weight:600;cursor:pointer;
-  transition:background-color var(--move),border-color var(--move),transform var(--move),filter var(--move);
+  transition:background-color var(--move),border-color var(--move),transform var(--move),filter var(--move);text-decoration:none;
 }
 .community-btn:active{transform:scale(.975);filter:brightness(.96)}
-.community-btn-save,.community-btn-wechat{
+.community-btn-join,.community-btn-save,.community-btn-join,.community-btn-wechat{
   color:#fff;border-color:rgb(255 255 255 / 55%);
   -webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);
 }
@@ -51,11 +51,11 @@
   background:linear-gradient(180deg,rgb(38 214 128 / 78%),rgb(7 193 96 / 72%));
   box-shadow:0 8px 22px rgb(7 193 96 / 30%),inset 0 1px 0 rgb(255 255 255 / 65%),inset 0 -1px 0 rgb(255 255 255 / 18%);
 }
-.community-btn-wechat:hover{background:linear-gradient(180deg,rgb(38 214 128 / 88%),rgb(7 193 96 / 82%))}
-.community-btn-wechat svg{width:23px;height:23px;flex:none}
+.community-btn-join:hover,.community-btn-wechat:hover{background:linear-gradient(180deg,rgb(38 214 128 / 88%),rgb(7 193 96 / 82%))}
+.community-btn-join svg,.community-btn-wechat svg{width:23px;height:23px;flex:none}
 .community-btn-continue{background:rgb(255 255 255 / 72%);border-color:var(--line);color:var(--ink)}
 .community-btn-continue:hover{border-color:#b9c4da;color:var(--blue)}
-.community-btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;filter:none}
+.community-btn[disabled],.community-btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed;transform:none;filter:none;pointer-events:none}
 .community-status{min-height:0;margin:0;color:var(--sub);font-size:13.5px;line-height:1.6}
 .community-status:not(:empty){margin-top:12px}
 .community-popup-foot{margin:16px 0 0;color:var(--muted);font-size:13px}

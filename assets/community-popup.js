@@ -1,4 +1,5 @@
-// 官方社群：首次访问邀请弹窗 + 社群页「保存二维码 / 打开微信」。
+// 官方社群：首次访问邀请弹窗 + 社群页「点击申请加入 / 保存二维码 / 打开微信」。
+// joinUrl 是群二维码解码出的入群申请链接，与二维码同为 7 天有效，换二维码时必须同步更新 data/community.json 的 joinUrl。
 // 二维码配置来自 data/community.json（构建时嵌入页面），弹窗与社群页共用同一份。
 // 展示记录只存 localStorage 的固定键，换二维码、改版都不会重置，老用户不会被重复打扰。
 const SEEN_KEY = 'lilashift_community_popup_seen';
@@ -6,6 +7,7 @@ const configEl = document.getElementById('lilashift-community-config');
 let config = null;
 try { config = JSON.parse(configEl?.textContent || 'null'); } catch { config = null; }
 const qrImage = typeof config?.qrImage === 'string' && config.qrImage.startsWith('/assets/') ? config.qrImage : null;
+const joinUrl = /^https:\/\/weixin\.qq\.com\/g\/[\w-]+$/.test(config?.joinUrl || '') ? config.joinUrl : null;
 const expiresAt = Date.parse(config?.qrExpiresAt || '');
 const qrExpired = () => !qrImage || !Number.isFinite(expiresAt) || Date.now() >= expiresAt;
 const isCommunityPage = /\/community\/(index\.html)?$/.test(location.pathname);
@@ -39,9 +41,9 @@ const WECHAT_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="t
   + '<circle cx="13.9" cy="13.9" r=".9" fill="#07c160"/><circle cx="18.3" cy="13.9" r=".9" fill="#07c160"/></svg>';
 
 function hintText() {
-  if (inWeChat) return '长按上方二维码，选择「识别图中二维码」即可加入官方群。';
-  if (isTouchDevice) return '保存群二维码后，打开微信，选择「扫一扫」，点击相册识别二维码即可加入。也可以长按二维码识别。';
-  return '打开微信扫一扫，扫码加入官方群。';
+  if (inWeChat) return '点「点击申请加入」跳到微信入群申请页；也可以长按上方二维码，选择「识别图中二维码」。';
+  if (isTouchDevice) return '点「点击申请加入」尝试跳到微信申请页；若没有自动跳转，保存群二维码后打开微信「扫一扫」，从相册识别即可。';
+  return '用手机微信扫一扫上方二维码，或在手机上打开本页点「点击申请加入」。';
 }
 
 // 保存二维码：转成照片格式（JPG）。手机打开照片视图长按直存相册，电脑直接下载照片文件。
@@ -141,15 +143,20 @@ function openWeChat(status) {
 // 给一组按钮（弹窗或社群页）接上行为，并按环境调整显隐与提示。
 function wireActions(root) {
   const status = root.querySelector('[data-community-status]');
+  const joinBtn = root.querySelector('[data-community-join]');
   const saveBtn = root.querySelector('[data-community-save]');
   const openBtn = root.querySelector('[data-community-open]');
+  if (joinBtn) {
+    if (joinUrl && !qrExpired()) joinBtn.href = joinUrl;
+    else { joinBtn.removeAttribute('href'); joinBtn.setAttribute('aria-disabled', 'true'); }
+  }
   const hint = root.querySelector('[data-community-hint]');
   if (hint) hint.textContent = hintText();
   if (inWeChat) { saveBtn?.remove(); openBtn?.remove(); }
   else if (!isTouchDevice) openBtn?.remove(); // 电脑端直接扫码，不需要唤起微信
   saveBtn?.addEventListener('click', () => saveQr(status));
   openBtn?.addEventListener('click', () => openWeChat(status));
-  return { status, saveBtn, openBtn };
+  return { status, joinBtn, saveBtn, openBtn };
 }
 
 // 社群页：主动访问即记录已看过社群内容；过期或加载失败时给出明确状态。
@@ -157,13 +164,14 @@ function enhanceCommunityPage() {
   markSeen('community-page');
   const section = document.querySelector('[data-community-page]');
   if (!section) return;
-  const { saveBtn, openBtn } = wireActions(section);
+  const { joinBtn, saveBtn, openBtn } = wireActions(section);
   const img = section.querySelector('[data-community-qr]');
   const expiredBox = section.querySelector('[data-community-expired]');
   const showUnavailable = () => {
     if (img) img.hidden = true;
     if (expiredBox) expiredBox.hidden = false;
     for (const b of [saveBtn, openBtn]) if (b) b.disabled = true;
+    if (joinBtn) { joinBtn.removeAttribute('href'); joinBtn.setAttribute('aria-disabled', 'true'); }
   };
   if (qrExpired()) showUnavailable();
   else if (img) {
@@ -187,6 +195,7 @@ function buildPopup() {
       <img class="community-popup-qr" data-community-qr alt="紫序 LilaShift 官方交流群微信群二维码">
       <p class="community-popup-hint" data-community-hint></p>
       <div class="community-actions">
+        <a class="community-btn community-btn-join" data-community-join>${WECHAT_ICON}点击申请加入</a>
         <button class="community-btn community-btn-save" type="button" data-community-save>保存二维码</button>
         <button class="community-btn community-btn-wechat" type="button" data-community-open>${WECHAT_ICON}打开微信</button>
         <button class="community-btn community-btn-continue" type="button" data-community-close>继续浏览</button>
