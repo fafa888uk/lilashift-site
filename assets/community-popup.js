@@ -42,7 +42,7 @@ const WECHAT_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="t
 
 function hintText() {
   if (inWeChat) return '点「点击申请加入」跳到微信入群申请页；也可以长按上方二维码，选择「识别图中二维码」。';
-  if (isTouchDevice) return '点「点击申请加入」尝试跳到微信申请页；若没有自动跳转，保存群二维码后打开微信「扫一扫」，从相册识别即可。';
+  if (isTouchDevice) return '点「点击申请加入」会复制入群链接并打开微信，粘贴到任意聊天后点链接即可申请；也可以保存群二维码后用微信「扫一扫」从相册识别。';
   return '用手机微信扫一扫上方二维码，或在手机上打开本页点「点击申请加入」。';
 }
 
@@ -156,6 +156,17 @@ function wireActions(root) {
   else if (!isTouchDevice) openBtn?.remove(); // 电脑端直接扫码，不需要唤起微信
   saveBtn?.addEventListener('click', () => saveQr(status));
   openBtn?.addEventListener('click', () => openWeChat(status));
+  // 微信外直接打开入群链接会被系统跳到应用商店：改为复制链接并唤起微信，粘贴到聊天点链接申请。
+  if (joinBtn && joinUrl && !inWeChat && isTouchDevice) {
+    joinBtn.addEventListener('click', async e => {
+      e.preventDefault();
+      let copied = false;
+      try { await navigator.clipboard.writeText(joinUrl); copied = true; } catch { /* 剪贴板不可用时走原链接兜底 */ }
+      if (!copied) { location.href = joinUrl; return; }
+      if (status) status.textContent = '入群链接已复制，正在打开微信。粘贴到任意聊天，点链接即可申请加入。';
+      setTimeout(() => { location.href = 'weixin://'; }, 350);
+    });
+  }
   return { status, joinBtn, saveBtn, openBtn };
 }
 
