@@ -1,11 +1,30 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-19T08:37:04.973Z",
+  "checkedAt": "2026-12-19T10:58:54.908Z",
   "latest": {
-    "stable": "v5.6.0",
+    "stable": "v5.7.0",
     "beta": "v5.7.0-beta.57000011"
   },
   "releases": [
+    {
+      "tag": "v5.7.0",
+      "name": "紫序 LilaShift 5.7.0（Build 57000012）正式版",
+      "prerelease": false,
+      "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v5.7.0",
+      "publishedAt": "2026-12-19T10:56:59Z",
+      "build": 57000012,
+      "status": "released",
+      "notes": "# 紫序 LilaShift 5.7.0 正式版（Build 57000012）\n\n已通过真机验收。\n\n## 下载选择\n- **Full 版（主推）**：含 VPN 隧道，功能完整；需带 packet-tunnel 权限的证书签名。随机包名证书使用 Facet 时，按说明装助手生成 blobswap 令牌后贴入。\n- **Free 版**：无 VPN 隧道，适合免费 Apple ID 签名；可给其他 App 签名续签，紫序自身续签受免费账号权限限制。\n\n## 本版更新\n- Native 风格界面重构，主页功能重新排序归类，新功能全部放到主页\n- Apple ID 签名、证书导入、自动续签与到期提醒\n- 内置 VPN 连接：订阅、节点、扫码导入\n- Facet：状态栏、自定义图标、角标、钱包卡面、重新整理 SpringBoard\n- 微信液态玻璃、Siri 大模型一键配置（默认 gpt-6-astra）\n- 新增：系统铃声导入、应用容器管理、真清缓存、相机专业开关、Metal 性能 HUD、时钟秒针冻结、应用数据迁移、重复文件查找、Wi-Fi 文件分享\n- 简体中文、导入 IPA 安装、分享文件分发等修复\n\n## 兼容与签名\n- 最低 iOS 26.0；核心功能最佳范围 iOS 27.0–27.2.1。\n- IPA 未签名，需自行签名安装。\n- SHA-256 见附件 SHA256SUMS。\n",
+      "asset": {
+        "id": 905582853,
+        "filename": "LilaShift_Full_5.7.0_57000012_unsigned.ipa",
+        "bytes": 30139978,
+        "sha256": "edeeb2a2d30a3e88b7043b43c5ec27224a4ff28f79fdcd682181ac43078a15d0",
+        "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v5.7.0/LilaShift_Full_5.7.0_57000012_unsigned.ipa",
+        "signing": "requires-resigning",
+        "status": "verified"
+      }
+    },
     {
       "tag": "v5.7.0-beta.57000011",
       "name": "紫序 LilaShift 5.7.0 测试版 RC（57000011 Full）",
@@ -115,9 +134,9 @@
         "filename": "LilaShift_Aurora_5.6.0_56000001_unsigned.ipa",
         "bytes": 23567691,
         "sha256": "20164a1fba9a65f04a67f9f386b23708f3b09e10af2e160166c8cbd7b27d0386",
-        "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v5.6.0/LilaShift_Aurora_5.6.0_56000001_unsigned.ipa",
+        "url": null,
         "signing": "requires-resigning",
-        "status": "verified"
+        "status": "not-checked"
       }
     },
     {
@@ -630,30 +649,54 @@
       {
         "id": "aurora-stable",
         "channel": "stable",
-        "status": "published",
-        "version": "5.6.0",
-        "build": 56000001,
-        "sequence": 4,
-        "releaseAt": "2026-12-13T10:44:37Z",
+        "status": "unverified",
+        "version": "5.7.0",
+        "build": 57000012,
+        "sequence": 5,
+        "releaseAt": "2026-12-19T10:57:38Z",
         "minimumIOS": "26.0",
         "minimumSupportedVersion": "5.4.0",
-        "bytes": 23567691,
-        "sha256": "20164a1fba9a65f04a67f9f386b23708f3b09e10af2e160166c8cbd7b27d0386",
-        "signature": "verified",
+        "bytes": 30139978,
+        "sha256": "edeeb2a2d30a3e88b7043b43c5ec27224a4ff28f79fdcd682181ac43078a15d0",
+        "signature": "unverified",
         "rollout": 100,
-        "location": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v5.6.0/LilaShift_Aurora_5.6.0_56000001_unsigned.ipa",
+        "location": null,
         "notes": [
-          "全新浅紫界面，固定浅紫不跟随系统",
-          "五入口重构：首页、工具、网络、创作、我的",
-          "网络切页与后台恢复不再跳首页，子页保留",
-          "备份增强：偏好备份、恢复预览、完整性检查",
-          "创作升级与本地化补齐"
+          "5.7.0 正式版：Native 界面、主页新功能重排",
+          "Apple ID 签名、证书导入、内置 VPN、Facet",
+          "微信液态玻璃、Siri 大模型与九项新工具"
         ],
-        "firstObservedAt": "2026-12-13T10:46:20.645Z",
-        "packageVerified": true
+        "firstObservedAt": null,
+        "packageVerified": false
       }
     ],
     "history": [
+      {
+        "track": "aurora",
+        "channel": "stable",
+        "version": "5.7.0",
+        "build": 57000012,
+        "releaseAt": "2026-12-19T10:57:38Z",
+        "notes": [
+          "5.7.0 正式版：Native 界面、主页新功能重排",
+          "Apple ID 签名、证书导入、内置 VPN、Facet",
+          "微信液态玻璃、Siri 大模型与九项新工具"
+        ],
+        "status": "historical-record"
+      },
+      {
+        "track": "aurora",
+        "channel": "stable",
+        "version": "5.7.0",
+        "build": 57000012,
+        "releaseAt": "2026-12-19T10:57:38Z",
+        "notes": [
+          "5.7.0 正式版：Native 界面、主页新功能重排",
+          "Apple ID 签名、证书导入、内置 VPN、Facet",
+          "微信液态玻璃、Siri 大模型与九项新工具"
+        ],
+        "status": "historical-record"
+      },
       {
         "track": "aurora",
         "channel": "stable",
