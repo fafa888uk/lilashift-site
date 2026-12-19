@@ -157,14 +157,40 @@ function wireActions(root) {
   saveBtn?.addEventListener('click', () => saveQr(status));
   openBtn?.addEventListener('click', () => openWeChat(status));
   // 微信外直接打开入群链接会被系统跳到应用商店：改为复制链接并唤起微信，粘贴到聊天点链接申请。
+  // 同步复制优先，保住点击手势再唤起微信；复制失败也绝不跳原链接（那正是跳商店的路径），
+  // 改为把链接显示出来供长按复制。链接过期后不复制死链接。
+  const copySync = text => {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.readOnly = true;
+      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none';
+      document.body.append(ta);
+      ta.focus({ preventScroll: true });
+      ta.select();
+      ta.setSelectionRange(0, text.length); // iOS 需要显式选区
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch { return false; }
+  };
   if (joinBtn && joinUrl && !inWeChat && isTouchDevice) {
     joinBtn.addEventListener('click', async e => {
       e.preventDefault();
-      let copied = false;
-      try { await navigator.clipboard.writeText(joinUrl); copied = true; } catch { /* 剪贴板不可用时走原链接兜底 */ }
-      if (!copied) { location.href = joinUrl; return; }
+      if (qrExpired()) {
+        if (status) status.textContent = '当前申请链接已过期，正在更新，请稍后再来。';
+        return;
+      }
+      let copied = copySync(joinUrl);
+      if (!copied && navigator.clipboard?.writeText) {
+        try { await navigator.clipboard.writeText(joinUrl); copied = true; } catch { /* 落到下方手动复制 */ }
+      }
+      if (!copied) {
+        if (status) status.textContent = '自动复制失败。长按复制入群链接，粘贴到微信任意聊天后点链接即可申请：' + joinUrl;
+        return;
+      }
       if (status) status.textContent = '入群链接已复制，正在打开微信。粘贴到任意聊天，点链接即可申请加入。';
-      setTimeout(() => { location.href = 'weixin://'; }, 350);
+      location.href = 'weixin://';
     });
   }
   return { status, joinBtn, saveBtn, openBtn };
