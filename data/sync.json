@@ -1,8 +1,6 @@
 {
-  "lastAttempt": "2026-12-19T14:39:47.741Z",
-  "lastSuccess": "2026-12-19T08:37:04.973Z",
-  "state": "degraded",
-  "warnings": [
-    "通道 aurora-stable 的清单未通过签名或字段验证"
-  ]
+  "lastAttempt": "2026-12-19T15:35:40.834Z",
+  "lastSuccess": "2026-12-19T15:35:40.834Z",
+  "state": "verified",
+  "warnings": []
 }

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-19T14:39:47.741Z",
+  "checkedAt": "2026-12-19T15:35:40.834Z",
   "latest": {
     "stable": "v5.7.0",
     "beta": "v5.7.0-beta.57000011"
@@ -8,19 +8,19 @@
   "releases": [
     {
       "tag": "v5.7.0",
-      "name": "紫序 LilaShift 5.7.0（Build 57000012）正式版",
+      "name": "紫序 LilaShift 5.7.0（Build 57000016）正式版",
       "prerelease": false,
       "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v5.7.0",
       "publishedAt": "2026-12-19T10:56:59Z",
-      "build": 57000012,
+      "build": 57000016,
       "status": "released",
-      "notes": "# 紫序 LilaShift 5.7.0 正式版（Build 57000012）\n\n已通过真机验收。\n\n## 下载选择\n- **Full 版（主推）**：含 VPN 隧道，功能完整；需带 packet-tunnel 权限的证书签名。随机包名证书使用 Facet 时，按说明装助手生成 blobswap 令牌后贴入。\n- **Free 版**：无 VPN 隧道，适合免费 Apple ID 签名；可给其他 App 签名续签，紫序自身续签受免费账号权限限制。\n\n## 本版更新\n- Native 风格界面重构，主页功能重新排序归类，新功能全部放到主页\n- Apple ID 签名、证书导入、自动续签与到期提醒\n- 内置 VPN 连接：订阅、节点、扫码导入\n- Facet：状态栏、自定义图标、角标、钱包卡面、重新整理 SpringBoard\n- 微信液态玻璃、Siri 大模型一键配置（默认 gpt-6-astra）\n- 新增：系统铃声导入、应用容器管理、真清缓存、相机专业开关、Metal 性能 HUD、时钟秒针冻结、应用数据迁移、重复文件查找、Wi-Fi 文件分享\n- 简体中文、导入 IPA 安装、分享文件分发等修复\n\n## 兼容与签名\n- 最低 iOS 26.0；核心功能最佳范围 iOS 27.0–27.2.1。\n- IPA 未签名，需自行签名安装。\n- SHA-256 见附件 SHA256SUMS。\n",
+      "notes": "# 紫序 LilaShift 5.7.0 正式版（Build 57000016）\n\n已通过真机验收。\n\n## 下载选择\n- **Full 版（主推）**：含 VPN 隧道，功能完整；需带 packet-tunnel 权限的证书签名。随机包名证书使用 Facet 时，按说明装助手生成 blobswap 令牌后贴入。\n- **Free 版**：无 VPN 隧道，适合免费 Apple ID 签名；可给其他 App 签名续签，紫序自身续签受免费账号权限限制。\n\n## 本版更新\n- Native 风格界面重构，主页功能重新排序归类，新功能全部放到主页\n- Apple ID 签名、证书导入、自动续签与到期提醒\n- 内置 VPN 连接：订阅、节点、扫码导入；VPN 保活与连接竞态修复\n- Facet：状态栏、自定义图标、角标、钱包卡面、重新整理 SpringBoard\n- 微信液态玻璃、Siri 大模型一键配置（默认 gpt-6-astra）\n- 新增：系统铃声导入、应用容器管理、真清缓存、相机专业开关、Metal 性能 HUD、时钟秒针冻结、应用数据迁移、重复文件查找、Wi-Fi 文件分享\n- 简体中文锁定、hotd0g 令牌导入诊断、导入 IPA 安装等修复\n\n## 兼容与签名\n- 最低 iOS 26.0；核心功能最佳范围 iOS 27.0–27.2.1。\n- IPA 未签名，需自行签名安装。\n- SHA-256 见附件 SHA256SUMS。\n",
       "asset": {
-        "id": 905582853,
-        "filename": "LilaShift_Full_5.7.0_57000012_unsigned.ipa",
-        "bytes": 30139978,
-        "sha256": "edeeb2a2d30a3e88b7043b43c5ec27224a4ff28f79fdcd682181ac43078a15d0",
-        "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v5.7.0/LilaShift_Full_5.7.0_57000012_unsigned.ipa",
+        "id": 906530064,
+        "filename": "LilaShift_Full_5.7.0_57000016_unsigned.ipa",
+        "bytes": 30147372,
+        "sha256": "b7b1b7ec399dffed42b8d6bcda13d143e7f42d24c5a8d105a89c93359eed60c3",
+        "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v5.7.0/LilaShift_Full_5.7.0_57000016_unsigned.ipa",
         "signing": "requires-resigning",
         "status": "verified"
       }
@@ -649,28 +649,54 @@
       {
         "id": "aurora-stable",
         "channel": "stable",
-        "status": "unverified",
+        "status": "published",
         "version": "5.7.0",
-        "build": 57000012,
-        "sequence": 5,
-        "releaseAt": "2026-12-19T10:57:38Z",
+        "build": 57000016,
+        "sequence": 6,
+        "releaseAt": "2026-12-19T15:32:23Z",
         "minimumIOS": "26.0",
         "minimumSupportedVersion": "5.4.0",
-        "bytes": 30139978,
-        "sha256": "edeeb2a2d30a3e88b7043b43c5ec27224a4ff28f79fdcd682181ac43078a15d0",
-        "signature": "unverified",
+        "bytes": 30147372,
+        "sha256": "b7b1b7ec399dffed42b8d6bcda13d143e7f42d24c5a8d105a89c93359eed60c3",
+        "signature": "verified",
         "rollout": 100,
-        "location": null,
+        "location": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v5.7.0/LilaShift_Full_5.7.0_57000016_unsigned.ipa",
         "notes": [
-          "5.7.0 正式版：Native 界面、主页新功能重排",
-          "Apple ID 签名、证书导入、内置 VPN、Facet",
-          "微信液态玻璃、Siri 大模型与九项新工具"
+          "5.7.0 正式版（Build 57000016）",
+          "简体中文锁定、hotd0g 令牌导入诊断、微信液态玻璃修复",
+          "VPN 保活与连接竞态修复，节点连接稳定"
         ],
-        "firstObservedAt": null,
-        "packageVerified": false
+        "firstObservedAt": "2026-12-19T15:35:40.834Z",
+        "packageVerified": true
       }
     ],
     "history": [
+      {
+        "track": "aurora",
+        "channel": "stable",
+        "version": "5.7.0",
+        "build": 57000016,
+        "releaseAt": "2026-12-19T15:32:23Z",
+        "notes": [
+          "5.7.0 正式版（Build 57000016）",
+          "简体中文锁定、hotd0g 令牌导入诊断、微信液态玻璃修复",
+          "VPN 保活与连接竞态修复，节点连接稳定"
+        ],
+        "status": "historical-record"
+      },
+      {
+        "track": "aurora",
+        "channel": "stable",
+        "version": "5.7.0",
+        "build": 57000016,
+        "releaseAt": "2026-12-19T15:32:23Z",
+        "notes": [
+          "5.7.0 正式版（Build 57000016）",
+          "简体中文锁定、hotd0g 令牌导入诊断、微信液态玻璃修复",
+          "VPN 保活与连接竞态修复，节点连接稳定"
+        ],
+        "status": "historical-record"
+      },
       {
         "track": "aurora",
         "channel": "stable",
