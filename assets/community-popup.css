@@ -47,7 +47,7 @@
   box-shadow:0 8px 22px rgb(6 105 212 / 30%),inset 0 1px 0 rgb(255 255 255 / 65%),inset 0 -1px 0 rgb(255 255 255 / 18%);
 }
 .community-btn-save:hover{background:linear-gradient(180deg,rgb(64 156 255 / 88%),rgb(6 105 212 / 82%))}
-.community-btn-wechat{
+.community-btn-join,.community-btn-wechat{
   background:linear-gradient(180deg,rgb(38 214 128 / 78%),rgb(7 193 96 / 72%));
   box-shadow:0 8px 22px rgb(7 193 96 / 30%),inset 0 1px 0 rgb(255 255 255 / 65%),inset 0 -1px 0 rgb(255 255 255 / 18%);
 }
