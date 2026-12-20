@@ -11,7 +11,7 @@ export async function serve({root=defaultRoot,port=0,host='127.0.0.1'}={}){
    const path=decodeURIComponent(new URL(req.url,'http://loopback').pathname);
    if(!['HEAD','GET'].includes(req.method)||path.includes('\\')||path.split('/').some(x=>x.startsWith('.')))throw Error('excluded');
    let name=resolve(root,'.'+path), rel=relative(root,name);
-   if(rel==='..'||rel.startsWith('..'+sep)||!(rel.match(/^(assets|data|features|manual|index\.html|about|changelog|compatibility|downloads|experience|guide|help|legal|ota|status|manifest\.webmanifest|robots\.txt|sitemap\.xml|404\.html|features\.json)([\\/]|$)/)||rel===''))throw Error('excluded');
+   if(rel==='..'||rel.startsWith('..'+sep)||!(rel.match(/^(assets|data|features|manual|index\.html|about|changelog|community|compatibility|tutorial|downloads|experience|guide|help|legal|ota|status|manifest\.webmanifest|robots\.txt|sitemap\.xml|404\.html|features\.json)([\\/]|$)/)||rel===''))throw Error('excluded');
    let info=await stat(name);
    if(info.isDirectory()){
     if(!path.endsWith('/')){res.writeHead(308,{Location:path+'/'});res.end();return;}

@@ -293,7 +293,7 @@ body{background:linear-gradient(180deg,#f6f2ff 0%,#efe8ff 42%,#f8f5ff 100%);colo
 .hero-media:before{background:radial-gradient(ellipse at 54% 49%,#c4aaff90 0%,#e0d2ff70 32%,transparent 70%)}
 .top{--glass:rgb(246 242 255 / 78%);--solid:#f4f0ff;backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%)}
 .top[data-scrolled]{--glass:rgb(250 247 255 / 92%);border-bottom-color:#6d3df522;box-shadow:0 4px 22px rgb(109 61 245 / 10%)}
-#main-nav a{border-radius:99px;padding:7px 12px}
+#main-nav a{border-radius:99px;padding:7px 9px;white-space:nowrap}
 #main-nav a:hover{background:#e7dcff;color:#4c1dcc}
 #main-nav a[aria-current=page]{background:#6d3df5;color:#fff}
 #main-nav a[aria-current=page]::before{background:#2ee06f}
