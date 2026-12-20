@@ -365,7 +365,7 @@ for (const w of widths) {
   p.on('request',r=>{if(/^https:/.test(r.url()))external.push(r.url())});
   await p.goto(B+'/');
   await p.tap('.toggle');
-  assert.deepEqual(await p.locator('#main-nav a').allTextContents(),['产品体验','功能中心','兼容性','更新日志','帮助','高速原生家庭节点','AI 中转站']);
+  assert.deepEqual(await p.locator('#main-nav a').allTextContents(),['产品体验','功能中心','使用教程','兼容性','更新日志','帮助','官方社群','高速原生家庭节点','AI 中转站']);
   await p.tap('#main-nav a[href="/compatibility/"]');
   await p.waitForURL('**/compatibility/');
   await p.goto(B+'/');

@@ -166,15 +166,15 @@ const downloads=()=>mast('下载与安装','下载紫序',install.short)+`
  <section class="release-featured">${stable?`<article class="card featured" data-release="stable" id="${e(releaseId(stable))}">
  <span id="stable"></span><div class="release-head"><h2>${e(stable.tag)} <small>Build ${e(stable.build)}</small></h2>${primaryDownload()}</div>
  <p>${e(install.direct)} ${e(install.ota)}</p>${qr()}
- <div class="actions">${btn('/help/#install','安装与使用教程')}${a(dev,'没有证书？联系开发者购买 ↗','text-link')}${a('/ota/','App 内 OTA →','text-link')}${a('/changelog/#'+releaseId(stable),'本版更新 →','text-link')}</div>
+ <div class="actions">${btn('/tutorial/#install','安装与使用教程')}${a(dev,'没有证书？联系开发者购买 ↗','text-link')}${a('/ota/','App 内 OTA →','text-link')}${a('/changelog/#'+releaseId(stable),'本版更新 →','text-link')}</div>
  <details class="verification"><summary>文件信息与 SHA-256 校验</summary>
  ${defs([['发布时间',ts(stable.publishedAt)],['文件名',e(stable.asset?.filename)],['文件大小',e(stable.asset?.bytes)+' 字节'],['签名',e(packageInfo(stable))]])}
  ${stable.asset?.sha256?`<div class="hash"><code>${e(stable.asset.sha256)}</code></div>`:''}
  <div class="actions">${copy(stable.asset?.sha256,'复制 SHA-256')}${verifiedDownload(stable)?copy(stable.asset.url,'复制下载地址'):''}${copy(site+releaseHref(stable),'分享此版本')}${a('/help/#install-check','在本机校验 IPA →','text-link')}</div></details>
  </article>`:primaryDownload()}</section>
- <section class="section"><div class="section-head"><span class="eyebrow">FULL / FREE</span><h2>Full 与 Free 怎么选</h2><p>正式版 v5.8.0（Build 58000005）置顶不变，按签名条件选择。</p></div><div class="grid two">
- <article class="card"><span class="eyebrow">FULL · 主推</span><h3>Full 版</h3><p>含 VPN 隧道，功能完整；需带 packet-tunnel 权限的证书签名。随机包名证书使用 Facet 时，按说明装助手生成 blobswap 令牌后贴入。</p><div class="actions"><a class="button primary" data-ipa href="https://github.com/fafa888uk/LilaShift-3.0/releases/download/v5.8.0/LilaShift_Full_5.8.0_58000005_unsigned.ipa">下载 Full · 29.1 MiB</a></div></article>
- <article class="card"><span class="eyebrow">FREE</span><h3>Free 版</h3><p>无 VPN 隧道，适合免费 Apple ID 签名；可给其他 App 签名续签，紫序自身续签受免费账号权限限制。</p><div class="actions"><a class="button secondary" data-ipa href="https://github.com/fafa888uk/LilaShift-3.0/releases/download/v5.8.0/LilaShift_Free_5.8.0_58000005_unsigned.ipa">下载 Free · 20.5 MiB</a></div></article>
+ <section class="section"><div class="section-head"><span class="eyebrow">FULL / FREE</span><h2>Full 与 Free 怎么选</h2><p>正式版 v5.8.0（Build 58000047）置顶不变，按签名条件选择。</p></div><div class="grid two">
+ <article class="card"><span class="eyebrow">FULL · 主推</span><h3>Full 版</h3><p>含 VPN 隧道，功能完整；需带 packet-tunnel 权限的证书签名。随机包名证书使用 Facet 时，按说明装助手生成 blobswap 令牌后贴入。</p><p><small>SHA-256：9443a3b0c6005fa25ff296a447f17894c2064b811e0ae701f4e5bda87adefc85</small></p><div class="actions"><a class="button primary" data-ipa href="https://github.com/fafa888uk/LilaShift-3.0/releases/download/v5.8.0/LilaShift_Full_5.8.0_58000047_unsigned.ipa">下载 Full · 30.0 MiB</a></div></article>
+ <article class="card"><span class="eyebrow">FREE</span><h3>Free 版</h3><p>无 VPN 隧道，适合免费 Apple ID 签名；可给其他 App 签名续签，紫序自身续签受免费账号权限限制。</p><p><small>SHA-256：0d306d49b8b1624309046d8a4438797a8fa76bb2096a113073d4fbde11dd3253</small></p><div class="actions"><a class="button secondary" data-ipa href="https://github.com/fafa888uk/LilaShift-3.0/releases/download/v5.8.0/LilaShift_Free_5.8.0_58000047_unsigned.ipa">下载 Free · 21.4 MiB</a></div></article>
  </div></section>
  <div class="grid three waypoints">
  ${card('01','电脑安装','用 Windows 或 Mac 配合自己的 Apple 账户，在 iPhone 上安装紫序。','/help/#install-computer','查看电脑教程 →')}
@@ -208,7 +208,7 @@ const support=()=>mast('HELP CENTER','安装与使用教程','从下载 IPA 到�
  `<section class="section"><details class="card"><summary>更多安装提示</summary><ul>${helpSources.items.map(item=>`<li><strong>${e(item.title)}</strong>：${e(item.summary)}</li>`).join('')}</ul></details></section>`+community();
 const about=()=>mast('ABOUT LILASHIFT','关于紫序','紫序 LilaShift 是面向 iPhone 与 iPad 的独立开源系统工具箱，与 Apple Inc. 无关联。')+`<div class="grid two">${card('OPEN SOURCE','项目与维护', '查看项目源码、公开发布及贡献方式。',hub,'访问项目源码 ↗')}${card('DISCLOSURE','能力与风险', '功能目录不代表所有设备均已验证。请阅读适用条件，重要操作前先备份。','/legal/','隐私、条款与许可 →')}</div>${community()}`;
 const legal=()=>mast('POLICIES / LICENSE','隐私、条款与开源许可','站点行为说明、第三方服务与项目许可证。网页线性图标由本站绘制，沿用紫序品牌图标。')+`<div class="grid two">${card('PRIVACY','隐私与站点设置','官网前端不请求麦克风、相机或设备识别码，不加载分析追踪脚本。功能手册筛选与官方社群弹窗是否已展示，只保存在当前浏览器本地，不上传。查询条件会写入页面网址，分享链接时请先检查。启动图对比使用本地临时图片，刷新或清除即释放。GitHub Pages 托管及外部站点按其政策处理访问数据。')}${card('TERMS','使用条款与免责声明','本站展示公开发布记录与文档，不提供设备支持保证。安装与配置前请备份并确认适用条件。紫序为独立项目，与 Apple Inc. 无关联。')}${card('APP LICENSE','紫序项目许可','源代码及其授权以项目仓库为准。','/assets/vendor/LICENSE-LilaShift.txt','站内查看 GPL-3.0 许可全文 →')}${card('VISUAL COMPONENTS','Liquid Glass UI · MIT','Bilal Abdullah Gürşen；保留 MIT 许可与作者署名。','/assets/vendor/LICENSE-LiquidGlass.txt','站内查看 MIT 许可全文 →')}</div>`;
-const nav=[['/experience/','产品体验'],['/guide/','功能中心'],['/compatibility/','兼容性'],['/changelog/','更新日志'],['/help/','帮助'],['/community/','官方社群'],['https://vip.fafa888.uk','高速原生家庭节点'],['https://ai.fafa888.uk','AI 中转站']];
+const nav=[['/experience/','产品体验'],['/guide/','功能中心'],['/tutorial/','使用教程'],['/compatibility/','兼容性'],['/changelog/','更新日志'],['/help/','帮助'],['/community/','官方社群'],['https://vip.fafa888.uk','高速原生家庭节点'],['https://ai.fafa888.uk','AI 中转站']];
 const brand=`<a class="brand" href="/" aria-label="紫序 LilaShift 首页"><img src="/assets/lila-icon-72.webp" width="36" height="36" alt=""><span>紫序 <small>LilaShift</small></span></a>`;
 const siteHeader=path=>`<header class="top glass"><div class="nav-shell wrap">
   ${brand}
@@ -218,7 +218,7 @@ const siteHeader=path=>`<header class="top glass"><div class="nav-shell wrap">
    <a href="/downloads/" class="button primary">下载紫序</a></div></div></header>`;
 const footer=()=>`<footer><div class="wrap footer-inner"><div>${brand}<p>独立开源项目 · 与 Apple Inc. 无关联</p><a class="text-link" href="/">fafa888.uk</a></div>
  ${[
-  ['产品',[['/experience/','产品体验'],['/guide/','功能手册'],['/compatibility/','兼容性'],['/downloads/','下载紫序']]],
+  ['产品',[['/experience/','产品体验'],['/guide/','功能手册'],['/tutorial/','使用教程'],['/compatibility/','兼容性'],['/downloads/','下载紫序']]],
   ['服务与支持',[['/help/','帮助中心'],['/ota/','OTA 更新'],['/changelog/','更新日志'],['/status/','服务状态']]],
   ['社区',[['/community/','官方社群'],['/about/','关于紫序'],[telegram,'Telegram 频道 ↗'],[dev,'联系开发者 Telegram ↗'],[hub,'GitHub ↗']]],
   ['相关服务',[['https://vip.fafa888.uk','高速原生家庭节点 ↗'],['https://vip.fafa888.uk/shop','节点商店 ↗'],['https://ai.fafa888.uk','AI 中转站 ↗'],['/legal/','隐私与许可']]]
@@ -278,7 +278,7 @@ for(const [path,[title,desc,fn]] of Object.entries(routes)){
   await writeFile(new URL('index.html',directory),shell(path,title,desc,fn()));
 }
 await writeFile(new URL('robots.txt',base),'User-agent: *\nAllow: /\nSitemap: https://fafa888.uk/sitemap.xml\n');
-await writeFile(new URL('sitemap.xml',base),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Object.keys(routes).map(path=>`<url><loc>${site+path}</loc><lastmod>${e(String(sync.lastSuccess??'').slice(0,10))}</lastmod></url>`).join('')}</urlset>\n`);
+await writeFile(new URL('sitemap.xml',base),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...Object.keys(routes),'/tutorial/'].map(path=>`<url><loc>${site+path}</loc><lastmod>${e(String(sync.lastSuccess??'').slice(0,10))}</lastmod></url>`).join('')}</urlset>\n`);
 await writeFile(new URL('manifest.webmanifest',base),JSON.stringify({name:'紫序 LilaShift',short_name:'紫序',description:'查看紫序的真实界面，查询设备兼容性并下载 IPA。',lang:'zh-CN',start_url:'/',scope:'/',display:'standalone',background_color:'#F7F8FA',theme_color:'#F7F8FA',icons:[{src:'/assets/icon-192.png',sizes:'192x192',type:'image/png'},{src:'/assets/icon-512.png',sizes:'512x512',type:'image/png'},{src:'/assets/icon-maskable-512.png',sizes:'512x512',type:'image/png',purpose:'maskable'}]},null,2)+'\n');
 await writeFile(new URL('404.html',base),shell('/404/','未找到页面','紫序官方网站。',mast('404','没找到这个页面','可能是旧链接或地址有误。')+`<div class="actions">${btn('/','返回首页',true)}${btn('/guide/','查找功能')}${btn('/help/','前往帮助中心')}</div>`));
 console.log(`Generated ${Object.keys(routes).length} pages and a 404 from ${catalog.releases.length} releases and ${catalogCount} guide records.`);

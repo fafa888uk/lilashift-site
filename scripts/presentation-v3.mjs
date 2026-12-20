@@ -166,7 +166,7 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
       ['开启国行 AI 后，所有功能都能用吗？','Apple 智能和 Siri AI 模式分别设置。各项服务还受机型、账号、语言、地区和模型下载状态影响。'],
       ['能看到 eSIM 入口，就能添加套餐吗？','入口只说明可以查看设置。请向运营商确认设备和套餐资格，添加后再检查激活与蜂窝数据连接。'],
       ['可以修改任意 App 的启动画面吗？','仅支持列表内有可读启动图的 App。建议先保存原图，iOS 更新或重新生成画面可能影响结果。'],
-      ['下载 IPA 后怎么安装？',install.signing+'。有电脑可以用自己的 Apple 账户。手机安装需要可用的签名工具和证书。','/help/#install']
+      ['下载 IPA 后怎么安装？',install.signing+'。有电脑可以用自己的 Apple 账户。手机安装需要可用的签名工具和证书。','/tutorial/#install']
     ].map(([q,answer,href])=>`<details><summary>${q}</summary><p>${e(answer)}</p>${href?a(href,'打开安装与使用教程 →','text-link'):''}</details>`).join('')}</div>
     <div id="community"><h3>与紫序保持联系</h3>${a(telegram,'Telegram 更新频道 ↗')}${a(dev,'联系开发者 Telegram ↗')}${a('/help/#feedback','反馈问题 →')}</div>
     </section>`;
@@ -174,7 +174,7 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
     <section id="compatibility"><div class="wrap section"><p class="eyebrow">兼容性查询</p><h2>最低 iOS 26.0，核心功能最佳 iOS 27.0–27.2.1。</h2>${checker()}</div></section>
     <section class="wrap section" id="versions"><span id="download-section"></span><div class="download-panel" id="signing"><div><p class="eyebrow">下载安装</p><h2>下载紫序 <span>${e(stable?.tag??'')}</span></h2>
     <p>${e([install.minimum&&'iOS '+install.minimum+' 起',install.signing].filter(Boolean).join(' · '))}。${e(install.direct)}</p></div>${qr()}<div class="actions">${primaryDownload()}${a('/downloads/','版本与校验 →','text-link')}</div></div>
-    <div class="install-links"><span>${e(install.ota)}</span>${a('/ota/','App 内 OTA')}${a('/help/#install','安装与使用教程 →','text-link')}${a(dev,'没有证书？联系开发者购买 ↗','text-link')}</div></section>${faq()}${lightbox()}${dock()}`;
+    <div class="install-links"><span>${e(install.ota)}</span>${a('/ota/','App 内 OTA')}${a('/tutorial/#install','安装与使用教程 →','text-link')}${a(dev,'没有证书？联系开发者购买 ↗','text-link')}</div></section><section class="wrap section"><div class="card"><p class="eyebrow">使用教程</p><h2>签名下载与全部功能教程</h2><p>Full/Free 怎么选、证书怎么签、包名怎么改、装不上怎么排查，以及全部 123 项功能入口与步骤。</p><div class="actions">${a('/tutorial/#install','看签名安装教程 →','text-link')}${a('/tutorial/','看全部功能教程 →','text-link')}</div></div></section>${faq()}${lightbox()}${dock()}`;
   const tour=[
     ['home','首页','查看机型、系统版本和设备状态。','设备诊断'],
     ['tools','工具','从设备诊断到日志与报告，按需选用。','智能故障诊断'],

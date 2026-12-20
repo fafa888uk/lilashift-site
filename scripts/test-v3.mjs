@@ -6,7 +6,7 @@ const base=new URL('../',import.meta.url);
 const read=name=>readFileSync(new URL(name,base),'utf8');
 const json=name=>JSON.parse(read(name));
 const published=json('data/releases.json'),sync=json('data/sync.json');
-const pages=['','ota','downloads','changelog','status','compatibility','help','about','legal','experience','guide'];
+const pages=['','ota','downloads','changelog','status','compatibility','help','about','legal','experience','guide','tutorial'];
 assert.equal(published.schema,1);
 assert.ok(published.releases.length>0);
 assert.ok(published.ota.rootSequence>0);
