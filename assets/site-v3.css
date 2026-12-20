@@ -1,14 +1,14 @@
 /* Shared typography, page structure and controls */
 @font-face{font-family:Geist;src:url(./geist-latin-wght-normal-BgDaEnEv.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{
- --paper:#F7F8FA;--ink:#1c1d21;--blue:#0669d4;--sub:#495260;--muted:#596375;--line:#dce1ea;
- --lavender:#f0ecff;--glass:rgb(255 255 255 / 77%);--solid:#fff;--blur:blur(16px) saturate(145%);
- --shallow:0 4px 18px #192b4d0c,inset 0 1px #fffd;--elevation:0 16px 46px -12px #20254836,0 3px 8px #38385512;
+ --paper:#f6f6f4;--ink:#151517;--blue:#80510f;--sub:#46474b;--muted:#62636a;--line:#17191e19;
+ --lavender:#f6f0e4;--glass:rgb(255 255 255 / 72%);--solid:#fff;--blur:blur(22px) saturate(145%);
+ --shallow:0 5px 25px -8px #26293610,inset 0 1px #fffc;--elevation:0 18px 44px -14px #27293835,0 3px 10px #3838550c;
  --overlay:20;--bar:10;--base:1rem;--body-line:1.65;--safe:env(safe-area-inset-top,0px);--bottom:env(safe-area-inset-bottom,0px);
  --white:#fff;--silver:#E9ECF0;--graphite:#12141A;--link:var(--blue);--hair:1px solid var(--line);
- --font:Geist,-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
- --r:22px;--pill:100px;--sm:12px;--gap:clamp(16px,1.7vw,26px);--pad:clamp(22px,2.65vw,42px);
- --space:clamp(64px,7.1vw,116px);--wrap:min(1200px,89vw);--nav:72px;
+ --font:-apple-system,BlinkMacSystemFont,Geist,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+ --r:26px;--pill:100px;--sm:12px;--gap:clamp(16px,1.7vw,26px);--pad:clamp(22px,2.65vw,42px);
+ --space:clamp(64px,7.1vw,116px);--wrap:min(1160px,88vw);--nav:72px;
  --ease:cubic-bezier(.2,.65,.25,1);--time:200ms;--move:var(--time) var(--ease);
  color-scheme:light;font:100%/var(--body-line) var(--font);background:var(--paper);color:var(--ink);
 }
@@ -81,7 +81,7 @@ button:active,.button:active,.tool:active,.overview-link:active{transform:scale(
 .button.primary{color:#fff;background:var(--blue);box-shadow:0 3px 9px #0067d217,inset 0 1px #ffffff30}
 .button.dark,.filters button[aria-pressed=true],.faq-chips button[aria-pressed=true]{color:white;background:var(--ink);border-color:transparent}
 .nav-actions .button{min-height:44px;padding:9px 16px;font-size:14px;white-space:nowrap;flex:none}
-.button.secondary,.faq-chips button,.guide-clear{background:#fff;color:var(--ink);border:var(--hair)}
+.button.secondary,.faq-chips button,.guide-clear{background:var(--solid);color:var(--ink);border:var(--hair)}
 .text-link{display:inline-flex;color:var(--link);font-size:16px}
 .text-link .glyph,.button .glyph{transition:transform var(--move);width:1.14em;height:1.14em}
 .eyebrow,.kicker{font-size:14px;font-weight:610;color:var(--link);letter-spacing:.03em;display:flex;align-items:center;gap:10px;margin-bottom:18px}
@@ -99,7 +99,7 @@ button:active,.button:active,.tool:active,.overview-link:active{transform:scale(
 .grid>* , .domain-bento>*{min-width:0}
 .two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .three,.domain-bento{grid-template-columns:repeat(3,minmax(0,1fr))}
-.card,.tool,.compat-form,.help-article,.guide-toolbar{border:var(--hair);border-radius:var(--r);padding:var(--pad);background:#fff;min-width:0}
+.card,.tool,.compat-form,.help-article,.guide-toolbar{border:var(--hair);border-radius:var(--r);padding:var(--pad);background:var(--solid);min-width:0}
 .card p,.card h3+ol,.help-article ol,.feature-body>p,.guide-reader p{margin-top:14px}
 .card>.text-link,.tool>.text-link{margin-top:12px}
 .card .eyebrow{font-size:13px;color:var(--link);margin-top:0}
@@ -142,7 +142,7 @@ details[open]>summary{color:var(--link)}
 .timeline>.card+.card{margin-top:0}
 .help-article h2,.section-head h2,.guide-reader h3,.tour h2{font-size:clamp(26px,2.5vw,40px)}
 .help-article li{max-width:900px}
-input,select{width:100%;min-width:0;max-width:100%;font-size:16px;line-height:1.4;font-weight:440;display:block;border:1px solid #C8CBD0;background:var(--white);border-radius:var(--sm);padding:12px;min-height:50px;margin-top:8px}
+input,select{width:100%;min-width:0;max-width:100%;font-size:16px;line-height:1.4;font-weight:440;display:block;border:1px solid #C8CBD0;background:var(--solid);border-radius:var(--sm);padding:12px;min-height:50px;margin-top:8px}
 input::placeholder{color:#707783}
 label{font-size:14px;font-weight:580}
 .guide-controls,.compat-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:18px}
@@ -172,7 +172,7 @@ label{font-size:14px;font-weight:580}
 .feature-facts dt{margin-bottom:6px}
 .guide-empty{margin:20px 0}
 .guide-mobile-sheet{margin:auto auto 0;width:min(660px,100vw);padding:0 20px calc(30px + var(--bottom));max-height:87dvh;overscroll-behavior:contain;border-radius:24px 24px 0 0}
-.guide-mobile-head{display:flex;gap:10px;justify-content:space-between;align-items:center;position:sticky;top:0;background:white;padding:18px 0;border-bottom:var(--hair)}
+.guide-mobile-head{display:flex;gap:10px;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--solid);padding:18px 0;border-bottom:var(--hair)}
 .guide-mobile-head button{flex:none}
 dialog{z-index:var(--overlay);color:var(--ink);border:0;padding:0;border-radius:var(--r);max-width:96vw;max-height:96dvh}
 dialog::backdrop{background:#0d111bc4}
@@ -206,7 +206,7 @@ footer{background:#eef1f6;border-top:var(--hair);padding-bottom:var(--bottom)}
  .footer-inner{grid-template-columns:repeat(4,1fr)}
  .footer-inner>div{grid-column:1/-1}
 }
-@media(max-width:1120px){
+@media(max-width:960px){
  .nav-shell{gap:8px}
  .nav-actions{margin-left:auto;gap:4px}
  .toggle{display:grid;order:3}

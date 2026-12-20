@@ -1,31 +1,63 @@
 <!doctype html><html lang="zh-CN"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>DVT 开发者定位模拟｜功能详情 ｜ 紫序 LilaShift</title><meta name="description" content="在已授权设备上进行开发者定位测试。 适用条件：本人或已获授权的开发测试设备；需满足 App 内提示的开发者授权与配对条件。">
-  <meta name="color-scheme" content="light"><meta name="theme-color" content="#F4F0FF">
+  <title>虚拟定位｜使用教程 ｜ 紫序 LilaShift</title><meta name="description" content="为自己的开发与测试场景核对连接及模拟位置状态。 适用条件：需要设备开发环境和有效的本机连接。验证素材不展示真实坐标。">
+  <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f6f6f4">
 <meta property="og:type" content="website"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="紫序 LilaShift">
-  <meta property="og:title" content="DVT 开发者定位模拟｜功能详情"><meta property="og:description" content="在已授权设备上进行开发者定位测试。 适用条件：本人或已获授权的开发测试设备；需满足 App 内提示的开发者授权与配对条件。"><meta property="og:url" content="https://fafa888.uk/features/14/">
-  <meta property="og:image" content="https://fafa888.uk/assets/lila-share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="紫序 LilaShift · 开启更多能力，定制你的体验。"><meta name="twitter:card" content="summary_large_image">
+  <meta property="og:title" content="虚拟定位｜使用教程"><meta property="og:description" content="为自己的开发与测试场景核对连接及模拟位置状态。 适用条件：需要设备开发环境和有效的本机连接。验证素材不展示真实坐标。"><meta property="og:url" content="https://fafa888.uk/features/14/">
+  <meta property="og:image" content="https://fafa888.uk/assets/lila-share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="紫序 LilaShift · iPhone 与 iPad 开源工具箱"><meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://fafa888.uk/features/14/"><link rel="icon" href="/assets/lila-icon.webp" type="image/webp"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
   <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="紫序"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="stylesheet" href="/assets/site-v3.css?v=ae7234041465"><link rel="stylesheet" href="/assets/aurora-4.1.css?v=ac9415d36bfc"><link rel="stylesheet" href="/assets/community-popup.css?v=2e7c2f097b9a"><script type="module" src="/assets/site-v3.js?v=eb8f2f6ddd33"></script><script type="module" src="/assets/aurora-4.1.js?v=317dc1a08a17"></script><script type="application/json" id="lilashift-community-config">{"groupName":"紫序 LilaShift 官方交流群","joinUrl":"https://weixin.qq.com/g/AwYAAFt1SgLLen09SzEAAV_rkZNwTH3-wFsvE094aOzlTeSCLsqLrPCIoB4EaU6x","qrExpiresAt":"2026-12-24T00:00:00+08:00","qrExpiresLabel":"2026 年 12 月 24 日前","qrHeight":294,"qrImage":"/assets/wechat-official-group-20261217.png","qrUpdatedAt":"2026-12-17T05:00:00+08:00","qrWidth":304}</script><script type="module" src="/assets/community-popup.js?v=7e7ad040f255"></script>
-  </head><body><a class="skip" href="#main">跳到正文</a><header class="top glass"><div class="nav-shell wrap">
+  <link rel="stylesheet" href="/assets/site-v3.css?v=ad8d55eee423"><link rel="stylesheet" href="/assets/aurora-4.1.css?v=a22938a7e9eb"><link rel="stylesheet" href="/assets/community-popup.css?v=2e7c2f097b9a"><script type="module" src="/assets/site-v3.js?v=9e0ad47ab46c"></script><script type="module" src="/assets/aurora-4.1.js?v=8a452ab9a81a"></script><script type="application/json" id="lilashift-community-config">{"groupName":"紫序 LilaShift 官方交流群","joinUrl":"https://weixin.qq.com/g/AwYAAFt1SgLLen09SzEAAV_rkZNwTH3-wFsvE094aOzlTeSCLsqLrPCIoB4EaU6x","qrExpiresAt":"2026-12-24T00:00:00+08:00","qrExpiresLabel":"2026 年 12 月 24 日前","qrHeight":294,"qrImage":"/assets/wechat-official-group-20261217.png","qrUpdatedAt":"2026-12-17T05:00:00+08:00","qrWidth":304}</script><script type="module" src="/assets/community-popup.js?v=27627c1b57a8"></script>
+  <link rel="stylesheet" href="/assets/native.css?v=2010ddea82b6"><script type="module" src="/assets/native.js?v=f9abac685451"></script>
+  </head><body data-page="features"><a class="skip" href="#main">跳到正文</a><header class="top glass"><div class="nav-shell wrap">
   <a class="brand" href="/" aria-label="紫序 LilaShift 首页"><img src="/assets/lila-icon-72.webp" width="36" height="36" alt=""><span>紫序 <small>LilaShift</small></span></a>
   <button type="button" class="icon toggle" aria-label="打开导航" aria-expanded="false" aria-controls="main-nav"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
-  <nav id="main-nav" aria-label="主导航"><a href="/experience/">产品体验</a><a href="/guide/">功能中心</a><a href="/tutorial/">使用教程</a><a href="/compatibility/">兼容性</a><a href="/changelog/">更新日志</a><a href="/help/">帮助</a><a href="/community/" class="nav-community">官方社群</a><a href="https://vip.fafa888.uk">高速原生家庭节点</a><a href="https://ai.fafa888.uk">AI 中转站</a></nav>
-  <div class="nav-actions"><a href="https://github.com/fafa888uk/LilaShift-3.0" class="icon github" aria-label="GitHub 项目"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.9 2.7 1.4 3.4 1.1.1-.7.4-1.2.8-1.5-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.5 4.7 18.5 5 18.5 5c.7 1.6.3 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .5Z"/></svg></a>
-   <a href="/downloads/" class="button primary">下载紫序</a></div></div></header><main id="main" tabindex="-1" class="wrap inner detail"><section class="mast"><span class="eyebrow">FEATURE / B · 定位与设备 <span>/</span> LILASHIFT</span><h1>DVT 开发者定位模拟</h1><p>DVT Location Simulation（意译；源码标题为本地化键 dvt.catalog.title） · 目录 5.8.0 正式版 + 下一版预告</p></section><section class="section"><dl class="facts"><div><dt>所属分类</dt><dd>B · 定位与设备</dd></div><div><dt>目录状态</dt><dd>部分设备支持</dd></div><div><dt>使用提醒</dt><dd>低。注意事项：只读或本地处理为主；分享、导出前先脱敏，不要公开序列号、UDID、配对文件等个人信息。原始限制：配对已获用户真机确认；地图实际移动、重连和恢复仍无单独证据；不用于规避考勤或平台规则。</dd></div></dl>
- <div class="grid two">
-  <article class="card"><h3>用途</h3><p>在已授权设备上进行开发者定位测试。</p></article>
-  <article class="card"><h3>适用条件</h3><p>本人或已获授权的开发测试设备；需满足 App 内提示的开发者授权与配对条件。</p></article>
-  <article class="card"><h3>所需权限</h3><p>开发者授权、设备配对与本地网络权限（以 App 内提示为准）；配对文件须妥善保管。</p></article>
-  <article class="card"><h3>功能入口</h3><p>首页／全部工具 → B · 定位与设备 → DVT 开发者定位模拟（以 App 内实际界面为准）。</p></article>
-  <article class="card"><h3>操作方式</h3><p>1. 打开紫序并等待设备读取完成。 2. 打开 DVT 页面，按照应用提示完成开发者环境、连接及配对检查，再在自己的测试应用中核实位置。 3. 结束后确认恢复真实位置。 4. 按页面提示完成查看、导出或记录，需要时截图或导出结果留存。</p></article>
-  <article class="card"><h3>预期结果与确认方法</h3><p>页面显示与当前设备／所选文件相符的结果：在已授权设备上进行开发者定位测试。 若数据不可读，页面应显示不可用或空状态，而不是推测值。</p><p>在自己的测试应用中核对位置变化；注意：地图实际移动、定位恢复与重新连接未单独真机验证，不能以配对成功代替这三项确认。</p></article>
-  <article class="card"><h3>常见失败原因</h3><p>配对已获用户真机确认；地图实际移动、重连和恢复仍无单独证据；不用于规避考勤或平台规则。 另：设备或系统不支持、硬件缺失、缓存布局无法解析、读取失败、重启后系统重建缓存、所需模型／资源未下载、网络或 Apple 服务不可用，均可导致无效果；出现任一情况先停止并核对兼容性页。</p></article>
-  <article class="card"><h3>恢复方法</h3><p>本页为只读／预览／本地导出，不写入系统，无需恢复；如曾导出文件，删除导出副本即可。</p></article>
- </div>
- <article class="card"><h3>验证依据</h3><p>用户真机确认（2026-12-01，限测试设备）；其中配对已确认，地图实际移动、定位恢复与重新连接未单独验证。</p><p class="muted"><a class="text-link" href="/compatibility/">查询当前版本适配记录 →</a></p></article>
- 
- <div class="actions"><a class="text-link" href="/guide/#feature-14">在功能手册中查看此条目 →</a><button class="button secondary" type="button" data-copy="https://fafa888.uk/features/14/">复制此页链接</button><a class="text-link" href="/features/13/">← 上一项：设备能力指纹</a><a class="text-link" href="/features/15/">下一项：设备配对指引 →</a></div></section></main><footer><div class="wrap footer-inner"><div><a class="brand" href="/" aria-label="紫序 LilaShift 首页"><img src="/assets/lila-icon-72.webp" width="36" height="36" alt=""><span>紫序 <small>LilaShift</small></span></a><p>独立开源项目 · 与 Apple Inc. 无关联</p><a class="text-link" href="/">fafa888.uk</a></div>
- <nav aria-label="页脚产品"><b>产品</b><a href="/experience/">产品体验</a><a href="/guide/">功能手册</a><a href="/tutorial/">使用教程</a><a href="/compatibility/">兼容性</a><a href="/downloads/">下载紫序</a></nav><nav aria-label="页脚服务与支持"><b>服务与支持</b><a href="/help/">帮助中心</a><a href="/ota/">OTA 更新</a><a href="/changelog/">更新日志</a><a href="/status/">服务状态</a></nav><nav aria-label="页脚社区"><b>社区</b><a href="/community/">官方社群</a><a href="/about/">关于紫序</a><a href="https://t.me/LilaShiftUpdates">Telegram 频道 ↗</a><a href="https://t.me/steam8871">联系开发者 Telegram ↗</a><a href="https://github.com/fafa888uk/LilaShift-3.0">GitHub ↗</a></nav><nav aria-label="页脚相关服务"><b>相关服务</b><a href="https://vip.fafa888.uk/">高速原生家庭节点 ↗</a><a href="https://vip.fafa888.uk/shop">节点商店 ↗</a><a href="https://ai.fafa888.uk/">AI 中转站 ↗</a><a href="/legal/">隐私与许可</a></nav></div></footer>
+  <nav id="main-nav" aria-label="主导航"><a href="/experience/">产品体验</a><a href="/guide/">功能中心</a><a href="/tutorial/">使用教程</a><a href="/compatibility/">兼容性</a><a href="/community/">官方社群</a><details class="extra-nav"><summary>更多 <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></summary><div><a href="/changelog/">更新日志</a><a href="/help/">帮助</a><a href="https://vip.fafa888.uk">高速原生家庭节点</a><a href="https://ai.fafa888.uk">AI 中转站</a></div></details></nav>
+  <div class="nav-actions"><button class="icon mode" data-mode type="button" aria-label="切换外观" hidden><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0Z"/></svg><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15A9 9 0 0 1 9 3a9.2 9.2 0 1 0 11 12Z"/></svg></button><a href="https://github.com/fafa888uk/LilaShift-3.0" class="icon github" aria-label="GitHub 项目"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.9 2.7 1.4 3.4 1.1.1-.7.4-1.2.8-1.5-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.5 4.7 18.5 5 18.5 5c.7 1.6.3 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .5Z"/></svg></a>
+   <a href="/downloads/" class="button primary">下载紫序</a></div></div></header><main id="main" tabindex="-1" class="wrap inner detail"><article class="unit">
+      <nav class="breadcrumbs" aria-label="当前位置"><a href="/tutorial/">使用教程</a><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg><a href="/guide/#feature-14">高级工具</a></nav>
+      <header class="unit-hd">
+        <div class="unit-meta"><span class="status-tag" data-state="conditional">有条件</span><span>页面 · v5.8.0 · 58000047</span></div>
+        <h1>虚拟定位</h1><p>为自己的开发与测试场景核对连接及模拟位置状态。</p>
+      </header>
+      <div class="unit-body with-screen">
+       <div class="unit-main">
+        <section class="learn-card">
+          <h2>功能入口</h2><p class="route-label">首页 → 常用 → 虚拟定位</p>
+          <h3>适用条件</h3><p>需要设备开发环境和有效的本机连接。验证素材不展示真实坐标。</p>
+          <h3>所需权限</h3><p>按需授予页面所需权限；只查看说明无需额外授权。</p>
+        </section>
+        <section class="learn-card">
+          <h2>操作步骤</h2><ol class="step-list"><li>分别检查配对状态、连接状态和当前位置来源。</li><li>在自己的测试应用中选一个非私人测试点，比较静止与移动状态。</li><li>结束测试，等待系统正常定位并在地图中复核。</li></ol>
+          <h3>如何确认结果</h3><p>把设备连接状态、模拟会话和另一款地图里的读数分开核对。</p><p>配对成功不等于移动成功；重新连接、移动和停止后的恢复要分别验证。</p>
+          <p class="inline-tip">使用前核对设备、权限及备份。</p>
+        </section>
+        <section class="learn-card">
+          <h2>遇到问题</h2><p>连接未验证时先停止测试，不向外分享配对资料或当前位置。</p>
+          <h3>恢复方法</h3><p>使用页面的停止或恢复真实位置选项，退出测试后再次确认正常定位。</p>
+          <div class="doc-links"><a class="text-link" href="/tutorial/#backup">备份与恢复 →</a><a class="text-link" href="/help/#feedback">反馈问题 →</a></div>
+        </section>
+        <section class="learn-card">
+          <h2>验证依据</h2><p>按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。</p>
+          <div class="doc-links"><a class="text-link" href="https://github.com/fafa888uk/LilaShift-3.0/blob/3c407b05ca7dda164563ac95aabba37609155809/GestaltX/FeatureCatalog.swift#L674-L677">对应版本源码 ↗</a><a class="text-link" href="/compatibility/">查看适配条件 →</a><a class="text-link" href="https://support.apple.com/zh-cn/102647">管理设备定位权限 ↗</a></div>
+          <div class="actions"><button class="button secondary" type="button" data-copy="https://fafa888.uk/features/14/">复制本页链接</button><a class="text-link" href="/guide/#feature-14">在功能中心查看 →</a></div>
+        </section>
+       </div>
+       <aside class="unit-aside"><div class="walk" data-walk>
+    <figure class="lesson-screen" data-frame="0">
+      <button type="button" class="device instruction-shot"  data-lightbox data-full="/assets/shots/native-common.webp" data-caption="首页常用 · 虚拟定位 · iPhone Air · iOS 27.0.1 · 紫序 5.8.0 · 58000047" aria-label="放大首页常用 · 虚拟定位">
+      <img src="/assets/shots/native-common.webp" width="448" height="960" alt="首页常用 · 虚拟定位" fetchpriority="high" decoding="async">
+      <span aria-hidden="true" class="reticle" style="left:5.134%;top:68.854%;width:89.732%;height:7.188%"></span><span class="zoom-hint"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2.5 6.5L22 22M8 10h6m-3-3v6"/></svg></span></button>
+      <figcaption><b>首页常用 · 虚拟定位</b><small>紫序 5.8.0 真机截帧 · 点按放大</small></figcaption>
+    </figure>
+
+  </div><a class="text-link" href="/tutorial/#list">查看全部教程 →</a></aside>
+      </div>
+      <section class="unit-footer"><h2>同类功能</h2><div class="related"><a href="/features/124/">Siri 大模型</a><a href="/features/123/">解锁后自动恢复</a><a href="/features/122/">签名体检</a><a href="/features/105/">温控与升级</a></div></section>
+      <nav class="unit-next" aria-label="相邻教程"><a href="/features/124/">← Siri 大模型</a><a href="/features/93/">MG 控制 →</a></nav>
+    </article><dialog class="lightbox" data-lightbox-dialog aria-label="查看真机截图">
+    <div class="lightbox-bar"><p data-lightbox-caption></p><button class="frame-next" type="button" data-next-image hidden>下一张</button><button class="icon" type="button" data-lightbox-close aria-label="关闭预览" autofocus><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+    <div class="lightbox-stage"><button type="button" aria-pressed="false" aria-label="切换原图大小" data-zoom><img data-lightbox-img alt=""></button></div>
+  </dialog></main><footer><div class="wrap footer-inner"><div><a class="brand" href="/" aria-label="紫序 LilaShift 首页"><img src="/assets/lila-icon-72.webp" width="36" height="36" alt=""><span>紫序 <small>LilaShift</small></span></a><p>独立开源项目 · 与 Apple Inc. 无关联</p><a class="text-link" href="/">fafa888.uk</a></div>
+ <nav aria-label="页脚产品"><b>产品</b><a href="/experience/">产品体验</a><a href="/guide/">功能手册</a><a href="/tutorial/">使用教程</a><a href="/compatibility/">兼容性</a><a href="/downloads/">下载紫序</a></nav><nav aria-label="页脚服务与支持"><b>服务与支持</b><a href="/help/">帮助中心</a><a href="/ota/">OTA 更新</a><a href="/changelog/">更新日志</a><a href="/status/">服务状态</a></nav><nav aria-label="页脚社区"><b>社区</b><a href="/community/">官方社群</a><a href="mailto:fa@fafa888.uk">fa@fafa888.uk</a><a href="/about/">关于紫序</a><a href="https://t.me/LilaShiftUpdates">Telegram 频道 ↗</a><a href="https://t.me/steam8871">联系开发者 Telegram ↗</a><a href="https://github.com/fafa888uk/LilaShift-3.0">GitHub ↗</a></nav><nav aria-label="页脚相关服务"><b>相关服务</b><a href="https://vip.fafa888.uk/">高速原生家庭节点 ↗</a><a href="https://vip.fafa888.uk/shop">节点商店 ↗</a><a href="https://ai.fafa888.uk/">AI 中转站 ↗</a><a href="/legal/">隐私与许可</a></nav></div></footer>
 <button class="to-top" type="button" data-to-top aria-label="返回顶部" hidden>↑</button><output class="toast" aria-live="polite"></output></body></html>

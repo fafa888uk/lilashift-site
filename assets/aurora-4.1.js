@@ -35,45 +35,50 @@ if(form){
   const data=JSON.parse(document.querySelector('#compat-data').textContent);
   const result=form.querySelector('[data-compat-result]');
   const device=form.elements.device;
-  const normalize=s=>s.normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();
-  const below=(ios,min)=>{
-    if(!min)return false;
-    const a=ios.split('.').map(Number),b=String(min).split('.').map(Number);
-    for(let i=0;i<3;i++)if((a[i]??0)!==(b[i]??0))return (a[i]??0)<(b[i]??0);
-    return false;
-  };
-  const belowMinimum=ios=>below(ios,data.minimum);
+  // Compare whole components. For example 27.2.10 is later than 27.2.1.
+  const number=v=>String(v).split(' ')[0].split('.').reduce((n,k,i)=>n+Number(k)*100**(2-i),0);
   function render(){
-    const {device,ios,region,feature}=Object.fromEntries(new FormData(form));
+    const {device,ios,feature}=Object.fromEntries(new FormData(form));
     const keys=feature==='all'?['apple','esim','launch']:[feature];
     const intro=document.createElement('p');
     intro.textContent=`${device.trim()} · iOS ${ios} · ${form.elements.region.selectedOptions[0].textContent} · ${data.version}`;
     result.replaceChildren(intro);
-    const tested=!below(ios,data.testedMinimum||'27.0');
-    if(belowMinimum(ios)){
-      const warning=document.createElement('p');
-      warning.textContent=`低于正式版安装要求 iOS ${data.minimum}。`;
-      result.append(warning);
-    }else if(tested){
-      const ok=document.createElement('p');
-      ok.textContent='已达到核心功能最佳范围起点。单项功能仍受机型硬件、地区、账号、证书与运营商资格影响；iOS 27.3 正式版封全部 MobileGestalt 核心新写入，原有修改可能被重置；已装 eSIM 可能继续用但不能新增，其余按机型、签名与真机状态判断。';
-      result.append(ok);
-    }else{
-      const warning=document.createElement('p');
-      warning.textContent='可安装正式版，但核心功能最佳范围为 iOS 27.0–27.2.1。';
-      result.append(warning);
-    }
+    const v=number(ios),beta=Number(ios.split(' ')[2]||0);
+    const below=data.minimum&&v<number(data.minimum);
+    const special=v===number('27.3')&&beta===1;
+    const blocked=v>=number('27.3')&&!special;
+    const usual=!beta&&v>=number(data.testedMinimum)&&v<=number('27.2.1');
+    const context=document.createElement('p');
+    if(below)context.textContent=`低于正式版安装要求 iOS ${data.minimum}。请勿按此版本的安装教程操作。`;
+    else if(!data.minimum)context.textContent='暂无当前版本已确认的最低系统要求，请核对下载页。';
+    else if(blocked)context.textContent='达到安装门槛。自 iOS 27.3 beta 2 起（含正式版），紫序 5.8 不支持 MobileGestalt 核心新写入，原有修改可能重置。更换证书不会改变系统限制。';
+    else if(special)context.textContent='达到安装门槛。项目单独列出 27.3 beta 1，请核对具体构建；这项说明不适用于 beta 2 或正式版。';
+    else if(usual)context.textContent='达到安装门槛，处于核心预设主要适用范围 iOS 27.0–27.2.1。仍需核对机型、权限与服务资格。';
+    else context.textContent='达到安装门槛，但不在已列出的核心预设主要适用范围（iOS 27.0–27.2.1）。请单独核对系统构建。';
+    result.append(context);
     for(const key of keys){
       const item=data.features.find(f=>f.key===key);
       if(!item)continue;
       const row=document.createElement('div');
       const title=document.createElement('strong'), label=document.createElement('b'), note=document.createElement('p');
       label.textContent=item.label;
-      title.textContent=tested?'最佳范围内 · 仍需核对条件':'可安装 · 核心功能待核对';
-      note.textContent=item.condition;
+      const core=item.scope==='core';
+      title.textContent=below?'未达到安装要求'
+        :!data.minimum?'安装门槛待核对'
+        :item.scope==='carrier'?'由运营商确认'
+        :!core?'单项条件另查'
+        :blocked?'不支持核心新写入'
+        :special?'仅 beta 1 · 核对构建'
+        :usual?'主要适用范围内 · 待核对':'范围外 · 待核对';
+      note.textContent=below?'当前系统低于此版最低要求。':item.condition;
+      if(!below&&blocked&&['apple','siri','ai'].includes(key))note.textContent+=' 这项限制不代表系统原生功能不可用。';
+      if(!below&&blocked&&key==='esim')note.textContent+=' 已装套餐可能仍可使用；本版不支持通过紫序新增配置。';
       row.append(label,title,note);
       result.append(row);
     }
+    const source=document.createElement('small');
+    source.textContent='本页只对照公开版本条件，没有在该机型和地区实测。';
+    result.append(source);
     result.hidden=false;
   }
   for(const a of document.querySelectorAll('[data-target]')){
@@ -114,13 +119,25 @@ if(gallery){
   const options=[...group.querySelectorAll('button')];
   function choose(button){
     gallery.dataset.selected=button.dataset.preview;
+    for(const shot of gallery.querySelectorAll('[data-screen]'))shot.hidden=shot.dataset.screen!==button.dataset.preview;
     for(const b of options)b.setAttribute('aria-pressed',String(b===button));
-    document.querySelector('[data-current-screen]').textContent=button.textContent;
+    document.querySelector('[data-current-screen]').textContent=button.querySelector('span').textContent;
   }
+  choose(options[0]);
+  let origin;
+  gallery.addEventListener('touchstart',event=>{origin=event.touches.length===1?event.touches[0]:null},{passive:true});
+  gallery.addEventListener('touchend',event=>{
+    if(!origin||event.touches.length)return;
+    const dx=event.changedTouches[0].clientX-origin.clientX,dy=event.changedTouches[0].clientY-origin.clientY;
+    origin=null;
+    if(Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy)*1.8)return;
+    const i=options.findIndex(b=>b.getAttribute('aria-pressed')==='true');
+    choose(options[(i+(dx<0?1:-1)+options.length)%options.length]);
+  },{passive:true});
   options.forEach((button,i)=>{
     button.addEventListener('click',()=>choose(button));
     button.addEventListener('keydown',event=>{
-      const next={ArrowLeft:i+2,ArrowRight:i+1,Home:0,End:2}[event.key];
+      const next={ArrowLeft:i+options.length-1,ArrowRight:i+1,Home:0,End:options.length-1}[event.key];
       if(next===undefined)return;
       event.preventDefault();
       const target=options[next%options.length];
@@ -128,26 +145,89 @@ if(gallery){
     });
   });
 }
+function selectFigure(walk,n){
+  for(const el of walk.querySelectorAll('[data-frame]'))el.hidden=+el.dataset.frame!==n;
+  for(const b of walk.querySelectorAll('[data-frame-index]'))b.setAttribute('aria-pressed',String(+b.dataset.frameIndex===n));
+}
+for(const group of document.querySelectorAll('[data-walk]')){
+  const pager=group.querySelector('.walk-pager');
+  if(!pager)continue;
+  selectFigure(group,0);
+  pager.hidden=false;
+  pager.addEventListener('click',e=>{
+    const btn=e.target.closest('button');
+    if(btn)selectFigure(group,+btn.dataset.frameIndex);
+  });
+}
 const box=document.querySelector('[data-lightbox-dialog]');
 if(box){
   const image=box.querySelector('img'),area=box.querySelector('.lightbox-stage'),zoom=box.querySelector('[data-zoom]');
-  let opener;
-  document.querySelectorAll('[data-lightbox]').forEach(button=>button.addEventListener('click',()=>{
-    if(!box.showModal){location.href=button.dataset.full;return;}
+  const next=box.querySelector('[data-next-image]');
+  let opener, sequence=[];
+  // An object-fit image may have empty margins. Attach the guide to the
+  // fitted content, not to the bounds of the button or the dialog.
+  const overlay=document.createElement('span');
+  overlay.className='lightbox-overlay';
+  overlay.setAttribute('aria-hidden','true');
+  zoom.append(overlay);
+  function align(){
+    if(!box.open||!image.naturalWidth||!overlay.childElementCount)return;
+    const a=image.getBoundingClientRect(),b=zoom.getBoundingClientRect();
+    const scale=Math.min(a.width/image.naturalWidth,a.height/image.naturalHeight);
+    const w=image.naturalWidth*scale,h=image.naturalHeight*scale;
+    Object.assign(overlay.style,{width:w+'px',height:h+'px',top:(a.y-b.y+(a.height-h)/2)+'px',left:(a.x-b.x+(a.width-w)/2)+'px'});
+    overlay.hidden=false;
+  }
+  image.addEventListener('load',align);
+  if(window.ResizeObserver)new ResizeObserver(align).observe(image);
+  function display(button){
     opener=button;
+    const walk=button.closest('[data-walk]');
+    sequence=walk?[...walk.querySelectorAll('[data-lightbox]')]:[button];
+    const position=sequence.indexOf(button);
+    if(walk)selectFigure(walk,position);
+    next.hidden=sequence.length<2;
+    next.textContent=position===sequence.length-1?'第一张':'下一张';
+    const marker=button.querySelector('.reticle');
+    overlay.hidden=true;
+    overlay.replaceChildren(...(marker?[marker.cloneNode(true)]:[]));
     image.alt=button.querySelector('img').alt;
     image.src=button.dataset.full;
-    box.querySelector('[data-lightbox-caption]').textContent=button.dataset.caption;
+    box.querySelector('[data-lightbox-caption]').textContent=(sequence.length>1?`${position+1}/${sequence.length} · `:'')+button.dataset.caption;
     zoom.setAttribute('aria-pressed','false');
-    box.showModal();area.scrollTo(0,0);
+    if(!box.open)box.showModal();
+    area.scrollTo(0,0);
+    if(image.complete)requestAnimationFrame(align);
+  }
+  document.querySelectorAll('[data-lightbox]').forEach(button=>button.addEventListener('click',()=>{
+    if(!box.showModal){location.href=button.dataset.full;return;}
+    display(button);
   }));
+  const advance=step=>display(sequence[(sequence.indexOf(opener)+step+sequence.length)%sequence.length]);
+  next.onclick=()=>advance(1);
+  box.addEventListener('keydown',e=>{
+    if(sequence.length>1&&['ArrowLeft','ArrowRight'].includes(e.key)){
+      e.preventDefault();
+      advance(e.key==='ArrowLeft'?-1:1);
+    }
+  });
   zoom.addEventListener('click',()=>{
     const on=zoom.getAttribute('aria-pressed')!=='true';
     zoom.setAttribute('aria-pressed',String(on));
     area.scrollLeft=(area.scrollWidth-area.clientWidth)/2;
+    align();
+    const rect=overlay.firstElementChild?.getBoundingClientRect();
+    if(on&&rect){
+      const bounds=area.getBoundingClientRect();
+      area.scrollTop+=rect.top-bounds.top+(rect.height-bounds.height)/2;
+      area.scrollLeft+=rect.left-bounds.left+(rect.width-bounds.width)/2;
+    }else area.scrollTop=0;
   });
   box.querySelector('[data-lightbox-close]').onclick=()=>box.close();
-  box.addEventListener('close',()=>{image.removeAttribute('src');opener?.focus({preventScroll:true})});
+  box.addEventListener('close',()=>{
+    image.removeAttribute('src');overlay.replaceChildren();
+    opener?.focus({preventScroll:true});
+  });
 }
 for(const dialog of document.querySelectorAll('.lightbox,.movie')){
   dialog.addEventListener('click',event=>{
@@ -159,7 +239,7 @@ for(const dialog of document.querySelectorAll('.lightbox,.movie')){
 const movie=document.querySelector('.movie'), player=document.querySelector('video');
 if(player){
   const frame=player.closest('[data-player]'), inline=frame.parentElement;
-  const mute=frame.querySelector('[data-mute]'), control=frame.querySelector('[data-toggle-play]');
+  const captions=frame.querySelector('[data-captions]'), control=frame.querySelector('[data-toggle-play]');
   const recovery=frame.querySelector('.media-recovery');
   const trigger=document.querySelector('[data-watch]');
   let timer,attempt=0;
@@ -190,13 +270,38 @@ if(player){
     }
   }
   const toggle=()=>{if(player.paused||player.ended)start(!recovery.hidden);else player.pause()};
-  const sound=()=>{
-    mute.setAttribute('aria-pressed',String(player.muted));
-    mute.textContent=player.muted?'取消静音':'静音';
+  const track=player.textTracks?.[0];
+  if(track){
+    const reflect=()=>{
+      captions.setAttribute('aria-pressed',String(track.mode==='showing'));
+      captions.textContent=track.mode==='showing'?'隐藏字幕':'显示字幕';
+    };
+    track.mode='showing';
+    captions.onclick=()=>{track.mode=track.mode==='showing'?'disabled':'showing';reflect()};
+    player.textTracks.addEventListener('change',reflect);
+    reflect();
+  }else captions.hidden=true;
+  const chapters=[...document.querySelectorAll('[data-jump-time]')];
+  let jumpTo=null;
+  const seek=()=>{
+    if(jumpTo===null||!player.readyState)return;
+    player.currentTime=jumpTo;
+    jumpTo=null;
   };
-  mute.onclick=()=>{player.muted=!player.muted};
-  player.addEventListener('volumechange',sound);
-  sound();
+  player.addEventListener('loadedmetadata',seek);
+  for(const button of chapters)button.addEventListener('click',()=>{
+    jumpTo=Number(button.dataset.jumpTime);
+    start(!recovery.hidden);
+    seek();
+    frame.scrollIntoView({block:'nearest'});
+  });
+  player.addEventListener('timeupdate',()=>{
+    const current=chapters.filter(b=>Number(b.dataset.jumpTime)<=player.currentTime).at(-1);
+    for(const button of chapters){
+      if(button===current)button.setAttribute('aria-current','true');
+      else button.removeAttribute('aria-current');
+    }
+  });
   control.onclick=toggle;
   frame.querySelector('[data-retry]').onclick=()=>start(true);
   player.addEventListener('error',failed);

@@ -1,31 +1,63 @@
 <!doctype html><html lang="zh-CN"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>网络出口检查｜功能详情 ｜ 紫序 LilaShift</title><meta name="description" content="查询 RIPEstat 观察到的公网出口。 适用条件：符合当前安装要求的 iPhone 或 iPad；具体能力依机型硬件、系统构建与缓存布局而定，未逐机型验证。">
-  <meta name="color-scheme" content="light"><meta name="theme-color" content="#F4F0FF">
+  <title>公网 IP 检查｜使用教程 ｜ 紫序 LilaShift</title><meta name="description" content="查看外部服务观测到的当前公网出口。 适用条件：需要联网；运营商共享地址与本地地址不同。">
+  <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f6f6f4">
 <meta property="og:type" content="website"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="紫序 LilaShift">
-  <meta property="og:title" content="网络出口检查｜功能详情"><meta property="og:description" content="查询 RIPEstat 观察到的公网出口。 适用条件：符合当前安装要求的 iPhone 或 iPad；具体能力依机型硬件、系统构建与缓存布局而定，未逐机型验证。"><meta property="og:url" content="https://fafa888.uk/features/82/">
-  <meta property="og:image" content="https://fafa888.uk/assets/lila-share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="紫序 LilaShift · 开启更多能力，定制你的体验。"><meta name="twitter:card" content="summary_large_image">
+  <meta property="og:title" content="公网 IP 检查｜使用教程"><meta property="og:description" content="查看外部服务观测到的当前公网出口。 适用条件：需要联网；运营商共享地址与本地地址不同。"><meta property="og:url" content="https://fafa888.uk/features/82/">
+  <meta property="og:image" content="https://fafa888.uk/assets/lila-share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="紫序 LilaShift · iPhone 与 iPad 开源工具箱"><meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://fafa888.uk/features/82/"><link rel="icon" href="/assets/lila-icon.webp" type="image/webp"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
   <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="紫序"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="stylesheet" href="/assets/site-v3.css?v=ae7234041465"><link rel="stylesheet" href="/assets/aurora-4.1.css?v=ac9415d36bfc"><link rel="stylesheet" href="/assets/community-popup.css?v=2e7c2f097b9a"><script type="module" src="/assets/site-v3.js?v=eb8f2f6ddd33"></script><script type="module" src="/assets/aurora-4.1.js?v=317dc1a08a17"></script><script type="application/json" id="lilashift-community-config">{"groupName":"紫序 LilaShift 官方交流群","joinUrl":"https://weixin.qq.com/g/AwYAAFt1SgLLen09SzEAAV_rkZNwTH3-wFsvE094aOzlTeSCLsqLrPCIoB4EaU6x","qrExpiresAt":"2026-12-24T00:00:00+08:00","qrExpiresLabel":"2026 年 12 月 24 日前","qrHeight":294,"qrImage":"/assets/wechat-official-group-20261217.png","qrUpdatedAt":"2026-12-17T05:00:00+08:00","qrWidth":304}</script><script type="module" src="/assets/community-popup.js?v=7e7ad040f255"></script>
-  </head><body><a class="skip" href="#main">跳到正文</a><header class="top glass"><div class="nav-shell wrap">
+  <link rel="stylesheet" href="/assets/site-v3.css?v=ad8d55eee423"><link rel="stylesheet" href="/assets/aurora-4.1.css?v=a22938a7e9eb"><link rel="stylesheet" href="/assets/community-popup.css?v=2e7c2f097b9a"><script type="module" src="/assets/site-v3.js?v=9e0ad47ab46c"></script><script type="module" src="/assets/aurora-4.1.js?v=8a452ab9a81a"></script><script type="application/json" id="lilashift-community-config">{"groupName":"紫序 LilaShift 官方交流群","joinUrl":"https://weixin.qq.com/g/AwYAAFt1SgLLen09SzEAAV_rkZNwTH3-wFsvE094aOzlTeSCLsqLrPCIoB4EaU6x","qrExpiresAt":"2026-12-24T00:00:00+08:00","qrExpiresLabel":"2026 年 12 月 24 日前","qrHeight":294,"qrImage":"/assets/wechat-official-group-20261217.png","qrUpdatedAt":"2026-12-17T05:00:00+08:00","qrWidth":304}</script><script type="module" src="/assets/community-popup.js?v=27627c1b57a8"></script>
+  <link rel="stylesheet" href="/assets/native.css?v=2010ddea82b6"><script type="module" src="/assets/native.js?v=f9abac685451"></script>
+  </head><body data-page="features"><a class="skip" href="#main">跳到正文</a><header class="top glass"><div class="nav-shell wrap">
   <a class="brand" href="/" aria-label="紫序 LilaShift 首页"><img src="/assets/lila-icon-72.webp" width="36" height="36" alt=""><span>紫序 <small>LilaShift</small></span></a>
   <button type="button" class="icon toggle" aria-label="打开导航" aria-expanded="false" aria-controls="main-nav"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
-  <nav id="main-nav" aria-label="主导航"><a href="/experience/">产品体验</a><a href="/guide/">功能中心</a><a href="/tutorial/">使用教程</a><a href="/compatibility/">兼容性</a><a href="/changelog/">更新日志</a><a href="/help/">帮助</a><a href="/community/" class="nav-community">官方社群</a><a href="https://vip.fafa888.uk">高速原生家庭节点</a><a href="https://ai.fafa888.uk">AI 中转站</a></nav>
-  <div class="nav-actions"><a href="https://github.com/fafa888uk/LilaShift-3.0" class="icon github" aria-label="GitHub 项目"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.9 2.7 1.4 3.4 1.1.1-.7.4-1.2.8-1.5-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.5 4.7 18.5 5 18.5 5c.7 1.6.3 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .5Z"/></svg></a>
-   <a href="/downloads/" class="button primary">下载紫序</a></div></div></header><main id="main" tabindex="-1" class="wrap inner detail"><section class="mast"><span class="eyebrow">FEATURE / E · 诊断与监控 <span>/</span> LILASHIFT</span><h1>网络出口检查</h1><p>Network Egress Check（意译；源码目录标题为中文） · 目录 5.8.0 正式版 + 下一版预告</p></section><section class="section"><dl class="facts"><div><dt>所属分类</dt><dd>E · 诊断与监控</dd></div><div><dt>目录状态</dt><dd>测试中</dd></div><div><dt>使用提醒</dt><dd>低。注意事项：只读或本地处理为主；分享、导出前先脱敏，不要公开序列号、UDID、配对文件等个人信息。原始限制：不含 Ping 或路由追踪；离线信息可能不完整。</dd></div></dl>
- <div class="grid two">
-  <article class="card"><h3>用途</h3><p>查询 RIPEstat 观察到的公网出口。</p></article>
-  <article class="card"><h3>适用条件</h3><p>符合当前安装要求的 iPhone 或 iPad；具体能力依机型硬件、系统构建与缓存布局而定，未逐机型验证。</p></article>
-  <article class="card"><h3>所需权限</h3><p>网络访问（检测会向外部查询服务发请求）；不需要系统设置修改权限。</p></article>
-  <article class="card"><h3>功能入口</h3><p>首页／全部工具 → E · 诊断与监控 → 网络出口检查（以 App 内实际界面为准）。</p></article>
-  <article class="card"><h3>操作方式</h3><p>1. 打开紫序并等待设备读取完成。 2. 打开检查页面刷新并查看返回结果。 3. 按页面提示完成查看、导出或记录，需要时截图或导出结果留存。</p></article>
-  <article class="card"><h3>预期结果与确认方法</h3><p>页面显示与当前设备／所选文件相符的结果：查询 RIPEstat 观察到的公网出口。 若数据不可读，页面应显示不可用或空状态，而不是推测值。</p><p>重新进入页面复查读数／结果是否稳定一致；涉及文件的，核对导出文件的名称、大小与内容摘要。</p></article>
-  <article class="card"><h3>常见失败原因</h3><p>不含 Ping 或路由追踪；离线信息可能不完整。 另：设备或系统不支持、硬件缺失、缓存布局无法解析、读取失败、重启后系统重建缓存、所需模型／资源未下载、网络或 Apple 服务不可用，均可导致无效果；出现任一情况先停止并核对兼容性页。</p></article>
-  <article class="card"><h3>恢复方法</h3><p>本页为只读／预览／本地导出，不写入系统，无需恢复；如曾导出文件，删除导出副本即可。</p></article>
- </div>
- <article class="card"><h3>验证依据</h3><p>未单独真机验证。</p><p class="muted"><a class="text-link" href="/compatibility/">查询当前版本适配记录 →</a></p></article>
- 
- <div class="actions"><a class="text-link" href="/guide/#feature-82">在功能手册中查看此条目 →</a><button class="button secondary" type="button" data-copy="https://fafa888.uk/features/82/">复制此页链接</button><a class="text-link" href="/features/81/">← 上一项：实时监控图表</a><a class="text-link" href="/features/83/">下一项：会话日志 →</a></div></section></main><footer><div class="wrap footer-inner"><div><a class="brand" href="/" aria-label="紫序 LilaShift 首页"><img src="/assets/lila-icon-72.webp" width="36" height="36" alt=""><span>紫序 <small>LilaShift</small></span></a><p>独立开源项目 · 与 Apple Inc. 无关联</p><a class="text-link" href="/">fafa888.uk</a></div>
- <nav aria-label="页脚产品"><b>产品</b><a href="/experience/">产品体验</a><a href="/guide/">功能手册</a><a href="/tutorial/">使用教程</a><a href="/compatibility/">兼容性</a><a href="/downloads/">下载紫序</a></nav><nav aria-label="页脚服务与支持"><b>服务与支持</b><a href="/help/">帮助中心</a><a href="/ota/">OTA 更新</a><a href="/changelog/">更新日志</a><a href="/status/">服务状态</a></nav><nav aria-label="页脚社区"><b>社区</b><a href="/community/">官方社群</a><a href="/about/">关于紫序</a><a href="https://t.me/LilaShiftUpdates">Telegram 频道 ↗</a><a href="https://t.me/steam8871">联系开发者 Telegram ↗</a><a href="https://github.com/fafa888uk/LilaShift-3.0">GitHub ↗</a></nav><nav aria-label="页脚相关服务"><b>相关服务</b><a href="https://vip.fafa888.uk/">高速原生家庭节点 ↗</a><a href="https://vip.fafa888.uk/shop">节点商店 ↗</a><a href="https://ai.fafa888.uk/">AI 中转站 ↗</a><a href="/legal/">隐私与许可</a></nav></div></footer>
+  <nav id="main-nav" aria-label="主导航"><a href="/experience/">产品体验</a><a href="/guide/">功能中心</a><a href="/tutorial/">使用教程</a><a href="/compatibility/">兼容性</a><a href="/community/">官方社群</a><details class="extra-nav"><summary>更多 <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></summary><div><a href="/changelog/">更新日志</a><a href="/help/">帮助</a><a href="https://vip.fafa888.uk">高速原生家庭节点</a><a href="https://ai.fafa888.uk">AI 中转站</a></div></details></nav>
+  <div class="nav-actions"><button class="icon mode" data-mode type="button" aria-label="切换外观" hidden><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0Z"/></svg><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15A9 9 0 0 1 9 3a9.2 9.2 0 1 0 11 12Z"/></svg></button><a href="https://github.com/fafa888uk/LilaShift-3.0" class="icon github" aria-label="GitHub 项目"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.9 2.7 1.4 3.4 1.1.1-.7.4-1.2.8-1.5-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.5 4.7 18.5 5 18.5 5c.7 1.6.3 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .5Z"/></svg></a>
+   <a href="/downloads/" class="button primary">下载紫序</a></div></div></header><main id="main" tabindex="-1" class="wrap inner detail"><article class="unit">
+      <nav class="breadcrumbs" aria-label="当前位置"><a href="/tutorial/">使用教程</a><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg><a href="/guide/#feature-82">设备诊断</a></nav>
+      <header class="unit-hd">
+        <div class="unit-meta"><span class="status-tag" data-state="readonly">只读 / 预览</span><span>页面 · v5.8.0 · 58000047</span></div>
+        <h1>公网 IP 检查</h1><p>查看外部服务观测到的当前公网出口。</p>
+      </header>
+      <div class="unit-body with-screen">
+       <div class="unit-main">
+        <section class="learn-card">
+          <h2>功能入口</h2><p class="route-label">网络 → 公网 IP 与网络</p>
+          <h3>适用条件</h3><p>需要联网；运营商共享地址与本地地址不同。</p>
+          <h3>所需权限</h3><p>外部查询服务可以看到此次连接来源。</p>
+        </section>
+        <section class="learn-card">
+          <h2>操作步骤</h2><ol class="step-list"><li>确认现在使用的 Wi-Fi 或蜂窝网络。</li><li>查看出口来源和采样时间。</li><li>切换网络后刷新，不要混用前一次结果。</li></ol>
+          <h3>如何确认结果</h3><p>显示本次请求实际使用的出口信息。</p><p>外部地址只说明当次请求的出口，不表示设备精确位置。</p>
+          <p class="inline-tip">只读或预览；导出前检查个人信息。</p>
+        </section>
+        <section class="learn-card">
+          <h2>遇到问题</h2><p>运营商、代理或网络切换会造成地址变化。</p>
+          <h3>恢复方法</h3><p>退出并清除包含 IP 的临时截图。</p>
+          <div class="doc-links"><a class="text-link" href="/tutorial/#backup">备份与恢复 →</a><a class="text-link" href="/help/#feedback">反馈问题 →</a></div>
+        </section>
+        <section class="learn-card">
+          <h2>验证依据</h2><p>本页按查看、试用或导出说明，不代表已对系统生效。</p>
+          <div class="doc-links"><a class="text-link" href="https://github.com/fafa888uk/LilaShift-3.0/blob/3c407b05ca7dda164563ac95aabba37609155809/GestaltX/FeatureCatalog.swift#L466-L469">对应版本源码 ↗</a><a class="text-link" href="/compatibility/">查看适配条件 →</a></div>
+          <div class="actions"><button class="button secondary" type="button" data-copy="https://fafa888.uk/features/82/">复制本页链接</button><a class="text-link" href="/guide/#feature-82">在功能中心查看 →</a></div>
+        </section>
+       </div>
+       <aside class="unit-aside"><div class="walk" data-walk>
+    <figure class="lesson-screen" data-frame="0">
+      <button type="button" class="device instruction-shot"  data-lightbox data-full="/assets/shots/native-connection.webp" data-caption="网络 · 公网 IP 与网络 · iPhone Air · iOS 27.0.1 · 紫序 5.8.0 · 58000047" aria-label="放大网络 · 公网 IP 与网络">
+      <img src="/assets/shots/native-connection.webp" width="448" height="960" alt="网络 · 公网 IP 与网络" fetchpriority="high" decoding="async">
+      <span aria-hidden="true" class="reticle" style="left:5.134%;top:58.229%;width:89.732%;height:5.417%"></span><span class="zoom-hint"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2.5 6.5L22 22M8 10h6m-3-3v6"/></svg></span></button>
+      <figcaption><b>网络 · 公网 IP 与网络</b><small>紫序 5.8.0 真机截帧 · 点按放大</small></figcaption>
+    </figure>
+
+  </div><a class="text-link" href="/tutorial/#network">专题：订阅、VPN 与网络检测 →</a></aside>
+      </div>
+      <section class="unit-footer"><h2>同类功能</h2><div class="related"><a href="/features/81/">资源图表</a><a href="/features/15/">设备配对指引</a><a href="/features/80/">资源监视器</a><a href="/features/84/">通知音指南</a></div></section>
+      <nav class="unit-next" aria-label="相邻教程"><a href="/features/81/">← 资源图表</a><a href="/features/15/">设备配对指引 →</a></nav>
+    </article><dialog class="lightbox" data-lightbox-dialog aria-label="查看真机截图">
+    <div class="lightbox-bar"><p data-lightbox-caption></p><button class="frame-next" type="button" data-next-image hidden>下一张</button><button class="icon" type="button" data-lightbox-close aria-label="关闭预览" autofocus><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+    <div class="lightbox-stage"><button type="button" aria-pressed="false" aria-label="切换原图大小" data-zoom><img data-lightbox-img alt=""></button></div>
+  </dialog></main><footer><div class="wrap footer-inner"><div><a class="brand" href="/" aria-label="紫序 LilaShift 首页"><img src="/assets/lila-icon-72.webp" width="36" height="36" alt=""><span>紫序 <small>LilaShift</small></span></a><p>独立开源项目 · 与 Apple Inc. 无关联</p><a class="text-link" href="/">fafa888.uk</a></div>
+ <nav aria-label="页脚产品"><b>产品</b><a href="/experience/">产品体验</a><a href="/guide/">功能手册</a><a href="/tutorial/">使用教程</a><a href="/compatibility/">兼容性</a><a href="/downloads/">下载紫序</a></nav><nav aria-label="页脚服务与支持"><b>服务与支持</b><a href="/help/">帮助中心</a><a href="/ota/">OTA 更新</a><a href="/changelog/">更新日志</a><a href="/status/">服务状态</a></nav><nav aria-label="页脚社区"><b>社区</b><a href="/community/">官方社群</a><a href="mailto:fa@fafa888.uk">fa@fafa888.uk</a><a href="/about/">关于紫序</a><a href="https://t.me/LilaShiftUpdates">Telegram 频道 ↗</a><a href="https://t.me/steam8871">联系开发者 Telegram ↗</a><a href="https://github.com/fafa888uk/LilaShift-3.0">GitHub ↗</a></nav><nav aria-label="页脚相关服务"><b>相关服务</b><a href="https://vip.fafa888.uk/">高速原生家庭节点 ↗</a><a href="https://vip.fafa888.uk/shop">节点商店 ↗</a><a href="https://ai.fafa888.uk/">AI 中转站 ↗</a><a href="/legal/">隐私与许可</a></nav></div></footer>
 <button class="to-top" type="button" data-to-top aria-label="返回顶部" hidden>↑</button><output class="toast" aria-live="polite"></output></body></html>

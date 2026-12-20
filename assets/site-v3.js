@@ -1,4 +1,13 @@
 import { channelGroup } from './release-policy.js';
+// Keep bookmarks from the previous guide: two duplicate entries were merged.
+const realign=()=>{
+  if(location.pathname.startsWith('/guide/')){
+    const id={'#feature-102':75,'#feature-103':97}[location.hash];
+    if(id)history.replaceState(history.state,'',location.pathname+location.search+'#feature-'+id);
+  }
+};
+realign();
+addEventListener('hashchange',realign);
 const forwardTour=()=>{
   if(document.getElementById('brand')&&/^#tab-(home|tools|network|studio|profile)$/.test(location.hash))
     location.replace('/experience/'+location.hash);
@@ -362,7 +371,7 @@ if(query&&cat){
 const target=()=>{try{return document.getElementById(decodeURIComponent(location.hash.slice(1)));}catch{return null;}};
 function reveal(){
  const anchor=target();
- if(anchor?.closest('details'))anchor.closest('details').open=true;
+ if(anchor)for(let node=anchor;node;node=node.parentElement)if(node.matches('details'))node.open=true;
  if(anchor?.tagName==='DETAILS'){
    anchor.open=true;
    if(anchor.matches('[data-feature]')&&matchMedia('(min-width:1000px)').matches)
@@ -370,6 +379,10 @@ function reveal(){
  }
 }
 addEventListener('hashchange',reveal);reveal();
+document.addEventListener('click',event=>{
+  const link=event.target.closest('a[href]');
+  if(link?.hash&&link.pathname===location.pathname&&link.hash===location.hash)reveal();
+});
 // The header's point of return is focusable even when the floating control disappears.
 const toTop=document.querySelector('[data-to-top]');
 if(toTop&&'IntersectionObserver' in window){

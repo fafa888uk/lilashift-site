@@ -23,6 +23,15 @@
         "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v5.8.0/LilaShift_Full_5.8.0_58000047_unsigned.ipa",
         "signing": "requires-resigning",
         "status": "verified"
+      },
+      "freeAsset": {
+        "id": 909194971,
+        "filename": "LilaShift_Free_5.8.0_58000047_unsigned.ipa",
+        "bytes": 22451561,
+        "sha256": "0d306d49b8b1624309046d8a4438797a8fa76bb2096a113073d4fbde11dd3253",
+        "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v5.8.0/LilaShift_Free_5.8.0_58000047_unsigned.ipa",
+        "signing": "requires-resigning",
+        "status": "verified"
       }
     },
     {

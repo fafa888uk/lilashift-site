@@ -101,7 +101,7 @@ async function hashViaCurl(asset) {
 }
 async function verifyAsset(asset, old){
   if(!asset?.sha256||!okInt(asset.bytes)||asset.bytes>350_000_000)return false;
-  const cached=old?.releases?.find(r=>r.asset?.id===asset.id&&r.asset.sha256===asset.sha256&&r.asset.url===asset.url&&r.asset.bytes===asset.bytes&&r.asset.status==='verified');
+  const cached=old?.releases?.some(r=>[r.asset,r.freeAsset].some(a=>a?.id===asset.id&&a.sha256===asset.sha256&&a.url===asset.url&&a.bytes===asset.bytes&&a.status==='verified'));
   if(cached){
     try{
       const r=await request(asset.url,{kind:'asset',method:'HEAD'});
@@ -123,6 +123,18 @@ async function jsonWrite(name,x){
 }
 async function optional(name){try{return JSON.parse(await readFile(out+name,'utf8'));}catch{return null;}}
 
+export function freeSibling(r,assets){
+  if(!Array.isArray(assets)||r?.status!=='released'||r.prerelease||!okInt(r.build)||!/^v\d+\.\d+\.\d+$/.test(r.tag))return null;
+  const suffix=r.tag.slice(1)+'_'+r.build+'_unsigned.ipa';
+  if(r.asset?.filename!=='LilaShift_Full_'+suffix)return null;
+  const name='LilaShift_Free_'+suffix;
+  const url=upstream+'/releases/download/'+r.tag+'/'+name;
+  const matches=assets.filter(a=>a?.name===name&&a.state==='uploaded'&&a.browser_download_url===url);
+  if(matches.length!==1)return null;
+  const a=matches[0],digest=String(a.digest??'').replace(/^sha256:/i,'');
+  if(!okInt(a.id)||!okInt(a.size)||!hex.test(digest)||!packageUrl(url))return null;
+  return {id:a.id,filename:name,bytes:a.size,sha256:digest.toLowerCase(),url,signing:'requires-resigning',status:'not-checked'};
+}
 async function sync(){
   const old=await optional('releases.json');
   try{
@@ -159,9 +171,24 @@ async function sync(){
     }).sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
     const latest={stable:catalog.find(r=>!r.prerelease&&r.status==='released')?.tag??null,beta:catalog.find(r=>r.prerelease&&r.status==='released')?.tag??null};
     const verifyList=catalog.filter(r=>r.status==='released'&&r.asset&&(Object.values(latest).includes(r.tag)||channels.some(c=>c.status==='published'&&c.location===r.asset.url)));
+    // Free is a sibling of the *same* Full build. Never infer a URL from a prior
+    // release, accept a similarly named upload, or treat Full's digest as Free's.
+    const release=catalog.find(r=>r.tag===latest.stable);
+    if(release?.asset && release.build && release.status==='released'){
+      const sibling=freeSibling(release,releases.find(r=>r.tag_name===release.tag)?.assets);
+      if(sibling)release.freeAsset=sibling;
+    }
     await Promise.all(verifyList.map(async r=>{
       try{r.asset.status=await verifyAsset(r.asset,old)?'verified':'not-checked';}
       catch(e){r.asset.status='failed';errors.push(`版本 ${r.tag} 的安装包未通过在线校验`);console.error('Asset verification:',r.tag,e.message,e.cause?.code??'');}
+      if(r.freeAsset){
+        try{r.freeAsset.status=await verifyAsset(r.freeAsset,old)?'verified':'failed';}
+        catch{r.freeAsset.status='failed';}
+        if(r.freeAsset.status!=='verified'){
+          errors.push(`版本 ${r.tag} 的 Free 包未通过在线校验`);
+          r.freeAsset.url=null;
+        }
+      }
     }));
     const observed=now();
     for(const c of channels){

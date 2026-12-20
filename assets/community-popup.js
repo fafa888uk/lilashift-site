@@ -1,4 +1,4 @@
-// 官方社群：首次访问邀请弹窗 + 社群页「点击申请加入 / 保存二维码 / 打开微信」。
+// 官方社群：主动点按邀请弹窗 + 社群页「点击申请加入 / 保存二维码 / 打开微信」。
 // joinUrl 是群二维码解码出的入群申请链接，与二维码同为 7 天有效，换二维码时必须同步更新 data/community.json 的 joinUrl。
 // 二维码配置来自 data/community.json（构建时嵌入页面），弹窗与社群页共用同一份。
 // 展示记录只存 localStorage 的固定键，换二维码、改版都不会重置，老用户不会被重复打扰。
@@ -20,16 +20,6 @@ if (Number.isFinite(expiresAt) && expiresAt - Date.now() < 48 * 3600 * 1000) {
     qrExpired() ? '已过期，弹窗已停用' : '将在 48 小时内过期', config?.qrExpiresLabel || config?.qrExpiresAt);
 }
 
-function storageWorks() {
-  try {
-    const probe = SEEN_KEY + '__probe';
-    localStorage.setItem(probe, '1');
-    localStorage.removeItem(probe);
-    return true;
-  } catch { return false; }
-}
-const canStore = storageWorks();
-const hasSeen = () => { try { return canStore && localStorage.getItem(SEEN_KEY) !== null; } catch { return true; } };
 function markSeen(source) {
   try { localStorage.setItem(SEEN_KEY, JSON.stringify({ seenAt: new Date().toISOString(), source })); } catch { /* 存储不可用时静默 */ }
 }
@@ -245,14 +235,12 @@ function buildPopup() {
 }
 
 let popupDialog = null;
-let popupInteracted = false;
 
 function showPopup() {
   return new Promise(resolve => {
     const previousFocus = document.activeElement;
     const dialog = buildPopup();
     popupDialog = dialog;
-    popupInteracted = false;
     document.body.append(dialog);
     wireActions(dialog);
     document.body.classList.add('community-scroll-lock');
@@ -274,7 +262,6 @@ function showPopup() {
     };
     dialog.__communityClose = close;
     dialog.addEventListener('click', e => {
-      popupInteracted = true;
       if (e.target.closest('[data-community-close]')) close();
       else if (e.target === dialog) {
         const r = dialog.getBoundingClientRect();
@@ -289,7 +276,6 @@ function showPopup() {
   });
 }
 
-const sleep = ms => new Promise(r => setTimeout(r, ms));
 function preloadQr() {
   return new Promise(resolve => {
     const img = new Image();
@@ -299,40 +285,21 @@ function preloadQr() {
     img.src = qrImage;
   });
 }
-const otherOverlayOpen = () => Boolean(document.querySelector('dialog[open], #main-nav[data-open]'));
-
-async function maybeShowPopup() {
-  // 存储不可用时不自动弹，避免每次访问都打扰；顶部「官方社群」入口始终可用。
-  if (!canStore || hasSeen() || qrExpired()) return;
-  await sleep(800); // 首屏正常显示约 800 毫秒后再展示
-  if (hasSeen() || qrExpired()) return;
-  if (!(await preloadQr())) return; // 二维码没加载成功就不展示、也不记录
-  // 等其他弹窗/导航菜单关闭、页面可见后再弹，最多等 90 秒。
-  for (let waited = 0; waited < 90000; waited += 400) {
-    if (hasSeen() || qrExpired()) return;
-    if (document.visibilityState === 'visible' && !otherOverlayOpen()) break;
-    await sleep(400);
-  }
-  if (document.visibilityState !== 'visible' || otherOverlayOpen() || hasSeen() || qrExpired()) return;
-  const attempt = async () => {
-    if (hasSeen() || qrExpired() || otherOverlayOpen()) return;
-    await showPopup();
-  };
-  // 多标签页：用 Web Locks 抢占，只有一个标签页能展示；不支持时靠同步记录 + storage 事件兜底。
-  if (navigator.locks?.request) {
-    await navigator.locks.request('lilashift-community-popup', { ifAvailable: true }, async lock => {
-      if (lock) await attempt();
-    }).catch(() => attempt());
-  } else {
-    await attempt();
-  }
-}
-
-// 其他标签页已展示时，本页不再弹；若本页刚弹出且用户还没操作，自动收起避免重复。
-addEventListener('storage', e => {
-  if (e.key !== SEEN_KEY || !e.newValue) return;
-  if (popupDialog?.open && !popupInteracted) popupDialog.__communityClose?.();
-});
 
 if (isCommunityPage) enhanceCommunityPage();
-else maybeShowPopup();
+// The invite is opt-in. Never block a deep link or interrupt reading a lesson.
+for (const link of document.querySelectorAll('[data-community-invite]')) {
+  let loading = false;
+  link.addEventListener('click', async event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
+        qrExpired() || !globalThis.HTMLDialogElement?.prototype.showModal) return;
+    event.preventDefault();
+    if (loading || popupDialog) return;
+    loading = true;
+    try {
+      if (await preloadQr() && !qrExpired()) {
+        if (!document.querySelector('dialog[open]')) await showPopup();
+      } else location.assign(link.href);
+    } finally { loading = false; }
+  });
+}

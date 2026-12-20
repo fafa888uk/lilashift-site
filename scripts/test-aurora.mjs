@@ -14,7 +14,7 @@ let failures = 0;
 const check = (name, fn) => { try { fn(); console.log('ok -', name); } catch (e) { failures++; console.error('FAIL -', name, e.message); } };
 
 const widths = [320, 360, 375, 390, 402, 430, 440, 768, 820, 1024, 1280, 1440, 1920, 2560, 3840];
-const pages = ['/', '/ota/', '/downloads/', '/guide/', '/experience/', '/changelog/', '/help/', '/compatibility/', '/features/0/', '/features/51/', '/404.html', '/about/', '/legal/', '/status/', '/features/' + (total - 1) + '/'];
+const pages = ['/', '/ota/', '/downloads/', '/guide/', '/tutorial/', '/community/', '/experience/', '/changelog/', '/help/', '/compatibility/', '/features/0/', '/features/51/', '/404.html', '/about/', '/legal/', '/status/', '/features/124/'];
 for (const w of widths) {
   const ctx = await browser.newContext({ viewport: { width: w, height: w < 600 ? 844 : 900 } });
   const page = await ctx.newPage();
@@ -119,9 +119,11 @@ for (const w of widths) {
 {
   const ctx=await browser.newContext({viewport:{width:1280,height:900}});
   const page=await ctx.newPage();
-  await page.route('**/assets/shots/intelligence.webp',r=>r.abort());
-  await page.route('**/assets/shots/360/intelligence.webp',r=>r.abort());
+  await page.route('**/assets/shots/native-display.webp',r=>r.abort());
+
   await page.goto(B+'/',{waitUntil:'load'});await page.waitForTimeout(400);
+  await page.locator('#intelligence img').scrollIntoViewIfNeeded();
+  await page.waitForFunction(()=>document.querySelector('#intelligence img').complete&&!document.querySelector('#intelligence img').naturalWidth);
   const m=await page.evaluate(()=>{const img=document.querySelector('#intelligence .story-media img');return {alt:img.alt,h:img.getBoundingClientRect().height,cap:document.querySelector('#intelligence figcaption').textContent};});
   check('failed image keeps alt, caption and reserved box',()=>{assert.ok(m.alt.length>4);assert.ok(m.cap.length>4);assert.ok(m.h>50);});
   await ctx.close();
@@ -149,7 +151,7 @@ for (const w of widths) {
   check('guide deep link does not auto-open modal sheet',()=>assert.equal(sheet,false));
   await p2.goto(B+'/compatibility/?device=iPad%20Pro&ios=17.0&region=cn&feature=apple',{waitUntil:'load'});await p2.waitForTimeout(300);
   const compat=await p2.evaluate(()=>document.querySelector('[data-compat-result]').textContent);
-  check('compat checker labels below-minimum for old iOS',()=>{assert.match(compat,/iOS 27 以下暂未确认/);assert.match(compat,/低于正式版安装要求/);});
+  check('compat checker labels below-minimum for old iOS',()=>{assert.doesNotMatch(compat,/可安装|范围内/);assert.match(compat,/低于正式版安装要求/);});
   await ctx2.close();
 }
 
@@ -201,7 +203,9 @@ for (const w of widths) {
   const account='https://t.me/steam8871';
   const noOverflow=async()=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   await p.goto(B+'/');
-  await p.tap('.hero-actions a[href="/help/#install"]');
+  await p.tap('.hero-actions a[href="/tutorial/#install"]');
+  await p.waitForURL('**/tutorial/#install');
+  await p.goto(B+'/help/#install');
   await p.waitForURL('**/help/#install');
   assert.equal(await p.getAttribute('#certificate .primary','href'),account);
   assert.equal(await p.getAttribute('#certificate [data-copy]','data-copy'),'@steam8871');
@@ -229,6 +233,11 @@ for (const w of widths) {
     assert.equal(await panel.getAttribute('data-sha256'),release.asset.sha256);
     assert.equal(await panel.getAttribute('data-bytes'),String(release.asset.bytes));
     assert.equal(await p.getAttribute('#install [data-ipa]','href'),release.asset.url);
+    if(release.freeAsset?.status==='verified'){
+      assert.equal(await panel.getAttribute('data-free-sha256'),release.freeAsset.sha256);
+      assert.equal(await panel.getAttribute('data-free-bytes'),String(release.freeAsset.bytes));
+      assert.equal(await p.locator('#install [data-ipa]').last().getAttribute('href'),release.freeAsset.url);
+    }
     await choose('short.ipa','abc');
     assert.match(await panel.innerText(),/大小不符/);
     await noOverflow();
@@ -266,19 +275,22 @@ for (const w of widths) {
   await page.goto(B + '/features/0/', { waitUntil: 'load' });
   const t = await page.evaluate(() => document.body.innerText);
   check('feature page has purpose/conditions/verification', () => {
-    assert.match(t, /用途/); assert.match(t, /适用条件/); assert.match(t, /验证依据/); assert.match(t, /恢复方法/);
+    assert.ok(t.includes(JSON.parse(readFileSync(new URL('../features.json',import.meta.url),'utf8')).features.find(f=>f.route===0).purpose)); assert.match(t, /适用条件/); assert.match(t, /验证依据/); assert.match(t, /恢复方法/);
   });
   await ctx.close();
 }
 
-/* Fixed silver white theme and reduced motion */
+/* Theme follows system; manual override persists. */
 {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   const page = await ctx.newPage();
   await page.goto(B + '/', { waitUntil: 'load' });
   await page.emulateMedia({colorScheme:'dark'});
+  await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark');
   const t = await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
-  check('fixed silver white across system preferences', () => assert.equal(t,'rgb(247, 248, 250)'));
+  check('respects system dark appearance', () => assert.equal(t,'rgb(19, 20, 21)'));
+  await page.click('[data-mode]');await page.reload();
+  assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).backgroundColor),'rgb(246, 246, 244)');
   await ctx.close();
   const rm = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
   const rp = await rm.newPage();
@@ -299,10 +311,10 @@ for (const w of widths) {
     assert.match(otaText, /Aurora Stable/); const c=data.ota.channels.find(x=>x.id==='aurora-stable'); if(c.packageVerified&&c.signature==='verified'){assert.ok(otaText.includes(String(c.build)));assert.match(otaText,/OTA 已推送/);}
   });
   await page.goto(B + '/downloads/', { waitUntil: 'load' });
-  await page.locator('.verification summary').click();
+  for(const summary of await page.locator('.verification summary,.release-info summary').all())await summary.click();
   const dlText = await page.evaluate(() => document.body.innerText);
   check('downloads distinguish GitHub release vs OTA push', () => {
-    const r=data.releases.find(r=>r.tag===data.latest.stable); if(r?.asset?.sha256)assert.ok(dlText.includes(r.asset.sha256));
+    const r=data.releases.find(r=>r.tag===data.latest.stable); if(r?.asset?.status==='verified')assert.ok(dlText.includes(r.asset.sha256));if(r?.freeAsset?.status==='verified')assert.ok(dlText.includes(r.freeAsset.sha256));
     if(data.ota.channels.some(c=>c.id==='aurora-stable'&&c.build===r.build&&c.packageVerified&&c.signature==='verified'&&c.sha256===r.asset?.sha256))assert.match(dlText,/已推送 · Aurora Stable/);
     assert.match(dlText,/重新签名/);
   });
@@ -311,8 +323,8 @@ for (const w of widths) {
   const network=page.locator('#tab-network');
   const caption=await network.locator('figcaption').innerText();
   const shot=await network.locator('img').getAttribute('src');
-  check('network example uses the reviewed 5.6 capture, without a simulated live status', () => {
-    assert.equal(shot,'/assets/shots/tab-network.webp');
+  check('network example uses the reviewed 5.8 capture, without a simulated live status', () => {
+    assert.equal(shot,'/assets/shots/native-network.webp');
     assert.match(caption,/订阅与节点/);
     assert.match(caption,/系统 VPN 状态/);
     assert.doesNotMatch(caption,/已连接|未设定|订阅和节点均为 0/);
@@ -343,7 +355,9 @@ for (const w of widths) {
   await p.goto(B+'/downloads/');
   const folded=await p.locator('#history').evaluate(x=>!x.open);
   check('archive really begins closed',()=>assert.equal(folded,true));
-  const official=await p.locator('.release-featured a[href*="/releases/download/"]').getAttribute('href');
+  const published=data.releases.find(r=>r.tag===data.latest.stable);
+  const official=await p.locator('.release-featured #full a[data-ipa]').getAttribute('href');
+  if(published.freeAsset?.status==='verified')assert.equal(await p.locator('.release-featured #free a[data-ipa]').getAttribute('href'),published.freeAsset.url);
   check('formal download points to the real IPA asset, not the Release page',()=>assert.match(official,/\/releases\/download\/[^/]+\/[^/]+\.ipa$/));
   const betaId=data.latest.beta?'release-'+encodeURIComponent(data.latest.beta):null;
   if(betaId){
@@ -365,14 +379,14 @@ for (const w of widths) {
   p.on('request',r=>{if(/^https:/.test(r.url()))external.push(r.url())});
   await p.goto(B+'/');
   await p.tap('.toggle');
-  assert.deepEqual(await p.locator('#main-nav a').allTextContents(),['产品体验','功能中心','使用教程','兼容性','更新日志','帮助','官方社群','高速原生家庭节点','AI 中转站']);
+  assert.deepEqual(await p.locator('#main-nav a').allTextContents(),['产品体验','功能中心','使用教程','兼容性','官方社群','更新日志','帮助','高速原生家庭节点','AI 中转站']);
   await p.tap('#main-nav a[href="/compatibility/"]');
   await p.waitForURL('**/compatibility/');
   await p.goto(B+'/');
   assert.equal(await p.locator('video').evaluate(v=>v.paused),true);
   const gallery=p.locator('.gallery');
   const height=(await gallery.boundingBox()).height;
-  for(const tab of ['tools','network','home']){
+  for(const tab of ['tools','network','studio','profile','home']){
     await p.tap('[data-preview="'+tab+'"]');
     assert.equal(await p.locator('.gallery .device:visible').getAttribute('data-screen'),tab);
     assert.ok(Math.abs((await gallery.boundingBox()).height-height)<1);
@@ -380,11 +394,11 @@ for (const w of widths) {
   await p.tap('[data-watch]');
   await p.waitForFunction(()=>document.querySelector('video').currentTime>0,{},{timeout:7000});
   assert.ok(await p.locator('video').evaluate(v=>v.muted&&v.controls&&!v.paused));
-  await p.tap('[data-mute]');
+  await p.tap('[data-captions]');
   await p.locator('video').evaluate(v=>v.pause());
-  assert.ok(await p.locator('video').evaluate(v=>!v.muted&&v.paused));
-  await p.tap('[data-mute]');
-  assert.ok(await p.locator('video').evaluate(v=>v.muted&&v.paused));
+  assert.ok(await p.locator('video').evaluate(v=>v.textTracks[0].mode==='disabled'&&v.paused));
+  await p.tap('[data-captions]');
+  assert.ok(await p.locator('video').evaluate(v=>v.textTracks[0].mode==='showing'&&v.paused));
   await p.keyboard.press('Escape');
   assert.ok(await p.locator('[data-watch]').evaluate(el=>el===document.activeElement));
   await p.tap('.hero-actions a[href="#compatibility"]');
@@ -396,7 +410,7 @@ for (const w of widths) {
    if(key==='device'||key==='ios')await item.fill(value);else await item.selectOption(value);
   }
   await p.tap('.compat-submit button');
-  assert.match(await p.innerText('[data-compat-result]'),/最佳范围内/);assert.match(await p.innerText('[data-compat-result]'),/27\.3 beta 2/);
+  assert.match(await p.innerText('[data-compat-result]'),/主要适用范围/);assert.match(await p.innerText('[data-compat-result]'),/由运营商确认/);
   await p.reload();
   assert.equal(await p.inputValue('#compat-ios'),'27.0.1');
   assert.match(await p.innerText('[data-compat-result]'),/运营商/);
@@ -416,8 +430,8 @@ for (const w of widths) {
   const orig=await imageName();
   await p.tap('[data-side=after]');
   assert.equal(await imageName(),orig);
-  assert.equal(orig,'/assets/shots/launch.webp');
-  assert.match(await p.innerText('#create figcaption'),/美团.*启动图已储存.*真机截图/);
+  assert.equal(orig,'/assets/shots/native-launch.webp');
+  assert.match(await p.innerText('#create figcaption'),/应用启动图.*5\.8\.0.*真机录屏截帧/);
   assert.equal(await p.locator('[data-sample-note]').isVisible(),true);
   assert.match(await p.innerText('[data-sample-note]'),/仅演示对比操作，非 App 实拍/);
   for(const [state,name] of [['after','tab-home'],['before','tab-tools']]){
@@ -448,6 +462,91 @@ for (const w of widths) {
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
   await ctx.close();
   console.log('ok - touch, video controls, navigation, image privacy, comparison, queries and IPA link');
+}
+
+/* v5.8: first visit, search, step callouts, media and exact version boundaries. */
+{
+ const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
+ const p=await ctx.newPage(),errors=[],external=[];
+ p.setDefaultTimeout(9000);
+ p.on('pageerror',e=>errors.push(String(e)));
+ p.on('request',r=>{if(!r.url().startsWith(B+'/')&&/^https?:/.test(r.url()))external.push(r.url());});
+ await p.goto(B+'/');
+ await p.waitForTimeout(1050);
+ assert.equal(await p.locator('dialog[open]').count(),0,'the first visit must not interrupt reading');
+ const cfg=JSON.parse(await p.locator('#lilashift-community-config').textContent());
+ if(Date.now()<Date.parse(cfg.qrExpiresAt)){
+   await p.tap('[data-community-invite]');
+   await p.locator('.community-popup[open]').waitFor();
+   await p.keyboard.press('Escape');
+   await p.locator('.community-popup').waitFor({state:'detached'});
+ }
+ await p.goto(B+'/tutorial/');
+ assert.equal(await p.locator('#list [data-lesson-index]').count(),total);
+ for(const [query,path] of [['120帧',104],['风控',75],['抖音全屏',101],['微信液态玻璃',97],['签名体检',122]]){
+   await p.fill('#q',query);
+   assert.equal(await p.locator('.lookup-links a').first().getAttribute('href'),'/features/'+path+'/',query);
+ }
+ // Safari may focus the surrounding main instead of the link on a touch.
+ await p.fill('#q','Duo');
+ await p.locator('main').dispatchEvent('focusin',{bubbles:true});
+ assert.ok(await p.locator('.lookup-links a').first().isVisible());
+ await p.locator('.lookup-links a').first().tap();
+ await p.waitForURL('**/features/101/');
+ await p.goto(B+'/tutorial/');
+ await p.fill('#q','不是一个存在的功能');
+ assert.match(await p.innerText('#count'),/没有匹配/);
+ await p.fill('#q','AltStore');
+ await p.keyboard.press('Enter');
+ await p.waitForURL('**/tutorial/#altstore');
+ await p.locator('#altstore[open]').waitFor();
+ const anchor=await p.locator('#altstore').boundingBox();
+ assert.ok(anchor.y>105,'anchor cleared both sticky bars');
+ await p.selectOption('[data-chapter-select]','siri');
+ await p.waitForURL('**/tutorial/#siri');
+ await p.locator('.ios-diagram').waitFor();
+ await p.goto(B+'/features/53/');
+ assert.equal(await p.locator('[data-frame]:visible').count(),1);
+ await p.tap('[data-frame-index="1"]');
+ await p.tap('[data-frame="1"] button');
+ await p.locator('.lightbox-overlay:not([hidden]) .reticle').waitFor();
+ await p.tap('[data-next-image]');
+ await p.waitForFunction(()=>document.querySelector('[data-lightbox-img]').getAttribute('src').endsWith('native-beauty.webp'));
+ await p.keyboard.press('ArrowLeft');
+ await p.tap('[data-zoom]');
+ await p.waitForTimeout(100);
+ const pos=await p.locator('.lightbox-overlay .reticle').boundingBox();
+ assert.ok(pos&&pos.y>0&&pos.y+pos.height<844,'callout in view after zoom');
+ await p.keyboard.press('Escape');
+ assert.ok(await p.locator('[data-frame="1"] button').evaluate(el=>el===document.activeElement));
+ for(const [alias,to] of [[102,75],[103,97]]){
+   await p.goto(B+'/guide/#feature-'+alias);
+   await p.locator('#feature-'+to+'[open]').waitFor();
+   assert.ok(p.url().endsWith('#feature-'+to));
+ }
+ await p.goto(B+'/guide/');
+ await p.selectOption('#guide-status','legacy');
+ assert.equal(await p.locator('[data-feature]:visible').count(),7);
+ await p.goto(B+'/compatibility/');
+ await p.fill('#compat-device','iPhone Air');
+ await p.selectOption('#compat-region','cn');
+ await p.selectOption('#compat-feature','all');
+ for(const [os,expected] of [['25.9','未达到安装要求'],['26.0','范围外'],['27.0','主要适用范围内'],['27.2.1','主要适用范围内'],['27.2.10','范围外'],['27.3 beta 1','仅 beta 1'],['27.3 beta 2','不支持核心新写入'],['27.3','不支持核心新写入'],['27.3.1','不支持核心新写入']]){
+   await p.fill('#compat-ios',os);
+   await p.tap('.compat-submit button');
+   const states=await p.locator('[data-compat-result] strong').allTextContents();
+   assert.equal(states.length,3,os);
+   assert.ok(states[0].includes(expected)&&states[1].includes(expected),os+' '+states);
+   assert.equal(states[2],os==='25.9'?'未达到安装要求':'单项条件另查');
+ }
+ await p.goto(B+'/experience/#video');
+ await p.tap('[data-jump-time="26.5"]');
+ await p.waitForFunction(()=>{const v=document.querySelector('video');return v.currentTime>=26.45&&!v.paused&&v.textTracks[0].cues?.length===11});
+ await p.locator('video').evaluate(v=>v.pause());
+ assert.equal(await p.getAttribute('[data-jump-time="26.5"]','aria-current'),'true');
+ assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
+ await ctx.close();
+ console.log('ok - opt-in community, tutorial search, 5.8 step highlights, legacy URLs, version boundaries and chapter seeks');
 }
 
 /* Lab performance (headless Chromium; not real-device figures) */

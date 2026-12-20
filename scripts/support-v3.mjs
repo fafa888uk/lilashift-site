@@ -1,39 +1,14 @@
 import { installation } from './installation.mjs';
 
-const uses=new Map([
- ['壁纸工坊',['在应用内打开壁纸工坊，导入自己有权使用的素材。','先预览，再使用应用提供的导出入口。','在相册中检查导出文件；想设置壁纸时按系统设置操作。']],
- ['已导入壁纸管理',['在壁纸管理里找到自己导入的素材。','保留一份源文件，确认列表里的预览与文件对应。']],
- ['系统健康评分',['打开诊断与监控，阅读当前设备的只读概览。','核对指标的采样时间和含义；不要把评分用于硬件寿命或安全认证。']],
- ['智能故障诊断',['先记录发生时间和现象，再打开诊断工具查看提示。','分享结果前检查账户、地址及其它识别信息是否已经移除。']],
- ['网络探针',['遇到连接问题时，先确认发生问题的应用和网络。','查看紫序提供的网络诊断摘要；探针失败不等于没有网络，也不等于设备出现故障。']],
- ['设备诊断',['打开设备诊断，阅读状态与权限提示。','只记录能解释问题的字段；缺少读数时不要猜测或通过修改系统强行验证。']],
- ['IPA 安全审计',['在本地选取自己有权检查的 IPA。','阅读静态报告并核对来源与摘要。静态分析不安装或执行文件，也不能保证软件无风险。']],
- ['备份管理',['使用 App 内的备份管理，选取要保留的项目。','通过 App 提供的导出入口留一份备份，把副本保存在不会随卸载消失的位置。','在执行更新前确认文件存在、能读取，并记录源版本。']],
- ['视频海报帧导出',['导入自己有权使用的视频，预览要保留的一帧。','使用导出入口保存，并在相册中确认图像是否完整。']]
-]);
-const aliases=new Map([
- ['App 启动图／壁纸管理','启动画面 启动图 app launch'],
- ['eSIM 与地区','电子SIM 蜂窝 虚拟SIM esim地区'],
- ['Apple 智能','apple intelligence 苹果智能 ai 设备资格'],
- ['网络探针','延迟 tls quic dns 连接诊断 网络检测'],
- ['备份管理','backup export 配置导出 配置备份'],
- ['Restore Intelligence','restore 恢复 还原 配置恢复'],
- ['壁纸工坊','wallpaper 锁屏 背景 个性化'],
- ['IPA 安全审计','ipa audit 静态检查 安装包检查']
-]);
-export const aliasFor=feature=>aliases.get(feature.title)??'';
-export const howToFor=feature=>uses.get(feature.title)??null;
-export function supportStatus(feature){
- // Aurora Web 2.0 five-state vocabulary, mapped only from recorded
- // verification evidence: real-device confirmed -> 正式可用; partial
- // verification record -> 部分设备支持; no separate device record ->
- // 测试中 (ships in the app, not separately device-verified). States
- // without evidence （实验性/暂未开放） are never assigned here.
- const v=String(feature.verification??'');
- if(v.includes('；其中'))return {id:'conditional',label:'部分设备支持'};
- if(v.startsWith('用户真机确认'))return {id:'verified',label:'正式可用'};
- if(v.startsWith('正式版包含'))return {id:'verified',label:'正式版包含'};
- return {id:'pending',label:'测试中'};
+export const labels={
+ verified:'正式版入口',conditional:'有条件',readonly:'只读 / 预览',creative:'创作 / 导出',
+ pending:'待复验',experimental:'实验性',legacy:'保留入口'
+};
+export const aliasFor=f=>f.alias??'';
+export const howToFor=f=>f.steps.split('\n').filter(Boolean);
+export function supportStatus(f){
+ if(!Object.hasOwn(labels,f.status))throw new Error('Unknown state: '+f.title);
+ return {id:f.status,label:labels[f.status]};
 }
 
 export function helpContent(options){

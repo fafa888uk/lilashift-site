@@ -1,4 +1,4 @@
-// Read-only site health check (Aurora Web 2.0 long-term maintenance).
+// Read-only site health check (LilaShift public site).
 // Verifies: generated pages exist, internal file links resolve, release
 // data freshness, OTA channel consistency, and that every screenshot
 // referenced by the generator exists. Exit 1 with an alert list when any
@@ -9,10 +9,14 @@
 // before the next release announcement.
 import { existsSync, readFileSync, statSync } from 'node:fs';
 
+import { redirects } from './learn.mjs';
+
 const base = new URL('../', import.meta.url);
 const read = name => readFileSync(new URL(name, base), 'utf8');
 const problems = [];
-const pages = ['', 'ota', 'downloads', 'changelog', 'status', 'compatibility', 'help', 'about', 'legal', 'experience', 'guide'];
+const pages = ['', 'ota', 'downloads', 'changelog', 'status', 'compatibility', 'help', 'about', 'legal', 'experience', 'guide', 'tutorial', 'community'];
+const {features} = JSON.parse(read('features.json'));
+pages.push(...[...features.map(f=>f.route), ...redirects.keys()].map(n=>'features/'+n));
 
 for (const p of pages) {
   const path = p ? p + '/' : '';
@@ -27,7 +31,7 @@ for (const p of pages) {
 const sync = JSON.parse(read('data/sync.json'));
 const ageH = (Date.now() - Date.parse(sync.lastSuccess)) / 36e5;
 if (sync.state !== 'verified') problems.push(`sync state is ${sync.state} (warnings: ${sync.warnings.join('; ')})`);
-if (ageH > 24) problems.push(`release data stale: last success ${sync.lastSuccess} (${ageH.toFixed(1)}h ago)`);
+if (!Number.isFinite(ageH) || ageH > 24) problems.push(`release data stale: last success ${sync.lastSuccess} (${ageH.toFixed(1)}h ago)`);
 
 const catalog = JSON.parse(read('data/releases.json'));
 for (const c of catalog.ota.channels) {
@@ -35,13 +39,22 @@ for (const c of catalog.ota.channels) {
   if (c.status === 'published' && !c.location) problems.push(`OTA channel ${c.id} published without download location`);
 }
 const stable = catalog.releases.find(r => r.tag === catalog.latest.stable);
-if (!stable?.asset?.url) problems.push(`latest stable ${catalog.latest.stable} has no verified download`);
-
-for (const shot of ['intelligence', 'connectivity', 'diagnostics', 'creative', 'system', 'backup']) {
-  if (!existsSync(new URL(`assets/shots/${shot}.webp`, base))) problems.push(`missing screenshot assets/shots/${shot}.webp`);
+for (const [name,asset] of [['Full',stable?.asset],['Free',stable?.freeAsset]]) {
+  if (asset?.status !== 'verified' || !asset.url || !/^[a-f0-9]{64}$/i.test(asset.sha256) || !(asset.bytes>0)) {
+    problems.push('latest stable '+catalog.latest.stable+' has no verified '+name+' download');
+  }
 }
-for (const asset of ['assets/lila-icon.webp', 'assets/lila-mark-dark.webp', 'assets/lila-mark-light.webp']) {
-  if (!existsSync(new URL(asset, base))) problems.push(`missing brand asset ${asset}`);
+const shots = new Set(JSON.parse(read('data/captures.json')).captures[0].files);
+for (const f of features) for (const {shot} of f.frames) {
+  if (!shots.has(shot)) problems.push(f.title+' references unlisted screenshot '+shot);
+}
+for (const shot of shots) {
+  const file=shot==='native-tour'?'assets/native-tour.mp4':'assets/shots/'+shot+'.webp';
+  const url=new URL(file,base);
+  if (!existsSync(url) || statSync(url).size===0) problems.push('missing media '+file);
+}
+for (const asset of ['assets/lila-icon.webp', 'assets/lila-mark-dark.webp', 'assets/lila-mark-light.webp', 'assets/glass-sky.webp', 'assets/native-tour.vtt', 'assets/native.css', 'assets/native.js']) {
+  if (!existsSync(new URL(asset, base))) problems.push(`missing site asset ${asset}`);
 }
 
 if (problems.length) {

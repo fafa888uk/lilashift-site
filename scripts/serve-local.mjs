@@ -4,13 +4,13 @@ import { stat } from 'node:fs/promises';
 import { relative,resolve,sep,extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const defaultRoot=fileURLToPath(new URL('../',import.meta.url));
-const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.webmanifest':'application/manifest+json','.txt':'text/plain; charset=utf-8','.svg':'image/svg+xml','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png','.woff2':'font/woff2','.webm':'video/webm','.mp4':'video/mp4'};
+const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.webmanifest':'application/manifest+json','.txt':'text/plain; charset=utf-8','.svg':'image/svg+xml','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png','.woff2':'font/woff2','.webm':'video/webm','.mp4':'video/mp4','.vtt':'text/vtt; charset=utf-8'};
 export async function serve({root=defaultRoot,port=0,host='127.0.0.1'}={}){
  const server=createServer(async(req,res)=>{
   try{
    const path=decodeURIComponent(new URL(req.url,'http://loopback').pathname);
    if(!['HEAD','GET'].includes(req.method)||path.includes('\\')||path.split('/').some(x=>x.startsWith('.')))throw Error('excluded');
-   let name=resolve(root,'.'+path), rel=relative(root,name);
+   let name=resolve(root,'.'+path), rel=relative(root,name).split(sep).join('/');
    if(rel==='..'||rel.startsWith('..'+sep)||!(rel.match(/^(assets|data|features|manual|index\.html|about|changelog|community|compatibility|tutorial|downloads|experience|guide|help|legal|ota|status|manifest\.webmanifest|robots\.txt|sitemap\.xml|404\.html|features\.json)([\\/]|$)/)||rel===''))throw Error('excluded');
    let info=await stat(name);
    if(info.isDirectory()){

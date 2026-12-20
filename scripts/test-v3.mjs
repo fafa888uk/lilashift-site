@@ -1,12 +1,12 @@
 import { channelGroup, recommendedBeta } from '../assets/release-policy.js';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { channelInfo } from './sync-release-data.mjs';
+import { channelInfo, freeSibling } from './sync-release-data.mjs';
 const base=new URL('../',import.meta.url);
 const read=name=>readFileSync(new URL(name,base),'utf8');
 const json=name=>JSON.parse(read(name));
 const published=json('data/releases.json'),sync=json('data/sync.json');
-const pages=['','ota','downloads','changelog','status','compatibility','help','about','legal','experience','guide','tutorial'];
+const pages=['','ota','downloads','changelog','status','compatibility','help','about','legal','experience','guide','tutorial','community'];
 assert.equal(published.schema,1);
 assert.ok(published.releases.length>0);
 assert.ok(published.ota.rootSequence>0);
@@ -66,11 +66,11 @@ assert.equal(ids.length,new Set(published.releases.map(r=>r.tag)).size);
 assert.match(read('help/index.html'),/id="feedback"/);
 assert.match(read('help/index.html'),/id="audit"/);
 assert.equal((read('guide/index.html').match(/ data-feature="/g)||[]).length,json('features.json').features.length);
-for(const [i] of json('features.json').features.entries())assert.ok(existsSync(new URL('features/'+i+'/index.html',base)),'feature page '+i);
+for(const {route:i} of json('features.json').features)assert.ok(existsSync(new URL('features/'+i+'/index.html',base)),'feature page '+i);
 for(const page of ['index.html','experience/index.html','guide/index.html','help/index.html','compatibility/index.html','downloads/index.html','ota/index.html','changelog/index.html']){
  for(const ref of read(page).matchAll(/href="(https:\/\/github\.com\/[^"]+)"/g)){
     const href=ref[1];
-    assert.ok(/\/releases\/download\/[^"]+\.ipa$/i.test(href)||href==='https://github.com/fafa888uk/LilaShift-3.0',page+' must not require a GitHub document page: '+href);
+    assert.ok(/\/releases\/download\/[^"]+\.ipa$/i.test(href)||href==='https://github.com/fafa888uk/LilaShift-3.0'||(page==='help/index.html'&&href==='https://github.com/claration/feather/wiki/'),page+' must not require a GitHub document page: '+href);
  }
 }
 assert.ok(existsSync(new URL('assets/vendor/LICENSE-LiquidGlass.txt',base)));
@@ -80,7 +80,7 @@ assert.deepEqual([...experience.matchAll(/id="tab-([^"]+)"/g)].map(m=>m[1]),['ho
 assert.ok(!/id="tab-/.test(home));
 const order=['brand','highlights','intelligence','esim','create','video','tools','compatibility','versions','help','community'].map(id=>home.indexOf(`id="${id}"`));
 assert.ok(order.every((v,i)=>v>=0&&(!i||v>order[i-1])));
-for(const k of ['iPhone 进阶工具','开启更多能力，定制你的体验。','国行 AI、eSIM、签名续签、内置 VPN 与系统美化，集中在一个 App 里。','你关心的功能，直接看效果。','国行 AI，打开更多可能。','eSIM，连接更多选择。','启动画面，换成你的风格。','先看一遍，再开始。'])assert.ok(home.replaceAll('<br>','').includes(k),k);
+for(const k of ['让你的 iPhone拥有更多可能。','iPhone 和 iPad 打造的开源工具箱','观看真机演示','从这里开始','先看系统支持，再看智能预设。','已配置，不等于已激活。','开屏的一瞬，换上喜欢的照片。','跟着录屏，找到入口。'])assert.ok(home.replaceAll('<br>','').includes(k),k);
 for(const id of ['device','ios','region','feature'])assert.ok(home.includes(`id="compat-${id}"`));
 for(const html of [home,read('ota/index.html'),read('changelog/index.html')])assert.doesNotMatch(html,/CI 验证结论|XCTest|真机验收|占位桩|装包管线/);
 assert.ok(read('manual/index.html').includes('href="/guide/"'));
@@ -96,14 +96,15 @@ for(const html of [home,read('downloads/index.html')]){
   assert.equal(html.match(/data-ipa href="([^"]+)"/)?.[1],release?.asset?.url);
   if(release?.asset?.signing==='requires-resigning')assert.match(html,/需重新签名/);
 }
-const files=[...pages.map(p=>(p?p+'/':'')+'index.html'),'404.html',...json('features.json').features.map((_,i)=>`features/${i}/index.html`)];
+const files=[...pages.map(p=>(p?p+'/':'')+'index.html'),'404.html',...json('features.json').features.map(f=>`features/${f.route}/index.html`),'features/102/index.html','features/103/index.html'];
 const captures=json('data/captures.json').captures;
 const htmlPages=new Map(files.map(path=>[path,read(path)]));
 for(const [path,html] of htmlPages){
+ assert.doesNotMatch(html,/\s(?:href|src)="(?:#|)"/,path+' has an empty link');
  const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
  assert.equal(ids.length,new Set(ids).size,'Duplicate ID on '+path);
  assert.equal((html.match(/<h1[\s>]/g)||[]).length,1);
- assert.ok(html.includes('content="#F4F0FF"')&&!html.includes('theme-v3.js'));
+ assert.ok(html.includes('content="#f6f6f4"')&&!html.includes('theme-v3.js'));
  for(const m of html.matchAll(/\s(?:href|src|poster|data-full)="([^"]+)"/g)){
   const url=new URL(m[1].replaceAll('&amp;','&'),`https://fafa888.uk/${path}`);
   if(url.origin!=='https://fafa888.uk')continue;
@@ -144,7 +145,55 @@ console.log(`Verified ${files.length} generated documents, release destinations,
  const ld=JSON.parse(read('index.html').match(/application\/ld\+json">([^<]+)</)[1]);
  assert.equal(ld['@type'],'SoftwareApplication');assert.ok(!('aggregateRating' in ld)&&!('offers' in ld),'no fabricated rating/price');
  const feats=json('features.json').features;
- assert.equal(feats.length,106);
+ assert.equal(feats.length,123);
+ assert.equal(new Set(feats.map(f=>f.route)).size,123);
+ assert.equal(new Set(feats.map(f=>f.id)).size,123);
+ assert.equal(new Set(feats.map(f=>f.category)).size,12);
+ assert.equal(feats.filter(f=>f.status==='legacy').length,7);
+ for(const [kind,n] of [['预设',46],['页面',71],['注册入口',6]])assert.equal(feats.filter(f=>f.kind===kind).length,n);
+ const tutorial=read('tutorial/index.html');
+ const currentFrames=new Set(captures.find(c=>c.build===58000047).files);
+ for(const id of ['install','download','tools','bundle-id','quan-neng','qing-song','iloader','altstore','sidestore','after-install','backup','token','certificate','troubleshoot','q','list','chips','count','dev-preview','siri'])
+   assert.ok(tutorial.includes('id="'+id+'"'),'missing tutorial anchor: '+id);
+ for(const f of feats){
+   const slug='/features/'+f.route+'/';
+   const page=read(slug.slice(1)+'index.html');
+   assert.ok(page.includes('<h1>'+f.title+'</h1>'),slug+' must match its feature, not its array position');
+   assert.ok(tutorial.includes('href="'+slug+'" data-lesson-index='),slug);
+   assert.ok(page.includes('验证依据')&&page.includes('功能入口')&&page.includes('恢复方法')&&page.includes('如何确认结果'));
+   assert.ok(page.includes('/blob/'+json('features.json').generatedFrom+'/GestaltX/'+f.source),'source '+slug);
+   assert.ok(Number.isSafeInteger(f.route)&&f.route>=0);
+   assert.ok(f.frames.length>=1&&f.shot===f.frames[0].shot,'missing annotated frame '+slug);
+   assert.ok(f.steps.split('\n').length>=2&&f.expected!==f.steps.split('\n')[0],slug+' expected result must be distinct');
+   assert.equal((page.match(/class="reticle"/g)||[]).length,f.frames.length,slug+' annotated frame count');
+   for(const {shot,label,rect:[x,y,w,h]} of f.frames){
+     assert.ok(currentFrames.has(shot)&&label&&w>0&&h>0&&x>=0&&y>=0&&x+w<=448&&y+h<=960,'invalid visual callout '+slug);
+   }
+ }
+ const map=read('sitemap.xml');
+ for(const [from,to] of [[102,75],[103,97]]){
+   assert.ok(!map.includes('/features/'+from+'/'));
+   assert.ok(read('features/'+from+'/index.html').includes('rel="canonical" href="https://fafa888.uk/features/'+to+'/"'));
+ }
+ assert.equal(new Set([...map.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1])).size,files.length-3);
+ assert.ok(!tutorial.includes('小曦'));
+ assert.equal((home.match(/data-preview="/g)||[]).length,5);
+ assert.equal((home.match(/data-jump-time="/g)||[]).length,8);
+ assert.ok(home.includes('kind="captions"')&&read('assets/native-tour.vtt').startsWith('WEBVTT'));
+ for(const path of ['index.html','downloads/index.html','help/index.html']){
+   const doc=read(path);
+   if(release?.freeAsset?.status==='verified'&&release.asset.status==='verified'){
+     assert.ok(doc.includes('data-ipa href="'+release.freeAsset.url+'"'),path+' Free');
+     if(path!=='index.html')assert.ok(doc.includes(release.freeAsset.sha256));
+   }else assert.ok(!doc.includes('data-ipa href="'+(release?.freeAsset?.url||'')+'"'));
+ }
+ const sample={status:'released',tag:'v5.8.0',build:58000047,asset:{filename:'LilaShift_Full_5.8.0_58000047_unsigned.ipa'}};
+ const name='LilaShift_Free_5.8.0_58000047_unsigned.ipa';
+ const pkg={name,id:9,size:10,state:'uploaded',digest:'sha256:'+'a'.repeat(64),browser_download_url:'https://github.com/fafa888uk/LilaShift-3.0/releases/download/v5.8.0/'+name};
+ assert.equal(freeSibling(sample,[pkg]).status,'not-checked');
+ for(const items of [[],[pkg,pkg],[{...pkg,name:'LilaShift_Free.ipa'}],[{...pkg,digest:''}],[{...pkg,browser_download_url:'https://example.org/'+name}]])assert.equal(freeSibling(sample,items),null);
+ for(const fields of [{build:58000049},{status:'withdrawn'},{prerelease:true}])assert.equal(freeSibling({...sample,...fields},[pkg]),null);
+
  for(const [i,f] of feats.entries())for(const k of ['purpose','conditions','entry','steps','expected','confirm','failures','restore','risk','verification'])assert.ok(String(f[k]??'').trim(),'feature '+i+' field '+k);
 }
 console.log('V3 routes, legacy anchors, metadata, guide count, and fail-closed release rules passed.');
@@ -159,7 +208,7 @@ console.log('V3 routes, legacy anchors, metadata, guide count, and fail-closed r
   assert.ok(popupJs.includes("lilashift_community_popup_seen"),'popup seen key');
   assert.ok(!popupJs.includes('sessionStorage'),'popup must not rely on sessionStorage');
   assert.ok(popupJs.includes('weixin://'),'open WeChat scheme');
-  assert.ok(popupJs.includes('navigator.locks'),'multi-tab lock');
+  assert.ok(!popupJs.includes('maybeShowPopup')&&popupJs.includes('data-community-invite')&&home.includes('data-community-invite'),'invite only on an explicit tap');
   assert.ok(popupCss.includes('rgb(7 193 96'),'WeChat green glass button');
   assert.ok(popupJs.includes("'image/jpeg'")&&popupJs.includes('lilashift-official-group-qr.jpg'),'save as photo jpg');
   for(const page of ['index.html','community/index.html','downloads/index.html']){

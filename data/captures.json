@@ -1,6 +1,147 @@
 {
   "captures": [
     {
+      "build": 58000047,
+      "captured": "2026-12-20",
+      "device": "iPhone Air",
+      "system": "iOS 27.0.1",
+      "version": "5.8.0",
+      "type": "开发者提供的简体中文真机录屏与逐帧摘录",
+      "source": "31d70dd9c5e5235ca44d8cc84b98179eb8bcdd9add7e24becacebc50a8ba6404",
+      "files": [
+        "native-home",
+        "native-tools",
+        "native-network",
+        "native-studio",
+        "native-profile",
+        "native-common",
+        "native-update",
+        "native-vpn",
+        "native-rules",
+        "native-cache",
+        "native-status",
+        "native-activation",
+        "native-launch",
+        "native-backup",
+        "native-check",
+        "native-connection",
+        "native-device",
+        "native-signing",
+        "native-restore",
+        "native-display",
+        "native-design",
+        "native-enhance",
+        "native-beauty",
+        "native-files",
+        "native-experimental",
+        "native-metrics",
+        "native-reports",
+        "native-diagnosis",
+        "native-logs",
+        "native-tour"
+      ],
+      "review": "仅选用公开入口、一般设备信息和示例状态，不包含地图、个人称呼、已装应用列表、账号、链接凭据、令牌及原声。未剪辑原件不进仓库。录到界面不等于功能生效。",
+      "framesAt2fpsOneBased": {
+        "native-home": 1,
+        "native-tools": 250,
+        "native-network": 48,
+        "native-studio": 290,
+        "native-profile": 300,
+        "native-common": 247,
+        "native-update": 87,
+        "native-vpn": 42,
+        "native-rules": 38,
+        "native-cache": 60,
+        "native-status": 73,
+        "native-activation": 107,
+        "native-launch": 190,
+        "native-backup": 292,
+        "native-check": 261,
+        "native-connection": 271,
+        "native-device": 95,
+        "native-signing": 154,
+        "native-restore": 142,
+        "native-display": 108,
+        "native-design": 187,
+        "native-enhance": 137,
+        "native-beauty": 157,
+        "native-files": 209,
+        "native-experimental": 225,
+        "native-metrics": 255,
+        "native-reports": 257,
+        "native-diagnosis": 259,
+        "native-logs": 262
+      },
+      "clipsSecondsStartEndHold": [
+        [
+          0,
+          1,
+          1.5,
+          "首页 · 查看设备、版本和备份状态"
+        ],
+        [
+          7.9,
+          9.9,
+          0,
+          "常用 · 找到液态玻璃、Duo 和签名入口"
+        ],
+        [
+          42.5,
+          46.5,
+          0,
+          "软件更新 · 核对版本 5.8.0 和构建号 58000047"
+        ],
+        [
+          46.5,
+          48.5,
+          0,
+          "设备诊断 · 核对系统、存储与屏幕信息"
+        ],
+        [
+          25.7,
+          30.2,
+          0,
+          "真清缓存 · 先测量，再决定是否清理"
+        ],
+        [
+          92.1,
+          95.1,
+          0,
+          "应用启动图 · 区分启动画面与图标预览"
+        ],
+        [
+          123.3,
+          131.8,
+          0,
+          "工具 · 搜索、备份和修改后验收"
+        ],
+        [
+          16,
+          22,
+          0,
+          "网络 · VPN 连接与规则导入入口"
+        ],
+        [
+          132.2,
+          134.7,
+          0,
+          "网络 · 检测与数据"
+        ],
+        [
+          144.2,
+          145.2,
+          2,
+          "创作 · 从一张照片开始"
+        ],
+        [
+          145.2,
+          150.7,
+          0,
+          "我的 · 配置备份与恢复"
+        ]
+      ]
+    },
+    {
       "build": 56000001,
       "captured": "2026-12-13",
       "dateEvidence": "2026-12-13 用户 5.6 真机验收录屏（23 秒）与同日三张真机截图，首页读数 iPhone Air、iOS 27.0.1。 2026-12-13 20:00 美团启动图真机截图，提示启动画面已储存。",
