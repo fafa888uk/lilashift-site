@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>使用教程 ｜ 紫序 LilaShift</title>
-<meta name="theme-color" content="#F4F0FF"><link rel="canonical" href="https://fafa888.uk/tutorial/"><meta property="og:image" content="https://fafa888.uk/assets/lila-share.jpg"><meta name="description" content="紫序 LilaShift 下载、签名安装、沙盒令牌（hotd0g 助手）与全部 123 项功能实用教程。">
+<meta name="theme-color" content="#F4F0FF"><link rel="canonical" href="https://fafa888.uk/tutorial/"><meta property="og:image" content="https://fafa888.uk/assets/lila-share.jpg"><meta name="description" content="紫序 LilaShift 下载、签名安装、没有证书联系开发者、沙盒令牌与全部 123 项功能详细教程，含开发线 58000049 预告。">
 <style>
 body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:linear-gradient(180deg,#f6f2ff,#efe8ff 45%,#f8f5ff);color:#241a45;line-height:1.7}
 .wrap{max-width:1080px;margin:auto;padding:22px} h1{font-size:36px;color:#241a45;letter-spacing:-.02em} h2{margin-top:46px;color:#2c1a5e;font-size:27px} h3{margin-top:30px;color:#3b2378;font-size:20px}
@@ -30,7 +30,7 @@ code{background:#efe8ff;border:1px solid #ddd0fa;border-radius:8px;padding:1px 7
 
 <h2 id="install">一、下载与签名安装（手把手）</h2>
 <div class="toc"><b>本章目录，点一下直达：</b><br>
-<a href="#download">1 下载安装包</a><a href="#tools">2 使用工具清单</a><a href="#bundle-id">3 签名 ID 怎么换</a><a href="#quan-neng">4 全能签步骤</a><a href="#qing-song">5 轻松签步骤</a><a href="#iloader">6 iLoader 电脑签</a><a href="#after-install">7 装好后必做</a><a href="#troubleshoot">8 失败排查表</a><a href="#token">9 沙盒令牌（hotd0g 助手）</a></div>
+<a href="#download">1 下载安装包</a><a href="#tools">2 使用工具清单</a><a href="#bundle-id">3 签名 ID 怎么换</a><a href="#quan-neng">4 全能签步骤</a><a href="#qing-song">5 轻松签步骤</a><a href="#iloader">6 iLoader 电脑签</a><a href="#after-install">7 装好后必做</a><a href="#troubleshoot">8 失败排查表</a><a href="#token">9 沙盒令牌（hotd0g 助手）</a><a href="#certificate">10 没有证书怎么办</a><a href="#dev-preview">11 开发线预告</a></div>
 <p>先记住三句话：<b>① 网站下载的 IPA 是未签名包，不能直接装，必须用自己的证书或 Apple ID 重新签名；② 随机包名证书必须把签名 ID（Bundle ID）改成证书绑定的包名，通配证书和免费 Apple ID 不用改；③ 改 ID 等于新应用，数据不互通，先装新版确认没问题再删旧版。</b>正式版 v5.8.0（Build 58000047），最低 iOS 26.0，核心最佳 iOS 27.0–27.2.1，27.3 正式版封全部 MobileGestalt 核心新写入，原有修改可能被重置，已装 eSIM 可能继续用但不能新增，其余按机型、签名、证书与真机状态判断。</p>
 
 <h3 id="download">1. 下载安装包：三条路、选哪个包、传到手机</h3>
@@ -133,7 +133,10 @@ code{background:#efe8ff;border:1px solid #ddd0fa;border-radius:8px;padding:1px 7
 </ol>
 <div class="notice"><b>安全提醒：</b>令牌只贴进自己的紫序，不要发群、不要截图外传、不要发给任何人代操作。换证书或换包名后旧令牌失效，用新签名重新生成再贴一次即可；令牌平时失效也一样，重新生成一次就能恢复，不用重装紫序。</div>
 
-<h2>二、全部功能实用教程（123 项）</h2>
+<h3 id="certificate">10. 没有证书怎么办</h3>
+<div class="card"><p><b>没有证书可以直接联系开发者获取证书</b>：邮箱 <a href="mailto:fa@fafa888.uk">fa@fafa888.uk</a>，官网 <a href="/">fafa888.uk</a>。联系时说明机型、iOS 版本、想要 Full 还是 Free、是否需要 packet-tunnel（内置 VPN）/ Siri（沙盒令牌）/ 健康权限；价格与档位以开发者回复为准，本页不标价格。</p>
+<p>也可以先免费试用：用自己的 Apple ID 加 iLoader / AltStore / SideStore 官方工具签 Free 包（通常 7 天到期重签，无内置 VPN，包名不用改）。全能签、轻松签全部找作者购买。证书文件和密码只放自己设备，不要发给任何人。</p></div>
+<h2>二、全部功能实用教程（正式版 123 项）</h2>
 <p>功能目录 117 项 + Aurora 注册表 6 项。入口：底部五栏「首页／工具／网络／创作／我的」，首页可搜俗称（如「抖音全屏」「风控」「玻璃」「120帧」），长按收藏置顶，最近使用自动记录。</p>
 <input id="q" type="search" placeholder="搜索功能，如：备份、玻璃、高刷、eSIM">
 <div id="chips"><button class="chip active" data-filter="全部">全部</button><button class="chip" data-filter="解锁与系统">解锁与系统</button><button class="chip" data-filter="备份恢复">备份恢复</button><button class="chip" data-filter="签名续签">签名续签</button><button class="chip" data-filter="网络节点">网络节点</button><button class="chip" data-filter="美化适配">美化适配</button><button class="chip" data-filter="文件清理">文件清理</button><button class="chip" data-filter="创作">创作</button><button class="chip" data-filter="实验功能">实验功能</button></div><p id="count"></p>
@@ -507,6 +510,12 @@ code{background:#efe8ff;border:1px solid #ddd0fa;border-radius:8px;padding:1px 7
 <h3>签名与自动续签</h3><p class="meta">签名续签 · Aurora 注册表独有入口</p><span class="badge ok">正式版 v5.8.0</span>
 <p><b>用途：</b>为紫序和其他应用签名、自动续签、到期提醒。</p><p><b>入口与步骤：</b>导入证书与描述文件，选 IPA，随机包名证书先把包名改成绑定包名，再签名安装；自动续签开启前先过签名体检。</p><p><b>注意／恢复：</b>免费 Personal Team 无 packet-tunnel 权限，自续签会明确失败不假装；首页到期要分清安装包、证书、描述文件三者。</p></article>
 </section>
+<h2 id="dev-preview">三、开发线 58000049 预告（未打包真机验收，不算正式版）</h2>
+<p>开发线共 120 项（目录 114 + 注册表 6）：移除 7 项不可用占位（设备端 Siri 目录项、监管型号选择器、钱包卡面预览、锁屏密码键盘主题、配对文件独立项、设备配对指引、通知音指南），新增下面 4 页，另有应用玻璃批量、通话录音提示音自定义等页内增量。验收通过前不推正式版、OTA 与官网下载，不宣传已可用。</p>
+<article class="card"><h3>微信实验室</h3><span class="badge warn">开发线待验收</span><p><b>用途：</b>33 项微信灰度实验分 5 类开关。入口与步骤：首页应用增强进入，彻底退出微信后逐项开关并回读，冷启动微信确认；单项/全部恢复，配置导入导出。</p><p><b>注意：</b>需 hotd0g 通道，随机包名贴令牌；微信版本与账号灰度不同可能无效。</p></article>
+<article class="card"><h3>电池与充电功率</h3><span class="badge warn">开发线待验收</span><p><b>用途：</b>适配器上限功率、USB-PD 档位、电芯功率与温度、每秒刷新采样。</p><p><b>注意：</b>上限是协商天花板不是实时瓦数，读不到传感器明确标注估算，不假装真瓦数。</p></article>
+<article class="card"><h3>壁纸目录与已装清单</h3><span class="badge warn">开发线待验收</span><p><b>用途：</b>只读已装壁纸清单，用户自配 HTTPS 目录源（默认关），.tendies 校验后保存，不内置第三方素材。</p></article>
+<article class="card"><h3>健康中心与 Watch</h3><span class="badge warn">开发线待验收</span><p><b>用途：</b>只读步数、心率、HRV、血氧、睡眠、体重、血压、血糖、锻炼与恢复趋势；Watch 数据经健康 App 读取并标来源，配对状态可检测。导出仅点击触发，数据不上传，评分非医疗诊断。</p><p><b>注意：</b>须证书带健康权限，无权限页面禁用并标注；手表端应用与表盘复杂功能签名受限未做；耳机健康不做。</p></article>
 <script>
 const q=document.getElementById('q'),cards=[...document.querySelectorAll('#list .card')],count=document.getElementById('count');let f='全部';
 function apply(){let n=0;cards.forEach(c=>{const ok=(f==='全部'||c.dataset.scene===f)&&c.dataset.text.includes(q.value.trim());c.style.display=ok?'':'none';if(ok)n++});count.textContent='显示 '+n+' / 123 项'}
