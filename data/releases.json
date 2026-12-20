@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-20T05:11:27.364Z",
+  "checkedAt": "2026-12-20T05:27:25.141Z",
   "latest": {
     "stable": "v5.8.0",
     "beta": "v5.7.0-beta.57000011"
@@ -8,19 +8,19 @@
   "releases": [
     {
       "tag": "v5.8.0",
-      "name": "紫序 LilaShift 5.8.0（Build 58000046）正式版",
+      "name": "紫序 LilaShift 5.8.0（Build 58000047）正式版",
       "prerelease": false,
       "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v5.8.0",
       "publishedAt": "2026-12-19T18:38:55Z",
-      "build": 58000046,
+      "build": 58000047,
       "status": "released",
-      "notes": "# 紫序 LilaShift 5.8.0 正式版（Build 58000046）\n\n## 下载选择\n- **Full 版（主推）**：含 VPN 隧道，功能完整；需带 packet-tunnel 权限的证书签名。随机包名证书使用 Facet 时，按说明装助手生成 blobswap 令牌后贴入。\n- **Free 版**：无 VPN 隧道，适合免费 Apple ID 签名。\n\n## 本版更新\n- 备份导入修复：历史备份凭证无法验证时警告确认后可导入成完整卡片并恢复到设备（真机已恢复成功）\n- 全局高刷修复：改视频通话型极小透明画中画，不再巨大黑块\n- 温控状态区分真缺失与无权限，不再误报未找到\n- Duo 全屏适配目标 SDK 匹配系统版本，修复抖音布局错位黑边\n- 首页重排常用 8 入口、状态卡真实读取、俗称搜索、收藏最近\n- 网络环境与泄露检测、VPN 规则上限 20000 条、解锁后自动恢复\n- 签名体检、证书到期读取、软件更新包型识别修复\n- 应用液态玻璃（微信/QQ/微博/X/企业微信等）、配对文件通道\n\n## 兼容与签名\n- 最低 iOS 26.0；核心功能最佳范围 iOS 27.0–27.2.1。\n- IPA 未签名，需自行签名安装；随机包名证书须改包名为证书绑定包名。\n- SHA-256 见附件 SHA256SUMS。\n",
+      "notes": "# 紫序 LilaShift 5.8.0 正式版（Build 58000047）\n\n## 下载选择\n- **Full 版（主推）**：含 VPN 隧道，功能完整；需带 packet-tunnel 权限的证书签名。随机包名证书使用 Facet 时，按说明装助手生成 blobswap 令牌后贴入。\n- **Free 版**：无 VPN 隧道，适合免费 Apple ID 签名。\n\n## 本版更新\n- 备份导入修复：历史备份凭证无法验证时警告确认后可导入成完整卡片并恢复到设备（真机已恢复成功）\n- 全局高刷修复：改视频通话型极小透明画中画，不再巨大黑块\n- 温控状态区分真缺失与无权限，不再误报未找到\n- Duo 全屏适配目标 SDK 匹配系统版本，修复抖音布局错位黑边\n- 首页重排常用 8 入口、状态卡真实读取、俗称搜索、收藏最近\n- 网络环境与泄露检测、VPN 规则上限 20000 条、解锁后自动恢复\n- 签名体检、证书到期读取、软件更新包型识别修复\n- 应用液态玻璃（微信/QQ/微博/X/企业微信等）、配对文件通道\n\n## 兼容与签名\n- 最低 iOS 26.0；核心功能最佳范围 iOS 27.0–27.2.1。\n- IPA 未签名，需自行签名安装；随机包名证书须改包名为证书绑定包名。\n- SHA-256 见附件 SHA256SUMS。\n",
       "asset": {
-        "id": 909145720,
-        "filename": "LilaShift_Full_5.8.0_58000046_unsigned.ipa",
-        "bytes": 31496236,
-        "sha256": "dd4f7f7ff2464ecf7ae8d9a70571230c9e89ea61b58d6d9073a626fb095c6c3a",
-        "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v5.8.0/LilaShift_Full_5.8.0_58000046_unsigned.ipa",
+        "id": 909194972,
+        "filename": "LilaShift_Full_5.8.0_58000047_unsigned.ipa",
+        "bytes": 31496803,
+        "sha256": "9443a3b0c6005fa25ff296a447f17894c2064b811e0ae701f4e5bda87adefc85",
+        "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v5.8.0/LilaShift_Full_5.8.0_58000047_unsigned.ipa",
         "signing": "requires-resigning",
         "status": "verified"
       }
@@ -662,22 +662,22 @@
         "channel": "stable",
         "status": "published",
         "version": "5.8.0",
-        "build": 58000046,
-        "sequence": 8,
-        "releaseAt": "2026-12-20T05:10:31Z",
+        "build": 58000047,
+        "sequence": 9,
+        "releaseAt": "2026-12-20T05:26:42Z",
         "minimumIOS": "26.0",
         "minimumSupportedVersion": "5.4.0",
-        "bytes": 31496236,
-        "sha256": "dd4f7f7ff2464ecf7ae8d9a70571230c9e89ea61b58d6d9073a626fb095c6c3a",
+        "bytes": 31496803,
+        "sha256": "9443a3b0c6005fa25ff296a447f17894c2064b811e0ae701f4e5bda87adefc85",
         "signature": "verified",
         "rollout": 100,
-        "location": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v5.8.0/LilaShift_Full_5.8.0_58000046_unsigned.ipa",
+        "location": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v5.8.0/LilaShift_Full_5.8.0_58000047_unsigned.ipa",
         "notes": [
-          "5.8.0 正式版（Build 58000046）",
+          "5.8.0 正式版（Build 58000047）",
           "备份导入恢复修复、全局高刷透明小窗、温控状态区分",
           "Duo 全屏适配、首页重排、网络环境检测、规则上限 20000 条"
         ],
-        "firstObservedAt": "2026-12-20T05:11:27.364Z",
+        "firstObservedAt": "2026-12-20T05:27:25.141Z",
         "packageVerified": true
       }
     ],
