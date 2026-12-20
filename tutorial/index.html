@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>使用教程 ｜ 紫序 LilaShift</title>
-<meta name="theme-color" content="#F4F0FF"><link rel="canonical" href="https://fafa888.uk/tutorial/"><meta property="og:image" content="https://fafa888.uk/assets/lila-share.jpg"><meta name="description" content="紫序 LilaShift 下载、签名安装与全部 123 项功能实用教程。">
+<meta name="theme-color" content="#F4F0FF"><link rel="canonical" href="https://fafa888.uk/tutorial/"><meta property="og:image" content="https://fafa888.uk/assets/lila-share.jpg"><meta name="description" content="紫序 LilaShift 下载、签名安装、沙盒令牌（hotd0g 助手）与全部 123 项功能实用教程。">
 <style>
 body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:linear-gradient(180deg,#f6f2ff,#efe8ff 45%,#f8f5ff);color:#241a45;line-height:1.7}
 .wrap{max-width:1080px;margin:auto;padding:22px} h1{font-size:36px;color:#241a45;letter-spacing:-.02em} h2{margin-top:46px;color:#2c1a5e;font-size:27px} h3{margin-top:30px;color:#3b2378;font-size:20px}
@@ -29,7 +29,7 @@ code{background:#efe8ff;border:1px solid #ddd0fa;border-radius:8px;padding:1px 7
 
 <h2 id="install">一、下载与签名安装（手把手）</h2>
 <div class="toc"><b>本章目录，点一下直达：</b><br>
-<a href="#download">1 下载安装包</a><a href="#tools">2 使用工具清单</a><a href="#bundle-id">3 签名 ID 怎么换</a><a href="#quan-neng">4 全能签步骤</a><a href="#qing-song">5 轻松签步骤</a><a href="#iloader">6 iLoader 电脑签</a><a href="#after-install">7 装好后必做</a><a href="#troubleshoot">8 失败排查表</a></div>
+<a href="#download">1 下载安装包</a><a href="#tools">2 使用工具清单</a><a href="#bundle-id">3 签名 ID 怎么换</a><a href="#quan-neng">4 全能签步骤</a><a href="#qing-song">5 轻松签步骤</a><a href="#iloader">6 iLoader 电脑签</a><a href="#after-install">7 装好后必做</a><a href="#troubleshoot">8 失败排查表</a><a href="#token">9 沙盒令牌（hotd0g 助手）</a></div>
 <p>先记住三句话：<b>① 网站下载的 IPA 是未签名包，不能直接装，必须用自己的证书或 Apple ID 重新签名；② 随机包名证书必须把签名 ID（Bundle ID）改成证书绑定的包名，通配证书和免费 Apple ID 不用改；③ 改 ID 等于新应用，数据不互通，先装新版确认没问题再删旧版。</b>正式版 v5.8.0（Build 58000047），最低 iOS 26.0，核心最佳 iOS 27.0–27.2.1，27.3 beta 1 仍支持，beta 2 起核心写入被封堵。</p>
 
 <h3 id="download">1. 下载安装包：三条路、选哪个包、传到手机</h3>
@@ -98,7 +98,7 @@ code{background:#efe8ff;border:1px solid #ddd0fa;border-radius:8px;padding:1px 7
 <li><b>操作：</b>首次打开若提示未受信任：设置 → 通用 → VPN 与设备管理 → 点对应开发者 → 信任。<span class="expect">预期：</span>再点紫序能正常打开。<span class="fix">出错：</span>找不到开发者条目说明还没装成功或证书被吊销，回到签名步骤重装。</li>
 <li><b>操作：</b>打开紫序先做「首次备份」，备份导出到文件 App 保存。<span class="expect">预期：</span>备份卡片显示成功，文件 App 里有备份文件。<span class="fix">出错：</span>没备份不要改任何系统项，改坏了没法恢复。</li>
 <li><b>操作：</b>看首页签名体检：当前 Bundle ID 与证书绑定包名一致、证书到期时间、Siri 与 packet-tunnel 权限是否齐全。<span class="expect">预期：</span>体检无红色警告。<span class="fix">出错：</span>包名不一致就按第 3 节改对重签，不要硬用。</li>
-<li><b>操作：</b>随机包名证书用状态栏等 Facet 功能时，另装身份匹配的助手生成令牌，复制后贴入紫序对应页面保存；通配和免费签直接用，不用令牌。<span class="expect">预期：</span>紫序提示令牌已保存/通道可用。<span class="fix">出错：</span>令牌失效多为包名改动或证书更换，重新生成再贴一次；令牌不要发给别人。</li>
+<li><b>操作：</b>随机包名证书用状态栏等 Facet 功能时，按<a href="#token">第 9 节沙盒令牌教程</a>另装 hotd0g 助手生成令牌，复制后贴入紫序对应页面保存；通配和免费签直接用，不用令牌。<span class="expect">预期：</span>紫序提示令牌已保存/通道可用。<span class="fix">出错：</span>令牌失效多为包名改动或证书更换，重新生成再贴一次；令牌不要发给别人。</li>
 <li><b>操作：</b>在「签名与自动续签」确认到期时间并开启到期通知；收到 App 内更新通知或 OTA 提示后，下载新版用原证书、原包名重新签名覆盖安装。<span class="expect">预期：</span>升级后数据保留。<span class="fix">出错：</span>换了包名就是新应用，数据不跟随，先备份再迁移。</li>
 <li><b>操作：</b>改任何系统项后按提示注销或重启，再到「修改后验收」回读。<span class="expect">预期：</span>验收显示已生效。<span class="fix">出错：</span>开关打开不等于生效，验收不过就看页面给出的简体原因。</li>
 </ol>
@@ -114,6 +114,23 @@ code{background:#efe8ff;border:1px solid #ddd0fa;border-radius:8px;padding:1px 7
 <tr><td>开关没反应 / 写入被拒</td><td>随机包名证书没改包名、容器权限不足、令牌失效</td><td>先查签名体检包名与容器权限，再查令牌通道</td></tr>
 <tr><td>证书到期打不开</td><td>签名过期</td><td>原证书原包名重新签名覆盖安装，提前开到期通知</td></tr>
 <tr><td>iOS 25 或更低装不上</td><td>系统太旧</td><td>最低 iOS 26.0，升级系统或换设备</td></tr></table>
+
+<h3 id="token">9. 沙盒令牌（hotd0g 助手）手把手</h3>
+<p><b>什么是沙盒令牌：</b>一串由 hotd0g 助手在本机生成、贴入紫序后开通访问通道的凭证。紫序的状态栏、自定义图标、应用角标、钱包卡面等美化功能要写入其他应用和系统容器，随机包名证书签名时通道默认不通，贴一次令牌即可开通，之后不用每次都贴。</p>
+<table><tr><th>你的签名方式</th><th>要不要令牌</th><th>说明</th></tr>
+<tr><td>通配证书</td><td>不用</td><td>包名不用改，美化功能直接用</td></tr>
+<tr><td>免费 Apple ID 自签</td><td>不用</td><td>包名不用改，美化功能直接用</td></tr>
+<tr><td>随机包名证书</td><td><b>需要，贴一次</b></td><td>另装身份匹配的 hotd0g 助手生成令牌，再贴入紫序</td></tr></table>
+<p><b>准备：</b>hotd0g 助手 IPA（未签名包，文件名形如 <code>hotd0g-unsigned-xxxxxxx.ipa</code>，本站不托管、不分发该文件，请从官方渠道获取并核对来源）；签名方式与紫序保持一致——紫序用哪张证书、哪个包名签的，助手就用同一张证书、同一个绑定包名签。随机包名场景下，助手的 Bundle ID 必须与描述文件一致，证书须带 <code>com.apple.developer.siri</code> 权限，缺这个权限生成不了令牌。免费 Apple ID 签助手可以直接使用，签好打开即可。</p>
+<ol class="steps">
+<li><b>操作：</b>下载 hotd0g 助手 IPA 到手机，存进「文件」App。<span class="expect">预期：</span>文件 App 里能看到 hotd0g 的 .ipa 文件。<span class="fix">出错：</span>微信里收到的文件保存后后缀被改掉的，改回 .ipa；来源不明的助手包不要装。</li>
+<li><b>操作：</b>用全能签/轻松签/iLoader 签名安装助手，工具选择与签紫序时相同；随机包名证书把助手的 Bundle ID 改成证书绑定包名，改 ID 规则见<a href="#bundle-id">第 3 节签名 ID 怎么换</a>，复制粘贴逐字核对大小写。<span class="expect">预期：</span>主屏幕出现 hotd0g 助手图标，能正常打开（首次打开提示未受信任的，按第 7 节信任开发者）。<span class="fix">出错：</span>装不上先查包名大小写（大写 I 与小写 l 最易混）、证书是否过期、设备是否在证书名单。</li>
+<li><b>操作：</b>打开 hotd0g 助手，按页面提示生成沙盒令牌。<span class="expect">预期：</span>页面显示一串令牌并提供复制按钮。<span class="fix">出错：</span>生成失败依次核对三件事：① 助手包名与证书绑定包名是否逐字一致；② 证书是否带 <code>com.apple.developer.siri</code> 权限（紫序签名体检里可看）；③ 助手与紫序是否同一张证书、同一个包名签名。</li>
+<li><b>操作：</b>点复制令牌，完整复制，不要只复制一部分。<span class="expect">预期：</span>剪贴板里是完整令牌。<span class="fix">出错：</span>手动长按选中容易漏字符，优先用页面自带的复制按钮。</li>
+<li><b>操作：</b>回到紫序，打开状态栏等美化功能页（或签名体检/通道页面），把令牌粘贴进令牌输入框，点保存。<span class="expect">预期：</span>紫序提示令牌已保存、通道可用，并自动保存，下次不用再贴。<span class="fix">出错：</span>提示令牌无效多为复制不完整或助手与紫序签名不一致，回第 3 步重新生成再贴；粘贴后检查首尾有没有多余空格或换行。</li>
+<li><b>操作：</b>在紫序里改一项状态栏设置（如运营商文字），保存后点「重新整理 SpringBoard」。<span class="expect">预期：</span>状态栏按新设置显示，说明令牌通道已通。<span class="fix">出错：</span>没变化先确认开关已打开并保存，再重新整理一次；仍无效回第 3 步核对签名一致性，不要反复乱改设置。</li>
+</ol>
+<div class="notice"><b>安全提醒：</b>令牌只贴进自己的紫序，不要发群、不要截图外传、不要发给任何人代操作。换证书或换包名后旧令牌失效，用新签名重新生成再贴一次即可；令牌平时失效也一样，重新生成一次就能恢复，不用重装紫序。</div>
 
 <h2>二、全部功能实用教程（123 项）</h2>
 <p>功能目录 117 项 + Aurora 注册表 6 项。入口：底部五栏「首页／工具／网络／创作／我的」，首页可搜俗称（如「抖音全屏」「风控」「玻璃」「120帧」），长按收藏置顶，最近使用自动记录。</p>
