@@ -1,56 +1,119 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>使用教程 ｜ 紫序 LilaShift</title>
-<meta name="theme-color" content="#F7F8FA"><link rel="canonical" href="https://fafa888.uk/tutorial/"><meta property="og:image" content="https://fafa888.uk/assets/lila-share.jpg"><meta name="description" content="紫序 LilaShift 下载、签名安装与全部 123 项功能实用教程。">
+<meta name="theme-color" content="#F4F0FF"><link rel="canonical" href="https://fafa888.uk/tutorial/"><meta property="og:image" content="https://fafa888.uk/assets/lila-share.jpg"><meta name="description" content="紫序 LilaShift 下载、签名安装与全部 123 项功能实用教程。">
 <style>
-body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:#f7f8fa;color:#1c1c22;line-height:1.65}
-.wrap{max-width:1080px;margin:auto;padding:20px} h1{font-size:34px} h2{margin-top:42px}
-.card{background:#fff;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 2px 14px rgba(60,40,120,.07)}
-.meta{color:#7a6aa8;font-size:13px} .badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;background:#efeaff;color:#5b3df0}
-.badge.warn{background:#fff2df;color:#9a5b00} .chip{border:1px solid #d9d2f5;background:#fff;border-radius:99px;padding:8px 14px;margin:4px;cursor:pointer}
-.chip.active{background:#6d4aff;color:#fff} input{width:100%;padding:14px;border-radius:14px;border:1px solid #ddd;font-size:16px;box-sizing:border-box}
-table{width:100%;border-collapse:collapse;background:#fff} td,th{border:1px solid #e6e2f5;padding:10px;text-align:left;vertical-align:top}
-.notice{background:#fff7e8;border-left:4px solid #f0a020;padding:14px;border-radius:12px}
-@media(max-width:640px){h1{font-size:27px} .wrap{padding:14px}}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:linear-gradient(180deg,#f6f2ff,#efe8ff 45%,#f8f5ff);color:#241a45;line-height:1.7}
+.wrap{max-width:1080px;margin:auto;padding:22px} h1{font-size:36px;color:#241a45;letter-spacing:-.02em} h2{margin-top:46px;color:#2c1a5e;font-size:27px} h3{margin-top:30px;color:#3b2378;font-size:20px}
+a{color:#6d3df5;font-weight:600}
+.card{background:linear-gradient(165deg,rgb(255 255 255 / 92%),rgb(243 238 255 / 85%));border:1px solid #e2d6fb;border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 8px 28px rgb(109 61 245 / 9%)}
+.meta{color:#7a4df0;font-size:13px} .badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;background:#e9e0ff;color:#4c2a9e}
+.badge.warn{background:#fff0d6;color:#8a5200} .chip{border:1px solid #d8c9f8;background:#fff;border-radius:99px;padding:8px 14px;margin:4px;cursor:pointer;color:#3b2378}
+.chip.active{background:#6d3df5;color:#fff;border-color:#6d3df5} input{width:100%;padding:14px;border-radius:14px;border:1px solid #d3c2f5;font-size:16px;box-sizing:border-box;background:#fff}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden} td,th{border:1px solid #e6dcfb;padding:11px;text-align:left;vertical-align:top} th{background:#f1eaff;color:#3b2378}
+.notice{background:linear-gradient(165deg,#fff8ea,#fff2d9);border:1px solid #f3ddae;border-left:4px solid #f0a020;padding:14px 16px;border-radius:14px}
+.toc{background:linear-gradient(165deg,rgb(255 255 255 / 92%),rgb(236 228 255 / 88%));border:1px solid #ddd0fa;border-radius:20px;padding:16px 20px;margin:18px 0;box-shadow:0 8px 28px rgb(109 61 245 / 10%)}
+.toc a{display:inline-block;margin:4px 10px 4px 0;padding:6px 14px;background:#fff;border:1px solid #d8c9f8;border-radius:99px;text-decoration:none;font-size:15px}
+ol.steps{counter-reset:step;list-style:none;padding:0}
+ol.steps>li{background:linear-gradient(165deg,rgb(255 255 255 / 94%),rgb(244 239 255 / 88%));border:1px solid #e2d6fb;border-radius:18px;padding:14px 16px 14px 58px;margin:10px 0;position:relative;box-shadow:0 4px 16px rgb(109 61 245 / 7%)}
+ol.steps>li::before{counter-increment:step;content:counter(step);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;background:linear-gradient(180deg,#8a5cff,#6d3df5);color:#fff;font-weight:700;display:grid;place-items:center;font-size:15px}
+.expect{color:#0b6b34}.fix{color:#8a5200}
+code{background:#efe8ff;border:1px solid #ddd0fa;border-radius:8px;padding:1px 7px;font-size:14px;word-break:break-all}
+@media(max-width:640px){h1{font-size:28px}h2{font-size:23px}.wrap{padding:14px}table{font-size:14px}td,th{padding:8px}ol.steps>li{padding-left:52px}}
 </style></head><body><main class="wrap">
 <p><a href="/">紫序 LilaShift</a> · <a href="/downloads/">下载</a> · <a href="/guide/">功能中心</a> · <a href="/tutorial/">使用教程</a> · <a href="/help/">帮助</a> · <a href="/community/">官方社群</a> · <a href="https://vip.fafa888.uk">高速原生家庭节点</a> · <a href="https://ai.fafa888.uk">AI 中转站</a></p>
 <h1>紫序使用教程</h1>
-<p>正式版 v5.8.0（Build 58000047）。最低 iOS 26.0，核心最佳 iOS 27.0–27.2.1；iOS 27.3 起核心 MobileGestalt 新写入被封堵，已装 eSIM 能用、显示 AI 已启用都不等于新写入成功。</p>
+<p>正式版 v5.8.0（Build 58000047）。最低 iOS 26.0，核心最佳 iOS 27.0–27.2.1；iOS 27.3 beta 1 仍支持核心写入，27.3 beta 2 起核心 MobileGestalt 新写入被封堵，已装 eSIM 能用、显示 AI 已启用都不等于新写入成功。</p>
 <div class="notice">高刷透明小窗、温控、Duo 布局为代码修复待真机复验，不宣传已有效；抖音液态玻璃仅只读探查，未可用。改系统前先做首次备份并导出到文件 App。</div>
 
-<h2 id="install">一、下载与签名安装</h2>
-<h3>1. 选哪个包：Full / Free</h3>
+
+<h2 id="install">一、下载与签名安装（手把手）</h2>
+<div class="toc"><b>本章目录，点一下直达：</b><br>
+<a href="#download">1 下载安装包</a><a href="#tools">2 使用工具清单</a><a href="#bundle-id">3 签名 ID 怎么换</a><a href="#quan-neng">4 全能签步骤</a><a href="#qing-song">5 轻松签步骤</a><a href="#iloader">6 iLoader 电脑签</a><a href="#after-install">7 装好后必做</a><a href="#troubleshoot">8 失败排查表</a></div>
+<p>先记住三句话：<b>① 网站下载的 IPA 是未签名包，不能直接装，必须用自己的证书或 Apple ID 重新签名；② 随机包名证书必须把签名 ID（Bundle ID）改成证书绑定的包名，通配证书和免费 Apple ID 不用改；③ 改 ID 等于新应用，数据不互通，先装新版确认没问题再删旧版。</b>正式版 v5.8.0（Build 58000047），最低 iOS 26.0，核心最佳 iOS 27.0–27.2.1，27.3 beta 1 仍支持，beta 2 起核心写入被封堵。</p>
+
+<h3 id="download">1. 下载安装包：三条路、选哪个包、传到手机</h3>
+<table><tr><th>下载路</th><th>适合谁</th><th>怎么走</th></tr>
+<tr><td>官网下载页（推荐新手）</td><td>第一次装</td><td>打开 <a href="/downloads/">fafa888.uk/downloads</a>，正式版 58000047 置顶，点 Full 或 Free 下载按钮</td></tr>
+<tr><td>GitHub Release</td><td>想核对原始发布</td><td>打开 Release v5.8.0 页面，在附件里选 Full / Free 的 .ipa 文件下载</td></tr>
+<tr><td>App 内 OTA</td><td>已经装了紫序、只升级</td><td>打开紫序 → 软件更新 → 检查更新，按提示下载新版后仍需用原证书重新签名覆盖安装（包名不变可保留数据）</td></tr></table>
 <table><tr><th></th><th>Full（主推）</th><th>Free</th></tr>
 <tr><td>适合</td><td>有带 packet-tunnel 权限证书的用户，功能完整，含内置 VPN</td><td>免费 Apple ID 自签用户</td></tr>
+<tr><td>大小</td><td>31,496,803 字节（约 30.0 MiB）</td><td>22,451,561 字节（约 21.4 MiB）</td></tr>
+<tr><td>SHA-256</td><td><code>9443a3b0c6005fa25ff296a447f17894c2064b811e0ae701f4e5bda87adefc85</code></td><td><code>0d306d49b8b1624309046d8a4438797a8fa76bb2096a113073d4fbde11dd3253</code></td></tr>
 <tr><td>限制</td><td>证书缺 packet-tunnel 权限时 VPN 相关功能不可用</td><td>无内置 VPN 隧道；紫序自身自动续签受免费账号权限限制，给其他 App 签名可用</td></tr></table>
-<p>到<a href="/downloads/">下载页</a>下载对应 IPA。IPA 未签名，必须用自己的证书或 Apple ID 重新签名后安装，网站不能直接安装。</p>
-<h3>2. 三种签名方式</h3>
-<ul>
-<li><b>通配证书：</b>不用改 Bundle ID，直接签名安装；Facet 等功能可直接用。</li>
-<li><b>随机包名证书：</b>签名时必须把 Bundle ID 改成证书绑定的包名，逐字核对大小写。改包名等于新应用，与旧应用并存、数据不互通；装好新版确认没问题再删旧版。随机包名证书用 Facet 时，另装身份匹配的助手生成 blobswap 令牌贴入紫序，助手证书须带 Siri 权限且包名与描述文件一致。</li>
-<li><b>免费 Apple ID 自签：</b>选 Free 包，不用改包名；没有内置 VPN 权限，签名有效期短，到期需续签。</li></ul>
-<h3>3. 全能签 / 轻松签（手机签）</h3>
-<ol><li>在签名工具里导入自己的证书与描述文件（证书文件不要发给任何人）。</li>
-<li>导入下载好的 IPA；随机包名证书在这一步改 Bundle ID 为证书绑定包名。</li>
-<li>点签名，完成后点安装，等待主屏幕出现紫序图标。</li>
-<li>首次打开若提示未受信任：设置 → 通用 → VPN 与设备管理 → 信任对应开发者。</li></ol>
-<h3>4. iLoader（电脑签）</h3>
-<ol><li>电脑装 iLoader，iPhone 用数据线连接，手机上点「信任此电脑」。</li>
-<li>iLoader 里登录自己的 Apple ID（免费签选 Free 包），选择 IPA 安装。</li>
-<li>装好后同样到「VPN 与设备管理」信任开发者，再首次打开。</li></ol>
-<h3>5. 首次打开与必做设置</h3>
-<ol><li>打开紫序，先做「首次备份」，备份导出到文件 App 保存。</li>
-<li>看首页签名体检：当前 Bundle ID 与证书绑定包名一致、证书到期时间、权限是否齐全。</li>
-<li>在「签名与自动续签」里确认到期时间并开启到期通知；自动续签能力以签名体检结果为准，失败会明确提示原因。</li>
-<li>改任何系统项后，按提示注销或重启，再到「修改后验收」回读，开关打开不等于生效。</li></ol>
-<h3>6. 常见安装失败排查</h3>
-<table><tr><th>现象</th><th>排查</th></tr>
-<tr><td>无法安装 / 完整性验证失败</td><td>证书过期、设备不在证书名单、Bundle ID 与证书绑定包名不一致；重新核对包名大小写后重签。</td></tr>
-<tr><td>打开闪退或提示未受信任</td><td>先信任开发者；仍闪退多为证书被吊销或权限不符，换证书重签。</td></tr>
-<tr><td>装了两个紫序</td><td>改过 Bundle ID 就是新应用，数据不互通；确认新版可用并备份后删旧版。</td></tr>
-<tr><td>开关没反应</td><td>先查签名体检的包名与容器权限；随机包名证书未改包名时跨容器写入会被拒。</td></tr>
-<tr><td>证书到期打不开</td><td>用原证书重新签名覆盖安装（包名不变可保留数据）；提前开到期通知。</td></tr>
-<tr><td>iOS 25 或更低装不上</td><td>最低 iOS 26.0，旧系统不支持。</td></tr></table>
+<ol class="steps">
+<li><b>操作：</b>在手机浏览器打开下载页，点对应包的下载按钮。<span class="expect">预期：</span>浏览器提示下载文件，文件名带 Full 或 Free 和 58000047。<span class="fix">出错：</span>微信里打不开就点右上角「在浏览器中打开」再下载。</li>
+<li><b>操作：</b>下载完打开「文件」App →「下载」文件夹确认 IPA 在里面。<span class="expect">预期：</span>能看到 .ipa 文件和大小。<span class="fix">出错：</span>找不到就回浏览器下载列表点文件，选「存储到文件」。</li>
+<li><b>操作：</b>电脑下载的包传到手机，四选一：隔空投送（Mac 对 iPhone 最快）、微信文件传输助手、数据线导入文件 App、网盘下载到文件 App。<span class="expect">预期：</span>IPA 出现在手机文件 App 里。<span class="fix">出错：</span>微信传大文件被压缩改名时，保存后把后缀改回 .ipa。</li>
+<li><b>操作（可选校验）：</b>核对文件大小与上表一致；会算 SHA-256 的再比对摘要。<span class="expect">预期：</span>大小和摘要都对上。<span class="fix">出错：</span>对不上说明下错或损坏，删掉重下，不要签名安装。</li>
+</ol>
+
+<h3 id="tools">2. 使用工具清单：每个工具干什么、哪里获取、适合哪种证书</h3>
+<table><tr><th>工具</th><th>干什么</th><th>哪里获取</th><th>适合</th></tr>
+<tr><td>全能签</td><td>手机上导入证书、改签名 ID、签名、安装一条龙</td><td>只从开发者官方渠道/官方群公告获取，网上同名仿冒很多，不要随便下</td><td>通配证书、随机包名证书</td></tr>
+<tr><td>轻松签</td><td>同上，界面更简单，改 ID 入口在签名页</td><td>同上，只认官方渠道，防假冒收费站</td><td>通配证书、随机包名证书</td></tr>
+<tr><td>iLoader（电脑）</td><td>电脑上用自己的 Apple ID 免费签名安装，插线操作</td><td>GitHub 官方仓库 nab138/iLoader 的 Release 页下载对应系统版</td><td>免费 Apple ID（选 Free 包）</td></tr>
+<tr><td>AltStore / SideStore</td><td>用 Apple ID 自签并续签，SideStore 可在手机上续</td><td>AltStore 认 altstore.io，SideStore 认 docs.sidestore.io 官方文档</td><td>免费 Apple ID（选 Free 包）</td></tr>
+<tr><td>文件 App</td><td>iOS 自带，存 IPA、证书、备份，分享给签名工具</td><td>系统自带，不用下载</td><td>所有人必备</td></tr></table>
+<div class="notice">证书文件（.p12 和 .mobileprovision）和证书密码只放在自己手机/电脑里，不要发给任何人、不要传网盘公开链接。谁拿到你的证书谁就能冒充你签名。</div>
+
+<h3 id="bundle-id">3. 签名 ID 怎么换（重点）</h3>
+<p><b>什么是签名 ID：</b>就是 App 的 Bundle ID，相当于 App 的身份证号，紫序原包是 <code>com.fafa.lilashift.aurora</code>。<b>为什么要换：</b>随机包名证书的描述文件只允许一个固定包名（证书绑定的包名），包名对不上系统就拒绝安装、跨容器写入也会被拒，所以签名时必须把紫序的 ID 改成证书绑定的那个。<b>谁不用换：</b>通配证书（任意包名都行）不用改；免费 Apple ID 自签不用改，工具会自动处理。</p>
+<ol class="steps">
+<li><b>操作：</b>先找到证书绑定的包名：看买证书时商家给的包名字符串，或在签名工具导入证书后看描述文件显示的 Bundle ID。<span class="expect">预期：</span>拿到一串形如 <code>com.xxxx.yyyy</code> 的完整包名。<span class="fix">出错：</span>找不到就问证书商家要，不要自己编。</li>
+<li><b>操作：</b>把包名复制粘贴，不要手打。必须改时逐字核对大小写。<span class="expect">预期：</span>每个字母大小写与原包名完全一致。<span class="fix">出错：</span>最常见坑是大写 I 和小写 l 长得一样，例如包名中间是 <code>iI</code>（小写 i + 大写 I），打成 <code>il</code>（小写 i + 小写 l）就装不上，逐个字母对。</li>
+<li><b>操作：</b>在签名工具的签名页找到「Bundle ID / 包名 / 应用标识」输入框，删掉原值，粘贴证书绑定包名。<span class="expect">预期：</span>输入框显示的正是绑定包名。<span class="fix">出错：</span>找不到输入框说明工具版本不支持改 ID，换全能签/轻松签最新版。</li>
+<li><b>操作：</b>记住改 ID 等于新应用：和旧紫序并存、数据不互通。先装新版、打开确认正常、做好备份，再删旧版。<span class="expect">预期：</span>主屏幕可能出现两个紫序图标，这是正常的。<span class="fix">出错：</span>别急着删旧版，旧版里有你的备份和设置。</li>
+</ol>
+
+<h3 id="quan-neng">4. 全能签手把手（手机签，证书用户）</h3>
+<ol class="steps">
+<li><b>操作：</b>打开全能签 →「证书」页导入自己的 .p12 证书和 .mobileprovision 描述文件，输入证书密码。<span class="expect">预期：</span>证书列表显示到期时间和绑定包名。<span class="fix">出错：</span>导入失败多为密码错或文件损坏，重新从商家处获取，不要反复乱试。</li>
+<li><b>操作：</b>到「应用/签名」页点导入，从文件 App 选下载好的紫序 IPA。<span class="expect">预期：</span>列表出现紫序，显示原包名。<span class="fix">出错：</span>选不到 IPA 就先在文件 App 里长按 IPA → 分享 → 全能签。</li>
+<li><b>操作：</b>点紫序进签名页，选刚导入的证书；随机包名证书把 Bundle ID 改成证书绑定包名（见第 3 节），通配证书保持原样。<span class="expect">预期：</span>证书和包名都已选好。<span class="fix">出错：</span>包名逐字核对大小写，I 和 l 别看错。</li>
+<li><b>操作：</b>点「签名」，等进度走完。<span class="expect">预期：</span>提示签名成功，生成已签名包。<span class="fix">出错：</span>签名失败看报错：证书过期、描述文件与证书不配对、设备不在名单，三选一排查。</li>
+<li><b>操作：</b>点「安装」，系统弹窗点安装，回主屏幕等图标装完。<span class="expect">预期：</span>主屏幕出现紫序图标且不再是灰色。<span class="fix">出错：</span>装到一半失败多为包名与证书不符或设备未绑定，回到第 3 步核对。</li>
+</ol>
+
+<h3 id="qing-song">5. 轻松签手把手（手机签，证书用户）</h3>
+<ol class="steps">
+<li><b>操作：</b>打开轻松签 →「证书」导入 .p12 和描述文件并输密码。<span class="expect">预期：</span>证书显示有效、到期时间正常。<span class="fix">出错：</span>显示已过期就先续证书，过期证书签什么都装不上。</li>
+<li><b>操作：</b>「应用」页导入紫序 IPA（或文件 App 分享给轻松签）。<span class="expect">预期：</span>紫序出现在待签名列表。<span class="fix">出错：</span>导入的是压缩包就先解压，认准 .ipa 后缀。</li>
+<li><b>操作：</b>点「签名」，选证书；随机包名证书在包名输入框粘贴绑定包名，通配不用改。<span class="expect">预期：</span>签名页信息完整。<span class="fix">出错：</span>粘贴后检查首尾有没有多余空格。</li>
+<li><b>操作：</b>点开始签名，完成后点安装。<span class="expect">预期：</span>系统弹窗确认后主屏幕出现紫序。<span class="fix">出错：</span>无法验证 App 见第 8 节排查表。</li>
+</ol>
+
+<h3 id="iloader">6. iLoader 电脑签手把手（免费 Apple ID）</h3>
+<ol class="steps">
+<li><b>操作：</b>电脑从 GitHub 官方仓库 nab138/iLoader 下载 iLoader 并打开，iPhone 数据线连电脑，手机弹窗点「信任此电脑」并输锁屏密码。<span class="expect">预期：</span>iLoader 显示已连接你的设备。<span class="fix">出错：</span>没显示设备就换线、换 USB 口，Windows 先装好 Apple 驱动（装 iTunes 或 Apple Devices）。</li>
+<li><b>操作：</b>iLoader 里登录自己的 Apple ID。<span class="expect">预期：</span>登录成功进入安装页。<span class="fix">出错：</span>只在官方工具里输密码，不要把 Apple ID 密码发给任何人代签。</li>
+<li><b>操作：</b>选择下载好的 <b>Free 包</b> IPA 安装，包名不用改。<span class="expect">预期：</span>进度走完，主屏幕出现紫序。<span class="fix">出错：</span>免费签装 Full 包会因缺隧道权限失败，换 Free 包。</li>
+<li><b>操作：</b>装好后按第 7 节信任开发者再打开。免费签名有效期短（通常 7 天），到期用同样步骤重签覆盖，包名不变数据保留。<span class="expect">预期：</span>紫序正常打开。<span class="fix">出错：</span>到期打不开不是坏了，重签即可。</li>
+</ol>
+<p>AltStore / SideStore 同理：官方渠道安装工具，登录自己的 Apple ID，导入 Free 包签名安装，包名不用改，到期前在工具里续签。</p>
+
+<h3 id="after-install">7. 装好后必做：信任、首次打开、备份、令牌、更新续签</h3>
+<ol class="steps">
+<li><b>操作：</b>首次打开若提示未受信任：设置 → 通用 → VPN 与设备管理 → 点对应开发者 → 信任。<span class="expect">预期：</span>再点紫序能正常打开。<span class="fix">出错：</span>找不到开发者条目说明还没装成功或证书被吊销，回到签名步骤重装。</li>
+<li><b>操作：</b>打开紫序先做「首次备份」，备份导出到文件 App 保存。<span class="expect">预期：</span>备份卡片显示成功，文件 App 里有备份文件。<span class="fix">出错：</span>没备份不要改任何系统项，改坏了没法恢复。</li>
+<li><b>操作：</b>看首页签名体检：当前 Bundle ID 与证书绑定包名一致、证书到期时间、Siri 与 packet-tunnel 权限是否齐全。<span class="expect">预期：</span>体检无红色警告。<span class="fix">出错：</span>包名不一致就按第 3 节改对重签，不要硬用。</li>
+<li><b>操作：</b>随机包名证书用状态栏等 Facet 功能时，另装身份匹配的助手生成令牌，复制后贴入紫序对应页面保存；通配和免费签直接用，不用令牌。<span class="expect">预期：</span>紫序提示令牌已保存/通道可用。<span class="fix">出错：</span>令牌失效多为包名改动或证书更换，重新生成再贴一次；令牌不要发给别人。</li>
+<li><b>操作：</b>在「签名与自动续签」确认到期时间并开启到期通知；收到 App 内更新通知或 OTA 提示后，下载新版用原证书、原包名重新签名覆盖安装。<span class="expect">预期：</span>升级后数据保留。<span class="fix">出错：</span>换了包名就是新应用，数据不跟随，先备份再迁移。</li>
+<li><b>操作：</b>改任何系统项后按提示注销或重启，再到「修改后验收」回读。<span class="expect">预期：</span>验收显示已生效。<span class="fix">出错：</span>开关打开不等于生效，验收不过就看页面给出的简体原因。</li>
+</ol>
+
+<h3 id="troubleshoot">8. 常见失败排查表</h3>
+<table><tr><th>现象</th><th>最可能原因</th><th>怎么办</th></tr>
+<tr><td>无法安装 / 完整性验证失败</td><td>包名与证书绑定不一致、大小写填错（大写 I 与小写 l）</td><td>复制粘贴绑定包名逐字核对后重签</td></tr>
+<tr><td>签名成功但装不上</td><td>设备不在证书名单、证书过期或被吊销</td><td>查证书到期与设备绑定，过期先续证书</td></tr>
+<tr><td>无法验证 App / 未受信任</td><td>没信任开发者，或证书已被吊销</td><td>设置 → 通用 → VPN 与设备管理 → 信任；仍不行换证书重签</td></tr>
+<tr><td>打开闪退</td><td>证书吊销、权限不符、免费签装了 Full 包</td><td>免费签换 Free 包；证书用户核对描述文件权限后重签</td></tr>
+<tr><td>VPN / 状态栏等功能不可用</td><td>描述文件缺 packet-tunnel 或 Siri 权限</td><td>看签名体检权限项，缺权限要换带权限的证书，改设置补不出来</td></tr>
+<tr><td>装了两个紫序</td><td>改过 Bundle ID 就是新应用</td><td>正常现象；新版确认可用并备份后再删旧版</td></tr>
+<tr><td>开关没反应 / 写入被拒</td><td>随机包名证书没改包名、容器权限不足、令牌失效</td><td>先查签名体检包名与容器权限，再查令牌通道</td></tr>
+<tr><td>证书到期打不开</td><td>签名过期</td><td>原证书原包名重新签名覆盖安装，提前开到期通知</td></tr>
+<tr><td>iOS 25 或更低装不上</td><td>系统太旧</td><td>最低 iOS 26.0，升级系统或换设备</td></tr></table>
 
 <h2>二、全部功能实用教程（123 项）</h2>
 <p>功能目录 117 项 + Aurora 注册表 6 项。入口：底部五栏「首页／工具／网络／创作／我的」，首页可搜俗称（如「抖音全屏」「风控」「玻璃」「120帧」），长按收藏置顶，最近使用自动记录。</p>

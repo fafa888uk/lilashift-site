@@ -263,7 +263,7 @@ for(const [i,f] of guide.features.entries()){
 const shell=(path,title,desc,content)=>{const visual=path==='/'||path==='/experience/';return `<!doctype html><html lang="zh-CN"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>${e(path==='/'?title:title+' ｜ 紫序 LilaShift')}</title><meta name="description" content="${e(desc)}">
-  <meta name="color-scheme" content="light"><meta name="theme-color" content="#F7F8FA">
+  <meta name="color-scheme" content="light"><meta name="theme-color" content="#F4F0FF">
 <meta property="og:type" content="website"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="紫序 LilaShift">
   <meta property="og:title" content="${e(title)}"><meta property="og:description" content="${e(desc)}"><meta property="og:url" content="${site+path}">
   <meta property="og:image" content="${site}/assets/lila-share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="紫序 LilaShift · 开启更多能力，定制你的体验。"><meta name="twitter:card" content="summary_large_image">
@@ -279,6 +279,6 @@ for(const [path,[title,desc,fn]] of Object.entries(routes)){
 }
 await writeFile(new URL('robots.txt',base),'User-agent: *\nAllow: /\nSitemap: https://fafa888.uk/sitemap.xml\n');
 await writeFile(new URL('sitemap.xml',base),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...Object.keys(routes),'/tutorial/'].map(path=>`<url><loc>${site+path}</loc><lastmod>${e(String(sync.lastSuccess??'').slice(0,10))}</lastmod></url>`).join('')}</urlset>\n`);
-await writeFile(new URL('manifest.webmanifest',base),JSON.stringify({name:'紫序 LilaShift',short_name:'紫序',description:'查看紫序的真实界面，查询设备兼容性并下载 IPA。',lang:'zh-CN',start_url:'/',scope:'/',display:'standalone',background_color:'#F7F8FA',theme_color:'#F7F8FA',icons:[{src:'/assets/icon-192.png',sizes:'192x192',type:'image/png'},{src:'/assets/icon-512.png',sizes:'512x512',type:'image/png'},{src:'/assets/icon-maskable-512.png',sizes:'512x512',type:'image/png',purpose:'maskable'}]},null,2)+'\n');
+await writeFile(new URL('manifest.webmanifest',base),JSON.stringify({name:'紫序 LilaShift',short_name:'紫序',description:'查看紫序的真实界面，查询设备兼容性并下载 IPA。',lang:'zh-CN',start_url:'/',scope:'/',display:'standalone',background_color:'#F4F0FF',theme_color:'#F4F0FF',icons:[{src:'/assets/icon-192.png',sizes:'192x192',type:'image/png'},{src:'/assets/icon-512.png',sizes:'512x512',type:'image/png'},{src:'/assets/icon-maskable-512.png',sizes:'512x512',type:'image/png',purpose:'maskable'}]},null,2)+'\n');
 await writeFile(new URL('404.html',base),shell('/404/','未找到页面','紫序官方网站。',mast('404','没找到这个页面','可能是旧链接或地址有误。')+`<div class="actions">${btn('/','返回首页',true)}${btn('/guide/','查找功能')}${btn('/help/','前往帮助中心')}</div>`));
 console.log(`Generated ${Object.keys(routes).length} pages and a 404 from ${catalog.releases.length} releases and ${catalogCount} guide records.`);

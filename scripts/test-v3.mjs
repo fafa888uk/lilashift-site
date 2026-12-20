@@ -103,7 +103,7 @@ for(const [path,html] of htmlPages){
  const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
  assert.equal(ids.length,new Set(ids).size,'Duplicate ID on '+path);
  assert.equal((html.match(/<h1[\s>]/g)||[]).length,1);
- assert.ok(html.includes('content="#F7F8FA"')&&!html.includes('theme-v3.js'));
+ assert.ok(html.includes('content="#F4F0FF"')&&!html.includes('theme-v3.js'));
  for(const m of html.matchAll(/\s(?:href|src|poster|data-full)="([^"]+)"/g)){
   const url=new URL(m[1].replaceAll('&amp;','&'),`https://fafa888.uk/${path}`);
   if(url.origin!=='https://fafa888.uk')continue;
