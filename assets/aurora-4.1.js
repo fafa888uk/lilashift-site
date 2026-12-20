@@ -56,7 +56,7 @@ if(form){
       result.append(warning);
     }else if(tested){
       const ok=document.createElement('p');
-      ok.textContent='已达到核心功能最佳范围起点。单项功能仍受机型硬件、地区、账号、证书与运营商资格影响；iOS 27.3 beta 2 起部分核心写入被系统封堵。';
+      ok.textContent='已达到核心功能最佳范围起点。单项功能仍受机型硬件、地区、账号、证书与运营商资格影响；iOS 27.3 正式版封全部 MobileGestalt 核心新写入，原有修改可能被重置；已装 eSIM 可能继续用但不能新增，其余按机型、签名与真机状态判断。';
       result.append(ok);
     }else{
       const warning=document.createElement('p');
