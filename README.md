@@ -19,6 +19,7 @@ node scripts/serve-local.mjs 8080
 - scripts/handbook.mjs 维护准备清单、联系说明、远程条件与社群入口，使用已有开发者地址和 /community/#wechat-join。assets/handbook.css 与 handbook.js 仅在手册页加载。勾选进度只保存在当前浏览器，更新教程版本时同步更新存储键。
 - `data/captures.json` 首项记录真机素材来源。`frames` 的 `rect` 为 448 × 960 截帧中的 [左、上、宽、高]，标注和放大层共用坐标。图上看得到入口不等于功能已在设备生效。复用入口时按画面实际位置标注；系统页面示意图与紫序实拍分开。只保留已筛选的公开画面，不提交原始录屏、含称呼或位置的截图、证书、订阅和配对信息。更新视频时一起更新字幕、章节和图注。
 - `assets/native.css` 与 `assets/native.js` 负责主题、移动导航与教程搜索等增强；`scripts/presentation-v3.mjs` 与 `assets/aurora-4.1.js` 负责真机图、标注和视频。首屏不自动拉取 MP4，外站资料只作链接。
+- `data/download-pin.json`（可选）钉住官网下载置顶的构建号与双包（2026-12-21 临时回退至 58000050）；只影响下载置顶与首页下载按钮，不改 Release/OTA/教程，半小时同步不会覆盖。恢复跟随最新正式版时删除该文件并重新构建。
 - `scripts/sync-release-data.mjs` 只接受同版同构建的 Free 配套包，单独核验两份 SHA-256。校验工具只在浏览器本机读取文件。已重签文件与官方原包摘要不一致属于预期；网页不托管 IPA，也不发布新的 OTA。
 - 浏览器验收：按 `.github/workflows/site-check.yml` 安装 `playwright-core` 和 Chromium 后运行 `node scripts/test-aurora.mjs`，可用环境变量 `BROWSER_EXE` 指向本机 Chrome。触屏模拟检查网页行为，不代替 iPhone 真机功能验证。
 

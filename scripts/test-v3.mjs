@@ -92,8 +92,11 @@ for(const r of matrix.records){
   assert.ok(r.region!=='other'&&matrix.features.some(f=>f.key===r.feature));
 }
 const release=published.releases.find(r=>r.tag===published.latest.stable);
+// 官网下载钉版（data/download-pin.json）存在时，下载置顶应为钉版双包而非最新正式版。
+let downloadPin=null;try{downloadPin=json('data/download-pin.json');}catch{}
+const featuredAsset=downloadPin?downloadPin.full:release?.asset;
 for(const html of [home,read('downloads/index.html')]){
-  assert.equal(html.match(/data-ipa href="([^"]+)"/)?.[1],release?.asset?.url);
+  assert.equal(html.match(/data-ipa href="([^"]+)"/)?.[1],featuredAsset?.url);
   if(release?.asset?.signing==='requires-resigning')assert.match(html,/需重新签名/);
 }
 const files=[...pages.map(p=>(p?p+'/':'')+'index.html'),'404.html',...[...json('features.json').features,...json('features.json').archived].map(f=>`features/${f.route}/index.html`),'features/102/index.html','features/103/index.html'];
@@ -189,10 +192,11 @@ console.log(`Verified ${files.length} generated documents, release destinations,
  assert.ok(home.includes('kind="captions"')&&read('assets/native-tour.vtt').startsWith('WEBVTT'));
  for(const path of ['index.html','downloads/index.html','help/index.html']){
    const doc=read(path);
-   if(release?.freeAsset?.status==='verified'&&release.asset.status==='verified'){
-     assert.ok(doc.includes('data-ipa href="'+release.freeAsset.url+'"'),path+' Free');
-     if(path!=='index.html')assert.ok(doc.includes(release.freeAsset.sha256));
-   }else assert.ok(!doc.includes('data-ipa href="'+(release?.freeAsset?.url||'')+'"'));
+   const featuredFree=downloadPin?downloadPin.free:release?.freeAsset;
+   if(featuredFree?.status==='verified'&&featuredAsset?.status==='verified'){
+     assert.ok(doc.includes('data-ipa href="'+featuredFree.url+'"'),path+' Free');
+     if(path!=='index.html')assert.ok(doc.includes(featuredFree.sha256));
+   }else assert.ok(!doc.includes('data-ipa href="'+(featuredFree?.url||'')+'"'));
  }
  const sample={status:'released',tag:'v5.8.0',build:58000047,asset:{filename:'LilaShift_Full_5.8.0_58000047_unsigned.ipa'}};
  const name='LilaShift_Free_5.8.0_58000047_unsigned.ipa';

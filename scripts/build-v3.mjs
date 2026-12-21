@@ -14,6 +14,9 @@ const asset=Object.fromEntries(await Promise.all(bundles.map(async name=>{
 })));
 const load = async name => JSON.parse(await readFile(new URL(name,base),'utf8'));
 const [catalog, sync, guide, helpSources, communityConfig] = await Promise.all(['data/releases.json','data/sync.json','features.json','data/help-sources.json','data/community.json'].map(load));
+// 官网下载钉版（data/download-pin.json，可选）：只回退官网下载置顶，不改 Release/OTA/教程。
+// 删除该文件并重新构建即恢复跟随最新正式版；同步任务不会覆盖钉版。
+const downloadPin = await load('data/download-pin.json').catch(()=>null);
 // 官方社群二维码统一配置（data/community.json）：弹窗与社群页共用，换码只改这一处。
 // joinUrl 是群二维码解码出的入群申请链接，与二维码同为 7 天有效，换二维码时必须同步更新 joinUrl。
 const joinUrl=/^https:\/\/weixin\.qq\.com\/g\/[\w-]+$/.test(communityConfig.joinUrl||'')?communityConfig.joinUrl:'#';
@@ -34,6 +37,13 @@ const featureIndex = new Map(guide.features.map(f=>[f,f.route]));
 const groupTitle = name=>name.split(' · ').at(-1);
 const latest = channel => catalog.releases.find(r=>r.tag===catalog.latest[channel]);
 const stable=latest('stable'),beta=latest('beta');
+const pinAssetOk=(pack,kind)=>pack?.status==='verified'&&pack.filename===`LilaShift_${kind}_${downloadPin.tag.slice(1)}_${downloadPin.build}_unsigned.ipa`
+  &&pack.url===`https://github.com/fafa888uk/LilaShift-3.0/releases/download/${downloadPin.tag}/${pack.filename}`
+  &&Number.isSafeInteger(pack.bytes)&&pack.bytes>0&&/^[a-f0-9]{64}$/.test(pack.sha256);
+if(downloadPin&&!(downloadPin.tag===stable?.tag&&Number.isSafeInteger(downloadPin.build)&&pinAssetOk(downloadPin.full,'Full')&&pinAssetOk(downloadPin.free,'Free')))
+  throw new Error('data/download-pin.json 钉版数据与当前正式版不一致，拒绝构建');
+// 下载置顶对象：钉版时用钉版构建号与双包，其余页面（更新日志/OTA/教程）仍用 stable 真实数据。
+const featured=downloadPin?{...stable,build:downloadPin.build,asset:downloadPin.full,freeAsset:downloadPin.free}:stable;
 // 正式版置顶：Aurora Stable 正式通道永远排第一，其余通道随后（用户 2026-12-13 定版）
 const channelOrder={'aurora-stable':0,'aurora-beta':1,stable:2,beta:3,nightly:4};
 const channels=[...catalog.ota.channels].sort((a,b)=>(channelOrder[a.id]??99)-(channelOrder[b.id]??99));
@@ -75,13 +85,13 @@ const install={
   ota:stableChannel?`App 内 OTA 已推送 · ${channelNames[stableChannel.id]} · ${stable.tag}`:'当前版本暂无已确认的 App 内 OTA 推送。',
   direct:'网站仅提供安装包下载，暂不支持直接安装。'
 };
-const freePack=verifiedDownload(stable)&&stable?.freeAsset?.status==='verified'
-  &&stable.freeAsset.url===stable.asset.url.replace('_Full_','_Free_')
-  &&stable.freeAsset.filename===stable.asset.filename.replace('_Full_','_Free_')
-  &&stable.freeAsset.filename!==stable.asset.filename&&Number.isSafeInteger(stable.freeAsset.bytes)
-  &&stable.freeAsset.bytes>0&&/^[a-f0-9]{64}$/.test(stable.freeAsset.sha256)?stable.freeAsset:null;
+const freePack=verifiedDownload(featured)&&featured?.freeAsset?.status==='verified'
+  &&featured.freeAsset.url===featured.asset.url.replace('_Full_','_Free_')
+  &&featured.freeAsset.filename===featured.asset.filename.replace('_Full_','_Free_')
+  &&featured.freeAsset.filename!==featured.asset.filename&&Number.isSafeInteger(featured.freeAsset.bytes)
+  &&featured.freeAsset.bytes>0&&/^[a-f0-9]{64}$/.test(featured.freeAsset.sha256)?featured.freeAsset:null;
 const freeDownload=()=>freePack?'<a class="button secondary" data-ipa href="'+safe(freePack.url)+'">'+icon('down')+'下载 Free · '+size(freePack.bytes)+'</a>':'<span>Free 暂无已核对的安装包</span>';
-const primaryDownload=()=>verifiedDownload(stable)?`<a class="button primary" data-ipa href="${safe(stable.asset.url)}">${icon('down')}下载 Full · ${size(stable.asset.bytes)}</a><p class="browser-tip" hidden role="status">请从右上角菜单选择「在浏览器中打开」，再下载 IPA。安装请使用符合要求的 iOS 设备。</p>`:'<span>暂无可下载的正式版</span>';
+const primaryDownload=()=>verifiedDownload(featured)?`<a class="button primary" data-ipa href="${safe(featured.asset.url)}">${icon('down')}下载 Full · ${size(featured.asset.bytes)}</a><p class="browser-tip" hidden role="status">请从右上角菜单选择「在浏览器中打开」，再下载 IPA。安装请使用符合要求的 iOS 设备。</p>`:'<span>暂无可下载的正式版</span>';
 const qr=()=>`<a class="qr" href="${site}/"><img loading="lazy" width="132" height="132" src="/assets/site-qr.png" alt="打开紫序官网 fafa888.uk"><span>手机扫码打开官网</span></a>`;
 const present=presentation({e,a,btn,features:guide.features,stable,media,matrix,install,primaryDownload,freeDownload,telegram,dev,qr});
 const learn=learning({guide,e,a,btn,copy,present,site,hub,groups,dev});
@@ -157,16 +167,16 @@ const ota=()=>mast('OTA UPDATE CENTER','OTA 更新中心','只有公开清单通
  <section class="section">${sectionTitle('HISTORY','通道历史','旧版本仅供查阅。请在 App 中确认当前可用的更新。')}<div class="timeline">${[...new Map((catalog.ota.history??[]).map(h=>[h.version+'|'+h.build+'|'+h.channel+'|'+h.track,h])).values()].map(h=>`<details class="card" data-release="${e(channelGroup(h.track==='aurora'?'aurora-'+h.channel:h.channel))}"><summary><b>${e(h.version)} · Build ${e(h.build)}</b> <small>${e(h.track==='aurora'?'Aurora / '+h.channel:h.channel)} · ${ts(h.releaseAt)}</small></summary><p>${e(h.status==='withdrawn'?'已撤回。':'历史记录；不推荐旧包。')}</p><ul>${channelNotes(h).map(l=>`<li>${e(l)}</li>`).join('')}</ul></details>`).join('')}</div></section>
 `;
 
-const compareTable=()=>{const row=(label,fn)=>`<tr><th scope="row">${e(label)}</th>${[stable,beta].map(r=>`<td>${r?fn(r):'暂无公开版本'}</td>`).join('')}</tr>`;
- return `<section class="section" id="compare">${sectionTitle('COMPARE','正式版与测试版对比','按版本核对安装包与 App 内推送。')}<div class="compare-wrap"><table class="compare"><thead><tr><th scope="col">项目</th><th scope="col">正式版 ${e(stable?.tag??'')}</th><th scope="col">测试版 ${e(beta?.tag??'')}</th></tr></thead><tbody>
+const compareTable=()=>{const row=(label,fn)=>`<tr><th scope="row">${e(label)}</th>${[featured,beta].map(r=>`<td>${r?fn(r):'暂无公开版本'}</td>`).join('')}</tr>`;
+ return `<section class="section" id="compare">${sectionTitle('COMPARE','正式版与测试版对比','按版本核对安装包与 App 内推送。')}<div class="compare-wrap"><table class="compare"><thead><tr><th scope="col">项目</th><th scope="col">正式版 ${e(featured?.tag??'')}</th><th scope="col">测试版 ${e(beta?.tag??'')}</th></tr></thead><tbody>
  ${row('构建号',r=>e(r.build??'未公开'))}
  ${row('发布时间',r=>ts(r.publishedAt))}
  ${row('GitHub 发布',r=>e(r.status==='released'?'已发布':'状态：'+r.status))}
- ${row('OTA 推送',r=>e(otaPushText(r)))}
+ ${row('OTA 推送',r=>e(downloadPin&&r===featured?`官网下载已回退至 Build ${downloadPin.build}；App 内 OTA 不在此回退范围`:otaPushText(r)))}
  ${row('安装包',r=>e(r.asset?.filename??'未选择有效的单一 IPA')+' · '+e(size(r.asset?.bytes)))}
  ${row('SHA-256',r=>r.asset?.sha256?'<code>'+e(r.asset.sha256)+'</code>':'未公开')}
  ${row('签名安装',r=>e(packageInfo(r)))}
- ${row('建议',r=>e(r.prerelease?recommendedBeta(stable,beta):'日常使用首选；先核对签名与安装要求。'))}
+ ${row('建议',r=>e(r.prerelease?recommendedBeta(featured,beta):'日常使用首选；先核对签名与安装要求。'))}
  </tbody></table></div></section>`;};
 const packagePanel=(id,pack,desc,get)=>`<section id="${id}" class="package-choice">
  <h3>${id==='full'?'Full <span>内置 VPN</span>':'Free <span>个人自签</span>'}</h3><p>${e(desc)}</p>
@@ -178,10 +188,10 @@ const packagePanel=(id,pack,desc,get)=>`<section id="${id}" class="package-choic
  </section>`;
 const downloads=()=>mast('下载与安装','下载紫序',install.short)+`
  <section class="release-featured">${stable?`<article class="card featured" data-release="stable" id="${e(releaseId(stable))}">
- <span id="stable"></span><div class="release-head"><div><h2>${e(stable.tag)} <small>Build ${e(stable.build)}</small></h2>
- <p>两种包都需要自行签名。先选包型，再按教程安装。</p></div>${qr()}</div>
+ <span id="stable"></span><div class="release-head"><div><h2>${e(featured.tag)} <small>Build ${e(featured.build)}</small></h2>
+ <p>两种包都需要自行签名。先选包型，再按教程安装。${downloadPin?`官网正式版下载已回退至 Build ${e(downloadPin.build)}。`:''}</p></div>${qr()}</div>
  <div class="package-grid">
- ${packagePanel('full',verifiedDownload(stable)?stable.asset:null,'含网络隧道扩展。需带 packet-tunnel 权限的签名，主应用和扩展都要匹配。',primaryDownload)}
+ ${packagePanel('full',verifiedDownload(featured)?featured.asset:null,'含网络隧道扩展。需带 packet-tunnel 权限的签名，主应用和扩展都要匹配。',primaryDownload)}
  ${packagePanel('free',freePack,'使用免费 Apple 账户时选这个包。保留分享扩展，不含内置 VPN 隧道。',freeDownload)}
  </div>
  <div class="actions">${a('/tutorial/#install','安装与使用教程 →','text-link')}${a('/help/#install-check','校验安装包 →','text-link')}${a('/tutorial/#certificate','证书与签名说明 →','text-link')}${a('/tutorial/#service','购买与远程协助 →','text-link')}${a(dev,'联系开发者 ↗','text-link')}</div>
@@ -196,7 +206,7 @@ const downloads=()=>mast('下载与安装','下载紫序',install.short)+`
  ${card('03','其他方式与更新','了解 SideStore、到期续签，以及已经装过紫序时怎样更新。','/help/#install-other','查看其他方式 →')}</div>
  <section class="section"><details class="card"><summary>正式版与测试版对比</summary>${compareTable()}</details>
  ${filters()}<details id="history" class="release-archive card"><summary><span>历史版本与测试通道</span> <small>${distinctReleases.filter(r=>r.tag!==stable?.tag).length} 个版本</small></summary>
- <p class="version-advice">${e(recommendedBeta(stable,beta))}</p>
+ <p class="version-advice">${e(recommendedBeta(featured,beta))}</p>
  <div class="grid two">${distinctReleases.filter(r=>r.tag!==stable?.tag).map(r=>releaseBlock(r,r.tag===beta?.tag?'beta':null)).join('')}</div></details></section>${pubNotice()}`;
 
 function filters(nightly=false){return '<div class="filters" role="group" aria-label="版本通道筛选">'+[['all','全部'],['stable','正式版'],['beta','测试版'],...(nightly?[['nightly','Nightly']]:[])].map(([id,name])=>'<button type="button" class="button secondary" data-filter="'+id+'" aria-pressed="'+(id==='all')+'">'+name+'</button>').join('')+'</div>';}
@@ -229,7 +239,7 @@ const compatibility=()=>mast('兼容性','我的设备适合用哪些功能？',
 
 const feedback=()=>`<section class="section" id="feedback">${sectionTitle('FEEDBACK','反馈与兼容性问题','先查站内指南。若仍需帮助，请只提供复现所需的信息。')}<ol><li>记录 App 构建号、设备型号与 iOS 版本。</li><li>列出操作步骤、预期结果和实际结果。只附脱敏截图或日志，不提供账号、验证码、设备识别码、私钥或订阅。</li><li>准备好后，可通过官方邮箱联系开发者。本站不会自动上传或保存你的报告。</li></ol><div class="actions">${btn('mailto:fa@fafa888.uk','使用邮件发送反馈',true)}${a('/help/#troubleshoot','先查看故障排查 →','text-link')}</div></section>`;
 const audit=()=>`<section class="section" id="audit">${sectionTitle('IPA AUDIT','怎样阅读 IPA 审计','审计是对安装包的本地静态检查，不安装、不执行文件，也不保证安全。')}<p>先核对分发渠道和发布方公布的 SHA-256；再检查报告中的包内构成、签名信息和风险说明。不一致、来源不明或风险无法判断时，不要安装。</p>${a('/downloads/','核对公开安装包与摘要 →','text-link')}</section>`;
-const support=()=>mast('HELP CENTER','安装帮助与文件校验','按手边的设备选择安装方式，或校验已下载的 Full / Free 原包。')+helpContent({e,a,btn,opt,copy,dev,install,stable,primaryDownload,freeDownload,freePack,verifiedDownload})+feedback()+audit()+
+const support=()=>mast('HELP CENTER','安装帮助与文件校验','按手边的设备选择安装方式，或校验已下载的 Full / Free 原包。')+helpContent({e,a,btn,opt,copy,dev,install,stable:featured,primaryDownload,freeDownload,freePack,verifiedDownload})+feedback()+audit()+
  `<section class="section"><details class="card"><summary>更多安装提示</summary><ul>${helpSources.items.map(item=>`<li><strong>${e(item.title)}</strong>：${e(item.summary)}</li>`).join('')}</ul></details></section>`+community();
 const about=()=>mast('ABOUT LILASHIFT','关于紫序','紫序 LilaShift 是面向 iPhone 与 iPad 的独立开源系统工具箱，与 Apple Inc. 无关联。')+`<div class="grid two">${card('OPEN SOURCE','项目与维护', '查看项目源码、公开发布及贡献方式。',hub,'访问项目源码 ↗')}${card('DISCLOSURE','能力与风险', '功能目录不代表所有设备均已验证。请阅读适用条件，重要操作前先备份。','/legal/','隐私、条款与许可 →')}</div>${community()}`;
 const legal=()=>mast('POLICIES / LICENSE','隐私、条款与开源许可','站点行为说明、第三方服务与项目许可证。网页线性图标由本站绘制，沿用紫序品牌图标。')+`<div class="grid two">${card('PRIVACY','隐私与站点设置','官网前端不请求麦克风、相机或设备识别码，不加载分析追踪脚本。主题选择、功能手册筛选与社群提示偏好，只保存在当前浏览器本地，不上传。查询条件会写入页面网址，分享链接时请先检查。启动图对比使用本地临时图片，刷新或清除即释放。GitHub Pages 托管及外部站点按其政策处理访问数据。')}${card('TERMS','使用条款与免责声明','本站展示公开发布记录与文档，不提供设备支持保证。安装与配置前请备份并确认适用条件。紫序为独立项目，与 Apple Inc. 无关联。')}${card('APP LICENSE','紫序项目许可','源代码及其授权以项目仓库为准。','/assets/vendor/LICENSE-LilaShift.txt','站内查看 GPL-3.0 许可全文 →')}${card('VISUAL COMPONENTS','Liquid Glass UI · MIT','Bilal Abdullah Gürşen；保留 MIT 许可与作者署名。','/assets/vendor/LICENSE-LiquidGlass.txt','站内查看 MIT 许可全文 →')}</div>`;
