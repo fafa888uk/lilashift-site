@@ -136,9 +136,9 @@ export function learning({guide,e,a,btn,copy,present,site,hub,groups}){
       </section>
       ${directory()}
       <section class="chapter learn-card dev-preview" id="dev-preview">
-        <h2>开发预告</h2>
-        <p>微信实验室、充电功率、壁纸目录、健康中心与 Watch 数据仍在开发或复验中，未计入本版。开发分支还在清理 7 个保留入口。这里不提前列为已发布。</p>
-        <p>本目录按 5.8.0（58000047）的 71 个页面、46 个预设和 6 个独立入口统计，含 7 个保留入口。入口数不是已在所有设备上验证的功能数。</p>
+        <h2>正式版 58000050 新增</h2>
+        <p>微信实验室、充电功率、壁纸目录、健康中心与 Watch 来源标注已随正式版 58000050 发布，7 个不可用占位入口已移除。健康中心闪退已修复、待真机复验，读数需带 HealthKit 健康权限的证书。</p>
+        <p>本目录按 5.8.0（58000050）的 70 个页面、44 个预设和 6 个独立入口统计，共 120 项。入口数不是已在所有设备上验证的功能数。</p>
         ${links([[hub+'/tree/'+guide.generatedFrom+'/GestaltX','核对项目源码 ↗'],['/changelog/','更新日志 →']])}
       </section>
     </div>
