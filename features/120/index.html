@@ -9,6 +9,7 @@
   <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="紫序"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="stylesheet" href="/assets/site-v3.css?v=ad8d55eee423"><link rel="stylesheet" href="/assets/aurora-4.1.css?v=a22938a7e9eb"><link rel="stylesheet" href="/assets/community-popup.css?v=2e7c2f097b9a"><script type="module" src="/assets/site-v3.js?v=9e0ad47ab46c"></script><script type="module" src="/assets/aurora-4.1.js?v=8a452ab9a81a"></script><script type="application/json" id="lilashift-community-config">{"groupName":"紫序 LilaShift 官方交流群","joinUrl":"https://weixin.qq.com/g/AwYAAFt1SgLLen09SzEAAV_rkZNwTH3-wFsvE094aOzlTeSCLsqLrPCIoB4EaU6x","qrExpiresAt":"2026-12-24T00:00:00+08:00","qrExpiresLabel":"2026 年 12 月 24 日前","qrHeight":294,"qrImage":"/assets/wechat-official-group-20261217.png","qrUpdatedAt":"2026-12-17T05:00:00+08:00","qrWidth":304}</script><script type="module" src="/assets/community-popup.js?v=27627c1b57a8"></script>
   <link rel="stylesheet" href="/assets/native.css?v=2010ddea82b6"><script type="module" src="/assets/native.js?v=f9abac685451"></script>
+  <link rel="stylesheet" href="/assets/handbook.css?v=a1f444d5f4f2"><script type="module" src="/assets/handbook.js?v=d09ab2823279"></script>
   </head><body data-page="features"><a class="skip" href="#main">跳到正文</a><header class="top glass"><div class="nav-shell wrap">
   <a class="brand" href="/" aria-label="紫序 LilaShift 首页"><img src="/assets/lila-icon-72.webp" width="36" height="36" alt=""><span>紫序 <small>LilaShift</small></span></a>
   <button type="button" class="icon toggle" aria-label="打开导航" aria-expanded="false" aria-controls="main-nav"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
@@ -17,29 +18,38 @@
    <a href="/downloads/" class="button primary">下载紫序</a></div></div></header><main id="main" tabindex="-1" class="wrap inner detail"><article class="unit">
       <nav class="breadcrumbs" aria-label="当前位置"><a href="/tutorial/">使用教程</a><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg><a href="/guide/#feature-120">个性化</a></nav>
       <header class="unit-hd">
-        <div class="unit-meta"><span class="status-tag" data-state="conditional">有条件</span><span>页面 · v5.8.0 · 58000047</span></div>
+        <div class="unit-meta"><span class="status-tag" data-state="conditional">有条件</span><span>页面 · v5.8.0 · 58000054</span></div>
         <h1>字体安装</h1><p>导入字体预览，并核对支持的文档应用是否可以选用。</p>
+        <nav class="unit-jumps" aria-label="本篇导航"><a href="#entry">准备</a><a href="#walk">步骤</a><a href="#verify">验证</a><a href="#help">排错与恢复</a><a href="#support">找开发者</a></nav>
       </header>
       <div class="unit-body with-screen">
        <div class="unit-main">
         <section class="learn-card">
-          <h2>功能入口</h2><p class="route-label">首页 → 美化与系统 → 字体安装</p>
+          <h2 id="entry">功能入口</h2><p class="route-label">首页 → 美化与系统 → 字体安装</p>
+          <h3>开始前</h3><p>将有使用许可的 TTF、OTF 或 TTC 文件放进“文件”，单个不超过 64 MiB。仅想预览不必为了换系统字体购买证书；这里不会替换 iOS 界面字体。</p>
+
           <h3>适用条件</h3><p>需要有许可的 TTF、OTF 或 TTC；系统级注册还取决于签名权限。</p>
           <h3>所需权限</h3><p>按需授予页面所需权限；只查看说明无需额外授权。</p>
         </section>
         <section class="learn-card">
-          <h2>操作步骤</h2><ol class="step-list"><li>在「文件」中选字体，核对家族名与 PostScript 名称。</li><li>预览一段包含中文和数字的文字，查看注册结果。</li><li>重新打开支持自选字体的文档 App，在字体菜单中查找。</li></ol>
-          <h3>如何确认结果</h3><p>得到可预览的字形；能否在别的应用选用要另外确认。</p><p>能在目标文档中选中才表示可用，紫序预览不是全系统换字体。</p>
+          <h2 id="walk">操作步骤</h2>
+          <div class="practice" data-practice="120">
+           <div class="reader-meter" hidden><span role="status"></span><progress max="5" value="0"></progress><button type="button" data-reset>重置进度</button></div>
+           <ol class="step-list"><li>从首页「美化与系统 → 字体安装」进入「字体安装器」，点「选择 ttf / otf / ttc 并导入」，选择一个本地文件。</li><li>核对已解析的字体家族和 PostScript 名称。TTC 可能包含多个字体面，记录想使用的那一个。</li><li>在「预览」中分别看中英文、大小写和数字。出现预览注册失败的文字时，屏幕上的字形可能是系统回退字体。</li><li>确需给文档应用使用时，在对应记录点「尝试系统级安装」。当前签名需要具备字体安装权限，签名成功本身不保证具有这项权限。</li><li>点「刷新系统字体列表对照」，再到支持选字体的文档应用里新建测试文本，按家族名查找，切换前后比对字形。</li></ol>
+          </div>
+
+          <h3 id="verify">如何确认结果</h3><p>得到可预览的字形；能否在别的应用选用要另外确认。</p><p>“已导入”只代表有本地副本，“已系统级注册”还要结合字体列表和实际应用选字结果核对。系统已有同名字体时特别注意区分。</p>
           <p class="inline-tip">使用前核对设备、权限及备份。</p>
         </section>
         <section class="learn-card">
-          <h2>遇到问题</h2><p>字体重名、格式不支持或缺少注册权限时可能仅能预览。</p>
-          <h3>恢复方法</h3><p>先为相关文档换回其他字体，再按原安装方式移除该字体。</p>
+          <h2 id="help">遇到问题</h2><p>只在本页可见时，先检查注册结果和签名权限；只有英文改变时，检查该字体是否本来就缺少中文字形。</p>
+          <h3>恢复方法</h3><p>系统级注册可先「尝试注销」，不成功则到「设置 → 通用 → 字体」移除。「删除本地副本」只清紫序文件与记录，不会卸载已经注册的字体。</p>
           <div class="doc-links"><a class="text-link" href="/tutorial/#backup">备份与恢复 →</a><a class="text-link" href="/help/#feedback">反馈问题 →</a></div>
         </section>
+        <section class="learn-card" id="support"><div class="reader-help"><span>操作卡住了？</span><a class="text-link" href="/tutorial/#service">联系开发者 · 远程协助 →</a><a class="we-join" href="/community/#wechat-join"><span class="group-icon" aria-hidden="true"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18Zm0 4a3 3 0 1 1 0 6 3 3 0 1 1 0-6ZM6 18q6-7 12 0"/></svg></span><span><b>加入微信官方群</b><small>申请入群 · 查看二维码</small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></section>
         <section class="learn-card">
           <h2>验证依据</h2><p>按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。</p>
-          <div class="doc-links"><a class="text-link" href="https://github.com/fafa888uk/LilaShift-3.0/blob/3c407b05ca7dda164563ac95aabba37609155809/GestaltX/FeatureCatalog.swift#L642-L645">对应版本源码 ↗</a><a class="text-link" href="/compatibility/">查看适配条件 →</a><a class="text-link" href="https://support.apple.com/zh-cn/guide/iphone/iphb2517689c/27/ios/27">安装和管理字体 ↗</a></div>
+          <div class="doc-links"><a class="text-link" href="https://github.com/fafa888uk/LilaShift-3.0/blob/6a56bd60918e36506ba51f0023692f6d257e0224/GestaltX/FeatureCatalog.swift#L638-L641">对应版本源码 ↗</a><a class="text-link" href="/compatibility/">查看适配条件 →</a><a class="text-link" href="https://support.apple.com/zh-cn/guide/iphone/iphb2517689c/27/ios/27">安装和管理字体 ↗</a></div>
           <div class="actions"><button class="button secondary" type="button" data-copy="https://fafa888.uk/features/120/">复制本页链接</button><a class="text-link" href="/guide/#feature-120">在功能中心查看 →</a></div>
         </section>
        </div>
@@ -48,12 +58,12 @@
       <button type="button" class="device instruction-shot"  data-lightbox data-full="/assets/shots/native-beauty.webp" data-caption="美化与系统 · 字体安装 · iPhone Air · iOS 27.0.1 · 紫序 5.8.0 · 58000047" aria-label="放大美化与系统 · 字体安装">
       <img src="/assets/shots/native-beauty.webp" width="448" height="960" alt="美化与系统 · 字体安装" fetchpriority="high" decoding="async">
       <span aria-hidden="true" class="reticle" style="left:5.134%;top:83.229%;width:89.732%;height:7.396%"></span><span class="zoom-hint"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2.5 6.5L22 22M8 10h6m-3-3v6"/></svg></span></button>
-      <figcaption><b>美化与系统 · 字体安装</b><small>紫序 5.8.0 真机截帧 · 点按放大</small></figcaption>
+      <figcaption><b>美化与系统 · 字体安装</b><small>58000047 旧版入口参考 · 点按放大</small></figcaption>
     </figure>
 
   </div><a class="text-link" href="/tutorial/#list">查看全部教程 →</a></aside>
       </div>
-      <section class="unit-footer"><h2>同类功能</h2><div class="related"><a href="/features/119/">SpringBoard 调整</a><a href="/features/101/">Duo 全屏适配</a><a href="/features/100/">通话录音提示音</a><a href="/features/115/">时钟秒针冻结</a></div></section>
+      <section class="unit-footer"><h2>同类功能</h2><div class="related"><a href="/features/119/">SpringBoard 调整</a><a href="/features/101/">Duo 全屏适配</a><a href="/features/100/">通话录音提示音</a><a href="/features/125/">液态玻璃定制</a></div></section>
       <nav class="unit-next" aria-label="相邻教程"><a href="/features/119/">← SpringBoard 调整</a><a href="/features/101/">Duo 全屏适配 →</a></nav>
     </article><dialog class="lightbox" data-lightbox-dialog aria-label="查看真机截图">
     <div class="lightbox-bar"><p data-lightbox-caption></p><button class="frame-next" type="button" data-next-image hidden>下一张</button><button class="icon" type="button" data-lightbox-close aria-label="关闭预览" autofocus><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>

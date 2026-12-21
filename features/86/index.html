@@ -9,6 +9,7 @@
   <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="紫序"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="stylesheet" href="/assets/site-v3.css?v=ad8d55eee423"><link rel="stylesheet" href="/assets/aurora-4.1.css?v=a22938a7e9eb"><link rel="stylesheet" href="/assets/community-popup.css?v=2e7c2f097b9a"><script type="module" src="/assets/site-v3.js?v=9e0ad47ab46c"></script><script type="module" src="/assets/aurora-4.1.js?v=8a452ab9a81a"></script><script type="application/json" id="lilashift-community-config">{"groupName":"紫序 LilaShift 官方交流群","joinUrl":"https://weixin.qq.com/g/AwYAAFt1SgLLen09SzEAAV_rkZNwTH3-wFsvE094aOzlTeSCLsqLrPCIoB4EaU6x","qrExpiresAt":"2026-12-24T00:00:00+08:00","qrExpiresLabel":"2026 年 12 月 24 日前","qrHeight":294,"qrImage":"/assets/wechat-official-group-20261217.png","qrUpdatedAt":"2026-12-17T05:00:00+08:00","qrWidth":304}</script><script type="module" src="/assets/community-popup.js?v=27627c1b57a8"></script>
   <link rel="stylesheet" href="/assets/native.css?v=2010ddea82b6"><script type="module" src="/assets/native.js?v=f9abac685451"></script>
+  <link rel="stylesheet" href="/assets/handbook.css?v=a1f444d5f4f2"><script type="module" src="/assets/handbook.js?v=d09ab2823279"></script>
   </head><body data-page="features"><a class="skip" href="#main">跳到正文</a><header class="top glass"><div class="nav-shell wrap">
   <a class="brand" href="/" aria-label="紫序 LilaShift 首页"><img src="/assets/lila-icon-72.webp" width="36" height="36" alt=""><span>紫序 <small>LilaShift</small></span></a>
   <button type="button" class="icon toggle" aria-label="打开导航" aria-expanded="false" aria-controls="main-nav"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
@@ -17,29 +18,38 @@
    <a href="/downloads/" class="button primary">下载紫序</a></div></div></header><main id="main" tabindex="-1" class="wrap inner detail"><article class="unit">
       <nav class="breadcrumbs" aria-label="当前位置"><a href="/tutorial/">使用教程</a><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg><a href="/guide/#feature-86">备份与恢复</a></nav>
       <header class="unit-hd">
-        <div class="unit-meta"><span class="status-tag" data-state="conditional">有条件</span><span>页面 · v5.8.0 · 58000047</span></div>
+        <div class="unit-meta"><span class="status-tag" data-state="conditional">有条件</span><span>页面 · v5.8.0 · 58000054</span></div>
         <h1>配置备份</h1><p>为紫序配置保留可验证的副本，区分导入和真正恢复。</p>
+        <nav class="unit-jumps" aria-label="本篇导航"><a href="#entry">准备</a><a href="#walk">步骤</a><a href="#verify">验证</a><a href="#help">排错与恢复</a><a href="#support">找开发者</a></nav>
       </header>
       <div class="unit-body with-screen">
        <div class="unit-main">
         <section class="learn-card">
-          <h2>功能入口</h2><p class="route-label">我的 → 配置备份，或「首页 → 签名与安装 → 备份」</p>
+          <h2 id="entry">功能入口</h2><p class="route-label">首页 → 常用 → 备份，或我的 → 备份与恢复 → 配置备份</p>
+          <h3>开始前</h3><p>首次操作前先读取本机，确认正在编辑的是设备配置，而不是曾打开的本地文件。这里保存当前 MobileGestalt 配置文档，不替代整机备份。切换文件前先处理未保存的改动。</p>
+
           <h3>适用条件</h3><p>请同时做好整机备份。配置备份不等于整机、网络资料或桌面布局备份。</p>
           <h3>所需权限</h3><p>涉及本机配置，备份仅自己保存，不要发送到公共群或公开网盘。</p>
         </section>
         <section class="learn-card">
-          <h2>操作步骤</h2><ol class="step-list"><li>先核对当前设备和首次备份卡片；没有时使用页面的备份入口。</li><li>对选定记录使用「导出备份」，另存到紫序以外的「文件」目录并检查大小。</li><li>导入时核对格式、来源、字段数与验证提示，先「仅查看内容」或「保存到本地副本」。</li><li>确认需要回退且来源可信后，另存当前状态，选择「恢复到设备」，按提示重启再验收。</li></ol>
-          <h3>如何确认结果</h3><p>导出的是一份可再次选取的备份文件；导入时可以先预览内容。</p><p>保存本地只新增副本。恢复后在「已修改的值」和「修改后验收」复查目标项。</p>
+          <h2 id="walk">操作步骤</h2>
+          <div class="practice" data-practice="86">
+           <div class="reader-meter" hidden><span role="status"></span><progress max="7" value="0"></progress><button type="button" data-reset>重置进度</button></div>
+           <ol class="step-list"><li>打开「配置备份」，先读「备份范围」，点「创建备份」。灰色时检查是否已经读取设备、是否有任务正在进行。</li><li>在列表找到新卡片，核对日期、来源、版本和大小。点星标收藏，再点「备份备注」写清用途，例如「更新前 · 尚未调整外观」。</li><li>点「查看备份内容」辨认字段，再用「对比当前设备配置」检查差异。只想核对内容时，不需要进入「恢复到设备」。</li><li>要保留可回退的文件，在同机原件上点「导出备份 → 完整导出」，保存到自己控制的私人目录。确认在「文件」中能找到副本，再继续别的操作。</li><li>日后需要导入时点「选择配置备份文件」，一次选一份原始完整文件。阅读类型、原备份时间、验证结果和差异；选「保存到本地副本」或「稍后恢复」可先把导入与恢复分开。</li><li>确认确实要覆盖当前设备配置时，先为现在的状态另存备份。找准要回退的卡片，点「恢复到设备」，检查差异后再确认。仅保存到工作区不等于恢复到设备。</li><li>查看「最近一次恢复」与「上次恢复报告」，逐项确认哪些步骤通过。需要重启时先重启、回读，再点「重新验收」，最后查看系统对应功能。</li></ol>
+          </div>
+          <div class="read-deeper"><h3>第一次备份，先分清保存对象</h3><ul><li>应用配置：这里保存当前设备缓存文档或当时打开的文件，不包含相册、聊天记录、桌面布局、锁屏文字、独立启动图、键盘皮肤、配对信息或导入的壁纸包。</li><li>收藏、工具排序、显示设置：另进「我的 → 备份与恢复 → 偏好备份与恢复」。选择偏好备份后先读覆盖项目，想保留现状就取消。网络配置在网络页单独管理。</li><li>壁纸、图标和桌面：分别查找对应创作工具、「个性化备份」或「桌面布局备份」。硬件标识恢复和清除重建缓存都不是普通备份的必经步骤。</li></ul></div><div class="read-deeper"><h3>导入外部文件时，该选哪个按钮</h3><ul><li>仅查看内容：来源未核实或只能预览时，先找「查找本机原始备份」，或回原安装完整导出。历史文件缺少来源凭证、凭证暂不可用、摘要不匹配是不同问题。</li><li>若提示本机凭证暂时不可用，先解锁手机并回到前台，再重新验证。若明确提示不匹配或文件损坏，保留原文件并停止，不要改名或编辑文件后重试。</li><li>保存到本地副本：仅保存可查看副本。若出现「保存并预览设备恢复差异」或「立即恢复」，也要先核对预览，再决定是否继续。</li><li>遇到已编辑的副本：不想丢掉本地编辑就选「保留已编辑副本」；想把两份分开则「另存为新副本」。本地副本和目标设备是两个位置。</li><li>导入显示无变化时，不必反复保存或恢复。导入的卡片可能同时标注原备份时间和导入时间，按原备份时间判断要回退到哪一天。</li></ul></div><div class="read-deeper"><h3>导出、筛选和安全整理</h3><ul><li>完整文件含设备标识，只供本人保存。需要给开发者反馈时优先提供脱敏文字；确需样本可选「去标识化导出」，这种文件仅用于查看。</li><li>按来源区分本机与本地文件；按日期、版本、原因或备注搜索。备注最多 160 字，只存本机，不随导出迁移。</li><li>批量导出先筛选，再逐个勾选或全选筛选结果，核对数量、大小后点「导出所选备份」。完整压缩包也含设备信息，解压后逐份打开。</li><li>只看已验证的重复备份可帮助整理；先确认至少还有一份可靠原件。收藏项要先取消收藏才能删除；删除本地备份不会撤销当前设置，但会失去恢复点。</li></ul></div>
+          <h3 id="verify">如何确认结果</h3><p>导出的是一份可再次选取的备份文件；导入时可以先预览内容。</p><p>成功导入应能在列表辨认卡片、来源和校验状态。若只提示本地副本已核对，设备仍未恢复；只有设备恢复报告的回读结果及后续验收，才能说明本次恢复进展。</p>
           <p class="inline-tip">使用前核对设备、权限及备份。</p>
         </section>
         <section class="learn-card">
-          <h2>遇到问题</h2><p>历史校验提醒不等于来源可信。文件损坏、来源不明、身份不符或明确拦截时停止，不强行恢复。</p>
-          <h3>恢复方法</h3><p>用恢复前留存的同机备份重新对照；只导入副本时无需改动设备。</p>
+          <h2 id="help">遇到问题</h2><p>找不到卡片时切回「全部备份」，清除搜索和收藏、重复筛选。原件丢失、来源不明、摘要失败、布局不匹配或上次恢复中断时，先停止重复恢复，保留文件和报告。</p>
+          <h3>恢复方法</h3><p>预览时取消即可。已恢复后需要撤回，先寻找「恢复前备份」，核对时间和变化再按相同流程恢复。若报告写着回滚未独立确认，先重读设备，不要假定已经自动回到原样。</p>
           <div class="doc-links"><a class="text-link" href="/tutorial/#backup">备份与恢复 →</a><a class="text-link" href="/help/#feedback">反馈问题 →</a></div>
         </section>
+        <section class="learn-card" id="support"><div class="reader-help"><span>操作卡住了？</span><a class="text-link" href="/tutorial/#service">联系开发者 · 远程协助 →</a><a class="we-join" href="/community/#wechat-join"><span class="group-icon" aria-hidden="true"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18Zm0 4a3 3 0 1 1 0 6 3 3 0 1 1 0-6ZM6 18q6-7 12 0"/></svg></span><span><b>加入微信官方群</b><small>申请入群 · 查看二维码</small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></section>
         <section class="learn-card">
           <h2>验证依据</h2><p>按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。</p>
-          <div class="doc-links"><a class="text-link" href="https://github.com/fafa888uk/LilaShift-3.0/blob/3c407b05ca7dda164563ac95aabba37609155809/GestaltX/BackupsViews.swift#L338-L377">对应版本源码 ↗</a><a class="text-link" href="/compatibility/">查看适配条件 →</a><a class="text-link" href="https://support.apple.com/zh-cn/108366">Apple 整机备份图解</a><a class="text-link" href="https://support.apple.com/zh-cn/108771">Apple 整机备份方式对比 ↗</a></div>
+          <div class="doc-links"><a class="text-link" href="https://github.com/fafa888uk/LilaShift-3.0/blob/6a56bd60918e36506ba51f0023692f6d257e0224/GestaltX/FeatureCatalog.swift#L423-L426">对应版本源码 ↗</a><a class="text-link" href="/compatibility/">查看适配条件 →</a><a class="text-link" href="https://support.apple.com/zh-cn/108366">Apple 整机备份图解</a><a class="text-link" href="https://support.apple.com/zh-cn/108771">Apple 整机备份方式对比 ↗</a></div>
           <div class="actions"><button class="button secondary" type="button" data-copy="https://fafa888.uk/features/86/">复制本页链接</button><a class="text-link" href="/guide/#feature-86">在功能中心查看 →</a></div>
         </section>
        </div>
@@ -48,12 +58,12 @@
       <button type="button" class="device instruction-shot"  data-lightbox data-full="/assets/shots/native-backup.webp" data-caption="我的 · 配置备份 · iPhone Air · iOS 27.0.1 · 紫序 5.8.0 · 58000047" aria-label="放大我的 · 配置备份">
       <img src="/assets/shots/native-backup.webp" width="448" height="960" alt="我的 · 配置备份" fetchpriority="high" decoding="async">
       <span aria-hidden="true" class="reticle" style="left:5.134%;top:21.771%;width:89.732%;height:5.417%"></span><span class="zoom-hint"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2.5 6.5L22 22M8 10h6m-3-3v6"/></svg></span></button>
-      <figcaption><b>我的 · 配置备份</b><small>紫序 5.8.0 真机截帧 · 点按放大</small></figcaption>
+      <figcaption><b>我的 · 配置备份</b><small>58000047 旧版入口参考 · 点按放大</small></figcaption>
     </figure><figure class="lesson-screen" data-frame="1">
       <button type="button" class="device instruction-shot"  data-lightbox data-full="/assets/shots/native-signing.webp" data-caption="签名与安装 · 备份 · iPhone Air · iOS 27.0.1 · 紫序 5.8.0 · 58000047" aria-label="放大签名与安装 · 备份">
       <img src="/assets/shots/native-signing.webp" width="448" height="960" alt="签名与安装 · 备份" loading="lazy" decoding="async">
       <span aria-hidden="true" class="reticle" style="left:5.134%;top:40.104%;width:89.732%;height:7.917%"></span><span class="zoom-hint"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2.5 6.5L22 22M8 10h6m-3-3v6"/></svg></span></button>
-      <figcaption><b>签名与安装 · 备份</b><small>紫序 5.8.0 真机截帧 · 点按放大</small></figcaption>
+      <figcaption><b>签名与安装 · 备份</b><small>58000047 旧版入口参考 · 点按放大</small></figcaption>
     </figure>
     <div class="walk-pager" role="group" aria-label="切换步骤插图" hidden><button type="button" data-frame-index="0" aria-label="图 1：我的 · 配置备份" aria-pressed="true">图 1</button><button type="button" data-frame-index="1" aria-label="图 2：签名与安装 · 备份" aria-pressed="false">图 2</button></div>
   </div><a class="text-link" href="/tutorial/#backup">专题：先备份，再恢复 →</a></aside>

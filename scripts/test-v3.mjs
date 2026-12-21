@@ -96,7 +96,7 @@ for(const html of [home,read('downloads/index.html')]){
   assert.equal(html.match(/data-ipa href="([^"]+)"/)?.[1],release?.asset?.url);
   if(release?.asset?.signing==='requires-resigning')assert.match(html,/需重新签名/);
 }
-const files=[...pages.map(p=>(p?p+'/':'')+'index.html'),'404.html',...json('features.json').features.map(f=>`features/${f.route}/index.html`),'features/102/index.html','features/103/index.html'];
+const files=[...pages.map(p=>(p?p+'/':'')+'index.html'),'404.html',...[...json('features.json').features,...json('features.json').archived].map(f=>`features/${f.route}/index.html`),'features/102/index.html','features/103/index.html'];
 const captures=json('data/captures.json').captures;
 const htmlPages=new Map(files.map(path=>[path,read(path)]));
 for(const [path,html] of htmlPages){
@@ -145,13 +145,18 @@ console.log(`Verified ${files.length} generated documents, release destinations,
  const ld=JSON.parse(read('index.html').match(/application\/ld\+json">([^<]+)</)[1]);
  assert.equal(ld['@type'],'SoftwareApplication');assert.ok(!('aggregateRating' in ld)&&!('offers' in ld),'no fabricated rating/price');
  const feats=json('features.json').features;
- assert.equal(feats.length,123);
- assert.equal(new Set(feats.map(f=>f.route)).size,123);
- assert.equal(new Set(feats.map(f=>f.id)).size,123);
+ assert.equal(feats.length,122);
+ assert.equal(new Set(feats.map(f=>f.route)).size,122);
+ assert.equal(new Set(feats.map(f=>f.id)).size,122);
  assert.equal(new Set(feats.map(f=>f.category)).size,12);
- assert.equal(feats.filter(f=>f.status==='legacy').length,7);
- for(const [kind,n] of [['预设',46],['页面',71],['注册入口',6]])assert.equal(feats.filter(f=>f.kind===kind).length,n);
+ assert.equal(feats.filter(f=>f.status==='legacy').length,0);
+ for(const [kind,n] of [['预设',44],['页面',72],['注册入口',6]])assert.equal(feats.filter(f=>f.kind===kind).length,n);
  const tutorial=read('tutorial/index.html');
+ assert.equal(json('features.json').sourceVersion,'5.8.0 · 58000054');
+ assert.deepEqual(json('features.json').archived.map(f=>f.route).sort((a,b)=>a-b),[7,15,16,63,64,84,90]);
+ for(const target of ['wechat-join','environment','service','两瓶红牛','免费远程','证书或节点'])assert.ok(tutorial.includes(target),target);
+ assert.equal(feats.filter(f=>f.flow).length,6);
+ assert.equal(new Set(feats.map(f=>f.steps)).size,122);
  const currentFrames=new Set(captures.find(c=>c.build===58000047).files);
  for(const id of ['install','download','tools','bundle-id','quan-neng','qing-song','iloader','altstore','sidestore','after-install','backup','token','certificate','troubleshoot','q','list','chips','count','dev-preview','siri'])
    assert.ok(tutorial.includes('id="'+id+'"'),'missing tutorial anchor: '+id);
@@ -163,7 +168,9 @@ console.log(`Verified ${files.length} generated documents, release destinations,
    assert.ok(page.includes('验证依据')&&page.includes('功能入口')&&page.includes('恢复方法')&&page.includes('如何确认结果'));
    assert.ok(page.includes('/blob/'+json('features.json').generatedFrom+'/GestaltX/'+f.source),'source '+slug);
    assert.ok(Number.isSafeInteger(f.route)&&f.route>=0);
-   assert.ok(f.frames.length>=1&&f.shot===f.frames[0].shot,'missing annotated frame '+slug);
+   assert.ok(f.prepare && f.steps.split('\n').length>=4 && page.includes('data-practice=') && page.includes('/community/#wechat-join'),slug+' missing lesson');
+   if(f.flow)assert.ok(f.flow.length>=3&&page.includes('操作路线 · 示意')&&f.frames.length===0&&f.route>=125,'new page diagram '+slug);
+   else assert.ok(f.frames.length>=1&&f.shot===f.frames[0].shot,'missing annotated frame '+slug);
    assert.ok(f.steps.split('\n').length>=2&&f.expected!==f.steps.split('\n')[0],slug+' expected result must be distinct');
    assert.equal((page.match(/class="reticle"/g)||[]).length,f.frames.length,slug+' annotated frame count');
    for(const {shot,label,rect:[x,y,w,h]} of f.frames){

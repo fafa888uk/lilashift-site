@@ -9,6 +9,7 @@
   <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="紫序"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="stylesheet" href="/assets/site-v3.css?v=ad8d55eee423"><link rel="stylesheet" href="/assets/aurora-4.1.css?v=a22938a7e9eb"><link rel="stylesheet" href="/assets/community-popup.css?v=2e7c2f097b9a"><script type="module" src="/assets/site-v3.js?v=9e0ad47ab46c"></script><script type="module" src="/assets/aurora-4.1.js?v=8a452ab9a81a"></script><script type="application/json" id="lilashift-community-config">{"groupName":"紫序 LilaShift 官方交流群","joinUrl":"https://weixin.qq.com/g/AwYAAFt1SgLLen09SzEAAV_rkZNwTH3-wFsvE094aOzlTeSCLsqLrPCIoB4EaU6x","qrExpiresAt":"2026-12-24T00:00:00+08:00","qrExpiresLabel":"2026 年 12 月 24 日前","qrHeight":294,"qrImage":"/assets/wechat-official-group-20261217.png","qrUpdatedAt":"2026-12-17T05:00:00+08:00","qrWidth":304}</script><script type="module" src="/assets/community-popup.js?v=27627c1b57a8"></script>
   <link rel="stylesheet" href="/assets/native.css?v=2010ddea82b6"><script type="module" src="/assets/native.js?v=f9abac685451"></script>
+  <link rel="stylesheet" href="/assets/handbook.css?v=a1f444d5f4f2"><script type="module" src="/assets/handbook.js?v=d09ab2823279"></script>
   </head><body data-page="features"><a class="skip" href="#main">跳到正文</a><header class="top glass"><div class="nav-shell wrap">
   <a class="brand" href="/" aria-label="紫序 LilaShift 首页"><img src="/assets/lila-icon-72.webp" width="36" height="36" alt=""><span>紫序 <small>LilaShift</small></span></a>
   <button type="button" class="icon toggle" aria-label="打开导航" aria-expanded="false" aria-controls="main-nav"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
@@ -17,29 +18,38 @@
    <a href="/downloads/" class="button primary">下载紫序</a></div></div></header><main id="main" tabindex="-1" class="wrap inner detail"><article class="unit">
       <nav class="breadcrumbs" aria-label="当前位置"><a href="/tutorial/">使用教程</a><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg><a href="/guide/#feature-116">备份与恢复</a></nav>
       <header class="unit-hd">
-        <div class="unit-meta"><span class="status-tag" data-state="conditional">有条件</span><span>页面 · v5.8.0 · 58000047</span></div>
+        <div class="unit-meta"><span class="status-tag" data-state="conditional">有条件</span><span>页面 · v5.8.0 · 58000054</span></div>
         <h1>应用数据迁移</h1><p>迁移自己应用中可导出的文档和偏好。</p>
+        <nav class="unit-jumps" aria-label="本篇导航"><a href="#entry">准备</a><a href="#walk">步骤</a><a href="#verify">验证</a><a href="#help">排错与恢复</a><a href="#support">找开发者</a></nav>
       </header>
       <div class="unit-body with-screen">
        <div class="unit-main">
         <section class="learn-card">
-          <h2>功能入口</h2><p class="route-label">首页 → 文件与清理 → 应用数据迁移</p>
+          <h2 id="entry">功能入口</h2><p class="route-label">首页 → 文件与清理 → 应用数据迁移</p>
+          <h3>开始前</h3><p>只迁移自己的应用文档与设置。先确认应用本身是否有导出或同步功能；若有，优先用它。紫序迁移要有页面认可的文件访问能力，目标应用需要完全退出。</p>
+
           <h3>适用条件</h3><p>需要已核实的来源、目标应用和足够的本地空间，不能当作所有凭据的迁移。</p>
           <h3>所需权限</h3><p>迁移包可能含私人资料，请使用本机受保护的储存位置。</p>
         </section>
         <section class="learn-card">
-          <h2>操作步骤</h2><ol class="step-list"><li>优先使用应用自带迁移；另存源端原始资料。</li><li>核对应用身份、范围和导出包校验状态，保留目标端原有副本。</li><li>只在目标匹配且可恢复时导入，重新打开应用抽查文档和偏好。</li></ol>
-          <h3>如何确认结果</h3><p>检查目标环境能否识别已导入的数据，保留原副本。</p><p>重要文件能正常打开；账户登录与云端内容另行确认。</p>
+          <h2 id="walk">操作步骤</h2>
+          <div class="practice" data-practice="116">
+           <div class="reader-meter" hidden><span role="status"></span><progress max="5" value="0"></progress><button type="button" data-reset>重置进度</button></div>
+           <ol class="step-list"><li>在「首页 → 文件与清理 → 应用数据迁移」查看「选择应用」。在能正常读取自己数据的情况下，按应用标识确认来源；名称相近时不要只看图标。</li><li>点「导出迁移包」，等「已导出并校验」提示。分别记录打包文件数和跳过数，核对重要文档是否在本次迁移范围。</li><li>用「分享迁移包」保存自己的 .lilamig.zip 到私人目录，保留原始压缩包和文件名。迁移包包含个人文件，别发到公开群。</li><li>要还原时，先用目标应用自己的备份功能留一份现状，再完全退出目标应用。回紫序选中相同标识的应用，点「选择迁移包恢复到所选应用」。</li><li>核对覆盖提示。仅在目标、来源和同名文件覆盖范围都确认后，才选「确认恢复（先备份）」。完成后重新打开应用，用一个已知文档和一项偏好进行核对。</li></ol>
+          </div>
+
+          <h3 id="verify">如何确认结果</h3><p>检查目标环境能否识别已导入的数据，保留原副本。</p><p>看恢复并校验的文件数量，再验证应用能打开自己的文档。此包范围是文档、偏好设置及应用支持文件，不包含缓存或钥匙串，如需登录请使用应用自己的登录入口。</p>
           <p class="inline-tip">使用前核对设备、权限及备份。</p>
         </section>
         <section class="learn-card">
-          <h2>遇到问题</h2><p>目标版本不同、容量不足或校验失败时中止，不覆盖原数据。</p>
-          <h3>恢复方法</h3><p>使用导入前的回滚副本；确认成功前保留两端原件。</p>
+          <h2 id="help">遇到问题</h2><p>文件过大、超限或不可读可能被跳过。提示应用标识不一致、缺文件或校验失败时，回原应用重新导出。没有访问条件时改用该应用官方的迁移功能。</p>
+          <h3>恢复方法</h3><p>确认前可以取消。覆盖前原件备份位置见提示中的「紫序文档/FunToolsBackups」。发生失败先读回滚报告，保留原始迁移包和恢复前备份，不连续覆盖。</p>
           <div class="doc-links"><a class="text-link" href="/tutorial/#backup">备份与恢复 →</a><a class="text-link" href="/help/#feedback">反馈问题 →</a></div>
         </section>
+        <section class="learn-card" id="support"><div class="reader-help"><span>操作卡住了？</span><a class="text-link" href="/tutorial/#service">联系开发者 · 远程协助 →</a><a class="we-join" href="/community/#wechat-join"><span class="group-icon" aria-hidden="true"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18Zm0 4a3 3 0 1 1 0 6 3 3 0 1 1 0-6ZM6 18q6-7 12 0"/></svg></span><span><b>加入微信官方群</b><small>申请入群 · 查看二维码</small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></section>
         <section class="learn-card">
           <h2>验证依据</h2><p>按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。</p>
-          <div class="doc-links"><a class="text-link" href="https://github.com/fafa888uk/LilaShift-3.0/blob/3c407b05ca7dda164563ac95aabba37609155809/GestaltX/FeatureCatalog.swift#L618-L621">对应版本源码 ↗</a><a class="text-link" href="/compatibility/">查看适配条件 →</a><a class="text-link" href="https://support.apple.com/zh-cn/108771">Apple 整机备份方式对比 ↗</a></div>
+          <div class="doc-links"><a class="text-link" href="https://github.com/fafa888uk/LilaShift-3.0/blob/6a56bd60918e36506ba51f0023692f6d257e0224/GestaltX/FeatureCatalog.swift#L614-L617">对应版本源码 ↗</a><a class="text-link" href="/compatibility/">查看适配条件 →</a><a class="text-link" href="https://support.apple.com/zh-cn/108771">Apple 整机备份方式对比 ↗</a></div>
           <div class="actions"><button class="button secondary" type="button" data-copy="https://fafa888.uk/features/116/">复制本页链接</button><a class="text-link" href="/guide/#feature-116">在功能中心查看 →</a></div>
         </section>
        </div>
@@ -48,7 +58,7 @@
       <button type="button" class="device instruction-shot"  data-lightbox data-full="/assets/shots/native-files.webp" data-caption="文件与清理 · 应用数据迁移 · iPhone Air · iOS 27.0.1 · 紫序 5.8.0 · 58000047" aria-label="放大文件与清理 · 应用数据迁移">
       <img src="/assets/shots/native-files.webp" width="448" height="960" alt="文件与清理 · 应用数据迁移" fetchpriority="high" decoding="async">
       <span aria-hidden="true" class="reticle" style="left:5.134%;top:80.625%;width:89.732%;height:7.813%"></span><span class="zoom-hint"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2.5 6.5L22 22M8 10h6m-3-3v6"/></svg></span></button>
-      <figcaption><b>文件与清理 · 应用数据迁移</b><small>紫序 5.8.0 真机截帧 · 点按放大</small></figcaption>
+      <figcaption><b>文件与清理 · 应用数据迁移</b><small>58000047 旧版入口参考 · 点按放大</small></figcaption>
     </figure>
 
   </div><a class="text-link" href="/tutorial/#maintenance">专题：清理空间与处理文件 →</a></aside>

@@ -7,7 +7,7 @@ import { labels, aliasFor, howToFor, supportStatus, helpContent } from './suppor
 
 const base = new URL('../', import.meta.url);
 // A new generated document must never reuse a cached stylesheet or module from an older layout.
-const bundles=['site-v3.css','aurora-4.1.css','community-popup.css','site-v3.js','aurora-4.1.js','community-popup.js','install.css','install.js','native.css','native.js'];
+const bundles=['site-v3.css','aurora-4.1.css','community-popup.css','site-v3.js','aurora-4.1.js','community-popup.js','install.css','install.js','native.css','native.js','handbook.css','handbook.js'];
 const asset=Object.fromEntries(await Promise.all(bundles.map(async name=>{
   const bytes=await readFile(new URL('assets/'+name,base));
   return [name,'/assets/'+name+'?v='+createHash('sha256').update(bytes).digest('hex').slice(0,12)];
@@ -84,7 +84,7 @@ const freeDownload=()=>freePack?'<a class="button secondary" data-ipa href="'+sa
 const primaryDownload=()=>verifiedDownload(stable)?`<a class="button primary" data-ipa href="${safe(stable.asset.url)}">${icon('down')}下载 Full · ${size(stable.asset.bytes)}</a><p class="browser-tip" hidden role="status">请从右上角菜单选择「在浏览器中打开」，再下载 IPA。安装请使用符合要求的 iOS 设备。</p>`:'<span>暂无可下载的正式版</span>';
 const qr=()=>`<a class="qr" href="${site}/"><img loading="lazy" width="132" height="132" src="/assets/site-qr.png" alt="打开紫序官网 fafa888.uk"><span>手机扫码打开官网</span></a>`;
 const present=presentation({e,a,btn,features:guide.features,stable,media,matrix,install,primaryDownload,freeDownload,telegram,dev,qr});
-const learn=learning({guide,e,a,btn,copy,present,site,hub,groups});
+const learn=learning({guide,e,a,btn,copy,present,site,hub,groups,dev});
 const pubNotice=()=>`<aside class="notice">${status(sync.state)} <p>发布数据更新于 ${ts(sync.lastSuccess)}。${sync.state==='verified'?'':'部分信息可能已过期，请稍后重试。'}</p></aside>`;
 
 const distinctReleases=[...new Map(catalog.releases.map(r=>[r.tag,r])).values()];
@@ -99,7 +99,7 @@ const otaBlock=c=>`<article class="card release" id="channel-${e(c.id)}" data-ch
  ${available(c)&&channelNotes(c).length?`<details><summary>查看该通道更新说明</summary><ul>${channelNotes(c).map(line=>`<li>${e(line)}</li>`).join('')}</ul></details>`:''}</article>`;
 const community=()=>`<section class="section" id="community">${sectionTitle('COMMUNITY','和紫序保持联系','加入官方交流群，或者关注发布通知、反馈兼容性和使用问题。')}<div class="grid two">${card('01 / WECHAT GROUP','紫序官方交流群',`微信扫码加入，交流版本更新、使用方法与问题反馈。当前二维码${communityConfig.qrExpiresLabel}有效，过期后请以本页更新的二维码为准。`,'/community/','扫码加入官方社群 →')}${card('02 / UPDATES','Telegram 更新频道','以官方频道的版本公告为准。',telegram,'打开更新频道 ↗')}${card('03 / DEVELOPERS','联系开发者','通过 Telegram 账户联系开发者，证书与签名问题也可以先在这里沟通。切勿发送 Apple ID 密码、验证码、设备识别码或私钥。',dev,'Telegram 联系开发者 ↗')}${card('04 / FEEDBACK','问题反馈','请注明 App 版本、设备型号、系统版本和可复现步骤，并先对日志脱敏。',help,'打开站内反馈指引 →')}</div></section>`;
 const wechatIcon='<svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true"><path d="M8.7 4.2C4.9 4.2 1.8 6.9 1.8 10.2c0 1.9 1 3.6 2.7 4.7L3.9 17l2.5-1.3c.7.2 1.5.3 2.3.3.3 0 .7 0 1-.1-.2-.5-.3-1-.3-1.6 0-3.2 3-5.8 6.7-5.8.4 0 .8 0 1.2.1C16.2 5.9 12.8 4.2 8.7 4.2Z"/><path d="M22.2 14.6c0-3-2.8-5.4-6.2-5.4s-6.2 2.4-6.2 5.4 2.8 5.4 6.2 5.4c.7 0 1.4-.1 2-.3l2.1 1.1-.5-1.9c1.6-1 2.6-2.5 2.6-4.3Z"/><circle cx="6.4" cy="9.3" r="1" fill="#07c160"/><circle cx="11.2" cy="9.3" r="1" fill="#07c160"/><circle cx="13.9" cy="13.9" r=".9" fill="#07c160"/><circle cx="18.3" cy="13.9" r=".9" fill="#07c160"/></svg>';
-const officialGroup=()=>mast('OFFICIAL COMMUNITY','紫序 LilaShift 官方交流群','版本更新、使用交流与问题反馈，都可以在官方社群里聊。')+`<section class="section official-group" data-community-page><article class="card official-group-card"><div><span class="eyebrow">WECHAT <span>/</span> 官方社群</span><h2>点击申请加入</h2><p>点「点击申请加入」会跳到微信的入群申请页；在微信里打开本页时可直接申请，微信外打开若没有自动跳转，请保存二维码后打开微信从相册识别，或长按二维码识别。也可以打开微信「扫一扫」扫描二维码加入「紫序 LilaShift 官方交流群」。</p><ul class="official-group-notes"><li>申请链接与二维码同为 7 天有效，当前至 <time datetime="${e(communityConfig.qrExpiresAt.slice(0,10))}">${e(communityConfig.qrExpiresLabel)}</time>可用；过期后本页会换新链接与二维码。群人数较多时申请可能需要等待确认。</li><li>请勿在群里发送 Apple ID 密码、验证码、证书私钥、订阅链接等敏感信息。</li><li>反馈问题时请带上紫序版本、设备型号和 iOS 版本，方便定位。</li></ul><div class="community-actions"><a class="community-btn community-btn-join" href="${e(joinUrl)}" data-community-join>${wechatIcon}点击申请加入</a><button class="community-btn community-btn-save" type="button" data-community-save>保存二维码</button><button class="community-btn community-btn-wechat" type="button" data-community-open>${wechatIcon}打开微信</button></div><p class="community-hint" data-community-hint>点「点击申请加入」跳到微信申请页；若没有自动跳转，保存群二维码后打开微信「扫一扫」，从相册识别即可。</p><p class="community-status" data-community-status aria-live="polite"></p><div class="official-group-expired" data-community-expired hidden>当前申请链接与二维码已过期或暂时无法加载，正在更新。请稍后再来，或先关注 Telegram 更新频道获取版本消息。</div><div class="actions">${btn(telegram,'Telegram 更新频道 ↗')}${btn('/help/#feedback','问题反馈指引')}</div></div><figure class="official-group-qr"><img data-community-qr src="${e(communityConfig.qrImage)}" width="${e(communityConfig.qrWidth)}" height="${e(communityConfig.qrHeight)}" alt="紫序 LilaShift 官方交流群微信群二维码，${e(communityConfig.qrExpiresLabel)}有效"><figcaption>紫序 LilaShift 官方交流群 · 微信扫码加入</figcaption></figure></article></section>`;
+const officialGroup=()=>mast('OFFICIAL COMMUNITY','紫序 LilaShift 官方交流群','版本更新、使用交流与问题反馈，都可以在官方社群里聊。')+`<section class="section official-group" data-community-page id="wechat-join"><article class="card official-group-card"><div><span class="eyebrow">WECHAT <span>/</span> 官方社群</span><h2>点击申请加入</h2><p>微信内可直接点下方按钮申请。其他浏览器请保存二维码，再打开微信「扫一扫」从相册识别。电脑上可用手机直接扫码。</p><div class="community-actions"><a class="community-btn community-btn-join" href="${e(joinUrl)}" data-community-join>${wechatIcon}点击申请加入</a><button class="community-btn community-btn-save" type="button" data-community-save>保存二维码</button><button class="community-btn community-btn-wechat" type="button" data-community-open>${wechatIcon}打开微信</button></div><ul class="official-group-notes"><li>申请链接与二维码同为 7 天有效，当前至 <time datetime="${e(communityConfig.qrExpiresAt.slice(0,10))}">${e(communityConfig.qrExpiresLabel)}</time>可用；过期后本页会换新链接与二维码。群人数较多时申请可能需要等待确认。</li><li>请勿在群里发送 Apple ID 密码、验证码、证书私钥、订阅链接等敏感信息。</li><li>反馈问题时请带上紫序版本、设备型号和 iOS 版本，方便定位。</li></ul><p class="community-hint" data-community-hint>点「点击申请加入」跳到微信申请页；若没有自动跳转，保存群二维码后打开微信「扫一扫」，从相册识别即可。</p><p class="community-status" data-community-status aria-live="polite"></p><div class="official-group-expired" data-community-expired hidden>当前申请链接与二维码已过期或暂时无法加载，正在更新。请稍后再来，或先关注 Telegram 更新频道获取版本消息。</div><div class="actions">${btn(telegram,'Telegram 更新频道 ↗')}${btn('/help/#feedback','问题反馈指引')}</div></div><figure class="official-group-qr"><img data-community-qr src="${e(communityConfig.qrImage)}" width="${e(communityConfig.qrWidth)}" height="${e(communityConfig.qrHeight)}" alt="紫序 LilaShift 官方交流群微信群二维码，${e(communityConfig.qrExpiresLabel)}有效"><figcaption>紫序 LilaShift 官方交流群 · 微信扫码加入</figcaption></figure></article></section>`;
 const signingHelp=()=>`<section class="section" id="signing">${sectionTitle('INSTALLATION','安装之前，先确认签名','下载后先核对文件摘要、确认签名方式，再装到你的设备上。')}<div class="grid two">${card('01 / INSTALL','下载、校验与签名','核对文件摘要，确认签名与设备条件，再选择可信方式安装。','/help/#install','打开站内安装教程 →')}${card('02 / RECOVERY','先备份，再更新','切换版本前核对应用标识和签名是否一致。','/help/#recovery','查看备份与恢复 →')}</div>${a('/help/#troubleshoot','安装失败、无法验证或闪退？ →','text-link')}</section>`;
 
 const guidePanel=(dedicated=false)=>`<section id="guide" data-guide-sheet>
@@ -107,7 +107,7 @@ const guidePanel=(dedicated=false)=>`<section id="guide" data-guide-sheet>
    <div class="guide-controls" role="search" aria-label="搜索功能手册">
      <div class="guide-field"><label for="guide-query">搜索功能</label><input type="search" id="guide-query" placeholder="例如 eSIM、备份或 Siri"></div>
      <div class="guide-field guide-select-field"><label for="guide-category">按分类筛选</label><select id="guide-category"><option value="">所有分类（${catalogCount}）</option>${groups.map(([name,items])=>`<option value="${e(name)}">${e(groupTitle(name))}（${items.length}）</option>`).join('')}</select></div>
-     <div class="guide-field guide-status-field"><label for="guide-status">目录状态</label><select id="guide-status"><option value="">全部状态</option>${Object.entries(labels).map(([id,title])=>`<option value="${id}">${e(title)}</option>`).join('')}</select></div>
+     <div class="guide-field guide-status-field"><label for="guide-status">目录状态</label><select id="guide-status"><option value="">全部状态</option>${Object.entries(labels).filter(([id])=>guide.features.some(f=>f.status===id)).map(([id,title])=>`<option value="${id}">${e(title)}</option>`).join('')}</select></div>
    </div>
    <div class="guide-meta"><p id="guide-count" aria-live="polite">共 ${catalogCount} 项功能</p><button class="guide-clear" type="button" id="guide-clear" hidden>清除筛选</button><button class="guide-clear" type="button" id="guide-copy-view">复制当前视图链接</button></div>
  </div>
@@ -184,7 +184,7 @@ const downloads=()=>mast('下载与安装','下载紫序',install.short)+`
  ${packagePanel('full',verifiedDownload(stable)?stable.asset:null,'含网络隧道扩展。需带 packet-tunnel 权限的签名，主应用和扩展都要匹配。',primaryDownload)}
  ${packagePanel('free',freePack,'使用免费 Apple 账户时选这个包。保留分享扩展，不含内置 VPN 隧道。',freeDownload)}
  </div>
- <div class="actions">${a('/tutorial/#install','安装与使用教程 →','text-link')}${a('/help/#install-check','校验安装包 →','text-link')}${a('/tutorial/#certificate','没有证书？先看说明 →','text-link')}${a(dev,'联系开发者 ↗','text-link')}</div>
+ <div class="actions">${a('/tutorial/#install','安装与使用教程 →','text-link')}${a('/help/#install-check','校验安装包 →','text-link')}${a('/tutorial/#certificate','证书与签名说明 →','text-link')}${a('/tutorial/#service','购买与远程协助 →','text-link')}${a(dev,'联系开发者 ↗','text-link')}</div>
  <p class="inline-tip">紫序 5.8.0 在 iOS 27.3 正式版上仍可安装，但不支持 MobileGestalt 核心新写入。更换证书不会改变系统限制。${a('/compatibility/','查看适配条件 →','text-link')}</p>
  <details class="release-info"><summary>发布时间、更新与分享</summary>
  <p>${ts(stable.publishedAt)}　·　${e(install.ota)}</p>
@@ -255,7 +255,7 @@ const routes={
   '/tutorial/':['使用教程与安装指南','从 Full 和 Free 安装、首次备份到每项功能的入口、操作、验证和恢复，按步骤学习使用紫序。',learn.tutorial],
   '/ota/':['OTA 更新中心','查看紫序 Ed25519 验证的 OTA 通道、构建、SHA-256 和最近同步状态。',ota],
   '/experience/':['App 产品体验','浏览五大真机界面、功能专题及版本信息。',present.experience],
-  '/guide/':['功能中心','在站内搜索紫序功能、核对适用条件、查看验证状态并分享单条功能。',()=>mast('功能索引','功能中心',`紫序 v${guide.sourceVersion} · ${groups.length} 类，${catalogCount} 项。包括 ${guide.features.filter(f=>f.status==='legacy').length} 个保留入口，实际效果以设备验证为准。`)+guidePanel(true)],
+  '/guide/':['功能中心','在站内搜索紫序功能、核对适用条件、查看验证状态并分享单条功能。',()=>mast('功能索引','功能中心',`紫序 v${guide.sourceVersion} · ${groups.length} 类，${catalogCount} 项。44 个预设、72 个工具页面和 6 个常用入口。`)+`<div class="actions">${btn('/tutorial/','从安装开始') }${btn('/tutorial/#service','购买与远程协助')}${btn('#old-entries','7 个旧入口去向')}${btn('/community/#wechat-join','加入微信官方群')}</div>`+guidePanel(true)+`<section class="section" id="old-entries"><h2>旧版入口变动</h2><p>以下条目已移出正式版目录，旧链接保留历史说明。</p><div class="related">${guide.archived.map(f=>`<a id="feature-${f.route}" href="/features/${f.route}/">${e(f.title)}</a>`).join('')}</div></section>`],
   '/downloads/':['版本下载','下载对应通道已校验的紫序 IPA，区分正式版和 Aurora 测试版。',downloads],
   '/changelog/':['更新日志','查看紫序公开版本和 Aurora 测试版的更新记录。',changelog],
   '/status/':['服务状态','查看公开发布数据与 OTA 清单的最近一次同步结果。',service],
@@ -265,7 +265,7 @@ const routes={
   '/about/':['关于紫序','了解紫序开源项目、开发者与官方社区。',about],
   '/legal/':['隐私、条款与开源许可','查看紫序的网站行为、使用边界和许可证。',legal]
 };
-for(const f of guide.features){
+for(const f of [...guide.features,...guide.archived]){
   routes['/features/'+f.route+'/']=[f.title+'｜使用教程',(String(f.purpose??'')+' 适用条件：'+String(f.conditions??'')).replace(/\s+/g,' ').slice(0,155),()=>learn.featurePage(f)];
 }
 const aliases=new Map([...redirects].map(([old,id])=>['/features/'+old+'/','/features/'+id+'/']));
@@ -280,7 +280,8 @@ const shell=(path,title,desc,content)=>{const canonical=aliases.get(path)||path;
   ${path==='/404/'?'<meta name="robots" content="noindex">':`${aliases.has(path)?'<meta name="robots" content="noindex">':''}<link rel="canonical" href="${site+canonical}">`}<link rel="icon" href="${logo}" type="image/webp"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
   <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="紫序"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="stylesheet" href="${asset['site-v3.css']}"><link rel="stylesheet" href="${asset['aurora-4.1.css']}"><link rel="stylesheet" href="${asset['community-popup.css']}"><script type="module" src="${asset['site-v3.js']}"></script><script type="module" src="${asset['aurora-4.1.js']}"></script><script type="application/json" id="lilashift-community-config">${JSON.stringify(communityConfig).replace(/</g,'\\u003c')}</script><script type="module" src="${asset['community-popup.js']}"></script>${path==='/help/'?`<link rel="stylesheet" href="${asset['install.css']}"><script type="module" src="${asset['install.js']}"></script>`:''}
-  <link rel="stylesheet" href="${asset['native.css']}"><script type="module" src="${asset['native.js']}"></script>
+  <link rel="stylesheet" href="${asset['native.css']}"><script type="module" src="${asset['native.js']}"></script>${path==='/tutorial/'||path.startsWith('/features/')?`
+  <link rel="stylesheet" href="${asset['handbook.css']}"><script type="module" src="${asset['handbook.js']}"></script>`:''}
   </head><body data-page="${path.split('/')[1]||'home'}"><a class="skip" href="#main">跳到正文</a>${siteHeader(path)}<main id="main" tabindex="-1" class="${visual?'visual-main':'wrap inner'}${path.startsWith('/features/')?' detail':''}">${content}</main>${footer()}
 <button class="to-top" type="button" data-to-top aria-label="返回顶部" hidden>↑</button><output class="toast" aria-live="polite"></output>${path==='/'?`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'SoftwareApplication',name:'紫序 LilaShift',applicationCategory:'UtilitiesApplication',operatingSystem:minimum?'iOS '+minimum:'iOS',softwareVersion:stable?.tag?.replace(/^v/,'')??undefined,url:site+'/',downloadUrl:site+'/downloads/',author:{'@type':'Person',name:'紫序 LilaShift 开发者',url:'https://t.me/steam8871'},image:site+'/assets/lila-share.jpg',sameAs:[hub,telegram]})}</script>`:''}</body></html>`;};
 for(const [path,[title,desc,fn]] of Object.entries(routes)){

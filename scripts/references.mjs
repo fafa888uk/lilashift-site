@@ -2,6 +2,11 @@
 // The device/region limitations on the publisher's page take precedence.
 const apple='https://support.apple.com/zh-cn/';
 const entries=[
+  [[107],'guide/shortcuts/apd735880972/ios','把快捷指令添加到主屏幕'],
+  [[111],'120692','用库乐队制作自定义铃声'],
+  [[129],'104997','管理健康数据及其来源'],
+  [[25],'guide/iphone/iph31c1ca6c7/27/ios/27','使用音频混合'],
+  [[95,122],'https://developer.apple.com/help/account/reference/supported-capabilities-ios/','Apple 签名能力一览'],
   [[0,7,8,11,12,79], '127035','Apple 智能在中国大陆的适用条件'],
   [[9],'123720','iPhone 实时翻译使用条件'],
   [[9],'123185','通过 AirPods 实时翻译'],

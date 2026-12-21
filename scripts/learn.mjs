@@ -1,3 +1,4 @@
+import {handbook} from './handbook.mjs';
 import {readingFor} from './references.mjs';
 import {icon} from './presentation-v3.mjs';
 import {lessons,issues} from './lessons.mjs';
@@ -5,7 +6,8 @@ import {supportStatus} from './support-v3.mjs';
 
 // Routes are permanent bookmarks. The order of the catalog is deliberately independent.
 export const redirects=new Map([[102,75],[103,97]]);
-export function learning({guide,e,a,btn,copy,present,site,hub,groups}){
+export function learning({guide,e,a,btn,copy,present,site,hub,groups,dev}){
+  const book=handbook({e,a,btn,copy,dev});
   const entries=guide.features;
   const byNumber=new Map(entries.map(f=>[f.route,f]));
   const version=e(guide.sourceVersion);
@@ -13,7 +15,7 @@ export function learning({guide,e,a,btn,copy,present,site,hub,groups}){
   const steps=items=>`<ol class="step-list">${items.map(item=>`<li>${e(item)}</li>`).join('')}</ol>`;
   const links=refs=>refs?.length?`<div class="doc-links">${refs.map(([href,label])=>a(href,label,'text-link')).join('')}</div>`:'';
   const topics=ids=>`<div class="related">${ids.map(id=>byNumber.get(id)).map(f=>a(featurePath(f),f.title)).join('')}</div>`;
-  const shot=(key,label)=>`<figure class="lesson-screen">${present.zoom(key,label,'instruction-shot')}<figcaption>${e(label)}<br>真机截帧 · 点按放大</figcaption></figure>`;
+  const shot=(key,label)=>`<figure class="lesson-screen">${present.zoom(key,label,'instruction-shot')}<figcaption>${e(label)}<br>58000047 真机参考 · 点按放大</figcaption></figure>`;
   const siri=()=>`<figure class="siri-demo">
     <div lang="zh-Hant" class="ios-diagram" role="img" aria-label="Siri 系統設定示意：延伸功能下的 ChatGPT 和自動圖像查詢">
       <div><strong>Siri</strong><span>語言 <em>中文（國語）</em></span><small>延伸功能</small>
@@ -24,13 +26,10 @@ export function learning({guide,e,a,btn,copy,present,site,hub,groups}){
     <div>${body}</div></details>`;
   const method=(id,title,sub,rows,refs)=>route(id,title,sub,steps(rows)+links(refs));
   const link=(id,label)=>a('/tutorial/#'+id,label,'text-link');
-  const certificate=()=>route('certificate','没有证书，怎么选？','免费个人签名或向开发者咨询专用证书',`
-    <p>只用基础功能，可以先用自己的免费 Apple 账户签 Free。需要内置 VPN，先向开发者确认设备、证书和 Packet Tunnel 扩展的支持情况。价格与期限以本人回复为准。</p>
-    <p>来信请写：机型、iOS 版本、Full 或 Free、是否需要 VPN、Siri 或健康相关权限。询问权限不表示对应功能已在本版开放。不必附上设备标识、账号密码、验证码、证书文件或令牌。</p>
-    <div class="actions">${a('mailto:fa@fafa888.uk','fa@fafa888.uk','text-link')}${copy('fa@fafa888.uk','复制邮箱')}</div>`);
+  const certificate=()=>route('certificate','证书与签名怎么买？','免费签名、购买证书与签名服务的区别',book.certificate());
   const install=()=>`<section class="chapter installation-chapter" id="install">
     <div class="chapter-hd"><span>01</span><h2>下载与安装</h2></div>
-    <p>先按自己的签名条件选包，再按手边的设备选一种安装方法。</p>
+    <p>先检查设备，再选包。下面五种安装方式，选一种完成即可。</p>${book.kit()}
     <div class="learn-card">
       <h3 id="download">选择安装包</h3>
       <p>紫序 5.8.0 最低 iOS 26.0。两个版本都是未签名 IPA，下载后要自行签名。已有紫序，先备份，再核对签名团队和应用标识。</p>
@@ -51,14 +50,14 @@ export function learning({guide,e,a,btn,copy,present,site,hub,groups}){
         '等安装完成再拔线。首次打开如提示未受信任或需要开发者模式，按下方「安装后的系统提示」操作。记录到期日期，提前重新签名。'
       ],[['https://iloader.app/','iLoader 官网 ↗'],['https://github.com/nab138/iloader','项目与发行版 ↗']])}
       ${method('altstore','AltStore Classic','Windows / Mac · 通过 AltServer 安装和刷新',[
-        '下载 AltServer。Windows 请按当前安装文档准备 iTunes 及连接组件，Mac 使用 Finder。USB 连接并信任后，在电脑端核对设备，按需开启 Wi-Fi 同步。',
-        '运行 AltServer，在菜单里选 Install AltStore 和自己的设备。按要求登录个人 Apple 账户，在手机上完成信任。',
+        '下载 AltServer。Windows 按 AltStore 当前文档安装 Microsoft Store 版 iTunes，Mac 使用 Finder。USB 连接并信任后，在电脑端核对设备，按需开启 Wi-Fi 同步。',
+        '运行 AltServer，在菜单里选 Install AltStore 和自己的设备。在本人电脑上登录个人 Apple 账户，在手机上完成信任。',
         '保持 AltServer 运行，设备通过数据线或同一局域网连接。把 Free 包存到「文件」，打开 AltStore → My Apps → ＋，选择该文件。',
-        '签名完成后在 My Apps 里检查有效期。续签时先确认 AltServer 可连接，再点 Refresh All；以到期日确实延后为准。'
+        '免费个人签名通常为 7 天，在 My Apps 核对有效期。续签时先确认 AltServer 可连接，再点 Refresh All；以到期日确实延后为准。'
       ],[['https://faq.altstore.io/altstore-classic/how-to-install-altstore-windows','Windows 图文 ↗'],['https://faq.altstore.io/altstore-classic/how-to-install-altstore-macos','Mac 图文 ↗'],['https://faq.altstore.io/altstore-classic/your-altstore','使用手册 ↗']])}
       ${method('sidestore','SideStore','首次安装按项目向导，后续在设备上刷新',[
         '按 SideStore 当前安装向导准备电脑和手机，先装好 SideStore 及其要求的连接组件。涉及设备配对的资料保存在本机，不传群。',
-        '完成官方向导中的设备连接设置，用自己的 Apple 账户登录。只在有需要时启用其本地连接配置，避免与其他 VPN 抢占连接。',
+        '完成官方向导中的设备连接设置，按向导在 LocalDevVPN 中连接，再回 SideStore 用自己的 Apple 账户登录。只在有需要时启用其本地连接配置，避免与其他 VPN 抢占连接。',
         '把紫序 Free 存入「文件」。打开 SideStore 的 My Apps，点 ＋，选 Free IPA。若提示额度不足，先核对已签应用和扩展占用。',
         '等安装记录和有效期出现，打开紫序确认版本。到期前按 SideStore 说明在所需网络条件下刷新，确认新有效期。'
       ],[['https://docs.sidestore.io/docs/installation/install','SideStore 安装图解 ↗']])}
@@ -76,7 +75,7 @@ export function learning({guide,e,a,btn,copy,present,site,hub,groups}){
       ${method('qing-song','轻松签','向轻松签作者获取工具，使用自己的证书',[
         '从作者处购买并安装轻松签。在文件列表导入证书和描述文件，只在本机输入证书密码；到证书管理核对期限与设备。',
         '将下载好的 IPA 导入文件列表，点该文件，选择导入应用库。到「应用 → 未签名」选择正确的紫序包。',
-        '点「签名」，核对证书与签名 ID。Full 需同时支持 Packet Tunnel。若提示扩展不匹配，取消并检查包型，而不是忽略提示。',
+        '点「签名」，核对证书与签名 ID，检查签名工具是否保留了所需的扩展。Full 需同时支持 Packet Tunnel。若提示扩展不匹配，取消并检查包型，而不是忽略提示。',
         '在「已签名」里点安装。安装完成后返回主屏幕核对能否启动，再做首次备份。'
       ],[['/tutorial/#bundle-id','怎样核对签名 ID →']])}
       ${method('trust','安装后的系统提示','只在系统要求时操作',[
@@ -100,18 +99,18 @@ export function learning({guide,e,a,btn,copy,present,site,hub,groups}){
     </div>
   </section>`;
   const shortNames=['首次打开','备份与恢复','个性化','订阅与 VPN','壁纸创作','Siri 与智能','eSIM','文件与清理','更新与续签'];
-  const side=[['install','下载与安装'],...lessons.map((l,i)=>[l.id,shortNames[i]]),['troubleshoot','问题排查'],['list','全部功能'],['dev-preview','开发预告']];
-  const commonSearch=[['安装','install'],['签名体检','after-install'],['备份','backup'],['液态玻璃','personalize'],['Siri','siri'],['eSIM','esim']];
-  const quickLessons=[['install','下载与安装','ipa 安装 下载 最低系统 Full Free'],['iloader','iLoader 安装','电脑 apple id 免费签名'],['altstore','AltStore Classic 安装','电脑 免费签名 altserver'],['sidestore','SideStore 安装','免费签名'],['quan-neng','全能签安装','手机证书'],['qing-song','轻松签安装','手机证书'],['bundle-id','签名 ID 怎么填','包名 bundle id 随机 通配'],['trust','系统信任与开发者模式','安装 提示'],['certificate','没有证书怎么办','邮箱 联系开发者 购买证书 价格'],['token','美化访问权限','令牌 助手 hotd0g'],...lessons.map(l=>[l.id,l.title,l.intro])];
+  const side=[['install','下载与安装'],['service','购买与远程协助'],...lessons.flatMap((l,i)=>l.id==='network'?[[l.id,shortNames[i]],['environment','节点与环境']]:[[l.id,shortNames[i]]]),['troubleshoot','问题排查'],['list','全部功能'],['dev-preview','版本与旧入口']];
+  const commonSearch=[['签名证书','certificate'],['配置备份','backup'],['网络环境','environment']];
+  const quickLessons=[['service','购买与远程协助','免费远程 远程操作 两瓶红牛 证书购买 开发者 联系 协助签名'],['environment','节点和环境怎么选','环境不干净 网络异常 节点购买 购买节点 DNS IP 出口'],['prepare','安装工具清单','安装前 电脑 准备 材料'],['group-join','加入微信官方群','微信 官方群 社群 扫码 群组'],['install','下载与安装','ipa 安装 下载 最低系统 Full Free'],['iloader','iLoader 安装','电脑 apple id 免费签名'],['altstore','AltStore Classic 安装','电脑 免费签名 altserver'],['sidestore','SideStore 安装','免费签名'],['quan-neng','全能签安装','手机证书'],['qing-song','轻松签安装','手机证书'],['bundle-id','签名 ID 怎么填','包名 bundle id 随机 通配'],['trust','系统信任与开发者模式','安装 提示'],['certificate','没有证书怎么办','邮箱 联系开发者 购买证书 价格'],['token','美化访问权限','令牌 助手 hotd0g'],...lessons.map(l=>[l.id,l.title,l.intro])];
   const directory=()=>`<section class="chapter" id="list"><div class="chapter-hd"><h2>全部功能</h2><span>${entries.length}</span></div>
     <p>按分类展开查看，或${a('/guide/','按状态筛选 →','text-link')}。每项含入口、条件、操作、确认方法、常见问题与恢复方式。</p>
     <div class="learn-card lesson-directory">${groups.map(([name,items])=>route('group-'+items[0].route,name,items.length+' 项',
-      `<div class="catalog-links">${items.map(f=>`<a href="${featurePath(f)}" data-lesson-index="${e([f.title,f.alias,f.english,f.category,f.purpose].join(' '))}"><span>${e(f.title)}</span><small>${e(supportStatus(f).label)}</small></a>`).join('')}</div>`)).join('')}</div>
+      `<div class="catalog-links">${items.map(f=>`<a href="${featurePath(f)}" data-lesson-index="${e([f.title,f.alias,f.english,f.category,f.purpose,f.entry,...(f.sections||[]).map(s=>s.title)].join(' '))}"><span>${e(f.title)}</span><small>${e(supportStatus(f).label)}</small></a>`).join('')}</div>`)).join('')}</div>
   </section>`;
   const tutorial=()=>`<section class="learn-head mast"><div>
-    <p class="eyebrow">紫序 v${version}　·　${e(guide.updated)}</p>
+    <p class="eyebrow"><span class="edition-dot"></span>紫序正式版　v${version}</p>
     <h1>使用教程</h1>
-    <p>从第一次安装到日常使用，按步骤操作，再对照真机画面确认结果。</p>
+    <p>第一次安装，先选签名方式。已经装好？查找你想用的功能。</p>
     <div class="learn-search" role="search" data-lesson-search hidden>
       <label>${icon('search')}<input id="q" type="search" aria-label="搜索教程" autocomplete="off" placeholder="搜索 ${entries.length} 项功能和安装教程"></label>
       <div class="lookup" hidden><div><p role="status" id="count"></p><button type="button" data-clear-query>清除</button></div>
@@ -121,24 +120,28 @@ export function learning({guide,e,a,btn,copy,present,site,hub,groups}){
     </div>
     <div id="chips">${commonSearch.map(([label,id])=>link(id,label)).join('')}${link('list','全部 '+entries.length+' 项 →')}</div>
     </div>
-    <a href="/experience/#video" class="mini-film">${icon('play')}<span>真机导览<small>44 秒 · 中文字幕</small></span></a>
+    ${book.cover()}
   </section>
+  ${book.start()}
+  <div class="book-invite" id="group-join">${book.community()}<span>还没加入？在群里交流使用心得，获取版本通知。</span>${link('service','证书、节点与远程协助 →')}</div>
   <div class="learn-grid">
     <nav class="lesson-nav" aria-label="教程章节">
       <label hidden>章节<select data-chapter-select>${side.map(([id,name])=>`<option value="${id}">${e(name)}</option>`).join('')}</select></label>
       <div><b>本页目录</b>${side.map(([id,name])=>`<a href="#${id}">${e(name)}</a>`).join('')}</div>
     </nav>
     <div class="learn-content">
-      ${install()}${lessons.map(chapter).join('')}
+      ${install()}${book.service()}${lessons.map((l,i)=>chapter(l,i)+(l.id==='network'?book.network():'')).join('')}
       <section class="chapter" id="troubleshoot"><div class="chapter-hd"><h2>问题排查</h2></div>
         <div class="learn-card">${issues.map(([q,reply,target],i)=>route('issue-'+i,q,'',`<p>${e(reply)}</p>${a(target.startsWith('#')?'/tutorial/'+target:target,'查看对应步骤 →','text-link')}`)).join('')}</div>
         <p>仍未解决？${a('/help/#feedback','整理一份不含隐私的反馈 →','text-link')}</p>
       </section>
       ${directory()}
       <section class="chapter learn-card dev-preview" id="dev-preview">
-        <h2>正式版 58000054 新增</h2>
-        <p>微信实验室、充电功率、壁纸目录、健康中心与 Watch 来源标注已随正式版 58000054 发布，7 个不可用占位入口已移除。健康中心闪退已修复、待真机复验，读数需带 HealthKit 健康权限的证书。</p>
-        <p>本目录按 5.8.0（58000054）的 70 个页面、44 个预设和 6 个独立入口统计，共 120 项。入口数不是已在所有设备上验证的功能数。</p>
+        <h2>本版更新与旧入口</h2>
+        <p>58000054 的功能目录包含 44 个预设和 72 个工具页面，另有 6 个常用入口。共 ${entries.length} 篇教程，不代表每台设备都支持。旧版真机图用于定位，标注的构建号与本文说明分开。</p>
+        ${topics([127,125,130,113,126,128,129])}
+        <h3>以下 7 个旧入口已移除</h3>
+        <div class="related">${guide.archived.map(f=>a(featurePath(f),f.title)).join('')}</div>
         ${links([[hub+'/tree/'+guide.generatedFrom+'/GestaltX','核对项目源码 ↗'],['/changelog/','更新日志 →']])}
       </section>
     </div>
@@ -146,44 +149,53 @@ export function learning({guide,e,a,btn,copy,present,site,hub,groups}){
 
   // Bright callouts are separate from the original footage; the linked
   // images remain unmodified. Coordinates refer to the 448×960 source frame.
-  const walk=f=>`<div class="walk" data-walk>
+  const walk=f=>f.flow?`<div class="flow-diagram"><span>操作路线 · 示意</span>${f.flow.map((action,i)=>`<div><i>0${i+1}</i>${e(action)}</div>`).join('')}</div>`:`<div class="walk" data-walk>
     ${f.frames.map(({shot:key,label,rect},i)=>`<figure class="lesson-screen" data-frame="${i}">
       ${present.zoom(key,label,'instruction-shot',!i,'',rect)}
-      <figcaption><b>${e(label)}</b><small>紫序 5.8.0 真机截帧 · 点按放大</small></figcaption>
+      <figcaption><b>${e(label)}</b><small>58000047 旧版入口参考 · 点按放大</small></figcaption>
     </figure>`).join('')}
     ${f.frames.length>1?`<div class="walk-pager" role="group" aria-label="切换步骤插图" hidden>${f.frames.map(({label},i)=>`<button type="button" data-frame-index="${i}" aria-label="图 ${i+1}：${e(label)}" aria-pressed="${i===0}">图 ${i+1}</button>`).join('')}</div>`:''}
   </div>`;
   const featurePage=f=>{
     const index=entries.indexOf(f);
-    const prev=entries[index-1],next=entries[index+1];
+    const prev=entries[index-1],next=index<0?null:entries[index+1];
     const companion=lessons.find(l=>l.links.includes(f.route));
     const related=entries.filter(x=>x.category===f.category&&x!==f).sort((x,y)=>Math.abs(entries.indexOf(x)-index)-Math.abs(entries.indexOf(y)-index)).slice(0,4);
     const data=supportStatus(f);
-    const source=hub+'/blob/'+guide.generatedFrom+'/GestaltX/'+f.source;
+    const source=hub+'/blob/'+(f.status==='legacy'?guide.archiveSource:guide.generatedFrom)+'/GestaltX/'+f.source;
     const side=walk(f);
     return `<article class="unit">
       <nav class="breadcrumbs" aria-label="当前位置">${a('/tutorial/','使用教程')}${icon('arrowRight')}${a('/guide/#feature-'+f.route,f.category)}</nav>
       <header class="unit-hd">
-        <div class="unit-meta"><span class="status-tag" data-state="${e(data.id)}">${e(data.label)}</span><span>${e(f.kind)} · v${version}</span></div>
+        <div class="unit-meta"><span class="status-tag" data-state="${e(data.id)}">${e(data.label)}</span><span>${e(f.kind)} · ${f.status==='legacy'?'历史说明':'v'+version}</span></div>
         <h1>${e(f.title)}</h1><p>${e(f.purpose)}</p>
+        <nav class="unit-jumps" aria-label="本篇导航">${[['entry','准备'],['walk','步骤'],['verify','验证'],['help','排错与恢复'],['support','找开发者']].map(([id,t])=>a('#'+id,t)).join('')}</nav>
       </header>
       <div class="unit-body${side?' with-screen':''}">
        <div class="unit-main">
         <section class="learn-card">
-          <h2>功能入口</h2><p class="route-label">${e(f.entry)}</p>
+          <h2 id="entry">功能入口</h2><p class="route-label">${e(f.entry)}</p>
+          <h3>开始前</h3><p>${e(f.prepare)}</p>
+          ${f.kind==='预设'&&f.status!=='legacy'?`<p class="inline-tip">功能目录里点标题可展开说明，星标只负责收藏。请按上方路径进入工具，先辨认本机或导入的副本。遇到“暂存”时，先核对差异；查看选项本身不代表已经生效。</p>`:''}
           <h3>适用条件</h3><p>${e(f.conditions)}</p>
           <h3>所需权限</h3><p>${e(f.permissions)}</p>
         </section>
         <section class="learn-card">
-          <h2>${f.status==='legacy'?'如何判断入口状态':'操作步骤'}</h2>${steps(f.steps.split('\n'))}
-          <h3>如何确认结果</h3><p>${e(f.expected)}</p><p>${e(f.confirm)}</p>
+          <h2 id="walk">${f.status==='legacy'?'旧入口去哪了':'操作步骤'}</h2>
+          <div class="practice" data-practice="${f.route}">
+           <div class="reader-meter" hidden><span role="status"></span><progress max="${f.steps.split('\n').length}" value="0"></progress><button type="button" data-reset>重置进度</button></div>
+           ${steps(f.steps.split('\n'))}
+          </div>
+          ${(f.sections??[]).map(({title,items})=>`<div class="read-deeper"><h3>${e(title)}</h3><ul>${items.map(text=>`<li>${e(text)}</li>`).join('')}</ul></div>`).join('')}
+          <h3 id="verify">如何确认结果</h3><p>${e(f.expected)}</p><p>${e(f.confirm)}</p>
           <p class="inline-tip">${e(f.risk)}</p>
         </section>
         <section class="learn-card">
-          <h2>遇到问题</h2><p>${e(f.failures)}</p>
+          <h2 id="help">遇到问题</h2><p>${e(f.failures)}</p>
           <h3>恢复方法</h3><p>${e(f.restore)}</p>
           ${links([['/tutorial/#backup','备份与恢复 →'],['/help/#feedback','反馈问题 →']])}
         </section>
+        <section class="learn-card" id="support">${book.help(f)}</section>
         <section class="learn-card">
           <h2>验证依据</h2><p>${e(f.verification)}</p>
           ${links([[source,'对应版本源码 ↗'],['/compatibility/','查看适配条件 →'],...(companion?.refs||[]),...readingFor(f.route)])}

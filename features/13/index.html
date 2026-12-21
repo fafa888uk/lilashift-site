@@ -9,6 +9,7 @@
   <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="紫序"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="stylesheet" href="/assets/site-v3.css?v=ad8d55eee423"><link rel="stylesheet" href="/assets/aurora-4.1.css?v=a22938a7e9eb"><link rel="stylesheet" href="/assets/community-popup.css?v=2e7c2f097b9a"><script type="module" src="/assets/site-v3.js?v=9e0ad47ab46c"></script><script type="module" src="/assets/aurora-4.1.js?v=8a452ab9a81a"></script><script type="application/json" id="lilashift-community-config">{"groupName":"紫序 LilaShift 官方交流群","joinUrl":"https://weixin.qq.com/g/AwYAAFt1SgLLen09SzEAAV_rkZNwTH3-wFsvE094aOzlTeSCLsqLrPCIoB4EaU6x","qrExpiresAt":"2026-12-24T00:00:00+08:00","qrExpiresLabel":"2026 年 12 月 24 日前","qrHeight":294,"qrImage":"/assets/wechat-official-group-20261217.png","qrUpdatedAt":"2026-12-17T05:00:00+08:00","qrWidth":304}</script><script type="module" src="/assets/community-popup.js?v=27627c1b57a8"></script>
   <link rel="stylesheet" href="/assets/native.css?v=2010ddea82b6"><script type="module" src="/assets/native.js?v=f9abac685451"></script>
+  <link rel="stylesheet" href="/assets/handbook.css?v=a1f444d5f4f2"><script type="module" src="/assets/handbook.js?v=d09ab2823279"></script>
   </head><body data-page="features"><a class="skip" href="#main">跳到正文</a><header class="top glass"><div class="nav-shell wrap">
   <a class="brand" href="/" aria-label="紫序 LilaShift 首页"><img src="/assets/lila-icon-72.webp" width="36" height="36" alt=""><span>紫序 <small>LilaShift</small></span></a>
   <button type="button" class="icon toggle" aria-label="打开导航" aria-expanded="false" aria-controls="main-nav"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
@@ -17,29 +18,38 @@
    <a href="/downloads/" class="button primary">下载紫序</a></div></div></header><main id="main" tabindex="-1" class="wrap inner detail"><article class="unit">
       <nav class="breadcrumbs" aria-label="当前位置"><a href="/tutorial/">使用教程</a><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg><a href="/guide/#feature-13">设备诊断</a></nav>
       <header class="unit-hd">
-        <div class="unit-meta"><span class="status-tag" data-state="readonly">只读 / 预览</span><span>页面 · v5.8.0 · 58000047</span></div>
+        <div class="unit-meta"><span class="status-tag" data-state="readonly">只读 / 预览</span><span>页面 · v5.8.0 · 58000054</span></div>
         <h1>设备能力指纹</h1><p>整理当前设备公开可读的能力摘要。</p>
+        <nav class="unit-jumps" aria-label="本篇导航"><a href="#entry">准备</a><a href="#walk">步骤</a><a href="#verify">验证</a><a href="#help">排错与恢复</a><a href="#support">找开发者</a></nav>
       </header>
       <div class="unit-body with-screen">
        <div class="unit-main">
         <section class="learn-card">
-          <h2>功能入口</h2><p class="route-label">工具 → 搜索「设备能力指纹」</p>
+          <h2 id="entry">功能入口</h2><p class="route-label">工具 → 搜索「设备能力指纹」</p>
+          <h3>开始前</h3><p>建议在系统更新或重要操作前留一份基线。这个「指纹」是设备能力和构建信息摘要，不是 Touch ID，也不是用于恢复配置的备份。</p>
+
           <h3>适用条件</h3><p>指纹用于比较同一设备的能力变化，不作为唯一身份或真伪证明。</p>
           <h3>所需权限</h3><p>仅读取所选内容；导出前确认不含个人资料。</p>
         </section>
         <section class="learn-card">
-          <h2>操作步骤</h2><ol class="step-list"><li>先记录机型、系统与时间。</li><li>查看本次能力摘要，和同机同版本记录对照。</li><li>仅保留与问题相关的差异，不公开完整报告。</li></ol>
-          <h3>如何确认结果</h3><p>得到当前设备的能力摘要，并识别尚未取得数据的项目。</p><p>能说明哪些信息不同、哪些没有读取到。</p>
+          <h2 id="walk">操作步骤</h2>
+          <div class="practice" data-practice="13">
+           <div class="reader-meter" hidden><span role="status"></span><progress max="4" value="0"></progress><button type="button" data-reset>重置进度</button></div>
+           <ol class="step-list"><li>打开「设备能力指纹」，点「读取本机」，核对产品类型、iOS 版本和构建号。</li><li>点「显示详情」，核对地区、缓存布局、能力状态和备份信息。先解决读数为未知或与本机不符的问题。</li><li>首次显示尚无记录时，确认读数后点「保存当前指纹」。看到保存成功，再核对记录时间和摘要。</li><li>系统更新后重新读取，先查看变化字段和支持范围提示，再决定是否重新保存。若要对比上一版，先记下变化，不要立即覆盖基线。</li></ol>
+          </div>
+
+          <h3 id="verify">如何确认结果</h3><p>得到当前设备的能力摘要，并识别尚未取得数据的项目。</p><p>相同条件下重读应能看到未变化提示或具体差异。构建、布局改变时，旧版适用结论需重新核实。</p>
           <p class="inline-tip">只读或预览；导出前检查个人信息。</p>
         </section>
         <section class="learn-card">
-          <h2>遇到问题</h2><p>跨机型和跨版本的差异很常见，不能直接判断故障。</p>
-          <h3>恢复方法</h3><p>清理不再需要的个人报告副本。</p>
+          <h2 id="help">遇到问题</h2><p>提示记录属于另一台设备、安装 ID 缺失或保存失败时，保留已有记录并查当前安装来源。不要导入别人的指纹当作自己的基线。</p>
+          <h3>恢复方法</h3><p>查看差异后可直接退出。保存会更新本机历史，不会生成可还原文件；要回退请另找同机备份。</p>
           <div class="doc-links"><a class="text-link" href="/tutorial/#backup">备份与恢复 →</a><a class="text-link" href="/help/#feedback">反馈问题 →</a></div>
         </section>
+        <section class="learn-card" id="support"><div class="reader-help"><span>操作卡住了？</span><a class="text-link" href="/tutorial/#service">联系开发者 · 远程协助 →</a><a class="we-join" href="/community/#wechat-join"><span class="group-icon" aria-hidden="true"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18Zm0 4a3 3 0 1 1 0 6 3 3 0 1 1 0-6ZM6 18q6-7 12 0"/></svg></span><span><b>加入微信官方群</b><small>申请入群 · 查看二维码</small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></section>
         <section class="learn-card">
           <h2>验证依据</h2><p>本页按查看、试用或导出说明，不代表已对系统生效。</p>
-          <div class="doc-links"><a class="text-link" href="https://github.com/fafa888uk/LilaShift-3.0/blob/3c407b05ca7dda164563ac95aabba37609155809/GestaltX/FeatureCatalog.swift#L364-L367">对应版本源码 ↗</a><a class="text-link" href="/compatibility/">查看适配条件 →</a></div>
+          <div class="doc-links"><a class="text-link" href="https://github.com/fafa888uk/LilaShift-3.0/blob/6a56bd60918e36506ba51f0023692f6d257e0224/GestaltX/FeatureCatalog.swift#L364-L367">对应版本源码 ↗</a><a class="text-link" href="/compatibility/">查看适配条件 →</a></div>
           <div class="actions"><button class="button secondary" type="button" data-copy="https://fafa888.uk/features/13/">复制本页链接</button><a class="text-link" href="/guide/#feature-13">在功能中心查看 →</a></div>
         </section>
        </div>
@@ -48,7 +58,7 @@
       <button type="button" class="device instruction-shot"  data-lightbox data-full="/assets/shots/native-metrics.webp" data-caption="工具 · 设备能力指纹 · iPhone Air · iOS 27.0.1 · 紫序 5.8.0 · 58000047" aria-label="放大工具 · 设备能力指纹">
       <img src="/assets/shots/native-metrics.webp" width="448" height="960" alt="工具 · 设备能力指纹" fetchpriority="high" decoding="async">
       <span aria-hidden="true" class="reticle" style="left:5.134%;top:43.958%;width:89.732%;height:10.000%"></span><span class="zoom-hint"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2.5 6.5L22 22M8 10h6m-3-3v6"/></svg></span></button>
-      <figcaption><b>工具 · 设备能力指纹</b><small>紫序 5.8.0 真机截帧 · 点按放大</small></figcaption>
+      <figcaption><b>工具 · 设备能力指纹</b><small>58000047 旧版入口参考 · 点按放大</small></figcaption>
     </figure>
 
   </div><a class="text-link" href="/tutorial/#list">查看全部教程 →</a></aside>

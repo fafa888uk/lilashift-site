@@ -9,6 +9,7 @@
   <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="紫序"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="stylesheet" href="/assets/site-v3.css?v=ad8d55eee423"><link rel="stylesheet" href="/assets/aurora-4.1.css?v=a22938a7e9eb"><link rel="stylesheet" href="/assets/community-popup.css?v=2e7c2f097b9a"><script type="module" src="/assets/site-v3.js?v=9e0ad47ab46c"></script><script type="module" src="/assets/aurora-4.1.js?v=8a452ab9a81a"></script><script type="application/json" id="lilashift-community-config">{"groupName":"紫序 LilaShift 官方交流群","joinUrl":"https://weixin.qq.com/g/AwYAAFt1SgLLen09SzEAAV_rkZNwTH3-wFsvE094aOzlTeSCLsqLrPCIoB4EaU6x","qrExpiresAt":"2026-12-24T00:00:00+08:00","qrExpiresLabel":"2026 年 12 月 24 日前","qrHeight":294,"qrImage":"/assets/wechat-official-group-20261217.png","qrUpdatedAt":"2026-12-17T05:00:00+08:00","qrWidth":304}</script><script type="module" src="/assets/community-popup.js?v=27627c1b57a8"></script>
   <link rel="stylesheet" href="/assets/native.css?v=2010ddea82b6"><script type="module" src="/assets/native.js?v=f9abac685451"></script>
+  <link rel="stylesheet" href="/assets/handbook.css?v=a1f444d5f4f2"><script type="module" src="/assets/handbook.js?v=d09ab2823279"></script>
   </head><body data-page="features"><a class="skip" href="#main">跳到正文</a><header class="top glass"><div class="nav-shell wrap">
   <a class="brand" href="/" aria-label="紫序 LilaShift 首页"><img src="/assets/lila-icon-72.webp" width="36" height="36" alt=""><span>紫序 <small>LilaShift</small></span></a>
   <button type="button" class="icon toggle" aria-label="打开导航" aria-expanded="false" aria-controls="main-nav"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
@@ -17,29 +18,38 @@
    <a href="/downloads/" class="button primary">下载紫序</a></div></div></header><main id="main" tabindex="-1" class="wrap inner detail"><article class="unit">
       <nav class="breadcrumbs" aria-label="当前位置"><a href="/tutorial/">使用教程</a><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg><a href="/guide/#feature-122">高级工具</a></nav>
       <header class="unit-hd">
-        <div class="unit-meta"><span class="status-tag" data-state="readonly">只读 / 预览</span><span>页面 · v5.8.0 · 58000047</span></div>
+        <div class="unit-meta"><span class="status-tag" data-state="readonly">只读 / 预览</span><span>页面 · v5.8.0 · 58000054</span></div>
         <h1>签名体检</h1><p>检查当前紫序的应用标识、到期时间和扩展权限。</p>
+        <nav class="unit-jumps" aria-label="本篇导航"><a href="#entry">准备</a><a href="#walk">步骤</a><a href="#verify">验证</a><a href="#help">排错与恢复</a><a href="#support">找开发者</a></nav>
       </header>
       <div class="unit-body with-screen">
        <div class="unit-main">
         <section class="learn-card">
-          <h2>功能入口</h2><p class="route-label">首页 → 签名与安装 → 签名体检</p>
+          <h2 id="entry">功能入口</h2><p class="route-label">首页 → 签名与安装 → 签名体检</p>
+          <h3>开始前</h3><p>从已安装的紫序开始检查，而不是只看下载包文件名。准备原本想使用的功能名称、包型和签名工具里显示的标识。</p>
+
           <h3>适用条件</h3><p>需要已安装的紫序；体检只反映这一次签名。</p>
           <h3>所需权限</h3><p>仅读取所选内容；导出前确认不含个人资料。</p>
         </section>
         <section class="learn-card">
-          <h2>操作步骤</h2><ol class="step-list"><li>先核对 Full 或 Free 与当前 Bundle ID。</li><li>对照证书和描述文件允许的标识、签名团队与有效期。</li><li>按需查看隧道、Siri 和容器各项，分别记录缺失或未读取的项目。</li></ol>
-          <h3>如何确认结果</h3><p>分别显示签名身份、有效期和权限检查结果。</p><p>Free 不含隧道属于包型差异；到期时间未读取不等于永久有效。</p>
+          <h2 id="walk">操作步骤</h2>
+          <div class="practice" data-practice="122">
+           <div class="reader-meter" hidden><span role="status"></span><progress max="5" value="0"></progress><button type="button" data-reset>重置进度</button></div>
+           <ol class="step-list"><li>在首页「签名与安装」或功能搜索打开「签名体检」。读当前安装的签名身份、Bundle ID 与团队，确认是刚刚安装的那份。</li><li>核对标识一致性和证书有效期。指定包名证书要与提供方确认绑定的完整 ID；通配标识不代表具备所有能力。</li><li>按用途检查权限：内置 VPN 对应 Packet Tunnel；健康数据对应 HealthKit；主 App 与扩展共享资料还要看 App Group；Siri 单独核对。</li><li>打开页面里的失败原因对照。把「缺失」「不一致」「无法判断」分别记下，不要把后两项猜成已授权。</li><li>若必须重签，先在仍能启动的版本导出备份，核对主应用、扩展和权限，再安装并重新体检。</li></ol>
+          </div>
+
+          <h3 id="verify">如何确认结果</h3><p>分别显示签名身份、有效期和权限检查结果。</p><p>体检应显示对应标识与所需能力。最后回原功能做一次实际读取或连接；权限存在不等于用户已授权，也不表示服务器已开通。</p>
           <p class="inline-tip">只读或预览；导出前检查个人信息。</p>
         </section>
         <section class="learn-card">
-          <h2>遇到问题</h2><p>身份不匹配先备份，再核对合法签名资料和工具输出；不要反复安装碰运气。</p>
-          <h3>恢复方法</h3><p>检查不会改变签名；重签前备份并尽可能保持原签名身份。</p>
+          <h2 id="help">遇到问题</h2><p>导入证书却仍显示旧信息时，检查是否只导入了材料、未重签安装，或桌面上有两份同名 App。无法读取时保留界面原文，联系签名服务方。</p>
+          <h3>恢复方法</h3><p>体检本身只读，不会改变证书。检查不通过可退出并继续保留旧版，不要删除系统其他描述文件。</p>
           <div class="doc-links"><a class="text-link" href="/tutorial/#backup">备份与恢复 →</a><a class="text-link" href="/help/#feedback">反馈问题 →</a></div>
         </section>
+        <section class="learn-card" id="support"><div class="reader-help"><span>需要签名证书或协助安装？</span><a class="text-link" href="/tutorial/#service">联系开发者 · 远程协助 →</a><a class="we-join" href="/community/#wechat-join"><span class="group-icon" aria-hidden="true"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18Zm0 4a3 3 0 1 1 0 6 3 3 0 1 1 0-6ZM6 18q6-7 12 0"/></svg></span><span><b>加入微信官方群</b><small>申请入群 · 查看二维码</small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></section>
         <section class="learn-card">
           <h2>验证依据</h2><p>本页按查看、试用或导出说明，不代表已对系统生效。</p>
-          <div class="doc-links"><a class="text-link" href="https://github.com/fafa888uk/LilaShift-3.0/blob/3c407b05ca7dda164563ac95aabba37609155809/GestaltX/FeatureCatalog.swift#L662-L665">对应版本源码 ↗</a><a class="text-link" href="/compatibility/">查看适配条件 →</a></div>
+          <div class="doc-links"><a class="text-link" href="https://github.com/fafa888uk/LilaShift-3.0/blob/6a56bd60918e36506ba51f0023692f6d257e0224/GestaltX/FeatureCatalog.swift#L658-L661">对应版本源码 ↗</a><a class="text-link" href="/compatibility/">查看适配条件 →</a><a class="text-link" href="https://developer.apple.com/help/account/reference/supported-capabilities-ios/">Apple 签名能力一览 ↗</a></div>
           <div class="actions"><button class="button secondary" type="button" data-copy="https://fafa888.uk/features/122/">复制本页链接</button><a class="text-link" href="/guide/#feature-122">在功能中心查看 →</a></div>
         </section>
        </div>
@@ -48,7 +58,7 @@
       <button type="button" class="device instruction-shot"  data-lightbox data-full="/assets/shots/native-signing.webp" data-caption="签名与安装 · 签名体检 · iPhone Air · iOS 27.0.1 · 紫序 5.8.0 · 58000047" aria-label="放大签名与安装 · 签名体检">
       <img src="/assets/shots/native-signing.webp" width="448" height="960" alt="签名与安装 · 签名体检" fetchpriority="high" decoding="async">
       <span aria-hidden="true" class="reticle" style="left:5.134%;top:24.792%;width:89.732%;height:8.542%"></span><span class="zoom-hint"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2.5 6.5L22 22M8 10h6m-3-3v6"/></svg></span></button>
-      <figcaption><b>签名与安装 · 签名体检</b><small>紫序 5.8.0 真机截帧 · 点按放大</small></figcaption>
+      <figcaption><b>签名与安装 · 签名体检</b><small>58000047 旧版入口参考 · 点按放大</small></figcaption>
     </figure>
 
   </div><a class="text-link" href="/tutorial/#after-install">专题：第一次打开紫序 →</a></aside>

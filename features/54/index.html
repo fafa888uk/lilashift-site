@@ -9,6 +9,7 @@
   <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="紫序"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="stylesheet" href="/assets/site-v3.css?v=ad8d55eee423"><link rel="stylesheet" href="/assets/aurora-4.1.css?v=a22938a7e9eb"><link rel="stylesheet" href="/assets/community-popup.css?v=2e7c2f097b9a"><script type="module" src="/assets/site-v3.js?v=9e0ad47ab46c"></script><script type="module" src="/assets/aurora-4.1.js?v=8a452ab9a81a"></script><script type="application/json" id="lilashift-community-config">{"groupName":"紫序 LilaShift 官方交流群","joinUrl":"https://weixin.qq.com/g/AwYAAFt1SgLLen09SzEAAV_rkZNwTH3-wFsvE094aOzlTeSCLsqLrPCIoB4EaU6x","qrExpiresAt":"2026-12-24T00:00:00+08:00","qrExpiresLabel":"2026 年 12 月 24 日前","qrHeight":294,"qrImage":"/assets/wechat-official-group-20261217.png","qrUpdatedAt":"2026-12-17T05:00:00+08:00","qrWidth":304}</script><script type="module" src="/assets/community-popup.js?v=27627c1b57a8"></script>
   <link rel="stylesheet" href="/assets/native.css?v=2010ddea82b6"><script type="module" src="/assets/native.js?v=f9abac685451"></script>
+  <link rel="stylesheet" href="/assets/handbook.css?v=a1f444d5f4f2"><script type="module" src="/assets/handbook.js?v=d09ab2823279"></script>
   </head><body data-page="features"><a class="skip" href="#main">跳到正文</a><header class="top glass"><div class="nav-shell wrap">
   <a class="brand" href="/" aria-label="紫序 LilaShift 首页"><img src="/assets/lila-icon-72.webp" width="36" height="36" alt=""><span>紫序 <small>LilaShift</small></span></a>
   <button type="button" class="icon toggle" aria-label="打开导航" aria-expanded="false" aria-controls="main-nav"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
@@ -17,29 +18,38 @@
    <a href="/downloads/" class="button primary">下载紫序</a></div></div></header><main id="main" tabindex="-1" class="wrap inner detail"><article class="unit">
       <nav class="breadcrumbs" aria-label="当前位置"><a href="/tutorial/">使用教程</a><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg><a href="/guide/#feature-54">启动图与壁纸创作</a></nav>
       <header class="unit-hd">
-        <div class="unit-meta"><span class="status-tag" data-state="creative">创作 / 导出</span><span>页面 · v5.8.0 · 58000047</span></div>
+        <div class="unit-meta"><span class="status-tag" data-state="creative">创作 / 导出</span><span>页面 · v5.8.0 · 58000054</span></div>
         <h1>上滑变身工坊</h1><p>用两到三张照片规划上滑变身的画面。</p>
+        <nav class="unit-jumps" aria-label="本篇导航"><a href="#entry">准备</a><a href="#walk">步骤</a><a href="#verify">验证</a><a href="#help">排错与恢复</a><a href="#support">找开发者</a></nav>
       </header>
       <div class="unit-body with-screen">
        <div class="unit-main">
         <section class="learn-card">
-          <h2>功能入口</h2><p class="route-label">创作 → 创作工具 → 上滑变身工坊</p>
+          <h2 id="entry">功能入口</h2><p class="route-label">创作 → 创作工具 → 上滑变身工坊</p>
+          <h3>开始前</h3><p>选两至三张同一主体、构图接近的画面，例如暗背景剪影、局部亮起、完整照片。素材位置差距越大，过渡越容易跳动。</p>
+
           <h3>适用条件</h3><p>选取构图相近、主体位置一致的照片。</p>
           <h3>所需权限</h3><p>只选取需要的素材。存到「照片」时按系统提示允许添加，导出到「文件」时确认目标文件夹。</p>
         </section>
         <section class="learn-card">
-          <h2>操作步骤</h2><ol class="step-list"><li>按出现次序导入两到三张图。</li><li>拖动预览检查切换位置，调整主体对齐。</li><li>导出并查看静态成品。</li></ol>
-          <h3>如何确认结果</h3><p>导出前先看锁屏和主屏幕的主体位置是否对齐。</p><p>检查裁剪边缘与各阶段主体位置。导出的 PNG 不是锁屏动画。</p>
+          <h2 id="walk">操作步骤</h2>
+          <div class="practice" data-practice="54">
+           <div class="reader-meter" hidden><span role="status"></span><progress max="5" value="0"></progress><button type="button" data-reset>重置进度</button></div>
+           <ol class="step-list"><li>进「创作 → 上滑变身工坊」，先点「选择熄屏画面」，再点「选择锁屏画面」；两张到位后即可试预览。</li><li>想多一段变化，再选「选择解锁画面」。如使用常亮显示画面，它会替代熄屏图作为起点，不会追加成第四帧。</li><li>先用“丝滑叠化”检查人物是否重合，再比较上滑揭幕、破屏觉醒、圣光瞬变、光栅幻卡、暗夜睁眼等预设。</li><li>将时长设在 0.35 至 1.40 秒之间，弹簧张力可调 0% 至 100%。一次只动一条滑杆，拖动进度核对开头、中间和结尾。</li><li>停在最满意的位置，点「导出变身帧」，选“文件”中的保存目录。</li></ol>
+          </div>
+
+          <h3 id="verify">如何确认结果</h3><p>确认起始帧、锁屏和解锁构图能衔接，导出当前静态画面。</p><p>导出的是当前进度的一张静态 PNG，不是整段动画；打开文件检查是否正是所选的过渡瞬间。</p>
           <p class="inline-tip">保留原素材，分享前检查作品内容与隐私。</p>
         </section>
         <section class="learn-card">
-          <h2>遇到问题</h2><p>跳动明显时先统一图片比例，再微调位置。</p>
-          <h3>恢复方法</h3><p>返回编辑页调整或删除本次成品，不会自动更换锁屏。</p>
+          <h2 id="help">遇到问题</h2><p>控件是灰色时确认至少两张有效图片已经就位。开头和预期不同，先看是否勾选了专用 AOD 画面。</p>
+          <h3>恢复方法</h3><p>重新选择对应阶段的图片即可替换；不想用 AOD 时关闭该选项。重做时换文件名保留上个版本。</p>
           <div class="doc-links"><a class="text-link" href="/tutorial/#backup">备份与恢复 →</a><a class="text-link" href="/help/#feedback">反馈问题 →</a></div>
         </section>
+        <section class="learn-card" id="support"><div class="reader-help"><span>操作卡住了？</span><a class="text-link" href="/tutorial/#service">联系开发者 · 远程协助 →</a><a class="we-join" href="/community/#wechat-join"><span class="group-icon" aria-hidden="true"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18Zm0 4a3 3 0 1 1 0 6 3 3 0 1 1 0-6ZM6 18q6-7 12 0"/></svg></span><span><b>加入微信官方群</b><small>申请入群 · 查看二维码</small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></section>
         <section class="learn-card">
           <h2>验证依据</h2><p>已核对创作工具入口。预览、导出成品和在系统中设置墙纸是三个不同步骤。</p>
-          <div class="doc-links"><a class="text-link" href="https://github.com/fafa888uk/LilaShift-3.0/blob/3c407b05ca7dda164563ac95aabba37609155809/GestaltX/FeatureCatalog.swift#L478-L481">对应版本源码 ↗</a><a class="text-link" href="/compatibility/">查看适配条件 →</a><a class="text-link" href="https://support.apple.com/zh-cn/102638">设置 iPhone 墙纸 ↗</a></div>
+          <div class="doc-links"><a class="text-link" href="https://github.com/fafa888uk/LilaShift-3.0/blob/6a56bd60918e36506ba51f0023692f6d257e0224/GestaltX/FeatureCatalog.swift#L478-L481">对应版本源码 ↗</a><a class="text-link" href="/compatibility/">查看适配条件 →</a><a class="text-link" href="https://support.apple.com/zh-cn/102638">设置 iPhone 墙纸 ↗</a></div>
           <div class="actions"><button class="button secondary" type="button" data-copy="https://fafa888.uk/features/54/">复制本页链接</button><a class="text-link" href="/guide/#feature-54">在功能中心查看 →</a></div>
         </section>
        </div>
@@ -48,7 +58,7 @@
       <button type="button" class="device instruction-shot"  data-lightbox data-full="/assets/shots/native-studio.webp" data-caption="创作 · 上滑变身工坊 · iPhone Air · iOS 27.0.1 · 紫序 5.8.0 · 58000047" aria-label="放大创作 · 上滑变身工坊">
       <img src="/assets/shots/native-studio.webp" width="448" height="960" alt="创作 · 上滑变身工坊" fetchpriority="high" decoding="async">
       <span aria-hidden="true" class="reticle" style="left:4.241%;top:29.792%;width:44.196%;height:6.250%"></span><span class="zoom-hint"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2.5 6.5L22 22M8 10h6m-3-3v6"/></svg></span></button>
-      <figcaption><b>创作 · 上滑变身工坊</b><small>紫序 5.8.0 真机截帧 · 点按放大</small></figcaption>
+      <figcaption><b>创作 · 上滑变身工坊</b><small>58000047 旧版入口参考 · 点按放大</small></figcaption>
     </figure>
 
   </div><a class="text-link" href="/tutorial/#list">查看全部教程 →</a></aside>

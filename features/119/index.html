@@ -9,6 +9,7 @@
   <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="紫序"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="stylesheet" href="/assets/site-v3.css?v=ad8d55eee423"><link rel="stylesheet" href="/assets/aurora-4.1.css?v=a22938a7e9eb"><link rel="stylesheet" href="/assets/community-popup.css?v=2e7c2f097b9a"><script type="module" src="/assets/site-v3.js?v=9e0ad47ab46c"></script><script type="module" src="/assets/aurora-4.1.js?v=8a452ab9a81a"></script><script type="application/json" id="lilashift-community-config">{"groupName":"紫序 LilaShift 官方交流群","joinUrl":"https://weixin.qq.com/g/AwYAAFt1SgLLen09SzEAAV_rkZNwTH3-wFsvE094aOzlTeSCLsqLrPCIoB4EaU6x","qrExpiresAt":"2026-12-24T00:00:00+08:00","qrExpiresLabel":"2026 年 12 月 24 日前","qrHeight":294,"qrImage":"/assets/wechat-official-group-20261217.png","qrUpdatedAt":"2026-12-17T05:00:00+08:00","qrWidth":304}</script><script type="module" src="/assets/community-popup.js?v=27627c1b57a8"></script>
   <link rel="stylesheet" href="/assets/native.css?v=2010ddea82b6"><script type="module" src="/assets/native.js?v=f9abac685451"></script>
+  <link rel="stylesheet" href="/assets/handbook.css?v=a1f444d5f4f2"><script type="module" src="/assets/handbook.js?v=d09ab2823279"></script>
   </head><body data-page="features"><a class="skip" href="#main">跳到正文</a><header class="top glass"><div class="nav-shell wrap">
   <a class="brand" href="/" aria-label="紫序 LilaShift 首页"><img src="/assets/lila-icon-72.webp" width="36" height="36" alt=""><span>紫序 <small>LilaShift</small></span></a>
   <button type="button" class="icon toggle" aria-label="打开导航" aria-expanded="false" aria-controls="main-nav"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
@@ -17,29 +18,38 @@
    <a href="/downloads/" class="button primary">下载紫序</a></div></div></header><main id="main" tabindex="-1" class="wrap inner detail"><article class="unit">
       <nav class="breadcrumbs" aria-label="当前位置"><a href="/tutorial/">使用教程</a><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg><a href="/guide/#feature-119">个性化</a></nav>
       <header class="unit-hd">
-        <div class="unit-meta"><span class="status-tag" data-state="experimental">实验性</span><span>页面 · v5.8.0 · 58000047</span></div>
+        <div class="unit-meta"><span class="status-tag" data-state="experimental">实验性</span><span>页面 · v5.8.0 · 58000054</span></div>
         <h1>SpringBoard 调整</h1><p>集中查看桌面布局与显示偏好，了解每个选项的实际影响。</p>
+        <nav class="unit-jumps" aria-label="本篇导航"><a href="#entry">准备</a><a href="#walk">步骤</a><a href="#verify">验证</a><a href="#help">排错与恢复</a><a href="#support">找开发者</a></nav>
       </header>
       <div class="unit-body with-screen">
        <div class="unit-main">
         <section class="learn-card">
-          <h2>功能入口</h2><p class="route-label">首页 → 美化与系统 → SpringBoard 调整</p>
+          <h2 id="entry">功能入口</h2><p class="route-label">首页 → 美化与系统 → SpringBoard 调整</p>
+          <h3>开始前</h3><p>先区分三个名称：「SpringBoard 调整」是分组偏好页；「系统调整」是三个常用开关加七项说明；「重新整理 SpringBoard」只是刷新桌面。</p>
+
           <h3>适用条件</h3><p>改动前分别保存桌面布局和对应偏好，二者不同。</p>
           <h3>所需权限</h3><p>按需授予页面所需权限；只查看说明无需额外授权。</p>
         </section>
         <section class="learn-card">
-          <h2>操作步骤</h2><ol class="step-list"><li>先记录原值并逐条读说明。</li><li>只选择可撤销、可确认的一项，按页内提示处理。</li><li>重新打开桌面，检查图标、文字与页面切换。</li></ol>
-          <h3>如何确认结果</h3><p>观察桌面间距、布局和交互是否符合预期。</p><p>横竖屏与放大显示下均无明显遮挡才保留。</p>
+          <h2 id="walk">操作步骤</h2>
+          <div class="practice" data-practice="119">
+           <div class="reader-meter" hidden><span role="status"></span><progress max="5" value="0"></progress><button type="button" data-reset>重置进度</button></div>
+           <ol class="step-list"><li>进入首页「美化与系统 → SpringBoard 调整」，先看本机系统版本说明，再查看「状态」下的通道、未应用改动和原偏好备份。</li><li>按想解决的问题阅读下方分组，先在系统原有界面留一份外观记录。与“相机调整”或“系统调整”重叠的选项不要在两个页面反复处理。</li><li>如果只是想隐藏主屏幕图标下的文字，使用系统原生路径：长按桌面空白处，选「编辑 → 自定义」中的大图标。切换回小图标即可恢复标签。</li><li>本页先暂存、后确认。“有，待应用”并非最终结果。只想了解功能时，把临时变动调回原值并检查“未应用改动”显示“无”。</li><li>存在历史改动时查看日志和最终提示。要求整机重启时不要只刷新桌面；恢复后在相关的系统页面逐项核对。</li></ol>
+          </div>
+          <div class="read-deeper"><h3>按问题找到对应分组</h3><ul><li>日期时间与状态栏：秒级时间显示、用构建号替代时间、冻结桌面时钟秒针是三件不同的事。</li><li>显示：外接屏幕高刷与可变刷新率面向外接显示器，和本机「全局高刷」不同。</li><li>Safari 与剪贴板：标签页、网页自动深色、跨设备剪贴板、粘贴提示与提示音分别核对。不要用敏感文本测试。</li><li>辅助功能：轻点背面确认提示、音乐触感的打击乐或人声、辅助触控浮泡要在对应场景观察。</li><li>相机：取景提示与夜景等 13 项见「相机调整」。其他相机实验涉及视频音频、相机布局、双摄、夜间镜头、电影混音、TrueVideo、智能构图和摄影师模式，不代表硬件新增能力。</li><li>其他：Metal 性能显示只对相应渲染场景有意义；开发用和受系统限制的项目建议保持默认。</li></ul></div>
+          <h3 id="verify">如何确认结果</h3><p>对照原记录检查当前版本展示的偏好，别把刷新桌面、调整布局和单项动画当成同一件事。</p><p>只检查当前机型实际列出的选项。以 iOS 27 为例，充电横幅、充电保持亮屏、低电量提醒、返回提示、锁屏监督文字及崩溃后锁定等相关项目可能被隐藏。</p>
           <p class="inline-tip">实验性功能，请先了解限制并保留原始记录。</p>
         </section>
         <section class="learn-card">
-          <h2>遇到问题</h2><p>有冲突的主题或已有设置会使对比失真。</p>
-          <h3>恢复方法</h3><p>先恢复单项偏好；确有图标位置变化时再考虑同机布局副本。</p>
+          <h2 id="help">遇到问题</h2><p>某组缺失先看版本提示；外接显示效果还取决于屏幕和线材。系统相机没有新入口时先核对镜头与相机模式，不要重复提交整组。</p>
+          <h3>恢复方法</h3><p>核对备份范围后，可选「还原原偏好 → 确认还原」。这会影响该页涉及的偏好域，不仅是最后一行。完成后遵循弹窗要求重新启动或刷新。</p>
           <div class="doc-links"><a class="text-link" href="/tutorial/#backup">备份与恢复 →</a><a class="text-link" href="/help/#feedback">反馈问题 →</a></div>
         </section>
+        <section class="learn-card" id="support"><div class="reader-help"><span>操作卡住了？</span><a class="text-link" href="/tutorial/#service">联系开发者 · 远程协助 →</a><a class="we-join" href="/community/#wechat-join"><span class="group-icon" aria-hidden="true"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18Zm0 4a3 3 0 1 1 0 6 3 3 0 1 1 0-6ZM6 18q6-7 12 0"/></svg></span><span><b>加入微信官方群</b><small>申请入群 · 查看二维码</small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></section>
         <section class="learn-card">
           <h2>验证依据</h2><p>属于实验项目，未确认所有机型上的实际效果。</p>
-          <div class="doc-links"><a class="text-link" href="https://github.com/fafa888uk/LilaShift-3.0/blob/3c407b05ca7dda164563ac95aabba37609155809/GestaltX/FeatureCatalog.swift#L634-L637">对应版本源码 ↗</a><a class="text-link" href="/compatibility/">查看适配条件 →</a></div>
+          <div class="doc-links"><a class="text-link" href="https://github.com/fafa888uk/LilaShift-3.0/blob/6a56bd60918e36506ba51f0023692f6d257e0224/GestaltX/FeatureCatalog.swift#L630-L633">对应版本源码 ↗</a><a class="text-link" href="/compatibility/">查看适配条件 →</a></div>
           <div class="actions"><button class="button secondary" type="button" data-copy="https://fafa888.uk/features/119/">复制本页链接</button><a class="text-link" href="/guide/#feature-119">在功能中心查看 →</a></div>
         </section>
        </div>
@@ -48,7 +58,7 @@
       <button type="button" class="device instruction-shot"  data-lightbox data-full="/assets/shots/native-files.webp" data-caption="美化与系统 · SpringBoard 调整 · iPhone Air · iOS 27.0.1 · 紫序 5.8.0 · 58000047" aria-label="放大美化与系统 · SpringBoard 调整">
       <img src="/assets/shots/native-files.webp" width="448" height="960" alt="美化与系统 · SpringBoard 调整" fetchpriority="high" decoding="async">
       <span aria-hidden="true" class="reticle" style="left:5.134%;top:36.042%;width:89.732%;height:7.188%"></span><span class="zoom-hint"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2.5 6.5L22 22M8 10h6m-3-3v6"/></svg></span></button>
-      <figcaption><b>美化与系统 · SpringBoard 调整</b><small>紫序 5.8.0 真机截帧 · 点按放大</small></figcaption>
+      <figcaption><b>美化与系统 · SpringBoard 调整</b><small>58000047 旧版入口参考 · 点按放大</small></figcaption>
     </figure>
 
   </div><a class="text-link" href="/tutorial/#list">查看全部教程 →</a></aside>

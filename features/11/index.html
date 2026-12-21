@@ -9,6 +9,7 @@
   <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="紫序"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="stylesheet" href="/assets/site-v3.css?v=ad8d55eee423"><link rel="stylesheet" href="/assets/aurora-4.1.css?v=a22938a7e9eb"><link rel="stylesheet" href="/assets/community-popup.css?v=2e7c2f097b9a"><script type="module" src="/assets/site-v3.js?v=9e0ad47ab46c"></script><script type="module" src="/assets/aurora-4.1.js?v=8a452ab9a81a"></script><script type="application/json" id="lilashift-community-config">{"groupName":"紫序 LilaShift 官方交流群","joinUrl":"https://weixin.qq.com/g/AwYAAFt1SgLLen09SzEAAV_rkZNwTH3-wFsvE094aOzlTeSCLsqLrPCIoB4EaU6x","qrExpiresAt":"2026-12-24T00:00:00+08:00","qrExpiresLabel":"2026 年 12 月 24 日前","qrHeight":294,"qrImage":"/assets/wechat-official-group-20261217.png","qrUpdatedAt":"2026-12-17T05:00:00+08:00","qrWidth":304}</script><script type="module" src="/assets/community-popup.js?v=27627c1b57a8"></script>
   <link rel="stylesheet" href="/assets/native.css?v=2010ddea82b6"><script type="module" src="/assets/native.js?v=f9abac685451"></script>
+  <link rel="stylesheet" href="/assets/handbook.css?v=a1f444d5f4f2"><script type="module" src="/assets/handbook.js?v=d09ab2823279"></script>
   </head><body data-page="features"><a class="skip" href="#main">跳到正文</a><header class="top glass"><div class="nav-shell wrap">
   <a class="brand" href="/" aria-label="紫序 LilaShift 首页"><img src="/assets/lila-icon-72.webp" width="36" height="36" alt=""><span>紫序 <small>LilaShift</small></span></a>
   <button type="button" class="icon toggle" aria-label="打开导航" aria-expanded="false" aria-controls="main-nav"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
@@ -17,29 +18,38 @@
    <a href="/downloads/" class="button primary">下载紫序</a></div></div></header><main id="main" tabindex="-1" class="wrap inner detail"><article class="unit">
       <nav class="breadcrumbs" aria-label="当前位置"><a href="/tutorial/">使用教程</a><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg><a href="/guide/#feature-11">Apple 智能与 Siri</a></nav>
       <header class="unit-hd">
-        <div class="unit-meta"><span class="status-tag" data-state="pending">待复验</span><span>预设 · v5.8.0 · 58000047</span></div>
+        <div class="unit-meta"><span class="status-tag" data-state="pending">待复验</span><span>预设 · v5.8.0 · 58000054</span></div>
         <h1>手写合成</h1><p>核对手写合成与笔记书写辅助的能力记录。</p>
+        <nav class="unit-jumps" aria-label="本篇导航"><a href="#entry">准备</a><a href="#walk">步骤</a><a href="#verify">验证</a><a href="#help">排错与恢复</a><a href="#support">找开发者</a></nav>
       </header>
       <div class="unit-body with-screen">
        <div class="unit-main">
         <section class="learn-card">
-          <h2>功能入口</h2><p class="route-label">我的 → 功能分类 → Apple Intelligence → 手写合成</p>
+          <h2 id="entry">功能入口</h2><p class="route-label">更多工具 → Apple 智能与地区 → Apple Intelligence → 手写合成</p>
+          <h3>开始前</h3><p>准备支持手写处理的笔记应用与输入工具。用空白测试笔记，不要拿签名、合同做样本。</p>
+          <p class="inline-tip">功能目录里点标题可展开说明，星标只负责收藏。请按上方路径进入工具，先辨认本机或导入的副本。遇到“暂存”时，先核对差异；查看选项本身不代表已经生效。</p>
           <h3>适用条件</h3><p>取决于设备、输入方式与书写语言。 紫序 5.8 的核心预设以 iOS 27.0–27.2.1 为主要适用范围；27.3 beta 2 起（含正式版）不支持核心新写入。</p>
           <h3>所需权限</h3><p>先确认本机兼容状态；签名成功不代表系统或相关服务支持。</p>
         </section>
         <section class="learn-card">
-          <h2>操作步骤</h2><ol class="step-list"><li>先导出配置备份，打开「手写合成」查看当前值与适用范围。</li><li>用「依赖分析器」或差异预览检查关联项；出现冲突或不支持时取消本次操作。</li><li>新建一条临时笔记，写两行文字后查看可用的书写工具。</li><li>已有变更时，按页面指引重新进入系统，在「修改后验收」中对照记录。</li></ol>
-          <h3>如何确认结果</h3><p>在支持的设备和笔记语言中查看手写处理选项。</p><p>对比原笔迹和处理后的字形，确认结果可以撤销。</p>
+          <h2 id="walk">操作步骤</h2>
+          <div class="practice" data-practice="11">
+           <div class="reader-meter" hidden><span role="status"></span><progress max="4" value="0"></progress><button type="button" data-reset>重置进度</button></div>
+           <ol class="step-list"><li>在智能分组找到「手写合成」，查看当前状态及机型、语言条件。</li><li>打开备忘录新建一页，使用支持的手写方式写下两行同一种语言的字。</li><li>选中一小段手写内容，查看系统当前提供的整理或润饰选项；如果没有对应工具，停在这里。</li><li>只处理这一小段，放大比较笔形、连笔与行距，再在原笔记旁写一段作为对照。</li></ol>
+          </div>
+
+          <h3 id="verify">如何确认结果</h3><p>在支持的设备和笔记语言中查看手写处理选项。</p><p>笔迹处理应发生在选中的手写内容上。能画线、能转文字，不代表手写合成功能已生效。</p>
           <p class="inline-tip">能力记录、系统界面和服务实际可用性要分开判断。</p>
         </section>
         <section class="learn-card">
-          <h2>遇到问题</h2><p>只有键盘或不支持相应书写语言时，工具可能不出现。</p>
-          <h3>恢复方法</h3><p>未提交时取消暂存即可。有记录时在「已修改的值」核对来源，按页面的「恢复原值」或用同机备份；原值不明或系统不支持时停止，勿猜填。</p>
+          <h2 id="help">遇到问题</h2><p>先排除纯图片、键盘文字和普通绘图线条，再查系统语言和设备支持，别反复切换 AI 组合。</p>
+          <h3>恢复方法</h3><p>在笔记中撤销处理并删除测试页。若紫序已有单项改动，再单独还原手写合成。</p>
           <div class="doc-links"><a class="text-link" href="/tutorial/#backup">备份与恢复 →</a><a class="text-link" href="/help/#feedback">反馈问题 →</a></div>
         </section>
+        <section class="learn-card" id="support"><div class="reader-help"><span>操作卡住了？</span><a class="text-link" href="/tutorial/#service">联系开发者 · 远程协助 →</a><a class="we-join" href="/community/#wechat-join"><span class="group-icon" aria-hidden="true"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18Zm0 4a3 3 0 1 1 0 6 3 3 0 1 1 0-6ZM6 18q6-7 12 0"/></svg></span><span><b>加入微信官方群</b><small>申请入群 · 查看二维码</small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></section>
         <section class="learn-card">
           <h2>验证依据</h2><p>正式版已有对应入口，仍需在目标设备上复验。</p>
-          <div class="doc-links"><a class="text-link" href="https://github.com/fafa888uk/LilaShift-3.0/blob/3c407b05ca7dda164563ac95aabba37609155809/GestaltX/PresetCatalog.swift#L656-L659">对应版本源码 ↗</a><a class="text-link" href="/compatibility/">查看适配条件 →</a><a class="text-link" href="https://support.apple.com/zh-cn/127035">Apple 智能在中国大陆的适用条件 ↗</a></div>
+          <div class="doc-links"><a class="text-link" href="https://github.com/fafa888uk/LilaShift-3.0/blob/6a56bd60918e36506ba51f0023692f6d257e0224/GestaltX/PresetCatalog.swift#L662-L667">对应版本源码 ↗</a><a class="text-link" href="/compatibility/">查看适配条件 →</a><a class="text-link" href="https://support.apple.com/zh-cn/127035">Apple 智能在中国大陆的适用条件 ↗</a></div>
           <div class="actions"><button class="button secondary" type="button" data-copy="https://fafa888.uk/features/11/">复制本页链接</button><a class="text-link" href="/guide/#feature-11">在功能中心查看 →</a></div>
         </section>
        </div>
@@ -48,12 +58,12 @@
       <button type="button" class="device instruction-shot"  data-lightbox data-full="/assets/shots/native-backup.webp" data-caption="我的 · 先打开「功能分类」 · iPhone Air · iOS 27.0.1 · 紫序 5.8.0 · 58000047" aria-label="放大我的 · 先打开「功能分类」">
       <img src="/assets/shots/native-backup.webp" width="448" height="960" alt="我的 · 先打开「功能分类」" fetchpriority="high" decoding="async">
       <span aria-hidden="true" class="reticle" style="left:5.134%;top:43.229%;width:89.732%;height:5.521%"></span><span class="zoom-hint"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2.5 6.5L22 22M8 10h6m-3-3v6"/></svg></span></button>
-      <figcaption><b>我的 · 先打开「功能分类」</b><small>紫序 5.8.0 真机截帧 · 点按放大</small></figcaption>
+      <figcaption><b>我的 · 先打开「功能分类」</b><small>58000047 旧版入口参考 · 点按放大</small></figcaption>
     </figure><figure class="lesson-screen" data-frame="1">
       <button type="button" class="device instruction-shot"  data-lightbox data-full="/assets/shots/native-check.webp" data-caption="修改后验收 · 对照已有记录 · iPhone Air · iOS 27.0.1 · 紫序 5.8.0 · 58000047" aria-label="放大修改后验收 · 对照已有记录">
       <img src="/assets/shots/native-check.webp" width="448" height="960" alt="修改后验收 · 对照已有记录" loading="lazy" decoding="async">
       <span aria-hidden="true" class="reticle" style="left:5.134%;top:64.583%;width:89.732%;height:9.688%"></span><span class="zoom-hint"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2.5 6.5L22 22M8 10h6m-3-3v6"/></svg></span></button>
-      <figcaption><b>修改后验收 · 对照已有记录</b><small>紫序 5.8.0 真机截帧 · 点按放大</small></figcaption>
+      <figcaption><b>修改后验收 · 对照已有记录</b><small>58000047 旧版入口参考 · 点按放大</small></figcaption>
     </figure>
     <div class="walk-pager" role="group" aria-label="切换步骤插图" hidden><button type="button" data-frame-index="0" aria-label="图 1：我的 · 先打开「功能分类」" aria-pressed="true">图 1</button><button type="button" data-frame-index="1" aria-label="图 2：修改后验收 · 对照已有记录" aria-pressed="false">图 2</button></div>
   </div><a class="text-link" href="/tutorial/#list">查看全部教程 →</a></aside>

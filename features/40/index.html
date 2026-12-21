@@ -9,6 +9,7 @@
   <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="紫序"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="stylesheet" href="/assets/site-v3.css?v=ad8d55eee423"><link rel="stylesheet" href="/assets/aurora-4.1.css?v=a22938a7e9eb"><link rel="stylesheet" href="/assets/community-popup.css?v=2e7c2f097b9a"><script type="module" src="/assets/site-v3.js?v=9e0ad47ab46c"></script><script type="module" src="/assets/aurora-4.1.js?v=8a452ab9a81a"></script><script type="application/json" id="lilashift-community-config">{"groupName":"紫序 LilaShift 官方交流群","joinUrl":"https://weixin.qq.com/g/AwYAAFt1SgLLen09SzEAAV_rkZNwTH3-wFsvE094aOzlTeSCLsqLrPCIoB4EaU6x","qrExpiresAt":"2026-12-24T00:00:00+08:00","qrExpiresLabel":"2026 年 12 月 24 日前","qrHeight":294,"qrImage":"/assets/wechat-official-group-20261217.png","qrUpdatedAt":"2026-12-17T05:00:00+08:00","qrWidth":304}</script><script type="module" src="/assets/community-popup.js?v=27627c1b57a8"></script>
   <link rel="stylesheet" href="/assets/native.css?v=2010ddea82b6"><script type="module" src="/assets/native.js?v=f9abac685451"></script>
+  <link rel="stylesheet" href="/assets/handbook.css?v=a1f444d5f4f2"><script type="module" src="/assets/handbook.js?v=d09ab2823279"></script>
   </head><body data-page="features"><a class="skip" href="#main">跳到正文</a><header class="top glass"><div class="nav-shell wrap">
   <a class="brand" href="/" aria-label="紫序 LilaShift 首页"><img src="/assets/lila-icon-72.webp" width="36" height="36" alt=""><span>紫序 <small>LilaShift</small></span></a>
   <button type="button" class="icon toggle" aria-label="打开导航" aria-expanded="false" aria-controls="main-nav"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
@@ -17,29 +18,38 @@
    <a href="/downloads/" class="button primary">下载紫序</a></div></div></header><main id="main" tabindex="-1" class="wrap inner detail"><article class="unit">
       <nav class="breadcrumbs" aria-label="当前位置"><a href="/tutorial/">使用教程</a><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg><a href="/guide/#feature-40">屏幕与锁屏</a></nav>
       <header class="unit-hd">
-        <div class="unit-meta"><span class="status-tag" data-state="conditional">有条件</span><span>预设 · v5.8.0 · 58000047</span></div>
+        <div class="unit-meta"><span class="status-tag" data-state="conditional">有条件</span><span>预设 · v5.8.0 · 58000054</span></div>
         <h1>常亮显示</h1><p>核对锁屏常亮显示选项及效果。</p>
+        <nav class="unit-jumps" aria-label="本篇导航"><a href="#entry">准备</a><a href="#walk">步骤</a><a href="#verify">验证</a><a href="#help">排错与恢复</a><a href="#support">找开发者</a></nav>
       </header>
       <div class="unit-body with-screen">
        <div class="unit-main">
         <section class="learn-card">
-          <h2>功能入口</h2><p class="route-label">我的 → 功能分类 → 屏幕与锁屏 → 常亮显示</p>
+          <h2 id="entry">功能入口</h2><p class="route-label">更多工具 → 屏幕与锁屏 → 锁屏显示 → 全天候显示</p>
+          <h3>开始前</h3><p>先确认设备原本是否支持全天候显示，选一张普通静态锁屏壁纸做短时对照。</p>
+          <p class="inline-tip">功能目录里点标题可展开说明，星标只负责收藏。请按上方路径进入工具，先辨认本机或导入的副本。遇到“暂存”时，先核对差异；查看选项本身不代表已经生效。</p>
           <h3>适用条件</h3><p>需支持常亮的屏幕；低电量模式或部分专注模式可能改变表现。 紫序 5.8 的核心预设以 iOS 27.0–27.2.1 为主要适用范围；27.3 beta 2 起（含正式版）不支持核心新写入。</p>
           <h3>所需权限</h3><p>先确认本机兼容状态；签名成功不代表系统或相关服务支持。</p>
         </section>
         <section class="learn-card">
-          <h2>操作步骤</h2><ol class="step-list"><li>先导出配置备份，打开「常亮显示」查看当前值与适用范围。</li><li>用「依赖分析器」或差异预览检查关联项；出现冲突或不支持时取消本次操作。</li><li>打开「显示与亮度」核对常亮设置，在正常照明下锁屏观察。</li><li>已有变更时，按页面指引重新进入系统，在「修改后验收」中对照记录。</li></ol>
-          <h3>如何确认结果</h3><p>在受支持的锁屏状态下，查看常亮显示的实际表现。</p><p>分别检查是否保留时间和背景，留意耗电与发热。</p>
+          <h2 id="walk">操作步骤</h2>
+          <div class="practice" data-practice="40">
+           <div class="reader-meter" hidden><span role="status"></span><progress max="4" value="0"></progress><button type="button" data-reset>重置进度</button></div>
+           <ol class="step-list"><li>打开系统「显示与亮度」，若已有「全天候显示」，先用系统开关启用，记录壁纸和通知显示偏好。</li><li>紫序中查看「全天候显示」行；只在支持且确需调整时暂存这一项，先别同时选高亮和鲜明度。</li><li>核对更改后按提示重载桌面；若仍待重启，保存工作后再重新启动。</li><li>把设备正面朝上平放，按侧边键锁屏，等亮度自然降下来，观察时间是否依然可见。</li></ol>
+          </div>
+
+          <h3 id="verify">如何确认结果</h3><p>在受支持的锁屏状态下，查看常亮显示的实际表现。</p><p>要区分真正锁屏后的低亮显示与普通屏幕延迟熄灭。短按唤醒后亮度应正常恢复。</p>
           <p class="inline-tip">能力记录、系统界面和服务实际可用性要分开判断。</p>
         </section>
         <section class="learn-card">
-          <h2>遇到问题</h2><p>屏幕朝下或处于省电状态时可能熄灭；先核对系统条件。</p>
-          <h3>恢复方法</h3><p>未提交时取消暂存即可。有记录时在「已修改的值」核对来源，按页面的「恢复原值」或用同机备份；原值不明或系统不支持时停止，勿猜填。</p>
+          <h2 id="help">遇到问题</h2><p>低电量模式、睡眠专注或屏幕被遮挡可能让屏幕熄灭。若温度或耗电异常，停止试用。</p>
+          <h3>恢复方法</h3><p>先恢复系统全天候显示开关，再从紫序「全天候显示」行还原本机原值；附加效果若动过也分别核对。</p>
           <div class="doc-links"><a class="text-link" href="/tutorial/#backup">备份与恢复 →</a><a class="text-link" href="/help/#feedback">反馈问题 →</a></div>
         </section>
+        <section class="learn-card" id="support"><div class="reader-help"><span>操作卡住了？</span><a class="text-link" href="/tutorial/#service">联系开发者 · 远程协助 →</a><a class="we-join" href="/community/#wechat-join"><span class="group-icon" aria-hidden="true"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18Zm0 4a3 3 0 1 1 0 6 3 3 0 1 1 0-6ZM6 18q6-7 12 0"/></svg></span><span><b>加入微信官方群</b><small>申请入群 · 查看二维码</small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></section>
         <section class="learn-card">
           <h2>验证依据</h2><p>按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。</p>
-          <div class="doc-links"><a class="text-link" href="https://github.com/fafa888uk/LilaShift-3.0/blob/3c407b05ca7dda164563ac95aabba37609155809/GestaltX/PresetCatalog.swift#L678-L681">对应版本源码 ↗</a><a class="text-link" href="/compatibility/">查看适配条件 →</a><a class="text-link" href="https://support.apple.com/zh-cn/guide/iphone/iph5a0b5b9c5/ios">唤醒、解锁和锁定 iPhone ↗</a></div>
+          <div class="doc-links"><a class="text-link" href="https://github.com/fafa888uk/LilaShift-3.0/blob/6a56bd60918e36506ba51f0023692f6d257e0224/GestaltX/PresetCatalog.swift#L684-L689">对应版本源码 ↗</a><a class="text-link" href="/compatibility/">查看适配条件 →</a><a class="text-link" href="https://support.apple.com/zh-cn/guide/iphone/iph5a0b5b9c5/ios">唤醒、解锁和锁定 iPhone ↗</a></div>
           <div class="actions"><button class="button secondary" type="button" data-copy="https://fafa888.uk/features/40/">复制本页链接</button><a class="text-link" href="/guide/#feature-40">在功能中心查看 →</a></div>
         </section>
        </div>
@@ -48,12 +58,12 @@
       <button type="button" class="device instruction-shot"  data-lightbox data-full="/assets/shots/native-backup.webp" data-caption="我的 · 先打开「功能分类」 · iPhone Air · iOS 27.0.1 · 紫序 5.8.0 · 58000047" aria-label="放大我的 · 先打开「功能分类」">
       <img src="/assets/shots/native-backup.webp" width="448" height="960" alt="我的 · 先打开「功能分类」" fetchpriority="high" decoding="async">
       <span aria-hidden="true" class="reticle" style="left:5.134%;top:43.229%;width:89.732%;height:5.521%"></span><span class="zoom-hint"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2.5 6.5L22 22M8 10h6m-3-3v6"/></svg></span></button>
-      <figcaption><b>我的 · 先打开「功能分类」</b><small>紫序 5.8.0 真机截帧 · 点按放大</small></figcaption>
+      <figcaption><b>我的 · 先打开「功能分类」</b><small>58000047 旧版入口参考 · 点按放大</small></figcaption>
     </figure><figure class="lesson-screen" data-frame="1">
       <button type="button" class="device instruction-shot"  data-lightbox data-full="/assets/shots/native-check.webp" data-caption="修改后验收 · 对照已有记录 · iPhone Air · iOS 27.0.1 · 紫序 5.8.0 · 58000047" aria-label="放大修改后验收 · 对照已有记录">
       <img src="/assets/shots/native-check.webp" width="448" height="960" alt="修改后验收 · 对照已有记录" loading="lazy" decoding="async">
       <span aria-hidden="true" class="reticle" style="left:5.134%;top:64.583%;width:89.732%;height:9.688%"></span><span class="zoom-hint"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2.5 6.5L22 22M8 10h6m-3-3v6"/></svg></span></button>
-      <figcaption><b>修改后验收 · 对照已有记录</b><small>紫序 5.8.0 真机截帧 · 点按放大</small></figcaption>
+      <figcaption><b>修改后验收 · 对照已有记录</b><small>58000047 旧版入口参考 · 点按放大</small></figcaption>
     </figure>
     <div class="walk-pager" role="group" aria-label="切换步骤插图" hidden><button type="button" data-frame-index="0" aria-label="图 1：我的 · 先打开「功能分类」" aria-pressed="true">图 1</button><button type="button" data-frame-index="1" aria-label="图 2：修改后验收 · 对照已有记录" aria-pressed="false">图 2</button></div>
   </div><a class="text-link" href="/tutorial/#list">查看全部教程 →</a></aside>

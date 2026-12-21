@@ -9,6 +9,7 @@
   <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="紫序"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="stylesheet" href="/assets/site-v3.css?v=ad8d55eee423"><link rel="stylesheet" href="/assets/aurora-4.1.css?v=a22938a7e9eb"><link rel="stylesheet" href="/assets/community-popup.css?v=2e7c2f097b9a"><script type="module" src="/assets/site-v3.js?v=9e0ad47ab46c"></script><script type="module" src="/assets/aurora-4.1.js?v=8a452ab9a81a"></script><script type="application/json" id="lilashift-community-config">{"groupName":"紫序 LilaShift 官方交流群","joinUrl":"https://weixin.qq.com/g/AwYAAFt1SgLLen09SzEAAV_rkZNwTH3-wFsvE094aOzlTeSCLsqLrPCIoB4EaU6x","qrExpiresAt":"2026-12-24T00:00:00+08:00","qrExpiresLabel":"2026 年 12 月 24 日前","qrHeight":294,"qrImage":"/assets/wechat-official-group-20261217.png","qrUpdatedAt":"2026-12-17T05:00:00+08:00","qrWidth":304}</script><script type="module" src="/assets/community-popup.js?v=27627c1b57a8"></script>
   <link rel="stylesheet" href="/assets/native.css?v=2010ddea82b6"><script type="module" src="/assets/native.js?v=f9abac685451"></script>
+  <link rel="stylesheet" href="/assets/handbook.css?v=a1f444d5f4f2"><script type="module" src="/assets/handbook.js?v=d09ab2823279"></script>
   </head><body data-page="features"><a class="skip" href="#main">跳到正文</a><header class="top glass"><div class="nav-shell wrap">
   <a class="brand" href="/" aria-label="紫序 LilaShift 首页"><img src="/assets/lila-icon-72.webp" width="36" height="36" alt=""><span>紫序 <small>LilaShift</small></span></a>
   <button type="button" class="icon toggle" aria-label="打开导航" aria-expanded="false" aria-controls="main-nav"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
@@ -17,29 +18,38 @@
    <a href="/downloads/" class="button primary">下载紫序</a></div></div></header><main id="main" tabindex="-1" class="wrap inner detail"><article class="unit">
       <nav class="breadcrumbs" aria-label="当前位置"><a href="/tutorial/">使用教程</a><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg><a href="/guide/#feature-121">备份与恢复</a></nav>
       <header class="unit-hd">
-        <div class="unit-meta"><span class="status-tag" data-state="conditional">有条件</span><span>页面 · v5.8.0 · 58000047</span></div>
+        <div class="unit-meta"><span class="status-tag" data-state="conditional">有条件</span><span>页面 · v5.8.0 · 58000054</span></div>
         <h1>个性化备份</h1><p>核对状态栏、图标、角标和钱包卡面的原始外观副本。</p>
+        <nav class="unit-jumps" aria-label="本篇导航"><a href="#entry">准备</a><a href="#walk">步骤</a><a href="#verify">验证</a><a href="#help">排错与恢复</a><a href="#support">找开发者</a></nav>
       </header>
       <div class="unit-body with-screen">
        <div class="unit-main">
         <section class="learn-card">
-          <h2>功能入口</h2><p class="route-label">工具 → 个性化备份</p>
+          <h2 id="entry">功能入口</h2><p class="route-label">工具 → 个性化 → 个性化备份</p>
+          <h3>开始前</h3><p>准备还原外观时，先截一张当前效果作对照。这里汇总已经留存的原始外观副本，并非点一次就给所有外观创建备份。</p>
+
           <h3>适用条件</h3><p>与配置备份、偏好备份不同，卸载前先确认需要恢复的项目。</p>
           <h3>所需权限</h3><p>按需授予页面所需权限；只查看说明无需额外授权。</p>
         </section>
         <section class="learn-card">
-          <h2>操作步骤</h2><ol class="step-list"><li>选择对应外观项目，核对应用和生成时间。</li><li>先恢复一个目标，等页面报告完成再继续。</li><li>按该功能提示重新打开应用或刷新主屏幕。</li></ol>
-          <h3>如何确认结果</h3><p>在自己的备份列表中能看到记录、来源和时间。</p><p>与修改前的原图和记录相符，不能只看恢复按钮已点过。</p>
+          <h2 id="walk">操作步骤</h2>
+          <div class="practice" data-practice="121">
+           <div class="reader-meter" hidden><span role="status"></span><progress max="5" value="0"></progress><button type="button" data-reset>重置进度</button></div>
+           <ol class="step-list"><li>打开「个性化备份」，待列表加载完后下拉刷新。只会列出实际找到的备份类别。</li><li>想还原钱包卡面，先按时间认准对应项目。选「恢复」后确认是该张卡面，不要误点「删除」。</li><li>想还原图标，先看记录日期及应用数量。「移除所有自定义图标并还原布局」作用于整组；仅想改一枚图标时先返回图标工具核对范围。</li><li>角标和状态栏各有独立项目。按目标选择「还原备份的应用角标」或「还原原始状态栏」，一次只处理一类。</li><li>等当前任务和提示结束，再下拉刷新。只有结果弹窗明确要求时才选择「重新整理 SpringBoard」；未提示时不自行追加，尤其是 iOS 27 的状态栏还原。</li></ol>
+          </div>
+
+          <h3 id="verify">如何确认结果</h3><p>在自己的备份列表中能看到记录、来源和时间。</p><p>回目标界面对照外观。角标之后可能随新消息变化，钱包卡面只比较外观。重新打开备份列表核对剩余备份，不用其他类别的成功提示替代验证。</p>
           <p class="inline-tip">使用前核对设备、权限及备份。</p>
         </section>
         <section class="learn-card">
-          <h2>遇到问题</h2><p>原备份缺失或目标已更新时不要套用其他应用的副本。</p>
-          <h3>恢复方法</h3><p>恢复前另存当前设计；需要重新使用时从原始素材重新制作。</p>
+          <h2 id="help">遇到问题</h2><p>显示「暂无备份」时先刷新，确认本机是否曾使用这几类工具留下副本。配置备份、普通图片和桌面布局 ZIP 都不是这里的原始卡面备份。</p>
+          <h3>恢复方法</h3><p>确认前点取消。已经恢复原样后，如要回到自定义效果，需在相应工具用自己的素材重新设置。删除备份不是恢复操作，可能失去对应回退点。</p>
           <div class="doc-links"><a class="text-link" href="/tutorial/#backup">备份与恢复 →</a><a class="text-link" href="/help/#feedback">反馈问题 →</a></div>
         </section>
+        <section class="learn-card" id="support"><div class="reader-help"><span>操作卡住了？</span><a class="text-link" href="/tutorial/#service">联系开发者 · 远程协助 →</a><a class="we-join" href="/community/#wechat-join"><span class="group-icon" aria-hidden="true"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18Zm0 4a3 3 0 1 1 0 6 3 3 0 1 1 0-6ZM6 18q6-7 12 0"/></svg></span><span><b>加入微信官方群</b><small>申请入群 · 查看二维码</small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></section>
         <section class="learn-card">
           <h2>验证依据</h2><p>按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。</p>
-          <div class="doc-links"><a class="text-link" href="https://github.com/fafa888uk/LilaShift-3.0/blob/3c407b05ca7dda164563ac95aabba37609155809/GestaltX/FeatureCatalog.swift#L650-L653">对应版本源码 ↗</a><a class="text-link" href="/compatibility/">查看适配条件 →</a><a class="text-link" href="https://support.apple.com/zh-cn/108771">Apple 整机备份方式对比 ↗</a></div>
+          <div class="doc-links"><a class="text-link" href="https://github.com/fafa888uk/LilaShift-3.0/blob/6a56bd60918e36506ba51f0023692f6d257e0224/GestaltX/FeatureCatalog.swift#L646-L649">对应版本源码 ↗</a><a class="text-link" href="/compatibility/">查看适配条件 →</a><a class="text-link" href="https://support.apple.com/zh-cn/108771">Apple 整机备份方式对比 ↗</a></div>
           <div class="actions"><button class="button secondary" type="button" data-copy="https://fafa888.uk/features/121/">复制本页链接</button><a class="text-link" href="/guide/#feature-121">在功能中心查看 →</a></div>
         </section>
        </div>
@@ -48,7 +58,7 @@
       <button type="button" class="device instruction-shot"  data-lightbox data-full="/assets/shots/native-diagnosis.webp" data-caption="工具 · 个性化备份 · iPhone Air · iOS 27.0.1 · 紫序 5.8.0 · 58000047" aria-label="放大工具 · 个性化备份">
       <img src="/assets/shots/native-diagnosis.webp" width="448" height="960" alt="工具 · 个性化备份" fetchpriority="high" decoding="async">
       <span aria-hidden="true" class="reticle" style="left:5.134%;top:40.833%;width:89.732%;height:9.792%"></span><span class="zoom-hint"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2.5 6.5L22 22M8 10h6m-3-3v6"/></svg></span></button>
-      <figcaption><b>工具 · 个性化备份</b><small>紫序 5.8.0 真机截帧 · 点按放大</small></figcaption>
+      <figcaption><b>工具 · 个性化备份</b><small>58000047 旧版入口参考 · 点按放大</small></figcaption>
     </figure>
 
   </div><a class="text-link" href="/tutorial/#list">查看全部教程 →</a></aside>

@@ -2,7 +2,7 @@ import { installation } from './installation.mjs';
 
 export const labels={
  verified:'正式版入口',conditional:'有条件',readonly:'只读 / 预览',creative:'创作 / 导出',
- pending:'待复验',experimental:'实验性',legacy:'保留入口'
+ pending:'待复验',experimental:'实验性',legacy:'已移除'
 };
 export const aliasFor=f=>f.alias??'';
 export const howToFor=f=>f.steps.split('\n').filter(Boolean);

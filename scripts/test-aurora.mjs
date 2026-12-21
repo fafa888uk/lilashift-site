@@ -14,7 +14,7 @@ let failures = 0;
 const check = (name, fn) => { try { fn(); console.log('ok -', name); } catch (e) { failures++; console.error('FAIL -', name, e.message); } };
 
 const widths = [320, 360, 375, 390, 402, 430, 440, 768, 820, 1024, 1280, 1440, 1920, 2560, 3840];
-const pages = ['/', '/ota/', '/downloads/', '/guide/', '/tutorial/', '/community/', '/experience/', '/changelog/', '/help/', '/compatibility/', '/features/0/', '/features/51/', '/404.html', '/about/', '/legal/', '/status/', '/features/124/'];
+const pages = ['/', '/ota/', '/downloads/', '/guide/', '/tutorial/', '/community/', '/experience/', '/changelog/', '/help/', '/compatibility/', '/features/0/', '/features/51/', '/404.html', '/about/', '/legal/', '/status/', '/features/124/', '/features/125/', '/features/127/', '/features/129/', '/features/130/'];
 for (const w of widths) {
   const ctx = await browser.newContext({ viewport: { width: w, height: w < 600 ? 844 : 900 } });
   const page = await ctx.newPage();
@@ -525,8 +525,26 @@ for (const w of widths) {
    assert.ok(p.url().endsWith('#feature-'+to));
  }
  await p.goto(B+'/guide/');
- await p.selectOption('#guide-status','legacy');
- assert.equal(await p.locator('[data-feature]:visible').count(),7);
+ assert.equal(await p.locator('#old-entries a[id^=feature-]').count(),7);
+ assert.equal(await p.locator('#guide-status option[value=legacy]').count(),0);
+ await p.selectOption('#guide-status','readonly');
+ const current=JSON.parse(readFileSync(new URL('../features.json',import.meta.url),'utf8')).features;
+ assert.equal(await p.locator('[data-feature]:visible').count(),current.filter(f=>f.status==='readonly').length);
+ await p.goto(B+'/tutorial/');
+ for(const [term,dest] of [['充电速率','/features/127/'],['健康中心','/features/129/'],['远程协助','#service'],['环境不干净','#environment']]){
+   await p.fill('#q',term);
+   assert.equal(await p.locator('.lookup-links a').first().getAttribute('href'),dest);
+ }
+ await p.fill('#q','');
+ await p.tap('.book-invite .we-join');
+ await p.waitForURL('**/community/#wechat-join');
+ if(Date.now()<Date.parse(cfg.qrExpiresAt)){
+   assert.equal(await p.locator('[data-community-page] [data-community-join]').getAttribute('href'),cfg.joinUrl);
+ }
+ await p.goto(B+'/features/127/');
+ const item=p.locator('[data-practice] input').first();
+ await item.check();await p.reload();assert.ok(await item.isChecked());
+ await p.locator('[data-reset]').click();assert.ok(!await item.isChecked());
  await p.goto(B+'/compatibility/');
  await p.fill('#compat-device','iPhone Air');
  await p.selectOption('#compat-region','cn');

@@ -15,8 +15,8 @@ const base = new URL('../', import.meta.url);
 const read = name => readFileSync(new URL(name, base), 'utf8');
 const problems = [];
 const pages = ['', 'ota', 'downloads', 'changelog', 'status', 'compatibility', 'help', 'about', 'legal', 'experience', 'guide', 'tutorial', 'community'];
-const {features} = JSON.parse(read('features.json'));
-pages.push(...[...features.map(f=>f.route), ...redirects.keys()].map(n=>'features/'+n));
+const {features,archived} = JSON.parse(read('features.json'));
+pages.push(...[...[...features,...archived].map(f=>f.route), ...redirects.keys()].map(n=>'features/'+n));
 
 for (const p of pages) {
   const path = p ? p + '/' : '';

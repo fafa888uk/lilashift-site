@@ -9,6 +9,7 @@
   <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="紫序"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="stylesheet" href="/assets/site-v3.css?v=ad8d55eee423"><link rel="stylesheet" href="/assets/aurora-4.1.css?v=a22938a7e9eb"><link rel="stylesheet" href="/assets/community-popup.css?v=2e7c2f097b9a"><script type="module" src="/assets/site-v3.js?v=9e0ad47ab46c"></script><script type="module" src="/assets/aurora-4.1.js?v=8a452ab9a81a"></script><script type="application/json" id="lilashift-community-config">{"groupName":"紫序 LilaShift 官方交流群","joinUrl":"https://weixin.qq.com/g/AwYAAFt1SgLLen09SzEAAV_rkZNwTH3-wFsvE094aOzlTeSCLsqLrPCIoB4EaU6x","qrExpiresAt":"2026-12-24T00:00:00+08:00","qrExpiresLabel":"2026 年 12 月 24 日前","qrHeight":294,"qrImage":"/assets/wechat-official-group-20261217.png","qrUpdatedAt":"2026-12-17T05:00:00+08:00","qrWidth":304}</script><script type="module" src="/assets/community-popup.js?v=27627c1b57a8"></script>
   <link rel="stylesheet" href="/assets/native.css?v=2010ddea82b6"><script type="module" src="/assets/native.js?v=f9abac685451"></script>
+  <link rel="stylesheet" href="/assets/handbook.css?v=a1f444d5f4f2"><script type="module" src="/assets/handbook.js?v=d09ab2823279"></script>
   </head><body data-page="features"><a class="skip" href="#main">跳到正文</a><header class="top glass"><div class="nav-shell wrap">
   <a class="brand" href="/" aria-label="紫序 LilaShift 首页"><img src="/assets/lila-icon-72.webp" width="36" height="36" alt=""><span>紫序 <small>LilaShift</small></span></a>
   <button type="button" class="icon toggle" aria-label="打开导航" aria-expanded="false" aria-controls="main-nav"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
@@ -17,29 +18,38 @@
    <a href="/downloads/" class="button primary">下载紫序</a></div></div></header><main id="main" tabindex="-1" class="wrap inner detail"><article class="unit">
       <nav class="breadcrumbs" aria-label="当前位置"><a href="/tutorial/">使用教程</a><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg><a href="/guide/#feature-51">启动图与壁纸创作</a></nav>
       <header class="unit-hd">
-        <div class="unit-meta"><span class="status-tag" data-state="conditional">有条件</span><span>页面 · v5.8.0 · 58000047</span></div>
+        <div class="unit-meta"><span class="status-tag" data-state="conditional">有条件</span><span>页面 · v5.8.0 · 58000054</span></div>
         <h1>应用启动图</h1><p>更换受支持 App 启动瞬间显示的图片。</p>
+        <nav class="unit-jumps" aria-label="本篇导航"><a href="#entry">准备</a><a href="#walk">步骤</a><a href="#verify">验证</a><a href="#help">排错与恢复</a><a href="#support">找开发者</a></nav>
       </header>
       <div class="unit-body with-screen">
        <div class="unit-main">
         <section class="learn-card">
-          <h2>功能入口</h2><p class="route-label">首页 → 美化与系统 → 应用启动图</p>
+          <h2 id="entry">功能入口</h2><p class="route-label">首页 → 美化与系统 → 应用启动图</p>
+          <h3>开始前</h3><p>先准备一张有权使用的照片。应用启动图只在冷启动瞬间出现，与桌面图标、应用内主题和启动广告无关。</p>
+
           <h3>适用条件</h3><p>目标 App 必须有能读取的启动图；先关闭目标应用并保留原图。</p>
           <h3>所需权限</h3><p>按需授予页面所需权限；只查看说明无需额外授权。</p>
         </section>
         <section class="learn-card">
-          <h2>操作步骤</h2><ol class="step-list"><li>选目标 App，点「保存当前启动图」并确认副本可用。</li><li>点「选择照片」，检查裁剪与方向，确认后点「应用更改」。</li><li>完全退出再打开目标 App，观察第一帧，返回点「重新读取」。</li></ol>
-          <h3>如何确认结果</h3><p>冷启动时，应短暂显示选择的画面。</p><p>首次启动画面与选择的图片相符。此页的名称、图标草稿只用于预览。</p>
+          <h2 id="walk">操作步骤</h2>
+          <div class="practice" data-practice="51">
+           <div class="reader-meter" hidden><span role="status"></span><progress max="4" value="0"></progress><button type="button" data-reset>重置进度</button></div>
+           <ol class="step-list"><li>从首页「美化与系统 → 应用启动图」打开列表，等读取完成；对照图标下的标识确认目标，避免选到同名应用。</li><li>如果列表中已有可读的启动图，点进详情查看原图。需要留底时用「保存当前启动图」，允许添加照片后去相册核对。</li><li>用「选择照片」从自己的相册选图，在草稿里检查人脸、标题和边缘是否被裁掉。没有满意的效果就选「放弃更改」。</li><li>只核对已有配置时先退出目标应用，再重新打开，观察首帧。后台恢复的是上次界面，不适合作为启动图验收依据。</li></ol>
+          </div>
+
+          <h3 id="verify">如何确认结果</h3><p>冷启动时，应短暂显示选择的画面。</p><p>查看草稿与保存到相册是两个动作，都不表示已改变启动画面。系统更新缓存后启动图也可能改变。</p>
           <p class="inline-tip">使用前核对设备、权限及备份。</p>
         </section>
         <section class="learn-card">
-          <h2>遇到问题</h2><p>启动过快、应用自行绘制首屏或系统重建缓存时可能看不到效果。</p>
-          <h3>恢复方法</h3><p>先关目标应用，点「恢复原值」后重新读取，再冷启动核对。</p>
+          <h2 id="help">遇到问题</h2><p>列表只展示有可读启动图的应用。可以先正常启动该应用一次，退出后点刷新或「重新读取」。选图失败时先用小于 32 MiB 的常规照片再试。</p>
+          <h3>恢复方法</h3><p>尚未确认的草稿点「放弃更改」。有历史改动时，在同一应用详情核对「恢复原值」提示；仅涉及紫序曾改过且有记录的启动图。</p>
           <div class="doc-links"><a class="text-link" href="/tutorial/#backup">备份与恢复 →</a><a class="text-link" href="/help/#feedback">反馈问题 →</a></div>
         </section>
+        <section class="learn-card" id="support"><div class="reader-help"><span>操作卡住了？</span><a class="text-link" href="/tutorial/#service">联系开发者 · 远程协助 →</a><a class="we-join" href="/community/#wechat-join"><span class="group-icon" aria-hidden="true"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18Zm0 4a3 3 0 1 1 0 6 3 3 0 1 1 0-6ZM6 18q6-7 12 0"/></svg></span><span><b>加入微信官方群</b><small>申请入群 · 查看二维码</small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></section>
         <section class="learn-card">
           <h2>验证依据</h2><p>按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。</p>
-          <div class="doc-links"><a class="text-link" href="https://github.com/fafa888uk/LilaShift-3.0/blob/3c407b05ca7dda164563ac95aabba37609155809/GestaltX/FeatureCatalog.swift#L435-L438">对应版本源码 ↗</a><a class="text-link" href="/compatibility/">查看适配条件 →</a></div>
+          <div class="doc-links"><a class="text-link" href="https://github.com/fafa888uk/LilaShift-3.0/blob/6a56bd60918e36506ba51f0023692f6d257e0224/GestaltX/FeatureCatalog.swift#L435-L438">对应版本源码 ↗</a><a class="text-link" href="/compatibility/">查看适配条件 →</a></div>
           <div class="actions"><button class="button secondary" type="button" data-copy="https://fafa888.uk/features/51/">复制本页链接</button><a class="text-link" href="/guide/#feature-51">在功能中心查看 →</a></div>
         </section>
        </div>
@@ -48,23 +58,23 @@
       <button type="button" class="device instruction-shot"  data-lightbox data-full="/assets/shots/native-beauty.webp" data-caption="美化与系统 · 应用启动图 · iPhone Air · iOS 27.0.1 · 紫序 5.8.0 · 58000047" aria-label="放大美化与系统 · 应用启动图">
       <img src="/assets/shots/native-beauty.webp" width="448" height="960" alt="美化与系统 · 应用启动图" fetchpriority="high" decoding="async">
       <span aria-hidden="true" class="reticle" style="left:5.134%;top:69.063%;width:89.732%;height:6.667%"></span><span class="zoom-hint"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2.5 6.5L22 22M8 10h6m-3-3v6"/></svg></span></button>
-      <figcaption><b>美化与系统 · 应用启动图</b><small>紫序 5.8.0 真机截帧 · 点按放大</small></figcaption>
+      <figcaption><b>美化与系统 · 应用启动图</b><small>58000047 旧版入口参考 · 点按放大</small></figcaption>
     </figure><figure class="lesson-screen" data-frame="1">
       <button type="button" class="device instruction-shot"  data-lightbox data-full="/assets/shots/native-design.webp" data-caption="应用启动图 · 先保存当前启动图 · iPhone Air · iOS 27.0.1 · 紫序 5.8.0 · 58000047" aria-label="放大应用启动图 · 先保存当前启动图">
       <img src="/assets/shots/native-design.webp" width="448" height="960" alt="应用启动图 · 先保存当前启动图" loading="lazy" decoding="async">
       <span aria-hidden="true" class="reticle" style="left:5.134%;top:33.854%;width:89.732%;height:5.417%"></span><span class="zoom-hint"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2.5 6.5L22 22M8 10h6m-3-3v6"/></svg></span></button>
-      <figcaption><b>应用启动图 · 先保存当前启动图</b><small>紫序 5.8.0 真机截帧 · 点按放大</small></figcaption>
+      <figcaption><b>应用启动图 · 先保存当前启动图</b><small>58000047 旧版入口参考 · 点按放大</small></figcaption>
     </figure><figure class="lesson-screen" data-frame="2">
       <button type="button" class="device instruction-shot"  data-lightbox data-full="/assets/shots/native-launch.webp" data-caption="应用启动图 · 图标与名称仅供预览 · iPhone Air · iOS 27.0.1 · 紫序 5.8.0 · 58000047" aria-label="放大应用启动图 · 图标与名称仅供预览">
       <img src="/assets/shots/native-launch.webp" width="448" height="960" alt="应用启动图 · 图标与名称仅供预览" loading="lazy" decoding="async">
       <span aria-hidden="true" class="reticle" style="left:5.134%;top:36.771%;width:89.732%;height:9.792%"></span><span class="zoom-hint"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2.5 6.5L22 22M8 10h6m-3-3v6"/></svg></span></button>
-      <figcaption><b>应用启动图 · 图标与名称仅供预览</b><small>紫序 5.8.0 真机截帧 · 点按放大</small></figcaption>
+      <figcaption><b>应用启动图 · 图标与名称仅供预览</b><small>58000047 旧版入口参考 · 点按放大</small></figcaption>
     </figure>
     <div class="walk-pager" role="group" aria-label="切换步骤插图" hidden><button type="button" data-frame-index="0" aria-label="图 1：美化与系统 · 应用启动图" aria-pressed="true">图 1</button><button type="button" data-frame-index="1" aria-label="图 2：应用启动图 · 先保存当前启动图" aria-pressed="false">图 2</button><button type="button" data-frame-index="2" aria-label="图 3：应用启动图 · 图标与名称仅供预览" aria-pressed="false">图 3</button></div>
   </div><a class="text-link" href="/tutorial/#personalize">专题：把常用界面换成喜欢的样子 →</a></aside>
       </div>
       <section class="unit-footer"><h2>同类功能</h2><div class="related"><a href="/features/53/">壁纸工坊</a><a href="/features/54/">上滑变身工坊</a><a href="/features/55/">裸眼 3D 视差</a><a href="/features/56/">AI 抠图破框</a></div></section>
-      <nav class="unit-next" aria-label="相邻教程"><a href="/features/101/">← Duo 全屏适配</a><a href="/features/53/">壁纸工坊 →</a></nav>
+      <nav class="unit-next" aria-label="相邻教程"><a href="/features/130/">← 系统调整</a><a href="/features/53/">壁纸工坊 →</a></nav>
     </article><dialog class="lightbox" data-lightbox-dialog aria-label="查看真机截图">
     <div class="lightbox-bar"><p data-lightbox-caption></p><button class="frame-next" type="button" data-next-image hidden>下一张</button><button class="icon" type="button" data-lightbox-close aria-label="关闭预览" autofocus><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
     <div class="lightbox-stage"><button type="button" aria-pressed="false" aria-label="切换原图大小" data-zoom><img data-lightbox-img alt=""></button></div>

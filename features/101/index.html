@@ -1,14 +1,15 @@
 <!doctype html><html lang="zh-CN"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>Duo 全屏适配｜使用教程 ｜ 紫序 LilaShift</title><meta name="description" content="核对 iPhone Duo 内外屏适配，记录应用是否铺满且布局正确。 适用条件：58000047 的「加入批量核对」只选择核对对象，不会改写应用或系统。">
+  <title>Duo 全屏适配｜使用教程 ｜ 紫序 LilaShift</title><meta name="description" content="核对 Duo 全屏适配前后的内容比例、触控和边缘布局。 适用条件：先确认目标应用版本和原状，保留回退条件。">
   <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f6f6f4">
 <meta property="og:type" content="website"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="紫序 LilaShift">
-  <meta property="og:title" content="Duo 全屏适配｜使用教程"><meta property="og:description" content="核对 iPhone Duo 内外屏适配，记录应用是否铺满且布局正确。 适用条件：58000047 的「加入批量核对」只选择核对对象，不会改写应用或系统。"><meta property="og:url" content="https://fafa888.uk/features/101/">
+  <meta property="og:title" content="Duo 全屏适配｜使用教程"><meta property="og:description" content="核对 Duo 全屏适配前后的内容比例、触控和边缘布局。 适用条件：先确认目标应用版本和原状，保留回退条件。"><meta property="og:url" content="https://fafa888.uk/features/101/">
   <meta property="og:image" content="https://fafa888.uk/assets/lila-share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="紫序 LilaShift · iPhone 与 iPad 开源工具箱"><meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://fafa888.uk/features/101/"><link rel="icon" href="/assets/lila-icon.webp" type="image/webp"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
   <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="紫序"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="stylesheet" href="/assets/site-v3.css?v=ad8d55eee423"><link rel="stylesheet" href="/assets/aurora-4.1.css?v=a22938a7e9eb"><link rel="stylesheet" href="/assets/community-popup.css?v=2e7c2f097b9a"><script type="module" src="/assets/site-v3.js?v=9e0ad47ab46c"></script><script type="module" src="/assets/aurora-4.1.js?v=8a452ab9a81a"></script><script type="application/json" id="lilashift-community-config">{"groupName":"紫序 LilaShift 官方交流群","joinUrl":"https://weixin.qq.com/g/AwYAAFt1SgLLen09SzEAAV_rkZNwTH3-wFsvE094aOzlTeSCLsqLrPCIoB4EaU6x","qrExpiresAt":"2026-12-24T00:00:00+08:00","qrExpiresLabel":"2026 年 12 月 24 日前","qrHeight":294,"qrImage":"/assets/wechat-official-group-20261217.png","qrUpdatedAt":"2026-12-17T05:00:00+08:00","qrWidth":304}</script><script type="module" src="/assets/community-popup.js?v=27627c1b57a8"></script>
   <link rel="stylesheet" href="/assets/native.css?v=2010ddea82b6"><script type="module" src="/assets/native.js?v=f9abac685451"></script>
+  <link rel="stylesheet" href="/assets/handbook.css?v=a1f444d5f4f2"><script type="module" src="/assets/handbook.js?v=d09ab2823279"></script>
   </head><body data-page="features"><a class="skip" href="#main">跳到正文</a><header class="top glass"><div class="nav-shell wrap">
   <a class="brand" href="/" aria-label="紫序 LilaShift 首页"><img src="/assets/lila-icon-72.webp" width="36" height="36" alt=""><span>紫序 <small>LilaShift</small></span></a>
   <button type="button" class="icon toggle" aria-label="打开导航" aria-expanded="false" aria-controls="main-nav"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
@@ -17,29 +18,38 @@
    <a href="/downloads/" class="button primary">下载紫序</a></div></div></header><main id="main" tabindex="-1" class="wrap inner detail"><article class="unit">
       <nav class="breadcrumbs" aria-label="当前位置"><a href="/tutorial/">使用教程</a><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg><a href="/guide/#feature-101">个性化</a></nav>
       <header class="unit-hd">
-        <div class="unit-meta"><span class="status-tag" data-state="readonly">只读 / 预览</span><span>页面 · v5.8.0 · 58000047</span></div>
-        <h1>Duo 全屏适配</h1><p>核对 iPhone Duo 内外屏适配，记录应用是否铺满且布局正确。</p>
+        <div class="unit-meta"><span class="status-tag" data-state="experimental">实验性</span><span>页面 · v5.8.0 · 58000054</span></div>
+        <h1>Duo 全屏适配</h1><p>核对 Duo 全屏适配前后的内容比例、触控和边缘布局。</p>
+        <nav class="unit-jumps" aria-label="本篇导航"><a href="#entry">准备</a><a href="#walk">步骤</a><a href="#verify">验证</a><a href="#help">排错与恢复</a><a href="#support">找开发者</a></nav>
       </header>
       <div class="unit-body with-screen">
        <div class="unit-main">
         <section class="learn-card">
-          <h2>功能入口</h2><p class="route-label">首页 → 常用 → Duo 全屏适配</p>
-          <h3>适用条件</h3><p>58000047 的「加入批量核对」只选择核对对象，不会改写应用或系统。</p>
-          <h3>所需权限</h3><p>仅读取所选内容；导出前确认不含个人资料。</p>
+          <h2 id="entry">功能入口</h2><p class="route-label">首页 → 解锁与适配 → Duo 全屏适配</p>
+          <h3>开始前</h3><p>仅适合有内外屏的 iPhone Duo 做布局记录。准备一个常用页面和一个可滚动的列表。排除自己主动开启的分屏或窗口模式。</p>
+
+          <h3>适用条件</h3><p>先确认目标应用版本和原状，保留回退条件。</p>
+          <h3>所需权限</h3><p>仅在当前设备显示可用时评估；只读或无权限就停止。</p>
         </section>
         <section class="learn-card">
-          <h2>操作步骤</h2><ol class="step-list"><li>点应用名称，查看当前版本与历史实测。</li><li>选「只核对本应用配置」，或勾选多个项目后点「核对」。</li><li>打开目标 App，分别检查内屏、外屏、分屏和切换后的布局，返回「我的实测」记录。</li></ol>
-          <h3>如何确认结果</h3><p>生成配置核对结果或个人测试记录，不强制改变其他 App 的布局。</p><p>窗口铺满、内容重排和触控正常要分别确认。黑边或顶部错位都应记录。</p>
-          <p class="inline-tip">只读或预览；导出前检查个人信息。</p>
+          <h2 id="walk">操作步骤</h2>
+          <div class="practice" data-practice="101">
+           <div class="reader-meter" hidden><span role="status"></span><progress max="5" value="0"></progress><button type="button" data-reset>重置进度</button></div>
+           <ol class="step-list"><li>进入首页「解锁与适配 → Duo 全屏适配」，在「搜索应用」输入名称。点应用名称进入「兼容性详情」；复核布局不必勾选批量调整。</li><li>先在外屏打开应用，再展开设备，分别转成横屏、竖屏。对比内容宽度、导航按钮和键盘位置，再切到后台并返回。</li><li>完全退出后从内屏重新打开，合上再展开，检查按钮的实际触控区域是否跟着图标移动。</li><li>在「我的实测」分别记外屏、内屏横向、内屏纵向。没有实际试过的方向保留“待实测”。</li><li>抖音横向视频两边有空白不一定是布局错误。重点看顶部频道栏是否重叠，以及底部首页、加号和消息的图标与点击位置是否一致。</li></ol>
+          </div>
+
+          <h3 id="verify">如何确认结果</h3><p>同一画面无裁剪、黑边、错位，触控位置和按钮一致。</p><p>“配置已确认，内屏待实测”只表示记录已核对。三个方向的内容、导航和触控均正常，才值得作为当前版本的实测结论。</p>
+          <p class="inline-tip">不同应用和版本需单独核对。</p>
         </section>
         <section class="learn-card">
-          <h2>遇到问题</h2><p>旧 SDK 数值或历史成功记录都不保证新版表现，尤其是抖音等应用。</p>
-          <h3>恢复方法</h3><p>核对本身无需回滚；有旧版设置时用「核对是否已回到原设置」对照，切勿把核对当还原。</p>
+          <h2 id="help">遇到问题</h2><p>整个窗口居中狭长选“窄窗”；底栏已满但列表挤在一侧选“内容未展开”；图标错位或点击无响应分别记“导航栏错位”“触控异常”。应用更新后重新验证，抖音布局仍待真机验收。</p>
+          <h3>恢复方法</h3><p>主动分屏可先退出分屏。若有历史配置，先在详情确认原记录属于本次安装，再按「恢复原设置」指引核对，重启后重新检查。没有本次原值记录时不要猜填。</p>
           <div class="doc-links"><a class="text-link" href="/tutorial/#backup">备份与恢复 →</a><a class="text-link" href="/help/#feedback">反馈问题 →</a></div>
         </section>
+        <section class="learn-card" id="support"><div class="reader-help"><span>操作卡住了？</span><a class="text-link" href="/tutorial/#service">联系开发者 · 远程协助 →</a><a class="we-join" href="/community/#wechat-join"><span class="group-icon" aria-hidden="true"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18Zm0 4a3 3 0 1 1 0 6 3 3 0 1 1 0-6ZM6 18q6-7 12 0"/></svg></span><span><b>加入微信官方群</b><small>申请入群 · 查看二维码</small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></section>
         <section class="learn-card">
-          <h2>验证依据</h2><p>以 58000047 的核对页与本版录屏为准。后续开发版本的写入能力未列入本页。</p>
-          <div class="doc-links"><a class="text-link" href="https://github.com/fafa888uk/LilaShift-3.0/blob/3c407b05ca7dda164563ac95aabba37609155809/GestaltX/Facet/Duo/DuoAdaptationView.swift#L545-L559">对应版本源码 ↗</a><a class="text-link" href="/compatibility/">查看适配条件 →</a></div>
+          <h2>验证依据</h2><p>58000054 发布说明仍将 Duo 抖音布局列为待真机验收。</p>
+          <div class="doc-links"><a class="text-link" href="https://github.com/fafa888uk/LilaShift-3.0/blob/6a56bd60918e36506ba51f0023692f6d257e0224/GestaltX/FeatureCatalog.swift#L642-L645">对应版本源码 ↗</a><a class="text-link" href="/compatibility/">查看适配条件 →</a></div>
           <div class="actions"><button class="button secondary" type="button" data-copy="https://fafa888.uk/features/101/">复制本页链接</button><a class="text-link" href="/guide/#feature-101">在功能中心查看 →</a></div>
         </section>
        </div>
@@ -48,13 +58,13 @@
       <button type="button" class="device instruction-shot"  data-lightbox data-full="/assets/shots/native-common.webp" data-caption="首页常用 · Duo 全屏适配 · iPhone Air · iOS 27.0.1 · 紫序 5.8.0 · 58000047" aria-label="放大首页常用 · Duo 全屏适配">
       <img src="/assets/shots/native-common.webp" width="448" height="960" alt="首页常用 · Duo 全屏适配" fetchpriority="high" decoding="async">
       <span aria-hidden="true" class="reticle" style="left:5.134%;top:33.958%;width:89.732%;height:7.396%"></span><span class="zoom-hint"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2.5 6.5L22 22M8 10h6m-3-3v6"/></svg></span></button>
-      <figcaption><b>首页常用 · Duo 全屏适配</b><small>紫序 5.8.0 真机截帧 · 点按放大</small></figcaption>
+      <figcaption><b>首页常用 · Duo 全屏适配</b><small>58000047 旧版入口参考 · 点按放大</small></figcaption>
     </figure>
 
   </div><a class="text-link" href="/tutorial/#personalize">专题：把常用界面换成喜欢的样子 →</a></aside>
       </div>
-      <section class="unit-footer"><h2>同类功能</h2><div class="related"><a href="/features/120/">字体安装</a><a href="/features/119/">SpringBoard 调整</a><a href="/features/100/">通话录音提示音</a><a href="/features/115/">时钟秒针冻结</a></div></section>
-      <nav class="unit-next" aria-label="相邻教程"><a href="/features/120/">← 字体安装</a><a href="/features/51/">应用启动图 →</a></nav>
+      <section class="unit-footer"><h2>同类功能</h2><div class="related"><a href="/features/120/">字体安装</a><a href="/features/125/">液态玻璃定制</a><a href="/features/119/">SpringBoard 调整</a><a href="/features/126/">微信实验室</a></div></section>
+      <nav class="unit-next" aria-label="相邻教程"><a href="/features/120/">← 字体安装</a><a href="/features/125/">液态玻璃定制 →</a></nav>
     </article><dialog class="lightbox" data-lightbox-dialog aria-label="查看真机截图">
     <div class="lightbox-bar"><p data-lightbox-caption></p><button class="frame-next" type="button" data-next-image hidden>下一张</button><button class="icon" type="button" data-lightbox-close aria-label="关闭预览" autofocus><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
     <div class="lightbox-stage"><button type="button" aria-pressed="false" aria-label="切换原图大小" data-zoom><img data-lightbox-img alt=""></button></div>

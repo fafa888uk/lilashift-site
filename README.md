@@ -13,8 +13,10 @@ node scripts/serve-local.mjs 8080
 
 ## 教程与素材维护
 
-- `features.json` 驱动 [/guide/](https://fafa888.uk/guide/)、[/tutorial/](https://fafa888.uk/tutorial/) 的目录和 `/features/{route}/` 详情。5.8.0（58000047）为 12 类、123 个条目，含 7 个保留入口；目录数量不代表实机已通过的数量。`route` 是永久编号，不按数组下标重排。旧版 102 → 75、103 → 97 由 `scripts/learn.mjs` 和旧锚点兼容层处理。
-- `source` 指向 `generatedFrom` 对应的公开源文件和行号。新版更新时核对入口名称、适用条件、验证方法、恢复方式和状态，再更新该快照。下载数据可以先于教程版本更新，两者不得混写。`scripts/lessons.mjs` 管理专题、`scripts/learn.mjs` 管理安装路径及页面模板，`scripts/references.mjs` 管理外部图文链接。
+- `features.json` 驱动 [/guide/](https://fafa888.uk/guide/)、[/tutorial/](https://fafa888.uk/tutorial/) 的目录和 `/features/{route}/` 详情。5.8.0（58000054，源提交 6a56bd6）为 12 类、122 篇现行教程（44 预设 + 72 页面 + 6 常用入口），另有 7 条历史说明放在 archived 中，保留其旧网址和 archiveSource；目录数量不代表实机已通过的数量。`route` 是永久编号，不按数组下标重排。旧版 102 → 75、103 → 97 由 `scripts/learn.mjs` 和旧锚点兼容层处理。
+- `source` 指向 `generatedFrom` 对应的公开源文件和行号。新版更新时先核对 Configuration/AuroraCandidate.json 中的构建号；发行标签与主分支未必对应打包源码。再核对入口名称、适用条件、验证方法、恢复方式和状态，再更新该快照。下载数据可以先于教程版本更新，两者不得混写。`scripts/lessons.mjs` 管理专题、`scripts/learn.mjs` 管理安装路径及页面模板，`scripts/references.mjs` 管理外部图文链接。
+- 当前条目用 prepare 记录前置任务，steps 每行一步，sections（可选）列出子功能，confirm / failures / restore 分别记录验证、排错和撤回。新页面没有同版真机图时用 flow 绘制文字路线，不挪用另一页截图。历史图标注 58000047。
+- scripts/handbook.mjs 维护准备清单、联系说明、远程条件与社群入口，使用已有开发者地址和 /community/#wechat-join。assets/handbook.css 与 handbook.js 仅在手册页加载。勾选进度只保存在当前浏览器，更新教程版本时同步更新存储键。
 - `data/captures.json` 首项记录真机素材来源。`frames` 的 `rect` 为 448 × 960 截帧中的 [左、上、宽、高]，标注和放大层共用坐标。图上看得到入口不等于功能已在设备生效。复用入口时按画面实际位置标注；系统页面示意图与紫序实拍分开。只保留已筛选的公开画面，不提交原始录屏、含称呼或位置的截图、证书、订阅和配对信息。更新视频时一起更新字幕、章节和图注。
 - `assets/native.css` 与 `assets/native.js` 负责主题、移动导航与教程搜索等增强；`scripts/presentation-v3.mjs` 与 `assets/aurora-4.1.js` 负责真机图、标注和视频。首屏不自动拉取 MP4，外站资料只作链接。
 - `scripts/sync-release-data.mjs` 只接受同版同构建的 Free 配套包，单独核验两份 SHA-256。校验工具只在浏览器本机读取文件。已重签文件与官方原包摘要不一致属于预期；网页不托管 IPA，也不发布新的 OTA。

@@ -9,6 +9,7 @@
   <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="紫序"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="stylesheet" href="/assets/site-v3.css?v=ad8d55eee423"><link rel="stylesheet" href="/assets/aurora-4.1.css?v=a22938a7e9eb"><link rel="stylesheet" href="/assets/community-popup.css?v=2e7c2f097b9a"><script type="module" src="/assets/site-v3.js?v=9e0ad47ab46c"></script><script type="module" src="/assets/aurora-4.1.js?v=8a452ab9a81a"></script><script type="application/json" id="lilashift-community-config">{"groupName":"紫序 LilaShift 官方交流群","joinUrl":"https://weixin.qq.com/g/AwYAAFt1SgLLen09SzEAAV_rkZNwTH3-wFsvE094aOzlTeSCLsqLrPCIoB4EaU6x","qrExpiresAt":"2026-12-24T00:00:00+08:00","qrExpiresLabel":"2026 年 12 月 24 日前","qrHeight":294,"qrImage":"/assets/wechat-official-group-20261217.png","qrUpdatedAt":"2026-12-17T05:00:00+08:00","qrWidth":304}</script><script type="module" src="/assets/community-popup.js?v=27627c1b57a8"></script>
   <link rel="stylesheet" href="/assets/native.css?v=2010ddea82b6"><script type="module" src="/assets/native.js?v=f9abac685451"></script>
+  <link rel="stylesheet" href="/assets/handbook.css?v=a1f444d5f4f2"><script type="module" src="/assets/handbook.js?v=d09ab2823279"></script>
   </head><body data-page="features"><a class="skip" href="#main">跳到正文</a><header class="top glass"><div class="nav-shell wrap">
   <a class="brand" href="/" aria-label="紫序 LilaShift 首页"><img src="/assets/lila-icon-72.webp" width="36" height="36" alt=""><span>紫序 <small>LilaShift</small></span></a>
   <button type="button" class="icon toggle" aria-label="打开导航" aria-expanded="false" aria-controls="main-nav"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
@@ -17,29 +18,38 @@
    <a href="/downloads/" class="button primary">下载紫序</a></div></div></header><main id="main" tabindex="-1" class="wrap inner detail"><article class="unit">
       <nav class="breadcrumbs" aria-label="当前位置"><a href="/tutorial/">使用教程</a><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg><a href="/guide/#feature-70">设备诊断</a></nav>
       <header class="unit-hd">
-        <div class="unit-meta"><span class="status-tag" data-state="readonly">只读 / 预览</span><span>页面 · v5.8.0 · 58000047</span></div>
+        <div class="unit-meta"><span class="status-tag" data-state="readonly">只读 / 预览</span><span>页面 · v5.8.0 · 58000054</span></div>
         <h1>修改后验收</h1><p>重启后重新读取状态，把提交记录与实际效果分开核对。</p>
+        <nav class="unit-jumps" aria-label="本篇导航"><a href="#entry">准备</a><a href="#walk">步骤</a><a href="#verify">验证</a><a href="#help">排错与恢复</a><a href="#support">找开发者</a></nav>
       </header>
       <div class="unit-body with-screen">
        <div class="unit-main">
         <section class="learn-card">
-          <h2>功能入口</h2><p class="route-label">工具 → 修改后验收</p>
+          <h2 id="entry">功能入口</h2><p class="route-label">工具 → 修改后验收</p>
+          <h3>开始前</h3><p>准备好这次操作的时间、目标和设备重启情况。若应用后尚未真正重启，先保留未确认状态。</p>
+
           <h3>适用条件</h3><p>已有修改记录或需要验证的同机备份。</p>
           <h3>所需权限</h3><p>仅读取所选内容；导出前确认不含个人资料。</p>
         </section>
         <section class="learn-card">
-          <h2>操作步骤</h2><ol class="step-list"><li>先记录目标与原始值，按原页面要求注销或重启。</li><li>回来打开「修改后验收」，重新读取并逐条查看差异。</li><li>用真实使用场景复查，例如打开目标页面或检查已有线路。</li></ol>
-          <h3>如何确认结果</h3><p>能看出哪些值已一致、仍有差异或暂时没有读数。</p><p>记录为已提交、回读一致、实际可用三步；缺一步都保留待确认。</p>
+          <h2 id="walk">操作步骤</h2>
+          <div class="practice" data-practice="70">
+           <div class="reader-meter" hidden><span role="status"></span><progress max="5" value="0"></progress><button type="button" data-reset>重置进度</button></div>
+           <ol class="step-list"><li>设备重新启动后，在紫序中重新读取本机，再进「修改后验收」。没有历史时先确认此前是否只做了预览。</li><li>仅当确实完成本次操作后的重启，才打开「应用后我已重启设备」。这个开关是你的确认，不会替你重启。</li><li>先看已接受、已还原、未重新读取的数量，再点「显示详情」，按字段对照「目标」和「当前」。</li><li>对照实时检测的文字。某项没有实时回复时，本次只能核对文件值；还要到系统对应页面实际使用一次。</li><li>只有出现候选项且已核对无误时，才点「将已接受项标记为重启后已验证」，等历史保存提示。</li></ol>
+          </div>
+
+          <h3 id="verify">如何确认结果</h3><p>能看出哪些值已一致、仍有差异或暂时没有读数。</p><p>「已还原」表示回读已回到原值；「已更改」不是目标值；「未重新读取」不作成功判断。用户实际能否使用服务要单独记录。</p>
           <p class="inline-tip">只读或预览；导出前检查个人信息。</p>
         </section>
         <section class="learn-card">
-          <h2>遇到问题</h2><p>未读取和没有变化不同。先核对设备、构建与备份时间，避免重复操作。</p>
-          <h3>恢复方法</h3><p>从「我的 → 已修改的值」核对原值，用原功能或可信的配置备份恢复，再验收一次。</p>
+          <h2 id="help">遇到问题</h2><p>实时检测与文件不同，先确认重启和重新读取的先后顺序，再查看「智能故障诊断」。没有可标记项时不要重复提交。</p>
+          <h3>恢复方法</h3><p>尚未保存时可关闭重启确认或返回。保存标记只改历史，不会恢复设备；要恢复请从同一条修改记录或可信备份进入。</p>
           <div class="doc-links"><a class="text-link" href="/tutorial/#backup">备份与恢复 →</a><a class="text-link" href="/help/#feedback">反馈问题 →</a></div>
         </section>
+        <section class="learn-card" id="support"><div class="reader-help"><span>操作卡住了？</span><a class="text-link" href="/tutorial/#service">联系开发者 · 远程协助 →</a><a class="we-join" href="/community/#wechat-join"><span class="group-icon" aria-hidden="true"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18Zm0 4a3 3 0 1 1 0 6 3 3 0 1 1 0-6ZM6 18q6-7 12 0"/></svg></span><span><b>加入微信官方群</b><small>申请入群 · 查看二维码</small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></section>
         <section class="learn-card">
           <h2>验证依据</h2><p>本页按查看、试用或导出说明，不代表已对系统生效。</p>
-          <div class="doc-links"><a class="text-link" href="https://github.com/fafa888uk/LilaShift-3.0/blob/3c407b05ca7dda164563ac95aabba37609155809/GestaltX/FeatureCatalog.swift#L368-L371">对应版本源码 ↗</a><a class="text-link" href="/compatibility/">查看适配条件 →</a><a class="text-link" href="https://support.apple.com/zh-cn/108366">Apple 整机备份图解</a></div>
+          <div class="doc-links"><a class="text-link" href="https://github.com/fafa888uk/LilaShift-3.0/blob/6a56bd60918e36506ba51f0023692f6d257e0224/GestaltX/FeatureCatalog.swift#L368-L371">对应版本源码 ↗</a><a class="text-link" href="/compatibility/">查看适配条件 →</a><a class="text-link" href="https://support.apple.com/zh-cn/108366">Apple 整机备份图解</a></div>
           <div class="actions"><button class="button secondary" type="button" data-copy="https://fafa888.uk/features/70/">复制本页链接</button><a class="text-link" href="/guide/#feature-70">在功能中心查看 →</a></div>
         </section>
        </div>
@@ -48,12 +58,12 @@
       <button type="button" class="device instruction-shot"  data-lightbox data-full="/assets/shots/native-check.webp" data-caption="工具 · 修改后验收 · iPhone Air · iOS 27.0.1 · 紫序 5.8.0 · 58000047" aria-label="放大工具 · 修改后验收">
       <img src="/assets/shots/native-check.webp" width="448" height="960" alt="工具 · 修改后验收" fetchpriority="high" decoding="async">
       <span aria-hidden="true" class="reticle" style="left:5.134%;top:64.583%;width:89.732%;height:9.688%"></span><span class="zoom-hint"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2.5 6.5L22 22M8 10h6m-3-3v6"/></svg></span></button>
-      <figcaption><b>工具 · 修改后验收</b><small>紫序 5.8.0 真机截帧 · 点按放大</small></figcaption>
+      <figcaption><b>工具 · 修改后验收</b><small>58000047 旧版入口参考 · 点按放大</small></figcaption>
     </figure><figure class="lesson-screen" data-frame="1">
       <button type="button" class="device instruction-shot"  data-lightbox data-full="/assets/shots/native-backup.webp" data-caption="我的 · 与已修改的值对照 · iPhone Air · iOS 27.0.1 · 紫序 5.8.0 · 58000047" aria-label="放大我的 · 与已修改的值对照">
       <img src="/assets/shots/native-backup.webp" width="448" height="960" alt="我的 · 与已修改的值对照" loading="lazy" decoding="async">
       <span aria-hidden="true" class="reticle" style="left:5.134%;top:27.292%;width:89.732%;height:5.313%"></span><span class="zoom-hint"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2.5 6.5L22 22M8 10h6m-3-3v6"/></svg></span></button>
-      <figcaption><b>我的 · 与已修改的值对照</b><small>紫序 5.8.0 真机截帧 · 点按放大</small></figcaption>
+      <figcaption><b>我的 · 与已修改的值对照</b><small>58000047 旧版入口参考 · 点按放大</small></figcaption>
     </figure>
     <div class="walk-pager" role="group" aria-label="切换步骤插图" hidden><button type="button" data-frame-index="0" aria-label="图 1：工具 · 修改后验收" aria-pressed="true">图 1</button><button type="button" data-frame-index="1" aria-label="图 2：我的 · 与已修改的值对照" aria-pressed="false">图 2</button></div>
   </div><a class="text-link" href="/tutorial/#backup">专题：先备份，再恢复 →</a></aside>

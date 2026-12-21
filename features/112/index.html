@@ -9,6 +9,7 @@
   <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="紫序"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="stylesheet" href="/assets/site-v3.css?v=ad8d55eee423"><link rel="stylesheet" href="/assets/aurora-4.1.css?v=a22938a7e9eb"><link rel="stylesheet" href="/assets/community-popup.css?v=2e7c2f097b9a"><script type="module" src="/assets/site-v3.js?v=9e0ad47ab46c"></script><script type="module" src="/assets/aurora-4.1.js?v=8a452ab9a81a"></script><script type="application/json" id="lilashift-community-config">{"groupName":"紫序 LilaShift 官方交流群","joinUrl":"https://weixin.qq.com/g/AwYAAFt1SgLLen09SzEAAV_rkZNwTH3-wFsvE094aOzlTeSCLsqLrPCIoB4EaU6x","qrExpiresAt":"2026-12-24T00:00:00+08:00","qrExpiresLabel":"2026 年 12 月 24 日前","qrHeight":294,"qrImage":"/assets/wechat-official-group-20261217.png","qrUpdatedAt":"2026-12-17T05:00:00+08:00","qrWidth":304}</script><script type="module" src="/assets/community-popup.js?v=27627c1b57a8"></script>
   <link rel="stylesheet" href="/assets/native.css?v=2010ddea82b6"><script type="module" src="/assets/native.js?v=f9abac685451"></script>
+  <link rel="stylesheet" href="/assets/handbook.css?v=a1f444d5f4f2"><script type="module" src="/assets/handbook.js?v=d09ab2823279"></script>
   </head><body data-page="features"><a class="skip" href="#main">跳到正文</a><header class="top glass"><div class="nav-shell wrap">
   <a class="brand" href="/" aria-label="紫序 LilaShift 首页"><img src="/assets/lila-icon-72.webp" width="36" height="36" alt=""><span>紫序 <small>LilaShift</small></span></a>
   <button type="button" class="icon toggle" aria-label="打开导航" aria-expanded="false" aria-controls="main-nav"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
@@ -17,29 +18,38 @@
    <a href="/downloads/" class="button primary">下载紫序</a></div></div></header><main id="main" tabindex="-1" class="wrap inner detail"><article class="unit">
       <nav class="breadcrumbs" aria-label="当前位置"><a href="/tutorial/">使用教程</a><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg><a href="/guide/#feature-112">高级工具</a></nav>
       <header class="unit-hd">
-        <div class="unit-meta"><span class="status-tag" data-state="conditional">有条件</span><span>页面 · v5.8.0 · 58000047</span></div>
+        <div class="unit-meta"><span class="status-tag" data-state="conditional">有条件</span><span>页面 · v5.8.0 · 58000054</span></div>
         <h1>应用容器管理</h1><p>查看可核实的应用存储概况，区分缓存和用户文档。</p>
+        <nav class="unit-jumps" aria-label="本篇导航"><a href="#entry">准备</a><a href="#walk">步骤</a><a href="#verify">验证</a><a href="#help">排错与恢复</a><a href="#support">找开发者</a></nav>
       </header>
       <div class="unit-body with-screen">
        <div class="unit-main">
         <section class="learn-card">
-          <h2>功能入口</h2><p class="route-label">首页 → 文件与清理 → 应用容器管理</p>
+          <h2 id="entry">功能入口</h2><p class="route-label">首页 → 文件与清理 → 应用容器管理</p>
+          <h3>开始前</h3><p>只整理本人有权管理的应用数据。先在系统「设置 → 通用 → iPhone 储存空间」记下占用，完成应用内备份，并退出正在编辑文档的应用。</p>
+
           <h3>适用条件</h3><p>仅限设备正常允许访问的范围。</p>
           <h3>所需权限</h3><p>按需授予页面所需权限；只查看说明无需额外授权。</p>
         </section>
         <section class="learn-card">
-          <h2>操作步骤</h2><ol class="step-list"><li>先在「设置 → 通用 → iPhone 储存空间」查看应用占用。</li><li>回紫序核对目标名称与可读状态，查看缓存测量结果。</li><li>只整理已确认可重新生成的内容，随后复测。</li></ol>
-          <h3>如何确认结果</h3><p>只显示当前权限下能读取的应用和目录。</p><p>对比可用空间与应用能否正常打开，保留原始文档。</p>
+          <h2 id="walk">操作步骤</h2>
+          <div class="practice" data-practice="112">
+           <div class="reader-meter" hidden><span role="status"></span><progress max="5" value="0"></progress><button type="button" data-reset>重置进度</button></div>
+           <ol class="step-list"><li>打开「应用容器管理」，等列表完成。用名称或标识搜索，重名时先确认到底是哪一个应用。</li><li>打开详情，先浏览顶层目录和可读状态。看不到内容不能据此判断数据为空。</li><li>点「测量缓存占用」，分别查看可清理、受保护跳过及扫描是否达到上限。不要把应用总大小当成可释放空间。</li><li>只需盘点时在这里结束。确需腾空间，优先在目标应用自己的储存管理中清理可重新下载的缓存，保留文稿、账号与离线内容。</li><li>重新打开应用，核对文稿仍能读取，再回到同一位置测量一次。</li></ol>
+          </div>
+
+          <h3 id="verify">如何确认结果</h3><p>只显示当前权限下能读取的应用和目录。</p><p>对比相同应用、相同统计范围的两次结果。缓存会重新生成，系统储存空间也可能延后刷新。</p>
           <p class="inline-tip">使用前核对设备、权限及备份。</p>
         </section>
         <section class="learn-card">
-          <h2>遇到问题</h2><p>无权限、未识别或目标不匹配时停止，改用应用自身的缓存管理。</p>
-          <h3>恢复方法</h3><p>只浏览无需恢复；清理前保留不可再生的数据，缓存通常由应用重建。</p>
+          <h2 id="help">遇到问题</h2><p>应用没出现时先查是否已安装，再尝试重新扫描。显示无法核实、无权限或扫描未完成时不要强行处理。</p>
+          <h3>恢复方法</h3><p>测量不需要恢复。缺少离线内容可在原应用按需下载；重要文件缺失时停止整理，使用该应用自己的可用备份。</p>
           <div class="doc-links"><a class="text-link" href="/tutorial/#backup">备份与恢复 →</a><a class="text-link" href="/help/#feedback">反馈问题 →</a></div>
         </section>
+        <section class="learn-card" id="support"><div class="reader-help"><span>操作卡住了？</span><a class="text-link" href="/tutorial/#service">联系开发者 · 远程协助 →</a><a class="we-join" href="/community/#wechat-join"><span class="group-icon" aria-hidden="true"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18Zm0 4a3 3 0 1 1 0 6 3 3 0 1 1 0-6ZM6 18q6-7 12 0"/></svg></span><span><b>加入微信官方群</b><small>申请入群 · 查看二维码</small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></section>
         <section class="learn-card">
           <h2>验证依据</h2><p>按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。</p>
-          <div class="doc-links"><a class="text-link" href="https://github.com/fafa888uk/LilaShift-3.0/blob/3c407b05ca7dda164563ac95aabba37609155809/GestaltX/FeatureCatalog.swift#L598-L601">对应版本源码 ↗</a><a class="text-link" href="/compatibility/">查看适配条件 →</a></div>
+          <div class="doc-links"><a class="text-link" href="https://github.com/fafa888uk/LilaShift-3.0/blob/6a56bd60918e36506ba51f0023692f6d257e0224/GestaltX/FeatureCatalog.swift#L594-L597">对应版本源码 ↗</a><a class="text-link" href="/compatibility/">查看适配条件 →</a></div>
           <div class="actions"><button class="button secondary" type="button" data-copy="https://fafa888.uk/features/112/">复制本页链接</button><a class="text-link" href="/guide/#feature-112">在功能中心查看 →</a></div>
         </section>
        </div>
@@ -48,13 +58,13 @@
       <button type="button" class="device instruction-shot"  data-lightbox data-full="/assets/shots/native-files.webp" data-caption="文件与清理 · 应用容器管理 · iPhone Air · iOS 27.0.1 · 紫序 5.8.0 · 58000047" aria-label="放大文件与清理 · 应用容器管理">
       <img src="/assets/shots/native-files.webp" width="448" height="960" alt="文件与清理 · 应用容器管理" fetchpriority="high" decoding="async">
       <span aria-hidden="true" class="reticle" style="left:5.134%;top:57.917%;width:89.732%;height:8.646%"></span><span class="zoom-hint"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2.5 6.5L22 22M8 10h6m-3-3v6"/></svg></span></button>
-      <figcaption><b>文件与清理 · 应用容器管理</b><small>紫序 5.8.0 真机截帧 · 点按放大</small></figcaption>
+      <figcaption><b>文件与清理 · 应用容器管理</b><small>58000047 旧版入口参考 · 点按放大</small></figcaption>
     </figure>
 
   </div><a class="text-link" href="/tutorial/#maintenance">专题：清理空间与处理文件 →</a></aside>
       </div>
-      <section class="unit-footer"><h2>同类功能</h2><div class="related"><a href="/features/90/">配对文件</a><a href="/features/114/">Metal 性能 HUD</a><a href="/features/83/">会话日志</a><a href="/features/117/">重复文件查找</a></div></section>
-      <nav class="unit-next" aria-label="相邻教程"><a href="/features/90/">← 配对文件</a><a href="/features/114/">Metal 性能 HUD →</a></nav>
+      <section class="unit-footer"><h2>同类功能</h2><div class="related"><a href="/features/83/">会话日志</a><a href="/features/114/">Metal 性能 HUD</a><a href="/features/89/">本地 plist 工作区</a><a href="/features/117/">重复文件查找</a></div></section>
+      <nav class="unit-next" aria-label="相邻教程"><a href="/features/83/">← 会话日志</a><a href="/features/114/">Metal 性能 HUD →</a></nav>
     </article><dialog class="lightbox" data-lightbox-dialog aria-label="查看真机截图">
     <div class="lightbox-bar"><p data-lightbox-caption></p><button class="frame-next" type="button" data-next-image hidden>下一张</button><button class="icon" type="button" data-lightbox-close aria-label="关闭预览" autofocus><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
     <div class="lightbox-stage"><button type="button" aria-pressed="false" aria-label="切换原图大小" data-zoom><img data-lightbox-img alt=""></button></div>

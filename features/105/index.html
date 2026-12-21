@@ -9,6 +9,7 @@
   <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="紫序"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="stylesheet" href="/assets/site-v3.css?v=ad8d55eee423"><link rel="stylesheet" href="/assets/aurora-4.1.css?v=a22938a7e9eb"><link rel="stylesheet" href="/assets/community-popup.css?v=2e7c2f097b9a"><script type="module" src="/assets/site-v3.js?v=9e0ad47ab46c"></script><script type="module" src="/assets/aurora-4.1.js?v=8a452ab9a81a"></script><script type="application/json" id="lilashift-community-config">{"groupName":"紫序 LilaShift 官方交流群","joinUrl":"https://weixin.qq.com/g/AwYAAFt1SgLLen09SzEAAV_rkZNwTH3-wFsvE094aOzlTeSCLsqLrPCIoB4EaU6x","qrExpiresAt":"2026-12-24T00:00:00+08:00","qrExpiresLabel":"2026 年 12 月 24 日前","qrHeight":294,"qrImage":"/assets/wechat-official-group-20261217.png","qrUpdatedAt":"2026-12-17T05:00:00+08:00","qrWidth":304}</script><script type="module" src="/assets/community-popup.js?v=27627c1b57a8"></script>
   <link rel="stylesheet" href="/assets/native.css?v=2010ddea82b6"><script type="module" src="/assets/native.js?v=f9abac685451"></script>
+  <link rel="stylesheet" href="/assets/handbook.css?v=a1f444d5f4f2"><script type="module" src="/assets/handbook.js?v=d09ab2823279"></script>
   </head><body data-page="features"><a class="skip" href="#main">跳到正文</a><header class="top glass"><div class="nav-shell wrap">
   <a class="brand" href="/" aria-label="紫序 LilaShift 首页"><img src="/assets/lila-icon-72.webp" width="36" height="36" alt=""><span>紫序 <small>LilaShift</small></span></a>
   <button type="button" class="icon toggle" aria-label="打开导航" aria-expanded="false" aria-controls="main-nav"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
@@ -17,29 +18,38 @@
    <a href="/downloads/" class="button primary">下载紫序</a></div></div></header><main id="main" tabindex="-1" class="wrap inner detail"><article class="unit">
       <nav class="breadcrumbs" aria-label="当前位置"><a href="/tutorial/">使用教程</a><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg><a href="/guide/#feature-105">高级工具</a></nav>
       <header class="unit-hd">
-        <div class="unit-meta"><span class="status-tag" data-state="experimental">实验性</span><span>页面 · v5.8.0 · 58000047</span></div>
+        <div class="unit-meta"><span class="status-tag" data-state="experimental">实验性</span><span>页面 · v5.8.0 · 58000054</span></div>
         <h1>温控与升级</h1><p>辨别温控与系统更新的状态提示，排查实验项是否影响日常使用。</p>
+        <nav class="unit-jumps" aria-label="本篇导航"><a href="#entry">准备</a><a href="#walk">步骤</a><a href="#verify">验证</a><a href="#help">排错与恢复</a><a href="#support">找开发者</a></nav>
       </header>
       <div class="unit-body with-screen">
        <div class="unit-main">
         <section class="learn-card">
-          <h2>功能入口</h2><p class="route-label">首页 → 解锁与适配 → 温控与升级</p>
+          <h2 id="entry">功能入口</h2><p class="route-label">首页 → 解锁与适配 → 温控与升级</p>
+          <h3>开始前</h3><p>这页涉及系统温度保护与软件更新。日常使用保持原厂保护，只核对状态和已有记录。若设备出现过热警报，停止测试，按系统提示处理。</p>
+
           <h3>适用条件</h3><p>高风险实验。保持系统温度保护与正常安全更新，不以修改保护策略换取性能。</p>
           <h3>所需权限</h3><p>按需授予页面所需权限；只查看说明无需额外授权。</p>
         </section>
         <section class="learn-card">
-          <h2>操作步骤</h2><ol class="step-list"><li>先核对「缺少文件」「无权限」「读取失败」的区别。</li><li>若曾使用实验项，查看原始备份与恢复状态，不覆盖原厂文件。</li><li>在「设置 → 通用 → 软件更新」确认系统更新策略。</li></ol>
-          <h3>如何确认结果</h3><p>区分当前状态、未读取和权限不足，保留系统原有保护。</p><p>以正常系统保护和更新页面为准，按钮颜色不表示改动有效。</p>
+          <h2 id="walk">操作步骤</h2>
+          <div class="practice" data-practice="105">
+           <div class="reader-meter" hidden><span role="status"></span><progress max="5" value="0"></progress><button type="button" data-reset>重置进度</button></div>
+           <ol class="step-list"><li>打开「温控与升级」，把温控和更新两组状态分开记录，先不要触碰更改开关。</li><li>读状态详情。文件不存在、权限不足、文件无法解析、校验不一致是不同结果；后几种都不足以证明某项已被关闭。</li><li>查看本机是否留有自己早先修改的原始备份、操作时间和回读结果。无法确认原值来源时停止。</li><li>到「设置 → 通用 → 软件更新」对照可用版本及自动更新选项。受单位管理的设备另向管理员确认更新策略。</li><li>如前次有异常，保留设备型号、iOS 构建号及脱敏报错，在恢复前交给开发者核实。</li></ol>
+          </div>
+
+          <h3 id="verify">如何确认结果</h3><p>区分当前状态、未读取和权限不足，保留系统原有保护。</p><p>以系统正常温度管理和更新功能为目标。58000054 的温控回读仍待真机复验，不把开关外观当成系统已采纳。</p>
           <p class="inline-tip">实验性功能，请先了解限制并保留原始记录。</p>
         </section>
         <section class="learn-card">
-          <h2>遇到问题</h2><p>没有权限时停止。设备发热或出现温度提示时暂停使用并按系统提示处理。</p>
-          <h3>恢复方法</h3><p>恢复原始偏好；已有设备管理配置时咨询管理者，勿移除未知配置。</p>
+          <h2 id="help">遇到问题</h2><p>看到「读取失败」时不要反复提交；「回读不一致」先确认是否已回滚，再检查当前状态。不要向其他人提供设备配对资料。</p>
+          <h3>恢复方法</h3><p>未提交就直接退出。已有修改时只使用本机对应的原始备份和页面恢复功能，恢复后复核系统更新设置；缺少备份时先求助。</p>
           <div class="doc-links"><a class="text-link" href="/tutorial/#backup">备份与恢复 →</a><a class="text-link" href="/help/#feedback">反馈问题 →</a></div>
         </section>
+        <section class="learn-card" id="support"><div class="reader-help"><span>操作卡住了？</span><a class="text-link" href="/tutorial/#service">联系开发者 · 远程协助 →</a><a class="we-join" href="/community/#wechat-join"><span class="group-icon" aria-hidden="true"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18Zm0 4a3 3 0 1 1 0 6 3 3 0 1 1 0-6ZM6 18q6-7 12 0"/></svg></span><span><b>加入微信官方群</b><small>申请入群 · 查看二维码</small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></section>
         <section class="learn-card">
-          <h2>验证依据</h2><p>属于实验项目，未确认所有机型上的实际效果。</p>
-          <div class="doc-links"><a class="text-link" href="https://github.com/fafa888uk/LilaShift-3.0/blob/3c407b05ca7dda164563ac95aabba37609155809/GestaltX/FeatureCatalog.swift#L658-L661">对应版本源码 ↗</a><a class="text-link" href="/compatibility/">查看适配条件 →</a><a class="text-link" href="https://support.apple.com/zh-cn/118431">设备温度提示与处理 ↗</a><a class="text-link" href="https://support.apple.com/zh-cn/118575">iPhone 和 iPad 软件更新 ↗</a></div>
+          <h2>验证依据</h2><p>正式版说明仍将温控回读列为待验收。此处仅介绍状态判读和保护恢复。</p>
+          <div class="doc-links"><a class="text-link" href="https://github.com/fafa888uk/LilaShift-3.0/blob/6a56bd60918e36506ba51f0023692f6d257e0224/GestaltX/FeatureCatalog.swift#L654-L657">对应版本源码 ↗</a><a class="text-link" href="/compatibility/">查看适配条件 →</a><a class="text-link" href="https://support.apple.com/zh-cn/118431">设备温度提示与处理 ↗</a><a class="text-link" href="https://support.apple.com/zh-cn/118575">iPhone 和 iPad 软件更新 ↗</a></div>
           <div class="actions"><button class="button secondary" type="button" data-copy="https://fafa888.uk/features/105/">复制本页链接</button><a class="text-link" href="/guide/#feature-105">在功能中心查看 →</a></div>
         </section>
        </div>
@@ -48,7 +58,7 @@
       <button type="button" class="device instruction-shot"  data-lightbox data-full="/assets/shots/native-display.webp" data-caption="首页 · 温控与升级 · iPhone Air · iOS 27.0.1 · 紫序 5.8.0 · 58000047" aria-label="放大首页 · 温控与升级">
       <img src="/assets/shots/native-display.webp" width="448" height="960" alt="首页 · 温控与升级" fetchpriority="high" decoding="async">
       <span aria-hidden="true" class="reticle" style="left:5.134%;top:50.938%;width:89.732%;height:8.438%"></span><span class="zoom-hint"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2.5 6.5L22 22M8 10h6m-3-3v6"/></svg></span></button>
-      <figcaption><b>首页 · 温控与升级</b><small>紫序 5.8.0 真机截帧 · 点按放大</small></figcaption>
+      <figcaption><b>首页 · 温控与升级</b><small>58000047 旧版入口参考 · 点按放大</small></figcaption>
     </figure>
 
   </div><a class="text-link" href="/tutorial/#list">查看全部教程 →</a></aside>

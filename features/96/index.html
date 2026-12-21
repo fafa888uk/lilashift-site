@@ -9,6 +9,7 @@
   <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="紫序"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="stylesheet" href="/assets/site-v3.css?v=ad8d55eee423"><link rel="stylesheet" href="/assets/aurora-4.1.css?v=a22938a7e9eb"><link rel="stylesheet" href="/assets/community-popup.css?v=2e7c2f097b9a"><script type="module" src="/assets/site-v3.js?v=9e0ad47ab46c"></script><script type="module" src="/assets/aurora-4.1.js?v=8a452ab9a81a"></script><script type="application/json" id="lilashift-community-config">{"groupName":"紫序 LilaShift 官方交流群","joinUrl":"https://weixin.qq.com/g/AwYAAFt1SgLLen09SzEAAV_rkZNwTH3-wFsvE094aOzlTeSCLsqLrPCIoB4EaU6x","qrExpiresAt":"2026-12-24T00:00:00+08:00","qrExpiresLabel":"2026 年 12 月 24 日前","qrHeight":294,"qrImage":"/assets/wechat-official-group-20261217.png","qrUpdatedAt":"2026-12-17T05:00:00+08:00","qrWidth":304}</script><script type="module" src="/assets/community-popup.js?v=27627c1b57a8"></script>
   <link rel="stylesheet" href="/assets/native.css?v=2010ddea82b6"><script type="module" src="/assets/native.js?v=f9abac685451"></script>
+  <link rel="stylesheet" href="/assets/handbook.css?v=a1f444d5f4f2"><script type="module" src="/assets/handbook.js?v=d09ab2823279"></script>
   </head><body data-page="features"><a class="skip" href="#main">跳到正文</a><header class="top glass"><div class="nav-shell wrap">
   <a class="brand" href="/" aria-label="紫序 LilaShift 首页"><img src="/assets/lila-icon-72.webp" width="36" height="36" alt=""><span>紫序 <small>LilaShift</small></span></a>
   <button type="button" class="icon toggle" aria-label="打开导航" aria-expanded="false" aria-controls="main-nav"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
@@ -17,29 +18,38 @@
    <a href="/downloads/" class="button primary">下载紫序</a></div></div></header><main id="main" tabindex="-1" class="wrap inner detail"><article class="unit">
       <nav class="breadcrumbs" aria-label="当前位置"><a href="/tutorial/">使用教程</a><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg><a href="/guide/#feature-96">常用入口</a></nav>
       <header class="unit-hd">
-        <div class="unit-meta"><span class="status-tag" data-state="conditional">有条件</span><span>注册入口 · v5.8.0 · 58000047</span></div>
+        <div class="unit-meta"><span class="status-tag" data-state="conditional">有条件</span><span>注册入口 · v5.8.0 · 58000054</span></div>
         <h1>VPN 连接</h1><p>使用已配置的个人节点，查看系统 VPN 状态和规则选择。</p>
+        <nav class="unit-jumps" aria-label="本篇导航"><a href="#entry">准备</a><a href="#walk">步骤</a><a href="#verify">验证</a><a href="#help">排错与恢复</a><a href="#support">找开发者</a></nav>
       </header>
       <div class="unit-body with-screen">
        <div class="unit-main">
         <section class="learn-card">
-          <h2>功能入口</h2><p class="route-label">网络 → VPN 连接</p>
+          <h2 id="entry">功能入口</h2><p class="route-label">网络 → VPN 连接</p>
+          <h3>开始前</h3><p>准备好 Full 安装包、匹配的主应用及隧道扩展签名、至少一个已启用的节点，以及可正常联网的 Wi-Fi 或蜂窝网络。Free 可管理资料，但没有内置隧道。</p>
+
           <h3>适用条件</h3><p>限 Full 版，主程序及隧道扩展需要匹配的签名与 packet-tunnel 权限。</p>
           <h3>所需权限</h3><p>只使用可信来源的配置，订阅凭据、节点地址和密钥不要公开。</p>
         </section>
         <section class="learn-card">
-          <h2>操作步骤</h2><ol class="step-list"><li>先做签名体检，再从「网络」核对节点是否已导入。</li><li>进入「VPN 连接」，检查节点、模式与 DNS，确认来源后再允许系统配置。</li><li>连接后回网络概览看系统状态，用正常服务验证；如需导入规则先留原配置再核对预览。</li></ol>
-          <h3>如何确认结果</h3><p>系统应报告所选 VPN 的连接状态；连接和分流效果需分别测试。</p><p>紫序与系统状态一致，并且需要的服务能用。仅检测出口不代表隧道正常。</p>
+          <h2 id="walk">操作步骤</h2>
+          <div class="practice" data-practice="96">
+           <div class="reader-meter" hidden><span role="status"></span><progress max="6" value="0"></progress><button type="button" data-reset>重置进度</button></div>
+           <ol class="step-list"><li>在「签名体检」确认装的是 Full，描述文件允许 Packet Tunnel，隧道扩展没有在重签时被删。先记录原有 VPN 和按需连接设置。</li><li>打开「网络 → 节点」。先在当前分组测试一条可用线路，记录名称及结果，退出其他正在占用系统 VPN 的连接。</li><li>在「VPN 连接」核对所选节点与当前模式。初次使用先保留默认 DNS 与规则，不要同时导入多组自定义规则。</li><li>点「连接」。首次出现系统添加 VPN 配置的请求，只在确认发起方和用途后允许，并由本人在手机上完成验证。</li><li>等状态从「连接中」转为「已连接」。回网络概览查看连接时间与已测出口，打开常用网站实际加载，再用网络环境检测复核。</li><li>需要切换时先保存正在上传的内容。若页面提示先断开，点「断开」等待结束，再选新线路重连；最后核对出口与应用访问。</li></ol>
+          </div>
+          <div class="read-deeper"><h3>连得上却打不开网页</h3><ul><li>先在断开后用同一网络访问同一页面，排除网络登录页、欠费和局域网本身故障。</li><li>连接后用「网络环境检测」分别看公网出口、DNS 与 IPv6。先弄清目标网站命中了哪类规则，再判断出口是否符合预期。</li><li>按顺序只换一个条件：同订阅另一条线路、另一种基础网络、恢复默认 DNS。记录在哪一步恢复，发给开发者的是现象与时间，不是完整订阅。</li></ul></div>
+          <h3 id="verify">如何确认结果</h3><p>系统应报告所选 VPN 的连接状态；连接和分流效果需分别测试。</p><p>以系统连接状态、需要走该线路的实际请求和出口结果一起判断。分流时部分请求仍按规则直连。节点的建连毫秒数不等于整条线路的网速。</p>
           <p class="inline-tip">使用前核对设备、权限及备份。</p>
         </section>
         <section class="learn-card">
-          <h2>遇到问题</h2><p>Free 没有隧道；规则导入会替换原规则，最多 20000 条。异常时先回到上次可用的配置。</p>
-          <h3>恢复方法</h3><p>在 VPN 连接页断开，关闭不需要的自动重连，恢复之前的自有配置。</p>
+          <h2 id="help">遇到问题</h2><p>「此包不支持」先查扩展及签名；域名解析失败先验证基础联网；只有一条线路超时则向提供方核对状态。若提示规则或配置体积超限，先退回简化配置并检查 App Group，而非连续重试。</p>
+          <h3>恢复方法</h3><p>如启用了按需连接，先按需关闭自动重连，再点「断开」，检查系统 VPN 状态与原网络。仅在确认不再使用时，移除对应配置，保留其他工作用 VPN。</p>
           <div class="doc-links"><a class="text-link" href="/tutorial/#backup">备份与恢复 →</a><a class="text-link" href="/help/#feedback">反馈问题 →</a></div>
         </section>
+        <section class="learn-card" id="support"><div class="reader-help"><span>需要购买节点或检查网络环境？</span><a class="text-link" href="/tutorial/#service">联系开发者 · 远程协助 →</a><a class="we-join" href="/community/#wechat-join"><span class="group-icon" aria-hidden="true"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18Zm0 4a3 3 0 1 1 0 6 3 3 0 1 1 0-6ZM6 18q6-7 12 0"/></svg></span><span><b>加入微信官方群</b><small>申请入群 · 查看二维码</small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></section>
         <section class="learn-card">
           <h2>验证依据</h2><p>按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。</p>
-          <div class="doc-links"><a class="text-link" href="https://github.com/fafa888uk/LilaShift-3.0/blob/3c407b05ca7dda164563ac95aabba37609155809/GestaltX/AuroraFeatureRegistry.swift#L423-L428">对应版本源码 ↗</a><a class="text-link" href="/compatibility/">查看适配条件 →</a></div>
+          <div class="doc-links"><a class="text-link" href="https://github.com/fafa888uk/LilaShift-3.0/blob/6a56bd60918e36506ba51f0023692f6d257e0224/GestaltX/AuroraFeatureRegistry.swift#L430-L435">对应版本源码 ↗</a><a class="text-link" href="/compatibility/">查看适配条件 →</a></div>
           <div class="actions"><button class="button secondary" type="button" data-copy="https://fafa888.uk/features/96/">复制本页链接</button><a class="text-link" href="/guide/#feature-96">在功能中心查看 →</a></div>
         </section>
        </div>
@@ -48,17 +58,17 @@
       <button type="button" class="device instruction-shot"  data-lightbox data-full="/assets/shots/native-common.webp" data-caption="首页常用 · VPN 连接 · iPhone Air · iOS 27.0.1 · 紫序 5.8.0 · 58000047" aria-label="放大首页常用 · VPN 连接">
       <img src="/assets/shots/native-common.webp" width="448" height="960" alt="首页常用 · VPN 连接" fetchpriority="high" decoding="async">
       <span aria-hidden="true" class="reticle" style="left:5.134%;top:48.958%;width:89.732%;height:6.042%"></span><span class="zoom-hint"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2.5 6.5L22 22M8 10h6m-3-3v6"/></svg></span></button>
-      <figcaption><b>首页常用 · VPN 连接</b><small>紫序 5.8.0 真机截帧 · 点按放大</small></figcaption>
+      <figcaption><b>首页常用 · VPN 连接</b><small>58000047 旧版入口参考 · 点按放大</small></figcaption>
     </figure><figure class="lesson-screen" data-frame="1">
       <button type="button" class="device instruction-shot"  data-lightbox data-full="/assets/shots/native-vpn.webp" data-caption="VPN 连接 · 核对系统状态 · iPhone Air · iOS 27.0.1 · 紫序 5.8.0 · 58000047" aria-label="放大VPN 连接 · 核对系统状态">
       <img src="/assets/shots/native-vpn.webp" width="448" height="960" alt="VPN 连接 · 核对系统状态" loading="lazy" decoding="async">
       <span aria-hidden="true" class="reticle" style="left:5.134%;top:23.125%;width:89.732%;height:5.417%"></span><span class="zoom-hint"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2.5 6.5L22 22M8 10h6m-3-3v6"/></svg></span></button>
-      <figcaption><b>VPN 连接 · 核对系统状态</b><small>紫序 5.8.0 真机截帧 · 点按放大</small></figcaption>
+      <figcaption><b>VPN 连接 · 核对系统状态</b><small>58000047 旧版入口参考 · 点按放大</small></figcaption>
     </figure><figure class="lesson-screen" data-frame="2">
       <button type="button" class="device instruction-shot"  data-lightbox data-full="/assets/shots/native-rules.webp" data-caption="优先规则 · 导入入口 · iPhone Air · iOS 27.0.1 · 紫序 5.8.0 · 58000047" aria-label="放大优先规则 · 导入入口">
       <img src="/assets/shots/native-rules.webp" width="448" height="960" alt="优先规则 · 导入入口" loading="lazy" decoding="async">
       <span aria-hidden="true" class="reticle" style="left:5.134%;top:67.292%;width:89.732%;height:10.729%"></span><span class="zoom-hint"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2.5 6.5L22 22M8 10h6m-3-3v6"/></svg></span></button>
-      <figcaption><b>优先规则 · 导入入口</b><small>紫序 5.8.0 真机截帧 · 点按放大</small></figcaption>
+      <figcaption><b>优先规则 · 导入入口</b><small>58000047 旧版入口参考 · 点按放大</small></figcaption>
     </figure>
     <div class="walk-pager" role="group" aria-label="切换步骤插图" hidden><button type="button" data-frame-index="0" aria-label="图 1：首页常用 · VPN 连接" aria-pressed="true">图 1</button><button type="button" data-frame-index="1" aria-label="图 2：VPN 连接 · 核对系统状态" aria-pressed="false">图 2</button><button type="button" data-frame-index="2" aria-label="图 3：优先规则 · 导入入口" aria-pressed="false">图 3</button></div>
   </div><a class="text-link" href="/tutorial/#network">专题：订阅、VPN 与网络检测 →</a></aside>

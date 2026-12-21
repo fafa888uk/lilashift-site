@@ -9,6 +9,7 @@
   <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="紫序"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="stylesheet" href="/assets/site-v3.css?v=ad8d55eee423"><link rel="stylesheet" href="/assets/aurora-4.1.css?v=a22938a7e9eb"><link rel="stylesheet" href="/assets/community-popup.css?v=2e7c2f097b9a"><script type="module" src="/assets/site-v3.js?v=9e0ad47ab46c"></script><script type="module" src="/assets/aurora-4.1.js?v=8a452ab9a81a"></script><script type="application/json" id="lilashift-community-config">{"groupName":"紫序 LilaShift 官方交流群","joinUrl":"https://weixin.qq.com/g/AwYAAFt1SgLLen09SzEAAV_rkZNwTH3-wFsvE094aOzlTeSCLsqLrPCIoB4EaU6x","qrExpiresAt":"2026-12-24T00:00:00+08:00","qrExpiresLabel":"2026 年 12 月 24 日前","qrHeight":294,"qrImage":"/assets/wechat-official-group-20261217.png","qrUpdatedAt":"2026-12-17T05:00:00+08:00","qrWidth":304}</script><script type="module" src="/assets/community-popup.js?v=27627c1b57a8"></script>
   <link rel="stylesheet" href="/assets/native.css?v=2010ddea82b6"><script type="module" src="/assets/native.js?v=f9abac685451"></script>
+  <link rel="stylesheet" href="/assets/handbook.css?v=a1f444d5f4f2"><script type="module" src="/assets/handbook.js?v=d09ab2823279"></script>
   </head><body data-page="features"><a class="skip" href="#main">跳到正文</a><header class="top glass"><div class="nav-shell wrap">
   <a class="brand" href="/" aria-label="紫序 LilaShift 首页"><img src="/assets/lila-icon-72.webp" width="36" height="36" alt=""><span>紫序 <small>LilaShift</small></span></a>
   <button type="button" class="icon toggle" aria-label="打开导航" aria-expanded="false" aria-controls="main-nav"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
@@ -17,29 +18,38 @@
    <a href="/downloads/" class="button primary">下载紫序</a></div></div></header><main id="main" tabindex="-1" class="wrap inner detail"><article class="unit">
       <nav class="breadcrumbs" aria-label="当前位置"><a href="/tutorial/">使用教程</a><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg><a href="/guide/#feature-52">屏幕与锁屏</a></nav>
       <header class="unit-hd">
-        <div class="unit-meta"><span class="status-tag" data-state="conditional">有条件</span><span>页面 · v5.8.0 · 58000047</span></div>
+        <div class="unit-meta"><span class="status-tag" data-state="conditional">有条件</span><span>页面 · v5.8.0 · 58000054</span></div>
         <h1>屏幕亮度写入</h1><p>临时调亮或调暗屏幕，比较图片在不同亮度下的显示。</p>
+        <nav class="unit-jumps" aria-label="本篇导航"><a href="#entry">准备</a><a href="#walk">步骤</a><a href="#verify">验证</a><a href="#help">排错与恢复</a><a href="#support">找开发者</a></nav>
       </header>
       <div class="unit-body with-screen">
        <div class="unit-main">
         <section class="learn-card">
-          <h2>功能入口</h2><p class="route-label">创作 → 创作工具 → 屏幕亮度写入</p>
+          <h2 id="entry">功能入口</h2><p class="route-label">创作 → 创作工具 → 屏幕亮度写入</p>
+          <h3>开始前</h3><p>在 iPhone 或 iPad 真机上操作。找光线稳定的位置，记下原屏幕亮度。它是设备屏幕亮度，并不调整作品文件的曝光。</p>
+
           <h3>适用条件</h3><p>先记下原亮度，避免在暗处直接调到最高。</p>
           <h3>所需权限</h3><p>使用自己的素材，仅选择需要的文件或照片。</p>
         </section>
         <section class="learn-card">
-          <h2>操作步骤</h2><ol class="step-list"><li>打开创作工具中的亮度页。</li><li>小幅移动滑块，对比画面。</li><li>离开紫序，检查控制中心里的实际亮度。</li></ol>
-          <h3>如何确认结果</h3><p>目标数值与实际亮度响应需要分别核对。</p><p>窗口退到后台后应恢复原亮度。</p>
+          <h2 id="walk">操作步骤</h2>
+          <div class="practice" data-practice="52">
+           <div class="reader-meter" hidden><span role="status"></span><progress max="4" value="0"></progress><button type="button" data-reset>重置进度</button></div>
+           <ol class="step-list"><li>在「创作」搜索“屏幕亮度”，进入后看「UIKit 当前读数」。若提示不可用，先退回，不要把缺失读数当成零。</li><li>把「目标亮度」调到离原值较近的位置。可选 15% 到 100%，每格 1 个百分点，例如从 40% 暂调到 45%。</li><li>点「应用到屏幕」，核对目标后再选「写入并读回」。先观察文字、浅色区域与暗部层次。</li><li>比较当前读数与目标，结束时点「恢复原亮度」，再对比第一次记下的数值。</li></ol>
+          </div>
+
+          <h3 id="verify">如何确认结果</h3><p>目标数值与实际亮度响应需要分别核对。</p><p>目标值是请求，当前读数才是核对依据。应用切入后台会尝试恢复，不适合用这个页面永久固定全机亮度。</p>
           <p class="inline-tip">使用前核对设备、权限及备份。</p>
         </section>
         <section class="learn-card">
-          <h2>遇到问题</h2><p>自动亮度与环境光会影响结果，先在同一环境试。</p>
-          <h3>恢复方法</h3><p>仍未恢复时在控制中心手动调回记录值。</p>
+          <h2 id="help">遇到问题</h2><p>如果期间调过控制中心或亮度被系统改变，先看外部更改提示。此时不宜盲目套用旧数值。</p>
+          <h3>恢复方法</h3><p>如自动恢复未获确认，可在控制中心手动调整。「清除恢复记录（不改亮度）」只清记录，确认亮度舒适后再使用。</p>
           <div class="doc-links"><a class="text-link" href="/tutorial/#backup">备份与恢复 →</a><a class="text-link" href="/help/#feedback">反馈问题 →</a></div>
         </section>
+        <section class="learn-card" id="support"><div class="reader-help"><span>操作卡住了？</span><a class="text-link" href="/tutorial/#service">联系开发者 · 远程协助 →</a><a class="we-join" href="/community/#wechat-join"><span class="group-icon" aria-hidden="true"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18Zm0 4a3 3 0 1 1 0 6 3 3 0 1 1 0-6ZM6 18q6-7 12 0"/></svg></span><span><b>加入微信官方群</b><small>申请入群 · 查看二维码</small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></section>
         <section class="learn-card">
           <h2>验证依据</h2><p>按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。</p>
-          <div class="doc-links"><a class="text-link" href="https://github.com/fafa888uk/LilaShift-3.0/blob/3c407b05ca7dda164563ac95aabba37609155809/GestaltX/FeatureCatalog.swift#L445-L448">对应版本源码 ↗</a><a class="text-link" href="/compatibility/">查看适配条件 →</a></div>
+          <div class="doc-links"><a class="text-link" href="https://github.com/fafa888uk/LilaShift-3.0/blob/6a56bd60918e36506ba51f0023692f6d257e0224/GestaltX/FeatureCatalog.swift#L445-L448">对应版本源码 ↗</a><a class="text-link" href="/compatibility/">查看适配条件 →</a></div>
           <div class="actions"><button class="button secondary" type="button" data-copy="https://fafa888.uk/features/52/">复制本页链接</button><a class="text-link" href="/guide/#feature-52">在功能中心查看 →</a></div>
         </section>
        </div>
@@ -48,13 +58,13 @@
       <button type="button" class="device instruction-shot"  data-lightbox data-full="/assets/shots/native-studio.webp" data-caption="创作 · 屏幕亮度写入 · iPhone Air · iOS 27.0.1 · 紫序 5.8.0 · 58000047" aria-label="放大创作 · 屏幕亮度写入">
       <img src="/assets/shots/native-studio.webp" width="448" height="960" alt="创作 · 屏幕亮度写入" fetchpriority="high" decoding="async">
       <span aria-hidden="true" class="reticle" style="left:4.241%;top:21.979%;width:44.196%;height:6.250%"></span><span class="zoom-hint"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2.5 6.5L22 22M8 10h6m-3-3v6"/></svg></span></button>
-      <figcaption><b>创作 · 屏幕亮度写入</b><small>紫序 5.8.0 真机截帧 · 点按放大</small></figcaption>
+      <figcaption><b>创作 · 屏幕亮度写入</b><small>58000047 旧版入口参考 · 点按放大</small></figcaption>
     </figure>
 
   </div><a class="text-link" href="/tutorial/#list">查看全部教程 →</a></aside>
       </div>
-      <section class="unit-footer"><h2>同类功能</h2><div class="related"><a href="/features/50/">锁屏文字</a><a href="/features/64/">锁屏密码键盘主题</a><a href="/features/49/">液态玻璃低功耗渲染</a><a href="/features/65/">外观与偏好</a></div></section>
-      <nav class="unit-next" aria-label="相邻教程"><a href="/features/50/">← 锁屏文字</a><a href="/features/64/">锁屏密码键盘主题 →</a></nav>
+      <section class="unit-footer"><h2>同类功能</h2><div class="related"><a href="/features/50/">锁屏文字</a><a href="/features/65/">外观与偏好</a><a href="/features/49/">液态玻璃低功耗渲染</a><a href="/features/48/">DisplayPort 输出</a></div></section>
+      <nav class="unit-next" aria-label="相邻教程"><a href="/features/50/">← 锁屏文字</a><a href="/features/65/">外观与偏好 →</a></nav>
     </article><dialog class="lightbox" data-lightbox-dialog aria-label="查看真机截图">
     <div class="lightbox-bar"><p data-lightbox-caption></p><button class="frame-next" type="button" data-next-image hidden>下一张</button><button class="icon" type="button" data-lightbox-close aria-label="关闭预览" autofocus><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
     <div class="lightbox-stage"><button type="button" aria-pressed="false" aria-label="切换原图大小" data-zoom><img data-lightbox-img alt=""></button></div>
