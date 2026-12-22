@@ -1,48 +1,84 @@
-# 紫序 LilaShift · 官网与使用手册
+# 紫序官网与手册
 
-[官网](https://fafa888.uk/) · [下载](https://fafa888.uk/downloads/) · [安装](https://fafa888.uk/help/) · [手册](https://fafa888.uk/guide/) · [源码](https://github.com/fafa888uk/LilaShift-3.0)
+[官网](https://fafa888.uk/) · [下载](https://fafa888.uk/downloads/) · [安装](https://fafa888.uk/help/) · [手册](https://fafa888.uk/guide/) · [应用源码](https://github.com/fafa888uk/LilaShift-3.0)
 
-[![紫序官网与 iPhone 实机界面，5.8.0 构建 58000047](assets/lila-share.jpg)](https://fafa888.uk/experience/)
+[![紫序官网与 iPhone 真机画面，点击查看分段录屏](assets/lila-share.jpg)](https://fafa888.uk/experience/)
 
-这里维护紫序的网站、教程和真机录屏。应用源码与安装包在 [LilaShift-3.0](https://github.com/fafa888uk/LilaShift-3.0) 仓库，网站不存放 IPA。
+这里维护紫序 LilaShift 的教程、真机录屏和版本信息。安装包由 [LilaShift-3.0 Releases](https://github.com/fafa888uk/LilaShift-3.0/releases) 提供，网站只展示下载信息，不存放 IPA。
 
-- **第一次安装**：先查 [设备兼容性](https://fafa888.uk/compatibility/)，再到 [下载页](https://fafa888.uk/downloads/) 选包、核对文件。
-- **找一个功能**：在 [使用手册](https://fafa888.uk/guide/) 搜索名称，或跟着 [真机演示](https://fafa888.uk/experience/) 找入口。
-- **更新和反馈**：[版本记录](https://fafa888.uk/changelog/) · [官方社群](https://fafa888.uk/community/)
+- **第一次安装**　先查 [设备兼容性](https://fafa888.uk/compatibility/)，再选包。核对时看构建号和文件名，Free 与 Full 不一定同时更新。
+- **找一个功能**　在 [手册](https://fafa888.uk/guide/) 输入名称，或看 [真机演示](https://fafa888.uk/experience/) 找入口。录屏和教程分别标明对应的构建。
+- **更新与反馈**　[邮件](https://fafa888.uk/help/#feedback) · [社群](https://fafa888.uk/community/) · [版本记录](https://fafa888.uk/changelog/)
 
 ## 本地预览
 
-网站从 `main` 分支发布到 GitHub Pages。使用 Node.js 22 或更高版本，在仓库根目录运行：
+网站从 `main` 分支发布到 GitHub Pages。在仓库根目录使用 Node.js 22 或更高版本运行：
 
-```bash
+```sh
 node scripts/build-v3.mjs
 node scripts/validate-site.mjs
 node scripts/health-check.mjs
 node scripts/serve-local.mjs 8080
 ```
 
-最后一个命令在 [本机 8080](http://127.0.0.1:8080/) 预览。健康检查还会检查上次公开版本同步是否超过 24 小时。提交时连同生成的 HTML、站点地图和清单一并提交，以免下次同步覆盖手工修改。
+打开 [本机 8080 端口](http://127.0.0.1:8080/)。距离上次成功同步超过 24 小时，健康检查会提示。修改后重新生成页面，连同 HTML、站点地图和清单一起提交，以免手改内容被下次同步覆盖。
 
-## 教程与素材维护
+## 维护网站
 
-- `features.json` 驱动 [/guide/](https://fafa888.uk/guide/)、[/tutorial/](https://fafa888.uk/tutorial/) 的目录和 `/features/{route}/` 详情。以 5.8.0（58000054，源提交 6a56bd6）为例，目录包含 12 类、122 篇教程（44 预设 + 72 页面 + 6 常用入口），另有 7 条历史说明放在 archived 中，保留其旧网址和 archiveSource；目录数量不代表实机已通过的数量。`route` 是永久编号，不按数组下标重排。旧版 102 → 75、103 → 97 由 `scripts/learn.mjs` 和旧锚点兼容层处理。
-- `source` 指向 `generatedFrom` 对应的公开源文件和行号。新版更新时先核对 Configuration/AuroraCandidate.json 中的构建号；发行标签与主分支未必对应打包源码。再核对入口名称、适用条件、验证方法、恢复方式和状态，再更新该快照。下载数据可以先于教程版本更新，两者不得混写。`scripts/lessons.mjs` 管理专题、`scripts/learn.mjs` 管理安装路径及页面模板，`scripts/references.mjs` 管理外部图文链接。
-- 当前条目用 prepare 记录前置任务，steps 每行一步，sections（可选）列出子功能，confirm / failures / restore 分别记录验证、排错和撤回。新页面没有同一版本的真机图时用 `flow` 绘制文字路线，不借用其他页面的截图。历史图标注 58000047。
-- scripts/handbook.mjs 维护准备清单、联系方式、远程协助条件与社群入口 `/community/#wechat-join`。assets/handbook.css 与 handbook.js 仅在手册页加载。勾选进度只保存在当前浏览器，更新教程版本时同步更新存储键。
-- `data/captures.json` 首项记录真机素材来源。`frames` 的 `rect` 为 448 × 960 截帧中的 [左、上、宽、高]，标注和放大层共用坐标。图上看得到入口不等于功能已在设备生效。复用入口时按画面实际位置标注；系统页面示意图与紫序实拍分开。只保留已筛选的公开画面，不提交原始录屏、含称呼或位置的截图、证书、订阅和配对信息。更新视频时一起更新字幕、章节和图注。
-- `assets/native.css` 与 `assets/native.js` 负责主题、移动导航与教程搜索等增强；`scripts/presentation-v3.mjs` 与 `assets/aurora-4.1.js` 负责真机图、标注和视频。首屏不自动拉取 MP4，外站资料只作链接。
-- `data/download-pin.json`（可选）指定官网下载区置顶的构建号与配套包型；只影响下载置顶与首页下载按钮，不改 Release/OTA/教程，半小时同步不会覆盖。恢复跟随最新正式版时删除该文件并重新构建。
-- `scripts/sync-release-data.mjs` 只接受同版同构建的 Free 配套包，单独核验两份 SHA-256。校验工具只在浏览器本机读取文件。已重签文件与官方原包摘要不一致属于预期；网页不托管 IPA，也不发布新的 OTA。
-- 浏览器验收：按 `.github/workflows/site-check.yml` 安装 `playwright-core` 和 Chromium 后运行 `node scripts/test-aurora.mjs`，可用环境变量 `BROWSER_EXE` 指向本机 Chrome。触屏模拟检查网页行为，不代替 iPhone 真机功能验证。
+| 内容 | 源文件 |
+| :-- | :-- |
+| 教程 | [功能目录](features.json) · [专题](scripts/lessons.mjs) · [安装路径与页面模板](scripts/learn.mjs) · [外部资料](scripts/references.mjs) |
+| 素材 | [素材清单](data/captures.json) · [页面渲染](scripts/presentation-v3.mjs) · [标注与播放](assets/aurora-4.1.js) |
+| 下载 | [版本同步](scripts/sync-release-data.mjs) · [同步结果](data/sync.json) |
+| 社群 | [社群配置](data/community.json) · [手册内容](scripts/handbook.mjs) |
 
-## 官方社群二维码维护
+<details>
+<summary><strong>更新教程：保留旧链接，核对素材版本</strong></summary>
 
-二维码与入群申请链接只有一处配置：`data/community.json`（图片地址、申请链接、更新时间、有效截止时间）。
-用户主动点开的邀请弹窗与 `/community/` 社群页共用这份配置。换新二维码时：
+`features.json` 驱动 [功能目录](https://fafa888.uk/guide/)、[教程目录](https://fafa888.uk/tutorial/) 和 `/features/{route}/` 详情。`route` 是固定编号，不跟着数组下标变化。旧编号 102 → 75、103 → 97 由 `scripts/learn.mjs` 和旧锚点兼容层处理。
 
-1. 把新二维码图片放进 `assets/`（建议只保留二维码白卡并留白边，方便长按识别）。
-2. 更新 `data/community.json` 的 `qrImage`、`qrWidth`、`qrHeight`、`qrUpdatedAt`、`qrExpiresAt`、`qrExpiresLabel`，并同步更新 `joinUrl`（新二维码解码出的 `https://weixin.qq.com/g/...` 申请链接，与二维码同为 7 天有效，换码必须一起换）。
-3. 重新构建并推送。
+以 5.8.0（58000054，源提交 `6a56bd6`）为例，共有 12 类、122 篇教程（44 项预设、72 个页面、6 个常用入口），另有 7 条历史说明保存在 `archived` 中，保留旧网址和 `archiveSource`。这是目录统计，不代表实机测试通过数。
 
-不要改动弹窗的 localStorage 键 `lilashift_community_popup_seen`，首页不主动打断用户，换码也保留已有访问记录。
-二维码过期后弹窗自动停用、社群页申请按钮禁用并显示过期提示；构建与浏览器控制台会在临近过期时给出维护提醒。
+1. 先对照 `Configuration/AuroraCandidate.json` 核实构建号。发行标签、主分支和打包源码可能不同。`source` 指向 `generatedFrom` 对应的公开文件和行号。
+2. 核对页面入口、使用条件、操作、验证、失败处理和恢复路径，再更新快照。下载数据与教程可以分别更新。
+3. `prepare` 记录准备工作，`steps` 每行一步，`sections` 可列子功能，`confirm`、`failures`、`restore` 分别记录验证、排错与撤回。
+4. 缺少对应版本的实拍图时，用 `flow` 绘制文字路线。不要借用别的功能截图。旧画面标明实际构建号，例如 58000047。
+
+手册的准备清单、联系方式、远程协助条件与社群入口 `/community/#wechat-join` 由 `scripts/handbook.mjs` 维护。`assets/handbook.css` 和 `assets/handbook.js` 只在手册页加载。勾选进度存在浏览器本地，更新教程版本时一并更新存储键。
+
+</details>
+
+<details>
+<summary><strong>录屏、截图和浏览器检查</strong></summary>
+
+`data/captures.json` 首项标明真机素材来源。`frames` 中的 `rect` 按 448 × 960 截帧使用「左、上、宽、高」坐标，标注和放大层共用。标注以图中实际位置为准，区分系统示意图与真机画面。出现功能入口不代表已经在设备上生效。
+
+只提交筛选和脱敏后的公开画面。原始录屏、称呼、位置、证书、订阅和配对资料留在本地。更新视频时同步更新字幕、章节和图注。
+
+`assets/native.css` 与 `assets/native.js` 负责主题、移动导航和教程搜索。首屏不自动加载 MP4，站外资料使用链接。
+
+按照 [网站检查工作流](.github/workflows/site-check.yml) 安装 `playwright-core` 和 Chromium，再运行 `node scripts/test-aurora.mjs`。可用环境变量 `BROWSER_EXE` 指定本机 Chrome。触屏模拟只检查网页交互，iPhone 应用另做真机测试。
+
+</details>
+
+<details>
+<summary><strong>下载版本、置顶和文件校验</strong></summary>
+
+可选配置 `data/download-pin.json` 用于指定官网置顶的构建号与配套包型。只影响下载区与首页按钮，不影响 GitHub Release、OTA 或教程。半小时一次的同步不会覆盖置顶；要跟随最新正式版，移除该配置并重新构建。
+
+同步脚本只接受同版本同构建的 Free 配套包，分别核验两份 SHA-256。校验工具只在当前浏览器读取文件。重签会改变文件摘要，请在签名前核对原包。网站不发布新的 OTA。
+
+</details>
+
+<details>
+<summary><strong>更换社群二维码与邀请链接</strong></summary>
+
+邀请弹窗和 [官方社群页](https://fafa888.uk/community/) 共用 `data/community.json`。换码时一起更换图片、链接和有效期：
+
+1. 将二维码图片放进 `assets/`。保留白边，方便手机长按识别。
+2. 更新 `qrImage`、`qrWidth`、`qrHeight`、`qrUpdatedAt`、`qrExpiresAt`、`qrExpiresLabel`，并将 `joinUrl` 换成新二维码对应的微信申请链接。链接和二维码的有效期一样，通常为 7 天。
+3. 重新构建，核对二维码、按钮和过期提示后提交。
+
+保留 `localStorage` 键 `lilashift_community_popup_seen`，避免换码后打扰已经访问过的用户。邀请过期时，弹窗停用，社群页禁用申请按钮并显示提示。临近过期时，构建日志和浏览器控制台都会提醒维护者。
+
+</details>
