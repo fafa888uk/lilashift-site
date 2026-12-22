@@ -53,7 +53,7 @@ if(form){
     else if(!data.minimum)context.textContent='暂无当前版本已确认的最低系统要求，请核对下载页。';
     else if(blocked)context.textContent='达到安装门槛。自 iOS 27.3 beta 2 起（含正式版），紫序 5.8 不支持 MobileGestalt 核心新写入，原有修改可能重置。更换证书不会改变系统限制。';
     else if(special)context.textContent='达到安装门槛。项目单独列出 27.3 beta 1，请核对具体构建；这项说明不适用于 beta 2 或正式版。';
-    else if(usual)context.textContent='达到安装门槛，处于核心预设主要适用范围 iOS 27.0–27.2.1。仍需核对机型、权限与服务资格。';
+    else if(usual)context.textContent='达到安装门槛，处于核心预设主要适用范围 iOS 27.0–27.2.1。仍需核对机型、权限与服务资格。27.2.1 已关闭签名，停在此版本请勿升级或恢复。';
     else context.textContent='达到安装门槛，但不在已列出的核心预设主要适用范围（iOS 27.0–27.2.1）。请单独核对系统构建。';
     result.append(context);
     for(const key of keys){
