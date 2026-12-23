@@ -1,18 +1,37 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-23T01:17:50.713Z",
+  "checkedAt": "2026-12-23T02:17:54.500Z",
   "latest": {
-    "stable": "v6.0.0",
+    "stable": "v6.0.0-60000004",
     "beta": "v5.7.0-beta.57000011"
   },
   "releases": [
+    {
+      "tag": "v6.0.0-60000004",
+      "name": "紫序 LilaShift 6.0.0（Build 60000004）正式版",
+      "prerelease": false,
+      "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.0.0-60000004",
+      "publishedAt": "2026-12-23T02:10:59Z",
+      "build": 60000004,
+      "status": "released",
+      "notes": "紫序 LilaShift 6.0.0（Build 60000004）正式版\n\n本版修复（针对 60000002 群测反馈）：\n- 首页检测卡死已修复：检测改为限时异步，不再长时间停在「未检测」。\n- 写入报 errno=1 已修复：写入全程单一租约、先验真可写、失败自动重试，并给出定性原因提示，不再只剩一句英文错误。\n- 新增地区两档：一键解锁与 eSIM 地区可选「仅改区域 LL」（默认，保留国行双卡兼容）或「完整美版 LL + LL/A」（含对应美版 A 型号，带醒目风险提示；本机机型不在型号表内则不写型号并注明）。\n- 失败提示定性：签名缺父授权等情况会直接说明原因与改签办法。\n\n已知问题（如实标注）：\n- iOS 27.4 写入请重点复测，本版改善情况以真机结果为准，不保证全部可用。\n- 钱包点卡闪退个案仍在定位中，请把 .ips 崩溃日志发官方群。\n- Duo 写入后在紫序内读回显示问题，修复已完成、将在下一包（60000005）发布。\n- 同一功能在不同设备/签名下可用性可能不同；写入失败请把机型、iOS 版本、证书类型与截图发官方群。\n\n上一正式版 6.0.0（Build 60000002，Release v6.0.0）保留作回滚。\n",
+      "asset": {
+        "id": 925195203,
+        "filename": "LilaShift_Full_6.0.0_60000004_resign.ipa",
+        "bytes": 34126910,
+        "sha256": "11b4b505d5f8120719c84145e1257a5952f25d00bfdcbf2a3e6830897d88bac3",
+        "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.0.0-60000004/LilaShift_Full_6.0.0_60000004_resign.ipa",
+        "signing": "requires-resigning",
+        "status": "verified"
+      }
+    },
     {
       "tag": "v6.0.0",
       "name": "紫序 LilaShift 6.0.0（Build 60000002）正式版",
       "prerelease": false,
       "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.0.0",
       "publishedAt": "2026-12-23T01:13:35Z",
-      "build": 60000002,
+      "build": null,
       "status": "released",
       "notes": "# 紫序 6.0.0 正式版（60000002）\n\n- 核心读写已在 iOS 27.3（Duo）、27.3.1（18 Pro Max）真机修改成功，27.2 读取已验证；\n- 令牌助手请用 1.0.4（补齐 Library 令牌）；Facet 随机包名证书需导入三条令牌；\n- 已知问题：iOS 27.4 写入目前仍可能失败（原因已定位、正在修复）；个别设备首页检测可能长时间停在未检测（下一版修复）；钱包点卡闪退个案定位中；\n- 同一功能在不同设备/签名下可用性可能不同，写入失败请把机型、iOS 版本、证书类型与截图发官方群；\n- 上一正式版 5.8.0（58000063）保留可回滚。\n\n---\n\n# LilaShift 6.0.0 Stable (Build 60000002)\n\n- Core read/write verified working on real devices: iOS 27.3 (Duo) and 27.3.1 (18 Pro Max); read verified on 27.2.\n- Use Token Helper 1.0.4 (adds the Library token); Facet with a random-bundle-ID certificate needs all three tokens imported.\n- Known issues: writing may still fail on iOS 27.4 (cause identified, fix in progress); on some devices the home-page check may stay on \"not checked\" for a long time (fixed in the next build); isolated wallet-card crash reports are being investigated.\n- Availability of the same feature can differ by device and signing setup; if a write fails, please send your model, iOS version, certificate type and a screenshot to the official group.\n- The previous stable 5.8.0 (58000063) remains available for rollback.\n",
       "asset": {
@@ -20,9 +39,9 @@
         "filename": "LilaShift_Full_6.0.0_60000002_resign.ipa",
         "bytes": 34086828,
         "sha256": "e51f6893f5a398b8bbae85ec4241e6288e5099ed7741b5e1686a1db9497cf780",
-        "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.0.0/LilaShift_Full_6.0.0_60000002_resign.ipa",
+        "url": null,
         "signing": "requires-resigning",
-        "status": "verified"
+        "status": "not-checked"
       }
     },
     {
@@ -673,29 +692,44 @@
         "channel": "stable",
         "status": "published",
         "version": "6.0.0",
-        "build": 60000002,
-        "sequence": 16,
-        "releaseAt": "2026-12-23T01:17:00Z",
+        "build": 60000004,
+        "sequence": 17,
+        "releaseAt": "2026-12-23T02:11:00Z",
         "minimumIOS": "26.0",
         "minimumSupportedVersion": "5.4.0",
-        "bytes": 34086828,
-        "sha256": "e51f6893f5a398b8bbae85ec4241e6288e5099ed7741b5e1686a1db9497cf780",
+        "bytes": 34126910,
+        "sha256": "11b4b505d5f8120719c84145e1257a5952f25d00bfdcbf2a3e6830897d88bac3",
         "signature": "verified",
         "rollout": 100,
-        "location": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.0.0/LilaShift_Full_6.0.0_60000002_resign.ipa",
+        "location": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.0.0-60000004/LilaShift_Full_6.0.0_60000004_resign.ipa",
         "notes": [
-          "6.0.0 正式版（Build 60000002）",
-          "核心读写已在 iOS 27.3（Duo）、27.3.1（18 Pro Max）真机修改成功，27.2 读取已验证",
-          "令牌助手请用 1.0.4（补齐 Library 令牌）；Facet 随机包名证书需导入三条令牌",
-          "已知问题：iOS 27.4 写入目前仍可能失败（原因已定位、正在修复）；个别设备首页检测可能长时间停在未检测（下一版修复）；钱包点卡闪退个案定位中",
+          "6.0.0 正式版（Build 60000004）",
+          "修复首页检测卡死：检测改为限时异步，不再长时间停在未检测",
+          "修复写入 errno=1：写入全程单一租约、先验真可写、失败自动重试，并给出定性原因提示",
+          "新增地区两档：一键解锁与 eSIM 地区可选「仅改区域 LL」（默认）或「完整美版 LL + LL/A」（带风险提示）",
+          "已知问题：iOS 27.4 写入待复测；钱包点卡闪退个案定位中；Duo 读回显示问题将在下一包修复",
           "同一功能在不同设备/签名下可用性可能不同，写入失败请把机型、iOS 版本、证书类型与截图发官方群",
-          "上一正式版 5.8.0（58000063）保留可回滚"
+          "上一正式版 6.0.0（60000002）保留可回滚"
         ],
-        "firstObservedAt": "2026-12-23T01:17:50.713Z",
+        "firstObservedAt": "2026-12-23T02:17:54.500Z",
         "packageVerified": true
       }
     ],
     "history": [
+      {
+        "track": "aurora",
+        "channel": "stable",
+        "version": "6.0.0",
+        "build": 60000004,
+        "releaseAt": "2026-12-23T02:11:00Z",
+        "notes": [
+          "6.0.0 正式版（Build 60000004）",
+          "修复首页检测卡死；修复写入 errno=1（单租约、先验真可写、失败重试与定性提示）；新增地区两档（仅改区域 LL 默认 / 完整美版 LL + LL/A 带风险提示）",
+          "已知问题：iOS 27.4 写入待复测；钱包点卡闪退个案定位中；Duo 读回显示问题将在下一包修复",
+          "上一正式版 6.0.0（60000002）保留可回滚"
+        ],
+        "status": "historical-record"
+      },
       {
         "track": "aurora",
         "channel": "stable",
