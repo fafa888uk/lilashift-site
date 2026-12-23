@@ -187,9 +187,9 @@ const packagePanel=(id,pack,desc,get)=>`<section id="${id}" class="package-choic
  <div class="actions">${copy(pack.sha256,'复制 SHA-256')}${copy(pack.url,'复制下载地址')}${a('/help/#install-check','本机校验 →','text-link')}</div></details>`:''}
  </section>`;
 // 下载页第二张卡：紫序令牌助手（用户 2026-12-23 定版，替换原 Free 卡位；Free 包仍走 OTA 与帮助页口径）
-const tokenHelper={version:'1.0.4',filename:'LilaShiftTokenHelper-1.0.4-unsigned.ipa',bytes:151271,sha256:'fb406bcc063b24dc98078bae3b6d04da392319bd843813547e49e8140d39879f',url:'/assets/token-helper/LilaShiftTokenHelper-1.0.4-unsigned.ipa'};
+const tokenHelper={version:'1.0.5',filename:'LilaShiftTokenHelper-1.0.5-unsigned.ipa',bytes:151515,sha256:'0ad36ad826e4b6b52ffb4b75abd936e7a2b88e7724723dee1dc56a644ce74b58',url:'/assets/token-helper/LilaShiftTokenHelper-1.0.5-unsigned.ipa'};
 const tokenHelperPanel=()=>`<section id="token-helper" class="package-choice">
- <h3>紫序令牌助手 <span>1.0.4</span></h3><p>配合紫序生成令牌的独立小工具，随机包名证书必备；1.0.4 新增 Library 令牌，共三条令牌。</p>
+ <h3>紫序令牌助手 <span>1.0.5</span></h3><p>配合紫序生成令牌的独立小工具，随机包名证书必备；1.0.5 打开自动生成三条令牌，生成后一键跳回紫序自动导入。</p>
  <div class="actions"><a class="button secondary" data-ipa href="${tokenHelper.url}">${icon('down')}下载令牌助手 IPA</a></div>
  <details class="verification"><summary>文件信息与 SHA-256 校验</summary>
  ${defs([['文件名',e(tokenHelper.filename)],['文件大小',e(tokenHelper.bytes)+' 字节']])}
