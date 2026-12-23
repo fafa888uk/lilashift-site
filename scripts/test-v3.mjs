@@ -99,6 +99,7 @@ for(const html of [home,read('downloads/index.html')]){
   assert.equal(html.match(/data-ipa href="([^"]+)"/)?.[1],featuredAsset?.url);
   if(release?.asset?.signing==='requires-resigning')assert.match(html,/需重新签名/);
 }
+assert.ok(read('downloads/index.html').includes('id="token-helper"'),'token helper card keeps its stable anchor');
 const files=[...pages.map(p=>(p?p+'/':'')+'index.html'),'404.html',...[...json('features.json').features,...json('features.json').archived].map(f=>`features/${f.route}/index.html`),'features/102/index.html','features/103/index.html'];
 const captures=json('data/captures.json').captures;
 const htmlPages=new Map(files.map(path=>[path,read(path)]));

@@ -35,7 +35,7 @@ export function learning({guide,e,a,btn,copy,present,site,hub,groups,dev}){
       <p>紫序 5.8.0 最低 iOS 26.0。两个版本都是未签名 IPA，下载后要自行签名。已有紫序，先备份，再核对签名团队和应用标识。</p>
       <div class="choice-grid">
         <a href="/downloads/#full"><b>Full <small>含内置 VPN</small></b><span>已有支持 packet-tunnel 的证书，并能为主应用和扩展签名。</span><strong>下载 Full ${icon('arrow')}</strong></a>
-        <a href="/downloads/#free"><b>Free <small>免费账户</small></b><span>用自己的 Apple 账户自签。保留分享扩展，不含内置 VPN 隧道。</span><strong>下载 Free ${icon('arrow')}</strong></a>
+        <a href="/downloads/"><b>Free <small>免费账户</small></b><span>用自己的 Apple 账户自签。保留分享扩展，不含内置 VPN 隧道。</span><strong>下载 Free ${icon('arrow')}</strong></a>
       </div>
       <p class="inline-tip">签名前，先在「文件」中确认后缀为 .ipa。${a('/help/#install-check','在本机核对文件大小和 SHA-256 →','text-link')}</p>
       ${certificate()}
