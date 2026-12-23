@@ -1,18 +1,37 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-23T04:37:44.025Z",
+  "checkedAt": "2026-12-23T06:06:45.020Z",
   "latest": {
-    "stable": "v6.0.0-60000006",
+    "stable": "v6.0.0-60000007",
     "beta": "v5.7.0-beta.57000011"
   },
   "releases": [
+    {
+      "tag": "v6.0.0-60000007",
+      "name": "紫序 LilaShift 6.0.0（Build 60000007）正式版",
+      "prerelease": false,
+      "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.0.0-60000007",
+      "publishedAt": "2026-12-23T06:04:10Z",
+      "build": 60000007,
+      "status": "released",
+      "notes": "紫序 LilaShift 6.0.0（Build 60000007）正式版\n\n## 本版变更\n\n- **节点导入全覆盖与转换修复**：Reality 节点常见的 spx、tfo、mptcp 等参数现已正确处理——此前部分机场节点能导入却连不上、只报一句英文错，现在可以正常连接；导入时若有参数不支持，会直接用中文写明哪个参数不支持、应该怎么办，不再等到连接时才报错。\n- **新增 anytls 与 WireGuard 节点全链路支持**：导入、转换、隧道核心均已打通；sing-box JSON 导入直通已核实可用。\n- **仍不支持**（导入时会中文说明原因）：SSR、Hysteria v1、XHTTP 传输、VLESS 的 mlkem 加密——这几项是隧道核心本身没有实现。\n- **新增「一键还原」**：位于工具页「备份与还原」分组，把紫序改过的 16 类内容（设备参数整表、系统偏好、状态栏、角标、钱包卡面、自定义图标、应用液态玻璃、微信实验室、温控、禁止系统升级、Duo 适配、自定义分辨率等）一键恢复到紫序首次记录的原始状态。不是恢复出厂设置；设备参数还原前会自动再备一份当前状态，可从备份页反悔；还原后需冷重启生效。请把一键还原放到最后测试——地区等设备参数会一并还原，靠紫序解锁的国行 AI / eSIM 标记会随之回到原样。\n\n## 如实说明\n\n- 本版**未经真机实测**，导入转换与一键还原的实际表现待真机反馈确认。\n- 已知问题：钱包点卡闪退仍在定位，遇到的请把 .ips 崩溃日志发官方群。\n- 上一正式版 6.0.0（60000006）保留可回滚。\n\n## Stable update: 6.0.0 (Build 60000007)\n\n- Import coverage and conversion fixes: Reality node parameters such as spx, tfo and mptcp are now handled correctly (some airport nodes previously imported but could not connect, showing only an English error). Unsupported parameters are now reported in Chinese at import time, naming the parameter and the remedy.\n- anytls and WireGuard nodes are now supported end to end (import, conversion, tunnel core); the sing-box JSON passthrough has been verified.\n- Still unsupported (explained in Chinese at import): SSR, Hysteria v1, XHTTP transport and VLESS mlkem encryption — the tunnel core has no implementation for these.\n- New One-Tap Restore in Tools → Backup & Restore: restores 16 categories of changes (device parameters, system preferences, status bar, badges, wallet cards, custom icons, app liquid glass, WeChat Lab, thermal, OTA block, Duo adaptation, custom resolution, and more) back to the original values LilaShift first recorded. It is not a factory reset; the current device state is backed up again before restoring, and a cold reboot is required afterwards. Test it last: region and other device parameters are restored too, so region-based Apple Intelligence / eSIM unlock marks return to their original state.\n- Disclosure: this build has not been verified on real devices yet. Known issue: the wallet-card crash is still being investigated; please send the .ips crash log to the official group.\n- The previous stable 6.0.0 (60000006) remains available for rollback.\n",
+      "asset": {
+        "id": 926130377,
+        "filename": "LilaShift_Full_6.0.0_60000007_resign.ipa",
+        "bytes": 34524289,
+        "sha256": "7643b6bd387038f15058bcb337999872e28446f87223d3f6ca130043e654af0e",
+        "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.0.0-60000007/LilaShift_Full_6.0.0_60000007_resign.ipa",
+        "signing": "requires-resigning",
+        "status": "verified"
+      }
+    },
     {
       "tag": "v6.0.0-60000006",
       "name": "紫序 LilaShift 6.0.0（Build 60000006）正式版",
       "prerelease": false,
       "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.0.0-60000006",
       "publishedAt": "2026-12-23T04:33:56Z",
-      "build": 60000006,
+      "build": null,
       "status": "released",
       "notes": "# 紫序 LilaShift 6.0.0（Build 60000006）正式版\n\n## 本版变更\n- **令牌分档**：绑定包名证书、通配证书、免费签本来就不需要令牌，首页令牌行改为灰字「当前签名无需令牌」，不再红点误报；只有随机包名证书才需要令牌助手。\n- **令牌失败不落锁**：令牌验证失败不再毒化本进程会话，回到首页自动重试，不用杀 App 重开。\n- **随机包名一键重生成引导**：令牌失效时首页直接给出去向——打开令牌助手 1.0.5 自动生成，点「复制令牌并回到紫序」即可自动导入（重启后令牌失效属系统机制，照此一分钟恢复）。\n- **Facet 写入加固**：多处写入增加写前校验、逐字节回读与失败回滚，降低写坏风险。\n- **上游访问层补齐**：补齐 iOS 26 legacy 查询标志回退等上游最新修复，访问层与上游保持一致。\n- **文案清理**：App 内用户可见文案已移除第三方开源项目名称与作者署名，许可证全文保留。\n- **助手下载换官网链**：App 内令牌助手下载指向官网自托管地址（1.0.4）；助手 1.0.5 已同步上架官网下载页。\n\n## 验收状态（如实标注）\n- **本版未经真机实测**：按发布决定直接转正式，核心读写、令牌新流程与各机型表现待真机反馈确认。\n- 已知问题：钱包点卡闪退仍在定位，遇到的请把 .ips 崩溃日志发官方群；iOS 27.4 写入待复测。\n- 上一正式版 6.0.0（60000005）保留可回滚。\n",
       "asset": {
@@ -20,9 +39,9 @@
         "filename": "LilaShift_Full_6.0.0_60000006_resign.ipa",
         "bytes": 34139539,
         "sha256": "7feedda769798bd1391daaad0a05d88d7bb868672d302021282af0b5950190d3",
-        "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.0.0-60000006/LilaShift_Full_6.0.0_60000006_resign.ipa",
+        "url": null,
         "signing": "requires-resigning",
-        "status": "verified"
+        "status": "not-checked"
       }
     },
     {
@@ -730,31 +749,47 @@
         "channel": "stable",
         "status": "published",
         "version": "6.0.0",
-        "build": 60000006,
-        "sequence": 19,
-        "releaseAt": "2026-12-23T04:34:10Z",
+        "build": 60000007,
+        "sequence": 20,
+        "releaseAt": "2026-12-23T06:04:25Z",
         "minimumIOS": "26.0",
         "minimumSupportedVersion": "5.4.0",
-        "bytes": 34139539,
-        "sha256": "7feedda769798bd1391daaad0a05d88d7bb868672d302021282af0b5950190d3",
+        "bytes": 34524289,
+        "sha256": "7643b6bd387038f15058bcb337999872e28446f87223d3f6ca130043e654af0e",
         "signature": "verified",
         "rollout": 100,
-        "location": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.0.0-60000006/LilaShift_Full_6.0.0_60000006_resign.ipa",
+        "location": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.0.0-60000007/LilaShift_Full_6.0.0_60000007_resign.ipa",
         "notes": [
-          "6.0.0 正式版（Build 60000006）",
-          "令牌分档：绑定包名证书、通配证书、免费签本来就不需要令牌，首页令牌行改为灰字说明，不再红点误报；只有随机包名证书才需要令牌助手",
-          "令牌验证失败不再卡死本进程，回到首页自动重试；随机包名证书在令牌失效时，首页有一键重生成引导——打开令牌助手 1.0.5（官网下载页可下）自动生成三根令牌，点「复制令牌并回到紫序」即自动导入",
-          "Facet 多处写入加固：写前校验、逐字节回读、失败回滚",
-          "访问层补齐上游最新修复（含 iOS 26 查询标志回退），与上游保持一致",
-          "App 内用户可见文案已移除第三方开源项目名称与作者署名，许可证全文保留；App 内令牌助手下载改走官网地址",
-          "如实说明：本版未经真机实测，核心读写与各机型表现待真机反馈确认；已知问题：钱包点卡闪退仍在定位，遇到的请把 .ips 崩溃日志发官方群；iOS 27.4 写入待复测",
-          "上一正式版 6.0.0（60000005）保留可回滚"
+          "6.0.0 正式版（Build 60000007）",
+          "节点导入全覆盖与转换修复：Reality 节点的 spx、tfo、mptcp 等参数已正确处理，此前能导入却连不上的节点现在可以正常连接；参数不支持时，导入时就会中文写明原因和办法",
+          "新增 anytls 与 WireGuard 节点全链路支持（导入、转换、隧道核心均已打通）；sing-box JSON 导入直通已核实可用",
+          "仍不支持（导入时会中文说明）：SSR、Hysteria v1、XHTTP 传输、VLESS 的 mlkem 加密，均为隧道核心本身没有实现",
+          "新增「一键还原」：工具页「备份与还原」分组，把紫序改过的 16 类内容一键恢复到首次记录的原始状态（非恢复出厂）；还原前自动再备一份当前状态，还原后需冷重启生效；请放到最后测试——地区等设备参数会一并还原，国行 AI/eSIM 标记随之回到原样",
+          "如实说明：本版未经真机实测，导入转换与一键还原的实际表现待真机反馈确认；已知问题：钱包点卡闪退仍在定位，遇到的请把 .ips 崩溃日志发官方群",
+          "上一正式版 6.0.0（60000006）保留可回滚"
         ],
-        "firstObservedAt": "2026-12-23T04:37:44.025Z",
+        "firstObservedAt": "2026-12-23T06:06:45.020Z",
         "packageVerified": true
       }
     ],
     "history": [
+      {
+        "track": "aurora",
+        "channel": "stable",
+        "version": "6.0.0",
+        "build": 60000007,
+        "releaseAt": "2026-12-23T06:04:25Z",
+        "notes": [
+          "6.0.0 正式版（Build 60000007）",
+          "节点导入全覆盖与转换修复：Reality 节点的 spx、tfo、mptcp 等参数已正确处理，此前能导入却连不上的节点现在可以正常连接；参数不支持时，导入时就会中文写明原因和办法",
+          "新增 anytls 与 WireGuard 节点全链路支持（导入、转换、隧道核心均已打通）；sing-box JSON 导入直通已核实可用",
+          "仍不支持（导入时会中文说明）：SSR、Hysteria v1、XHTTP 传输、VLESS 的 mlkem 加密，均为隧道核心本身没有实现",
+          "新增「一键还原」：工具页「备份与还原」分组，把紫序改过的 16 类内容一键恢复到首次记录的原始状态（非恢复出厂）；还原前自动再备一份当前状态，还原后需冷重启生效；请放到最后测试——地区等设备参数会一并还原，国行 AI/eSIM 标记随之回到原样",
+          "如实说明：本版未经真机实测，导入转换与一键还原的实际表现待真机反馈确认；已知问题：钱包点卡闪退仍在定位，遇到的请把 .ips 崩溃日志发官方群",
+          "上一正式版 6.0.0（60000006）保留可回滚"
+        ],
+        "status": "historical-record"
+      },
       {
         "track": "aurora",
         "channel": "stable",
