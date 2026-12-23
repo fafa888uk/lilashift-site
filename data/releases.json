@@ -1,18 +1,37 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-23T04:19:48.312Z",
+  "checkedAt": "2026-12-23T04:37:44.025Z",
   "latest": {
-    "stable": "v6.0.0-60000005",
+    "stable": "v6.0.0-60000006",
     "beta": "v5.7.0-beta.57000011"
   },
   "releases": [
+    {
+      "tag": "v6.0.0-60000006",
+      "name": "紫序 LilaShift 6.0.0（Build 60000006）正式版",
+      "prerelease": false,
+      "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.0.0-60000006",
+      "publishedAt": "2026-12-23T04:33:56Z",
+      "build": 60000006,
+      "status": "released",
+      "notes": "# 紫序 LilaShift 6.0.0（Build 60000006）正式版\n\n## 本版变更\n- **令牌分档**：绑定包名证书、通配证书、免费签本来就不需要令牌，首页令牌行改为灰字「当前签名无需令牌」，不再红点误报；只有随机包名证书才需要令牌助手。\n- **令牌失败不落锁**：令牌验证失败不再毒化本进程会话，回到首页自动重试，不用杀 App 重开。\n- **随机包名一键重生成引导**：令牌失效时首页直接给出去向——打开令牌助手 1.0.5 自动生成，点「复制令牌并回到紫序」即可自动导入（重启后令牌失效属系统机制，照此一分钟恢复）。\n- **Facet 写入加固**：多处写入增加写前校验、逐字节回读与失败回滚，降低写坏风险。\n- **上游访问层补齐**：补齐 iOS 26 legacy 查询标志回退等上游最新修复，访问层与上游保持一致。\n- **文案清理**：App 内用户可见文案已移除第三方开源项目名称与作者署名，许可证全文保留。\n- **助手下载换官网链**：App 内令牌助手下载指向官网自托管地址（1.0.4）；助手 1.0.5 已同步上架官网下载页。\n\n## 验收状态（如实标注）\n- **本版未经真机实测**：按发布决定直接转正式，核心读写、令牌新流程与各机型表现待真机反馈确认。\n- 已知问题：钱包点卡闪退仍在定位，遇到的请把 .ips 崩溃日志发官方群；iOS 27.4 写入待复测。\n- 上一正式版 6.0.0（60000005）保留可回滚。\n",
+      "asset": {
+        "id": 925771580,
+        "filename": "LilaShift_Full_6.0.0_60000006_resign.ipa",
+        "bytes": 34139539,
+        "sha256": "7feedda769798bd1391daaad0a05d88d7bb868672d302021282af0b5950190d3",
+        "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.0.0-60000006/LilaShift_Full_6.0.0_60000006_resign.ipa",
+        "signing": "requires-resigning",
+        "status": "verified"
+      }
+    },
     {
       "tag": "v6.0.0-60000005",
       "name": "紫序 LilaShift 6.0.0（Build 60000005）正式版",
       "prerelease": false,
       "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.0.0-60000005",
       "publishedAt": "2026-12-23T02:39:41Z",
-      "build": 60000005,
+      "build": null,
       "status": "released",
       "notes": "紫序 LilaShift 6.0.0（Build 60000005）正式版。\n\n本次更新（获取层路线修复）：\n- iOS 27.3 及以上：获取设备访问改为直达 mgcache 路线，不再先走 legacy 老路线\n- iOS 27.2 及以下：新增实测覆盖校验，授权句柄当场验真，杜绝「假成功」句柄\n- 解决多台 iPhone Duo 与 iOS 27.3 设备读取失败、写入被 cachesWritable=false 拦截的问题（已在 iPhone Duo / iOS 27.3 真机实测读写通过）\n- 包含 60000004 全部修复：首页检测卡死、写入单一租约与验真可写、地区两档（仅改区域 LL 默认 / 完整美版 LL + LL/A）\n\n已知问题：\n- 钱包点卡闪退仍在定位，遇到的请把 .ips 崩溃日志发官方群\n- 其余机型持续收集反馈中\n\n上一正式版 6.0.0（60000004）与 6.0.0（60000002）保留可回滚。\n",
       "asset": {
@@ -20,9 +39,9 @@
         "filename": "LilaShift_Full_6.0.0_60000005_resign.ipa",
         "bytes": 34124181,
         "sha256": "330db26d20f7c98f67044cdf134a0eb3867c0065b6f79dd9e38815914ae6e331",
-        "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.0.0-60000005/LilaShift_Full_6.0.0_60000005_resign.ipa",
+        "url": null,
         "signing": "requires-resigning",
-        "status": "verified"
+        "status": "not-checked"
       }
     },
     {
@@ -711,30 +730,49 @@
         "channel": "stable",
         "status": "published",
         "version": "6.0.0",
-        "build": 60000005,
-        "sequence": 18,
-        "releaseAt": "2026-12-23T02:40:00Z",
+        "build": 60000006,
+        "sequence": 19,
+        "releaseAt": "2026-12-23T04:34:10Z",
         "minimumIOS": "26.0",
         "minimumSupportedVersion": "5.4.0",
-        "bytes": 34124181,
-        "sha256": "330db26d20f7c98f67044cdf134a0eb3867c0065b6f79dd9e38815914ae6e331",
+        "bytes": 34139539,
+        "sha256": "7feedda769798bd1391daaad0a05d88d7bb868672d302021282af0b5950190d3",
         "signature": "verified",
         "rollout": 100,
-        "location": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.0.0-60000005/LilaShift_Full_6.0.0_60000005_resign.ipa",
+        "location": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.0.0-60000006/LilaShift_Full_6.0.0_60000006_resign.ipa",
         "notes": [
-          "6.0.0 正式版（Build 60000005）",
-          "获取层路线修复：iOS 27.3 及以上直接走 mgcache 路线获取设备访问，不再先撞 legacy 老路线",
-          "iOS 27.2 及以下新增实测覆盖校验：授权句柄当场验真，杜绝「假成功」句柄导致的读错与写入拦截",
-          "解决多台 iPhone Duo 与 iOS 27.3 设备读取失败、写入被 cachesWritable=false 拦截的问题，已在 iPhone Duo（iOS 27.3）真机实测读写通过",
-          "包含 60000004 全部修复：首页检测卡死、写入 errno=1、地区两档（仅改区域 LL 默认 / 完整美版 LL + LL/A）",
-          "已知问题：钱包点卡闪退仍在定位，遇到的请把 .ips 崩溃日志发官方群；其余机型持续收集反馈中",
-          "上一正式版 6.0.0（60000004）保留可回滚"
+          "6.0.0 正式版（Build 60000006）",
+          "令牌分档：绑定包名证书、通配证书、免费签本来就不需要令牌，首页令牌行改为灰字说明，不再红点误报；只有随机包名证书才需要令牌助手",
+          "令牌验证失败不再卡死本进程，回到首页自动重试；随机包名证书在令牌失效时，首页有一键重生成引导——打开令牌助手 1.0.5（官网下载页可下）自动生成三根令牌，点「复制令牌并回到紫序」即自动导入",
+          "Facet 多处写入加固：写前校验、逐字节回读、失败回滚",
+          "访问层补齐上游最新修复（含 iOS 26 查询标志回退），与上游保持一致",
+          "App 内用户可见文案已移除第三方开源项目名称与作者署名，许可证全文保留；App 内令牌助手下载改走官网地址",
+          "如实说明：本版未经真机实测，核心读写与各机型表现待真机反馈确认；已知问题：钱包点卡闪退仍在定位，遇到的请把 .ips 崩溃日志发官方群；iOS 27.4 写入待复测",
+          "上一正式版 6.0.0（60000005）保留可回滚"
         ],
-        "firstObservedAt": "2026-12-23T02:42:49.401Z",
+        "firstObservedAt": "2026-12-23T04:37:44.025Z",
         "packageVerified": true
       }
     ],
     "history": [
+      {
+        "track": "aurora",
+        "channel": "stable",
+        "version": "6.0.0",
+        "build": 60000006,
+        "releaseAt": "2026-12-23T04:34:10Z",
+        "notes": [
+          "6.0.0 正式版（Build 60000006）",
+          "令牌分档：绑定包名证书、通配证书、免费签本来就不需要令牌，首页令牌行改为灰字说明，不再红点误报；只有随机包名证书才需要令牌助手",
+          "令牌验证失败不再卡死本进程，回到首页自动重试；随机包名证书在令牌失效时，首页有一键重生成引导——打开令牌助手 1.0.5（官网下载页可下）自动生成三根令牌，点「复制令牌并回到紫序」即自动导入",
+          "Facet 多处写入加固：写前校验、逐字节回读、失败回滚",
+          "访问层补齐上游最新修复（含 iOS 26 查询标志回退），与上游保持一致",
+          "App 内用户可见文案已移除第三方开源项目名称与作者署名，许可证全文保留；App 内令牌助手下载改走官网地址",
+          "如实说明：本版未经真机实测，核心读写与各机型表现待真机反馈确认；已知问题：钱包点卡闪退仍在定位，遇到的请把 .ips 崩溃日志发官方群；iOS 27.4 写入待复测",
+          "上一正式版 6.0.0（60000005）保留可回滚"
+        ],
+        "status": "historical-record"
+      },
       {
         "track": "aurora",
         "channel": "stable",
