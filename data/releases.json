@@ -1,18 +1,37 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-23T02:17:54.500Z",
+  "checkedAt": "2026-12-23T02:42:49.401Z",
   "latest": {
-    "stable": "v6.0.0-60000004",
+    "stable": "v6.0.0-60000005",
     "beta": "v5.7.0-beta.57000011"
   },
   "releases": [
+    {
+      "tag": "v6.0.0-60000005",
+      "name": "紫序 LilaShift 6.0.0（Build 60000005）正式版",
+      "prerelease": false,
+      "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.0.0-60000005",
+      "publishedAt": "2026-12-23T02:39:41Z",
+      "build": 60000005,
+      "status": "released",
+      "notes": "紫序 LilaShift 6.0.0（Build 60000005）正式版。\n\n本次更新（获取层路线修复）：\n- iOS 27.3 及以上：获取设备访问改为直达 mgcache 路线，不再先走 legacy 老路线\n- iOS 27.2 及以下：新增实测覆盖校验，授权句柄当场验真，杜绝「假成功」句柄\n- 解决多台 iPhone Duo 与 iOS 27.3 设备读取失败、写入被 cachesWritable=false 拦截的问题（已在 iPhone Duo / iOS 27.3 真机实测读写通过）\n- 包含 60000004 全部修复：首页检测卡死、写入单一租约与验真可写、地区两档（仅改区域 LL 默认 / 完整美版 LL + LL/A）\n\n已知问题：\n- 钱包点卡闪退仍在定位，遇到的请把 .ips 崩溃日志发官方群\n- 其余机型持续收集反馈中\n\n上一正式版 6.0.0（60000004）与 6.0.0（60000002）保留可回滚。\n",
+      "asset": {
+        "id": 925311238,
+        "filename": "LilaShift_Full_6.0.0_60000005_resign.ipa",
+        "bytes": 34124181,
+        "sha256": "330db26d20f7c98f67044cdf134a0eb3867c0065b6f79dd9e38815914ae6e331",
+        "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.0.0-60000005/LilaShift_Full_6.0.0_60000005_resign.ipa",
+        "signing": "requires-resigning",
+        "status": "verified"
+      }
+    },
     {
       "tag": "v6.0.0-60000004",
       "name": "紫序 LilaShift 6.0.0（Build 60000004）正式版",
       "prerelease": false,
       "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.0.0-60000004",
       "publishedAt": "2026-12-23T02:10:59Z",
-      "build": 60000004,
+      "build": null,
       "status": "released",
       "notes": "紫序 LilaShift 6.0.0（Build 60000004）正式版\n\n本版修复（针对 60000002 群测反馈）：\n- 首页检测卡死已修复：检测改为限时异步，不再长时间停在「未检测」。\n- 写入报 errno=1 已修复：写入全程单一租约、先验真可写、失败自动重试，并给出定性原因提示，不再只剩一句英文错误。\n- 新增地区两档：一键解锁与 eSIM 地区可选「仅改区域 LL」（默认，保留国行双卡兼容）或「完整美版 LL + LL/A」（含对应美版 A 型号，带醒目风险提示；本机机型不在型号表内则不写型号并注明）。\n- 失败提示定性：签名缺父授权等情况会直接说明原因与改签办法。\n\n已知问题（如实标注）：\n- iOS 27.4 写入请重点复测，本版改善情况以真机结果为准，不保证全部可用。\n- 钱包点卡闪退个案仍在定位中，请把 .ips 崩溃日志发官方群。\n- Duo 写入后在紫序内读回显示问题，修复已完成、将在下一包（60000005）发布。\n- 同一功能在不同设备/签名下可用性可能不同；写入失败请把机型、iOS 版本、证书类型与截图发官方群。\n\n上一正式版 6.0.0（Build 60000002，Release v6.0.0）保留作回滚。\n",
       "asset": {
@@ -20,9 +39,9 @@
         "filename": "LilaShift_Full_6.0.0_60000004_resign.ipa",
         "bytes": 34126910,
         "sha256": "11b4b505d5f8120719c84145e1257a5952f25d00bfdcbf2a3e6830897d88bac3",
-        "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.0.0-60000004/LilaShift_Full_6.0.0_60000004_resign.ipa",
+        "url": null,
         "signing": "requires-resigning",
-        "status": "verified"
+        "status": "not-checked"
       }
     },
     {
@@ -692,30 +711,47 @@
         "channel": "stable",
         "status": "published",
         "version": "6.0.0",
-        "build": 60000004,
-        "sequence": 17,
-        "releaseAt": "2026-12-23T02:11:00Z",
+        "build": 60000005,
+        "sequence": 18,
+        "releaseAt": "2026-12-23T02:40:00Z",
         "minimumIOS": "26.0",
         "minimumSupportedVersion": "5.4.0",
-        "bytes": 34126910,
-        "sha256": "11b4b505d5f8120719c84145e1257a5952f25d00bfdcbf2a3e6830897d88bac3",
+        "bytes": 34124181,
+        "sha256": "330db26d20f7c98f67044cdf134a0eb3867c0065b6f79dd9e38815914ae6e331",
         "signature": "verified",
         "rollout": 100,
-        "location": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.0.0-60000004/LilaShift_Full_6.0.0_60000004_resign.ipa",
+        "location": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.0.0-60000005/LilaShift_Full_6.0.0_60000005_resign.ipa",
         "notes": [
-          "6.0.0 正式版（Build 60000004）",
-          "修复首页检测卡死：检测改为限时异步，不再长时间停在未检测",
-          "修复写入 errno=1：写入全程单一租约、先验真可写、失败自动重试，并给出定性原因提示",
-          "新增地区两档：一键解锁与 eSIM 地区可选「仅改区域 LL」（默认）或「完整美版 LL + LL/A」（带风险提示）",
-          "已知问题：iOS 27.4 写入待复测；钱包点卡闪退个案定位中；Duo 读回显示问题将在下一包修复",
-          "同一功能在不同设备/签名下可用性可能不同，写入失败请把机型、iOS 版本、证书类型与截图发官方群",
-          "上一正式版 6.0.0（60000002）保留可回滚"
+          "6.0.0 正式版（Build 60000005）",
+          "获取层路线修复：iOS 27.3 及以上直接走 mgcache 路线获取设备访问，不再先撞 legacy 老路线",
+          "iOS 27.2 及以下新增实测覆盖校验：授权句柄当场验真，杜绝「假成功」句柄导致的读错与写入拦截",
+          "解决多台 iPhone Duo 与 iOS 27.3 设备读取失败、写入被 cachesWritable=false 拦截的问题，已在 iPhone Duo（iOS 27.3）真机实测读写通过",
+          "包含 60000004 全部修复：首页检测卡死、写入 errno=1、地区两档（仅改区域 LL 默认 / 完整美版 LL + LL/A）",
+          "已知问题：钱包点卡闪退仍在定位，遇到的请把 .ips 崩溃日志发官方群；其余机型持续收集反馈中",
+          "上一正式版 6.0.0（60000004）保留可回滚"
         ],
-        "firstObservedAt": "2026-12-23T02:17:54.500Z",
+        "firstObservedAt": "2026-12-23T02:42:49.401Z",
         "packageVerified": true
       }
     ],
     "history": [
+      {
+        "track": "aurora",
+        "channel": "stable",
+        "version": "6.0.0",
+        "build": 60000005,
+        "releaseAt": "2026-12-23T02:40:00Z",
+        "notes": [
+          "6.0.0 正式版（Build 60000005）",
+          "获取层路线修复：iOS 27.3 及以上直接走 mgcache 路线获取设备访问，不再先撞 legacy 老路线",
+          "iOS 27.2 及以下新增实测覆盖校验：授权句柄当场验真，杜绝「假成功」句柄导致的读错与写入拦截",
+          "解决多台 iPhone Duo 与 iOS 27.3 设备读取失败、写入被 cachesWritable=false 拦截的问题，已在 iPhone Duo（iOS 27.3）真机实测读写通过",
+          "包含 60000004 全部修复：首页检测卡死、写入 errno=1、地区两档（仅改区域 LL 默认 / 完整美版 LL + LL/A）",
+          "已知问题：钱包点卡闪退仍在定位，遇到的请把 .ips 崩溃日志发官方群；其余机型持续收集反馈中",
+          "上一正式版 6.0.0（60000004）保留可回滚"
+        ],
+        "status": "historical-record"
+      },
       {
         "track": "aurora",
         "channel": "stable",
