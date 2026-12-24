@@ -7,7 +7,7 @@ import { labels, aliasFor, howToFor, supportStatus, helpContent } from './suppor
 
 const base = new URL('../', import.meta.url);
 // A new generated document must never reuse a cached stylesheet or module from an older layout.
-const bundles=['site-v3.css','aurora-4.1.css','community-popup.css','site-v3.js','aurora-4.1.js','community-popup.js','install.css','install.js','native.css','native.js','handbook.css','handbook.js'];
+const bundles=['site-v3.css','aurora-4.1.css','community-popup.css','site-v3.js','aurora-4.1.js','community-popup.js','install.css','install.js','native.css','native.js','handbook.css','handbook.js','showcase.css','showcase.js','vendor/embla-carousel.umd.js','vendor/floating-ui.core.umd.js','vendor/floating-ui.dom.umd.js'];
 const asset=Object.fromEntries(await Promise.all(bundles.map(async name=>{
   const bytes=await readFile(new URL('assets/'+name,base));
   return [name,'/assets/'+name+'?v='+createHash('sha256').update(bytes).digest('hex').slice(0,12)];
@@ -62,6 +62,8 @@ const opt=(h,l)=>`<span class="eyebrow">${e(h)}${l?` <span>/</span> ${e(l)}`:''}
 const sectionTitle=(tag,title,desc)=>`<div class="section-head">${opt(tag)}<h2>${e(title)}</h2>${desc?`<p>${e(desc)}</p>`:''}</div>`;
 const mast=(tag,title,desc)=>`<section class="mast">${opt(tag,'LILASHIFT')}<h1>${e(title)}</h1><p>${e(desc)}</p></section>`;
 const copy=(val,label)=>val?`<button class="button secondary" type="button" data-copy="${e(val)}">${e(label)}</button>`:'';
+// 下载页解释气泡：文案只复述页面与 README 已有口径，由 assets/showcase.js 用 floating-ui 呈现。
+const tip=text=>`<button type="button" class="tip" data-tip="${e(text)}" aria-label="说明">?</button>`;
 const card=(tag,title,desc,link,label)=>`<article class="card">${opt(tag)}<h3>${e(title)}</h3><p>${e(desc)}</p>${link?a(link,label??'了解更多 ↗','text-link'):''}</article>`;
 const paragraph=(s)=>e(s).replace(/\n/g,'<br>');
 
@@ -179,11 +181,11 @@ const compareTable=()=>{const row=(label,fn)=>`<tr><th scope="row">${e(label)}</
  ${row('建议',r=>e(r.prerelease?recommendedBeta(featured,beta):'日常使用首选；先核对签名与安装要求。'))}
  </tbody></table></div></section>`;};
 const packagePanel=(id,pack,desc,get)=>`<section id="${id}" class="package-choice">
- <h3>${id==='full'?'Full <span>内置 VPN</span>':'Free <span>个人自签</span>'}</h3><p>${e(desc)}</p>
+ <h3>${id==='full'?'Full <span>内置 VPN</span>'+tip('Full 含内置 VPN 隧道，需要带 packet-tunnel 权限的证书签名；使用免费 Apple 账户自签请选 Free，Free 不含隧道。'):'Free <span>个人自签</span>'}</h3><p>${e(desc)}</p>
  <div class="actions">${get()}</div>
  ${pack?`<details class="verification"><summary>文件信息与 SHA-256 校验</summary>
- ${defs([['文件名',e(pack.filename)],['文件大小',e(pack.bytes)+' 字节'],['签名',e(packageInfo({asset:pack}))]])}
- <div class="hash"><code>${e(pack.sha256)}</code></div>
+ ${defs([['文件名',e(pack.filename)],['文件大小',e(pack.bytes)+' 字节'],['签名',e(packageInfo({asset:pack}))+tip('官网提供的是需重新签名的原包，要用你自己的证书签名后才能安装。重签会改变文件摘要，请在签名之前先核对下面的 SHA-256。')]])}
+ <div class="hash"><code>${e(pack.sha256)}</code>${tip('SHA-256 是这个文件的指纹。下载后可用帮助页的本机校验工具算一遍，与这里一致，说明文件完整、没有被替换。')}</div>
  <div class="actions">${copy(pack.sha256,'复制 SHA-256')}${copy(pack.url,'复制下载地址')}${a('/help/#install-check','本机校验 →','text-link')}</div></details>`:''}
  </section>`;
 // 下载页第二张卡：紫序令牌助手（用户 2026-12-23 定版，替换原 Free 卡位；Free 包仍走 OTA 与帮助页口径）
@@ -198,7 +200,7 @@ const tokenHelperPanel=()=>`<section id="token-helper" class="package-choice">
  </section>`;
 const downloads=()=>mast('下载与安装','下载紫序',install.short)+`
  <section class="release-featured">${stable?`<article class="card featured" data-release="stable" id="${e(releaseId(stable))}">
- <span id="stable"></span><div class="release-head"><div><h2>${e(featured.tag)} <small>Build ${e(featured.build)}</small></h2>
+ <span id="stable"></span><div class="release-head"><div><h2>${e(featured.tag)} <small>Build ${e(featured.build)}</small>${tip('构建号是每一版紫序唯一的编号。下载时对照构建号与文件名，确认拿到的是同一版；Free 与 Full 不一定同时更新，选包时分别核对。')}</h2>
  <p>两种包都需要自行签名。先选包型，再按教程安装。${downloadPin?`官网正式版下载已回退至 Build ${e(downloadPin.build)}。`:''}</p></div>${qr()}</div>
  <div class="package-grid">
  ${packagePanel('full',verifiedDownload(featured)?featured.asset:null,'含网络隧道扩展。需带 packet-tunnel 权限的签名，主应用和扩展都要匹配。',primaryDownload)}
@@ -300,10 +302,10 @@ const shell=(path,title,desc,content)=>{const canonical=aliases.get(path)||path;
   ${path==='/404/'?'<meta name="robots" content="noindex">':`${aliases.has(path)?'<meta name="robots" content="noindex">':''}<link rel="canonical" href="${site+canonical}">`}<link rel="icon" href="${logo}" type="image/webp"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
   <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="紫序"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="stylesheet" href="${asset['site-v3.css']}"><link rel="stylesheet" href="${asset['aurora-4.1.css']}"><link rel="stylesheet" href="${asset['community-popup.css']}"><script type="module" src="${asset['site-v3.js']}"></script><script type="module" src="${asset['aurora-4.1.js']}"></script><script type="application/json" id="lilashift-community-config">${JSON.stringify(communityConfig).replace(/</g,'\\u003c')}</script><script type="module" src="${asset['community-popup.js']}"></script>${path==='/help/'?`<link rel="stylesheet" href="${asset['install.css']}"><script type="module" src="${asset['install.js']}"></script>`:''}
-  <link rel="stylesheet" href="${asset['native.css']}"><script type="module" src="${asset['native.js']}"></script>${path==='/tutorial/'||path.startsWith('/features/')?`
+  <link rel="stylesheet" href="${asset['native.css']}"><script type="module" src="${asset['native.js']}"></script>${['/','/experience/','/downloads/'].includes(path)?`<link rel="stylesheet" href="${asset['showcase.css']}">`:''}${path==='/tutorial/'||path.startsWith('/features/')?`
   <link rel="stylesheet" href="${asset['handbook.css']}"><script type="module" src="${asset['handbook.js']}"></script>`:''}
   </head><body data-page="${path.split('/')[1]||'home'}"><a class="skip" href="#main">跳到正文</a>${siteHeader(path)}<main id="main" tabindex="-1" class="${visual?'visual-main':'wrap inner'}${path.startsWith('/features/')?' detail':''}">${content}</main>${footer()}
-<button class="to-top" type="button" data-to-top aria-label="返回顶部" hidden>↑</button><output class="toast" aria-live="polite"></output>${path==='/'?`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'SoftwareApplication',name:'紫序 LilaShift',applicationCategory:'UtilitiesApplication',operatingSystem:minimum?'iOS '+minimum:'iOS',softwareVersion:stable?.tag?.replace(/^v/,'')??undefined,url:site+'/',downloadUrl:site+'/downloads/',author:{'@type':'Person',name:'紫序 LilaShift 开发者',url:'https://t.me/steam8871'},image:site+'/assets/lila-share.jpg',sameAs:[hub,telegram]})}</script>`:''}</body></html>`;};
+<button class="to-top" type="button" data-to-top aria-label="返回顶部" hidden>↑</button><output class="toast" aria-live="polite"></output>${path==='/'||path==='/experience/'?`<script src="${asset['vendor/embla-carousel.umd.js']}"></script>`:''}${path==='/downloads/'?`<script src="${asset['vendor/floating-ui.core.umd.js']}"></script><script src="${asset['vendor/floating-ui.dom.umd.js']}"></script>`:''}${['/','/experience/','/downloads/'].includes(path)?`<script type="module" src="${asset['showcase.js']}"></script>`:''}${path==='/'?`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'SoftwareApplication',name:'紫序 LilaShift',applicationCategory:'UtilitiesApplication',operatingSystem:minimum?'iOS '+minimum:'iOS',softwareVersion:stable?.tag?.replace(/^v/,'')??undefined,url:site+'/',downloadUrl:site+'/downloads/',author:{'@type':'Person',name:'紫序 LilaShift 开发者',url:'https://t.me/steam8871'},image:site+'/assets/lila-share.jpg',sameAs:[hub,telegram]})}</script>`:''}</body></html>`;};
 for(const [path,[title,desc,fn]] of Object.entries(routes)){
   const directory=new URL('.'+path,base);
   await mkdir(directory,{recursive:true});

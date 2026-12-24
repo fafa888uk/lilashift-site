@@ -113,7 +113,10 @@ if(form){
 }
 
 const gallery=document.querySelector('.gallery');
-if(gallery){
+// Galleries marked data-embla are driven by assets/showcase.js (embla carousel,
+// with its own tab sync and a legacy fallback); keep the switcher below for
+// any gallery that has not been converted.
+if(gallery&&!gallery.hasAttribute('data-embla')){
   const group=document.querySelector('[data-previews]');
   group.removeAttribute('inert');
   const options=[...group.querySelectorAll('button')];

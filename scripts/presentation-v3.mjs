@@ -4,6 +4,7 @@ const paths={
   studio:'M12 3a9 9 0 1 0 0 18q3 0 2-3c-1-2 0-3 2-3h2c6 0 3-12-6-12ZM7 13h.3M9 8h.3M14 7h.3M17 10h.3',
   profile:'M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18Zm0 4a3 3 0 1 1 0 6 3 3 0 1 1 0-6ZM6 18q6-7 12 0',
   search:'M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Zm-2.5 6L22 22',
+  chevL:'m15 5-7 7 7 7',
   book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
   arrowRight:'m9 5 7 7-7 7',check:'m4 12 5 5L20 6',chevron:'m5 9 7 7 7-7',
   sun:'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0Z',
@@ -77,6 +78,11 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
       <img src="${path}" width="448" height="960" alt="${e(label)}" ${eager?'fetchpriority="high"':'loading="lazy"'} decoding="async">
       ${focus?`<span aria-hidden="true" class="reticle" style="left:${focus[0]};top:${focus[1]};width:${focus[2]};height:${focus[3]}"></span>`:''}<span class="zoom-hint">${icon('zoom')}</span></button>`;
   }
+  const carouselNav=label=>`<div class="carousel-nav" data-carousel-nav>
+        <button type="button" class="carousel-btn" data-carousel-prev aria-label="上一张">${icon('chevL')}</button>
+        <div class="carousel-dots" data-carousel-dots role="group" aria-label="${label}"></div>
+        <button type="button" class="carousel-btn" data-carousel-next aria-label="下一张">${icon('arrowRight')}</button>
+      </div>`;
   const dock=()=>`<nav aria-label="快捷操作" class="dock glass" hidden>
     <a href="/tutorial/">使用教程</a><a href="#versions" class="button primary">下载紫序</a></nav>`;
   const hero=()=>`<section class="hero" id="brand"><span id="aurora"></span>
@@ -98,12 +104,17 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
       </div>
     </div>
     <div class="hero-media" id="hero-preview">
-      <div class="gallery" data-selected="home">
+      <div class="gallery" data-selected="home" data-embla>
         <div class="phone-frame">
           <i aria-hidden="true"></i>
-          ${screens.map(([id,label],i)=>zoom('native-'+id,'紫序「'+label+'」真机界面','shot-'+id,!i,id)).join('')}
+          <div class="embla-viewport" data-embla-viewport>
+            <div class="embla-container">
+              ${screens.map(([id,label],i)=>zoom('native-'+id,'紫序「'+label+'」真机界面','shot-'+id+' embla-slide',!i,id)).join('')}
+            </div>
+          </div>
         </div>
       </div>
+      ${carouselNav('真机截图位置')}
       <div class="native-tabs glass" role="group" aria-label="切换真机界面" data-previews inert>
         ${screens.map(([id,label],i)=>`<button type="button" aria-pressed="${!i}" data-preview="${id}">${icon(id)}<span>${label}</span></button>`).join('')}
       </div>
@@ -197,8 +208,15 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
   const experience=()=>`<section class="mast wrap" id="app-preview"><p class="eyebrow">产品体验</p><h1>认识紫序的五个页面</h1>
     <p>${e(source)}。点按真机截帧可放大，逐项教程会告诉你下一步怎么做。</p>
     <div class="actions"><a class="button primary" href="#video" data-jump-film>${icon('play')}播放真机录屏</a>${btn('/tutorial/','打开使用教程')}</div></section>
-    <div class="wrap tour">${screens.map(([id,label,desc,route],i)=>`<figure id="tab-${id}">${zoom('native-'+id,'紫序'+label+'页','tour-shot',i===0)}
-      <figcaption><h2>${label}</h2><p>${desc}</p>${feature(route,'查看教程 →')}</figcaption></figure>`).join('')}</div>
+    <div class="wrap tour" data-embla>
+      <div class="embla-viewport" data-embla-viewport>
+        <div class="embla-container">
+          ${screens.map(([id,label,desc,route],i)=>`<figure class="embla-slide" id="tab-${id}">${zoom('native-'+id,'紫序'+label+'页','tour-shot',i===0)}
+      <figcaption><h2>${label}</h2><p>${desc}</p>${feature(route,'查看教程 →')}</figcaption></figure>`).join('')}
+        </div>
+      </div>
+      ${carouselNav('五个页面位置')}
+    </div>
     ${film()}
     <section class="section wrap"><h2>接下来，试试这些功能</h2><div class="common-list">${[
       ['intelligence','Apple 智能',1],['esim','eSIM 与地区',3],['create','应用启动图',51],['network','网络环境检测',75],
