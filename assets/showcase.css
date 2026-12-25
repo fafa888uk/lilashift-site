@@ -41,3 +41,12 @@
 .tip:hover,.tip:focus-visible{color:var(--ink);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 35%,transparent)}
 .tip-pop{position:absolute;z-index:60;max-width:min(290px,86vw);padding:11px 13px;border-radius:14px;background:var(--graphite);color:#f2f2f5;font-size:13.5px;line-height:1.6;box-shadow:var(--elevation);pointer-events:none}
 .package-choice .hash{grid-template-columns:minmax(0,1fr) auto;align-items:start}
+
+/* Sponsors (home, after FAQ). */
+.sponsors-note{margin-top:14px;max-width:640px;color:var(--sub)}
+.sponsor-card{margin-top:24px;border-radius:var(--r);padding:var(--pad)}
+.sponsor-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:16px 24px}
+.sponsor-list li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 9px;min-width:0}
+.sponsor-name{font-weight:650;overflow-wrap:anywhere}
+.sponsor-list small{color:var(--muted);flex-basis:100%}
+.sponsor-amount{color:var(--link);font-weight:700}

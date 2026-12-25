@@ -196,6 +196,24 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
     ].map(([q,answer,href])=>`<details name="home-faq"><summary>${q}</summary><p>${e(answer)}</p>${a(href,'查看详细说明 →','text-link')}</details>`).join('')}</div>
     <div id="community"><h3>与紫序保持联系</h3><a data-community-invite href="/community/">扫码加入微信群 →</a>${a('/community/','官方社群 →')}${a(telegram,'Telegram 更新频道 ↗')}${a('mailto:fa@fafa888.uk','fa@fafa888.uk')}${a('/help/#feedback','反馈问题 →')}</div>
     </section>`;
+  const sponsors=()=>`<section class="wrap section sponsors" id="sponsors"><p class="eyebrow">致谢</p><h2>紫序首批赞助商</h2>
+    <p class="sponsors-note">感谢以下 13 位朋友的支持，共 150 元，将全部用于紫序的构建额度和服务器开销。名单长期保留。</p>
+    <div class="sponsor-card glass"><ol class="sponsor-list">${[
+      ['早早睡','Air 27.3b1 6.0.0','¥20'],
+      ['用大的16pro 26.5','','¥20'],
+      ['18pm 27.01','',''],
+      ['巴巴大人','Duo27.3-5.7',''],
+      ['Y.T','iPhone16 pm27.3.1正式版',''],
+      ['优机堂数码','浦旗17Pro - 27.3',''],
+      ['、不忘初心','iphone16PRO-27.3-6.0.0',''],
+      ['赵安英硕','dou27.3.1',''],
+      ['3235315','17 pm 27.0.1 -5.7.0',''],
+      ['靖新｜紫点灰灰','18PM 27.3.1 6.0',''],
+      ['Evo','',''],
+      ['潇瑞','17 air27.3.1',''],
+      ['ℒℴѵℯ 彼岸🥀花开 এ','15pm 27.3.1-6009','']
+    ].map(([name,nick,amount])=>`<li><span class="sponsor-name">${e(name)}</span>${amount?`<b class="sponsor-amount">${e(amount)}</b>`:''}${nick?`<small>群昵称：${e(nick)}</small>`:''}</li>`).join('')}</ol></div>
+  </section>`;
   const home=()=>`${hero()}<div id="features">${overview()}${topics.map(topic).join('')}${film()}${common()}</div>
     <section id="compatibility"><div class="wrap section"><p class="eyebrow">设备兼容性</p><h2>我的设备适合用哪些功能？</h2>
       <p>iOS 26.0 起可安装。紫序 5.8 核心预设主要适用于 iOS 27.0–27.2.1。<br>27.3 正式版不支持 MobileGestalt 核心新写入，换证书也不改变此限制。</p>${checker()}</div></section>
@@ -204,7 +222,7 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
       <p>Full 含内置 VPN，需要 packet-tunnel 权限。<br>使用免费 Apple 账户自签，请选择 Free。</p></div>
       ${qr()}<div class="actions">${primaryDownload()}${freeDownload()}${a('/downloads/','包型与文件校验 →','text-link')}</div></div>
       <div class="install-links">${a('/tutorial/#install','签名安装教程 →','text-link')}${a('/tutorial/#certificate','没有证书？联系开发者 →','text-link')}${a('/ota/','查看 OTA 通道 →','text-link')}</div></section>
-    ${faq()}${lightbox()}${dock()}`;
+    ${faq()}${sponsors()}${lightbox()}${dock()}`;
   const experience=()=>`<section class="mast wrap" id="app-preview"><p class="eyebrow">产品体验</p><h1>认识紫序的五个页面</h1>
     <p>${e(source)}。点按真机截帧可放大，逐项教程会告诉你下一步怎么做。</p>
     <div class="actions"><a class="button primary" href="#video" data-jump-film>${icon('play')}播放真机录屏</a>${btn('/tutorial/','打开使用教程')}</div></section>
