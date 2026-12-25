@@ -212,7 +212,7 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
       ['Evo','',''],
       ['潇瑞','17 air27.3.1',''],
       ['ℒℴѵℯ 彼岸🥀花开 এ','15pm 27.3.1-6009','']
-    ].map(([name,nick,amount])=>`<li><span class="sponsor-name">${e(name)}</span>${amount?`<b class="sponsor-amount">${e(amount)}</b>`:''}${nick?`<small>群昵称：${e(nick)}</small>`:''}</li>`).join('')}</ol></div>
+    ].map(([name,nick])=>`<li><span class="sponsor-name">${e(name)}</span>${nick?`<small>群昵称：${e(nick)}</small>`:''}</li>`).join('')}</ol></div>
   </section>`;
   const home=()=>`${hero()}<div id="features">${overview()}${topics.map(topic).join('')}${film()}${common()}</div>
     <section id="compatibility"><div class="wrap section"><p class="eyebrow">设备兼容性</p><h2>我的设备适合用哪些功能？</h2>
