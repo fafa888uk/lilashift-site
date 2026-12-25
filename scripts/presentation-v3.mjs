@@ -197,7 +197,7 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
     <div id="community"><h3>与紫序保持联系</h3><a data-community-invite href="/community/">扫码加入微信群 →</a>${a('/community/','官方社群 →')}${a(telegram,'Telegram 更新频道 ↗')}${a('mailto:fa@fafa888.uk','fa@fafa888.uk')}${a('/help/#feedback','反馈问题 →')}</div>
     </section>`;
   const sponsors=()=>`<section class="wrap section sponsors" id="sponsors"><p class="eyebrow">致谢</p><h2>紫序首批赞助商</h2>
-    <p class="sponsors-note">感谢以下 13 位朋友的支持，共 150 元，将全部用于紫序的构建额度和服务器开销。名单长期保留。</p>
+    <p class="sponsors-note">感谢以下 13 位朋友的支持，赞助将全部用于紫序的构建额度和服务器开销。名单长期保留。</p>
     <div class="sponsor-card glass"><ol class="sponsor-list">${[
       ['早早睡','Air 27.3b1 6.0.0','¥20'],
       ['用大的16pro 26.5','','¥20'],
