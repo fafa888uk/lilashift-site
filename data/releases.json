@@ -1,11 +1,30 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-26T02:19:50.704Z",
+  "checkedAt": "2026-12-26T03:00:26.736Z",
   "latest": {
     "stable": "v6.0.0-60000014",
-    "beta": "v5.7.0-beta.57000011"
+    "beta": "v6.1.0-60000023"
   },
   "releases": [
+    {
+      "tag": "v6.1.0-60000023",
+      "name": "紫序 LilaShift 6.1.0（Build 60000023）测试版",
+      "prerelease": true,
+      "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.1.0-60000023",
+      "publishedAt": "2026-12-26T02:57:13Z",
+      "build": 60000023,
+      "status": "released",
+      "notes": "紫序 LilaShift 6.1.0 测试版发布\n构建号 60000023 · 测试版\n\n本次更新\n\n液态玻璃全面扩容\n· 新增 TikTok、B站国际版、大众点评、京东、Facebook、Instagram、Messenger、YouTube\n· 130 个 App 逐个探查适配，键集支持热更新\n· QQ、微信、小红书、X 修复补强\n\n新功能\n· 多任务小窗（台前调度完整版）\n· 动态壁纸：视频壁纸、壁纸包导入\n· 钱包卡面：56 款图库、批量更换、皮肤包\n· 独立 5G 补齐漫游功能\n· 侧载更新追踪\n\n新工具\n· AI 整理桌面、OTA 更新阻断、描述文件管理、AirDrop 常开、重复文件清理等\n\n修复优化\n· 一键还原提速并改为写回原值\n· 缓存清理增强、拨号键盘清晰度修复\n\n说明：本版为测试版，新功能未经全面真机验证，尝鲜请先备份；正式版仍为 6.0.0。问题反馈请回群里说明机型与系统版本。\n",
+      "asset": {
+        "id": 944108182,
+        "filename": "LilaShift_Full_6.1.0_60000023_resign.ipa",
+        "bytes": 36631887,
+        "sha256": "3f12b05e382ace608349aa83c96f06d28e0b85a0bd16cf86a3e8c6213f904dfc",
+        "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.1.0-60000023/LilaShift_Full_6.1.0_60000023_resign.ipa",
+        "signing": "requires-resigning",
+        "status": "verified"
+      }
+    },
     {
       "tag": "v6.0.0-60000014",
       "name": "紫序 LilaShift 6.0.0（Build 60000014）正式版",
@@ -205,7 +224,7 @@
       "prerelease": true,
       "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v5.7.0-beta.57000011",
       "publishedAt": "2026-12-18T22:16:21Z",
-      "build": 57000011,
+      "build": null,
       "status": "released",
       "notes": "紫序 LilaShift 5.7.0 测试版 RC（Build 57000011，Full 版）\n\n测试版，未真机验收通过，不替代正式版 5.6.0。\n\n本版：Apple ID 登录、VPN、主页新功能重排（Facet 四项上主页）等修复尝试。\n已知问题：界面繁体未修好；导入 IPA 签名安装可能报未知错误。57000012 修复中。\n\n证书要求：Full 版含 VPN 隧道，需带 packet-tunnel 权限的证书签名；随机包名证书须改包名签名，Facet 须另装助手贴 blobswap 令牌；免费 Apple ID 请用 Free 版（本 RC 仅 Full）。\n\nSHA-256: 883e558c29ce193100a3342ea04e9ef29cc451b036658cabf8f5ec95c6911add\n",
       "asset": {
@@ -213,9 +232,9 @@
         "filename": "LilaShift_Full_5.7.0_57000011_unsigned.ipa",
         "bytes": 29754767,
         "sha256": "883e558c29ce193100a3342ea04e9ef29cc451b036658cabf8f5ec95c6911add",
-        "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v5.7.0-beta.57000011/LilaShift_Full_5.7.0_57000011_unsigned.ipa",
+        "url": null,
         "signing": "requires-resigning",
-        "status": "verified"
+        "status": "not-checked"
       }
     },
     {
@@ -801,23 +820,26 @@
         "id": "aurora-beta",
         "channel": "beta",
         "status": "published",
-        "version": "5.7.0",
-        "build": 57000011,
-        "sequence": 6,
-        "releaseAt": "2026-12-18T22:16:25Z",
+        "version": "6.1.0",
+        "build": 60000023,
+        "sequence": 7,
+        "releaseAt": "2026-12-26T02:57:38Z",
         "minimumIOS": "26.0",
         "minimumSupportedVersion": "5.4.0",
-        "bytes": 29754767,
-        "sha256": "883e558c29ce193100a3342ea04e9ef29cc451b036658cabf8f5ec95c6911add",
+        "bytes": 36631887,
+        "sha256": "3f12b05e382ace608349aa83c96f06d28e0b85a0bd16cf86a3e8c6213f904dfc",
         "signature": "verified",
         "rollout": 100,
-        "location": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v5.7.0-beta.57000011/LilaShift_Full_5.7.0_57000011_unsigned.ipa",
+        "location": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.1.0-60000023/LilaShift_Full_6.1.0_60000023_resign.ipa",
         "notes": [
-          "5.7.0 测试版 RC（Full）：Apple ID 登录、VPN、主页新功能重排修复尝试",
-          "已知问题：界面繁体未修好，导入 IPA 签名安装可能报未知错误",
-          "Full 版需带 packet-tunnel 权限证书签名"
+          "6.1.0 测试版（Build 60000023）",
+          "液态玻璃全面扩容：新增 TikTok、B站国际版、大众点评、京东、Facebook、Instagram、Messenger、YouTube；130 个 App 逐个探查适配，键集支持热更新；QQ、微信、小红书、X 修复补强",
+          "新功能：多任务小窗（台前调度完整版）、动态壁纸（视频壁纸、壁纸包导入）、钱包卡面（56 款图库、批量更换、皮肤包）、独立 5G 补齐漫游功能、侧载更新追踪",
+          "新工具：AI 整理桌面、OTA 更新阻断、描述文件管理、AirDrop 常开、重复文件清理等",
+          "修复优化：一键还原提速并改为写回原值、缓存清理增强、拨号键盘清晰度修复",
+          "本版为测试版，新功能未经全面真机验证，尝鲜请先备份；正式版仍为 6.0.0"
         ],
-        "firstObservedAt": "2026-12-18T23:41:09.557Z",
+        "firstObservedAt": "2026-12-26T03:00:26.736Z",
         "packageVerified": true
       },
       {
