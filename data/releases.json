@@ -1,18 +1,37 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-26T03:50:17.692Z",
+  "checkedAt": "2026-12-26T05:04:07.248Z",
   "latest": {
     "stable": "v6.0.0-60000014",
-    "beta": "v6.1.0-60000024"
+    "beta": "v6.1.0-60000025"
   },
   "releases": [
+    {
+      "tag": "v6.1.0-60000025",
+      "name": "紫序 LilaShift 6.1.0（Build 60000025）测试版",
+      "prerelease": true,
+      "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.1.0-60000025",
+      "publishedAt": "2026-12-26T05:02:46Z",
+      "build": 60000025,
+      "status": "released",
+      "notes": "6.1.0 测试版 60000025：网络环境检测与端点检查修复（不再无限转圈、上下文变化自动重试）；多任务小窗页改为一键开启/还原的简洁页；主屏幕整理可从工具搜索「桌面」找到；新增「老机型 AI 实验开启」（老机型伪装 iPhone 15 Pro 强开苹果智能，实验功能）；强开苹果智能相关修复（完整美版型号改为独立开关默认关、设备身份页补 iMessage/FaceTime 风险提示、恢复改为按备份还原）；独立 5G 在读不到运营商配置时提前说明并置灰；虚拟定位页 VPN 卡片重排（状态置顶、提供方一屏选择）。仍为测试版，未经真机验证不转正式版。\n",
+      "asset": {
+        "id": 944554010,
+        "filename": "LilaShift_Full_6.1.0_60000025_resign.ipa",
+        "bytes": 36768984,
+        "sha256": "8e1717baa14428cdc90704fb9dc41bddfa23281396c1f1dbd6ddeeea267f07e6",
+        "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.1.0-60000025/LilaShift_Full_6.1.0_60000025_resign.ipa",
+        "signing": "requires-resigning",
+        "status": "verified"
+      }
+    },
     {
       "tag": "v6.1.0-60000024",
       "name": "紫序 LilaShift 6.1.0（Build 60000024）测试版",
       "prerelease": true,
       "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.1.0-60000024",
       "publishedAt": "2026-12-26T03:47:28Z",
-      "build": 60000024,
+      "build": null,
       "status": "released",
       "notes": "6.1.0 测试版 60000024 小更新：多任务小窗（原台前调度）已放进首页「常用」区，点进去直接开关；主预设页与预设实验室里的名字同步统一为「多任务小窗」。其余内容与 60000023 相同。仍为测试版，未经真机验证不转正式版。\n",
       "asset": {
@@ -20,9 +39,9 @@
         "filename": "LilaShift_Full_6.1.0_60000024_resign.ipa",
         "bytes": 36660041,
         "sha256": "fc75f0962ac9bde8b3159ddd8cbdb75f0a207fbe6c409176ce153982d23680fc",
-        "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.1.0-60000024/LilaShift_Full_6.1.0_60000024_resign.ipa",
+        "url": null,
         "signing": "requires-resigning",
-        "status": "verified"
+        "status": "not-checked"
       }
     },
     {
@@ -840,20 +859,20 @@
         "channel": "beta",
         "status": "published",
         "version": "6.1.0",
-        "build": 60000024,
-        "sequence": 8,
-        "releaseAt": "2026-12-26T03:47:38Z",
+        "build": 60000025,
+        "sequence": 9,
+        "releaseAt": "2026-12-26T05:02:31Z",
         "minimumIOS": "26.0",
         "minimumSupportedVersion": "5.4.0",
-        "bytes": 36660041,
-        "sha256": "fc75f0962ac9bde8b3159ddd8cbdb75f0a207fbe6c409176ce153982d23680fc",
+        "bytes": 36768984,
+        "sha256": "8e1717baa14428cdc90704fb9dc41bddfa23281396c1f1dbd6ddeeea267f07e6",
         "signature": "verified",
         "rollout": 100,
-        "location": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.1.0-60000024/LilaShift_Full_6.1.0_60000024_resign.ipa",
+        "location": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.1.0-60000025/LilaShift_Full_6.1.0_60000025_resign.ipa",
         "notes": [
-          "6.1.0 测试版 60000024 小更新：多任务小窗（原台前调度）已放进首页「常用」区，点进去直接开关；主预设页与预设实验室里的名字同步统一为「多任务小窗」。其余内容与 60000023 相同。仍为测试版，未经真机验证不转正式版。"
+          "6.1.0 测试版 60000025：网络环境检测与端点检查修复（不再无限转圈、上下文变化自动重试）；多任务小窗页改为一键开启/还原的简洁页；主屏幕整理可从工具搜索「桌面」找到；新增「老机型 AI 实验开启」（老机型伪装 iPhone 15 Pro 强开苹果智能，实验功能）；强开苹果智能相关修复（完整美版型号改为独立开关默认关、设备身份页补 iMessage/FaceTime 风险提示、恢复改为按备份还原）；独立 5G 在读不到运营商配置时提前说明并置灰；虚拟定位页 VPN 卡片重排（状态置顶、提供方一屏选择）。仍为测试版，未经真机验证不转正式版。"
         ],
-        "firstObservedAt": "2026-12-26T03:50:17.692Z",
+        "firstObservedAt": "2026-12-26T05:04:07.248Z",
         "packageVerified": true
       },
       {
