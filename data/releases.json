@@ -1,18 +1,37 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-26T03:00:26.736Z",
+  "checkedAt": "2026-12-26T03:50:17.692Z",
   "latest": {
     "stable": "v6.0.0-60000014",
-    "beta": "v6.1.0-60000023"
+    "beta": "v6.1.0-60000024"
   },
   "releases": [
+    {
+      "tag": "v6.1.0-60000024",
+      "name": "紫序 LilaShift 6.1.0（Build 60000024）测试版",
+      "prerelease": true,
+      "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.1.0-60000024",
+      "publishedAt": "2026-12-26T03:47:28Z",
+      "build": 60000024,
+      "status": "released",
+      "notes": "6.1.0 测试版 60000024 小更新：多任务小窗（原台前调度）已放进首页「常用」区，点进去直接开关；主预设页与预设实验室里的名字同步统一为「多任务小窗」。其余内容与 60000023 相同。仍为测试版，未经真机验证不转正式版。\n",
+      "asset": {
+        "id": 944288246,
+        "filename": "LilaShift_Full_6.1.0_60000024_resign.ipa",
+        "bytes": 36660041,
+        "sha256": "fc75f0962ac9bde8b3159ddd8cbdb75f0a207fbe6c409176ce153982d23680fc",
+        "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.1.0-60000024/LilaShift_Full_6.1.0_60000024_resign.ipa",
+        "signing": "requires-resigning",
+        "status": "verified"
+      }
+    },
     {
       "tag": "v6.1.0-60000023",
       "name": "紫序 LilaShift 6.1.0（Build 60000023）测试版",
       "prerelease": true,
       "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.1.0-60000023",
       "publishedAt": "2026-12-26T02:57:13Z",
-      "build": 60000023,
+      "build": null,
       "status": "released",
       "notes": "紫序 LilaShift 6.1.0 测试版发布\n构建号 60000023 · 测试版\n\n本次更新\n\n液态玻璃全面扩容\n· 新增 TikTok、B站国际版、大众点评、京东、Facebook、Instagram、Messenger、YouTube\n· 130 个 App 逐个探查适配，键集支持热更新\n· QQ、微信、小红书、X 修复补强\n\n新功能\n· 多任务小窗（台前调度完整版）\n· 动态壁纸：视频壁纸、壁纸包导入\n· 钱包卡面：56 款图库、批量更换、皮肤包\n· 独立 5G 补齐漫游功能\n· 侧载更新追踪\n\n新工具\n· AI 整理桌面、OTA 更新阻断、描述文件管理、AirDrop 常开、重复文件清理等\n\n修复优化\n· 一键还原提速并改为写回原值\n· 缓存清理增强、拨号键盘清晰度修复\n\n说明：本版为测试版，新功能未经全面真机验证，尝鲜请先备份；正式版仍为 6.0.0。问题反馈请回群里说明机型与系统版本。\n",
       "asset": {
@@ -20,9 +39,9 @@
         "filename": "LilaShift_Full_6.1.0_60000023_resign.ipa",
         "bytes": 36631887,
         "sha256": "3f12b05e382ace608349aa83c96f06d28e0b85a0bd16cf86a3e8c6213f904dfc",
-        "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.1.0-60000023/LilaShift_Full_6.1.0_60000023_resign.ipa",
+        "url": null,
         "signing": "requires-resigning",
-        "status": "verified"
+        "status": "not-checked"
       }
     },
     {
@@ -821,25 +840,20 @@
         "channel": "beta",
         "status": "published",
         "version": "6.1.0",
-        "build": 60000023,
-        "sequence": 7,
-        "releaseAt": "2026-12-26T02:57:38Z",
+        "build": 60000024,
+        "sequence": 8,
+        "releaseAt": "2026-12-26T03:47:38Z",
         "minimumIOS": "26.0",
         "minimumSupportedVersion": "5.4.0",
-        "bytes": 36631887,
-        "sha256": "3f12b05e382ace608349aa83c96f06d28e0b85a0bd16cf86a3e8c6213f904dfc",
+        "bytes": 36660041,
+        "sha256": "fc75f0962ac9bde8b3159ddd8cbdb75f0a207fbe6c409176ce153982d23680fc",
         "signature": "verified",
         "rollout": 100,
-        "location": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.1.0-60000023/LilaShift_Full_6.1.0_60000023_resign.ipa",
+        "location": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.1.0-60000024/LilaShift_Full_6.1.0_60000024_resign.ipa",
         "notes": [
-          "6.1.0 测试版（Build 60000023）",
-          "液态玻璃全面扩容：新增 TikTok、B站国际版、大众点评、京东、Facebook、Instagram、Messenger、YouTube；130 个 App 逐个探查适配，键集支持热更新；QQ、微信、小红书、X 修复补强",
-          "新功能：多任务小窗（台前调度完整版）、动态壁纸（视频壁纸、壁纸包导入）、钱包卡面（56 款图库、批量更换、皮肤包）、独立 5G 补齐漫游功能、侧载更新追踪",
-          "新工具：AI 整理桌面、OTA 更新阻断、描述文件管理、AirDrop 常开、重复文件清理等",
-          "修复优化：一键还原提速并改为写回原值、缓存清理增强、拨号键盘清晰度修复",
-          "本版为测试版，新功能未经全面真机验证，尝鲜请先备份；正式版仍为 6.0.0"
+          "6.1.0 测试版 60000024 小更新：多任务小窗（原台前调度）已放进首页「常用」区，点进去直接开关；主预设页与预设实验室里的名字同步统一为「多任务小窗」。其余内容与 60000023 相同。仍为测试版，未经真机验证不转正式版。"
         ],
-        "firstObservedAt": "2026-12-26T03:00:26.736Z",
+        "firstObservedAt": "2026-12-26T03:50:17.692Z",
         "packageVerified": true
       },
       {
