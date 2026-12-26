@@ -1,25 +1,25 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-26T05:04:07.248Z",
+  "checkedAt": "2026-12-26T05:28:31.211Z",
   "latest": {
-    "stable": "v6.0.0-60000014",
-    "beta": "v6.1.0-60000025"
+    "stable": "v6.1.0-60000025",
+    "beta": "v6.1.0-60000024"
   },
   "releases": [
     {
       "tag": "v6.1.0-60000025",
-      "name": "紫序 LilaShift 6.1.0（Build 60000025）测试版",
-      "prerelease": true,
+      "name": "紫序 LilaShift 6.1.0 正式版 · 60000025",
+      "prerelease": false,
       "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.1.0-60000025",
       "publishedAt": "2026-12-26T05:02:46Z",
       "build": 60000025,
       "status": "released",
-      "notes": "6.1.0 测试版 60000025：网络环境检测与端点检查修复（不再无限转圈、上下文变化自动重试）；多任务小窗页改为一键开启/还原的简洁页；主屏幕整理可从工具搜索「桌面」找到；新增「老机型 AI 实验开启」（老机型伪装 iPhone 15 Pro 强开苹果智能，实验功能）；强开苹果智能相关修复（完整美版型号改为独立开关默认关、设备身份页补 iMessage/FaceTime 风险提示、恢复改为按备份还原）；独立 5G 在读不到运营商配置时提前说明并置灰；虚拟定位页 VPN 卡片重排（状态置顶、提供方一屏选择）。仍为测试版，未经真机验证不转正式版。\n",
+      "notes": "紫序 LilaShift 6.1.0 正式版 · 60000025\n\n本版内容：网络环境检测与端点检查修复（不再无限转圈、上下文变化自动重试）；多任务小窗改为一键开启/还原的简洁页；主屏幕整理可从工具搜索「桌面」找到；新增「老机型 AI 实验开启」（老机型伪装 iPhone 15 Pro 强开苹果智能，实验功能）；强开苹果智能相关修复（完整美版型号改为独立开关默认关、设备身份页补 iMessage/FaceTime 风险提示、恢复改为按备份还原）；独立 5G 在读不到运营商配置时提前说明并置灰；虚拟定位页 VPN 卡片重排（状态置顶、提供方一屏选择）。\n\n说明：本版未经真机验证即按要求转正式版，老机型 AI 等新功能属实验性质，请按页面提示谨慎使用。如遇问题，可回退上一正式版 6.0.0 / 60000014。\n",
       "asset": {
-        "id": 944554010,
+        "id": 944638744,
         "filename": "LilaShift_Full_6.1.0_60000025_resign.ipa",
-        "bytes": 36768984,
-        "sha256": "8e1717baa14428cdc90704fb9dc41bddfa23281396c1f1dbd6ddeeea267f07e6",
+        "bytes": 36768846,
+        "sha256": "b7ef52b3823ebec99bffff216e13a5761735d63b750f3df18a4fc54b73a1e981",
         "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.1.0-60000025/LilaShift_Full_6.1.0_60000025_resign.ipa",
         "signing": "requires-resigning",
         "status": "verified"
@@ -39,9 +39,9 @@
         "filename": "LilaShift_Full_6.1.0_60000024_resign.ipa",
         "bytes": 36660041,
         "sha256": "fc75f0962ac9bde8b3159ddd8cbdb75f0a207fbe6c409176ce153982d23680fc",
-        "url": null,
+        "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.1.0-60000024/LilaShift_Full_6.1.0_60000024_resign.ipa",
         "signing": "requires-resigning",
-        "status": "not-checked"
+        "status": "verified"
       }
     },
     {
@@ -69,7 +69,7 @@
       "prerelease": false,
       "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.0.0-60000014",
       "publishedAt": "2026-12-24T19:39:52Z",
-      "build": 60000014,
+      "build": null,
       "status": "released",
       "notes": "紫序 LilaShift 6.0.0（Build 60000014）正式版\n\n本版主修系统 VPN、钱包点卡与 Siri 规则三组真机反馈问题：\n- 修复系统设置里 VPN 开关打不开：连接时把配置一并存进系统档案，系统设置里拨开关可用上次配置直接重连\n- 修复 App 与系统显示状态不一致，并清理换签安装攒出的重复档案\n- 连接时不再出现「配置未能写入共享容器」的误报提示\n- 修复钱包点开卡片闪退（用户已确认修好）\n- 补回 Siri 与 Apple Intelligence 共存规则 14 条，内置默认规则共 1,665 条\n- 全量自动化测试通过（单元 1900 项、界面 16 项，0 失败）\n\n系统 VPN 三项已经过用户设备确认；Siri 共存规则的实际效果待更多机型反馈确认。上一正式版 6.0.0（60000011）保留可回滚。",
       "asset": {
@@ -77,9 +77,9 @@
         "filename": "LilaShift_Full_6.0.0_60000014_resign.ipa",
         "bytes": 34937763,
         "sha256": "012c4e6f90fdd963e3a89826ce4bf47faef858b41edb6f2b9e7e4d448c23398f",
-        "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.0.0-60000014/LilaShift_Full_6.0.0_60000014_resign.ipa",
+        "url": null,
         "signing": "requires-resigning",
-        "status": "verified"
+        "status": "not-checked"
       }
     },
     {
@@ -868,43 +868,47 @@
         "sha256": "8e1717baa14428cdc90704fb9dc41bddfa23281396c1f1dbd6ddeeea267f07e6",
         "signature": "verified",
         "rollout": 100,
-        "location": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.1.0-60000025/LilaShift_Full_6.1.0_60000025_resign.ipa",
+        "location": null,
         "notes": [
           "6.1.0 测试版 60000025：网络环境检测与端点检查修复（不再无限转圈、上下文变化自动重试）；多任务小窗页改为一键开启/还原的简洁页；主屏幕整理可从工具搜索「桌面」找到；新增「老机型 AI 实验开启」（老机型伪装 iPhone 15 Pro 强开苹果智能，实验功能）；强开苹果智能相关修复（完整美版型号改为独立开关默认关、设备身份页补 iMessage/FaceTime 风险提示、恢复改为按备份还原）；独立 5G 在读不到运营商配置时提前说明并置灰；虚拟定位页 VPN 卡片重排（状态置顶、提供方一屏选择）。仍为测试版，未经真机验证不转正式版。"
         ],
-        "firstObservedAt": "2026-12-26T05:04:07.248Z",
-        "packageVerified": true
+        "firstObservedAt": null,
+        "packageVerified": false
       },
       {
         "id": "aurora-stable",
         "channel": "stable",
         "status": "published",
-        "version": "6.0.0",
-        "build": 60000014,
-        "sequence": 24,
-        "releaseAt": "2026-12-24T19:40:17Z",
+        "version": "6.1.0",
+        "build": 60000025,
+        "sequence": 25,
+        "releaseAt": "2026-12-26T05:25:52Z",
         "minimumIOS": "26.0",
         "minimumSupportedVersion": "5.4.0",
-        "bytes": 34937763,
-        "sha256": "012c4e6f90fdd963e3a89826ce4bf47faef858b41edb6f2b9e7e4d448c23398f",
+        "bytes": 36768846,
+        "sha256": "b7ef52b3823ebec99bffff216e13a5761735d63b750f3df18a4fc54b73a1e981",
         "signature": "verified",
         "rollout": 100,
-        "location": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.0.0-60000014/LilaShift_Full_6.0.0_60000014_resign.ipa",
+        "location": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.1.0-60000025/LilaShift_Full_6.1.0_60000025_resign.ipa",
         "notes": [
-          "6.0.0 正式版（Build 60000014）",
-          "修复系统设置里 VPN 开关打不开：此前存进系统的 VPN 档案只有服务地址、没有任何配置，系统设置里拨开关时隧道扩展取不到配置、连接建不起来；这类签名下共享容器又不可用，配置没有第二条路。本版在连接时把配置一并存进系统档案，扩展按启动参数、系统档案、共享容器的顺序取配置，断开后在系统设置里拨开关可用上次配置直接重连",
-          "修复 App 与系统显示状态不一致：换签安装会攒出同名的重复 VPN 档案，App 与系统设置各看一份；本版加载时清理闲置的重复档案，两边从此看同一份",
-          "连接时不再出现「配置未能写入共享容器」的误报：内联配置本来就能直接连接，该提示已移除",
-          "修复钱包点开卡片闪退：卡片详情页取不到数据模型导致点击必崩，已改为显式传参，用户已确认修好",
-          "补回 Siri 与 Apple Intelligence 共存规则：此前规则转换漏掉了 Siri 网关的直连保护，Siri 请求被兜底规则送进代理后失败；14 条共存规则已补进内置默认规则（共 1,665 条），连接紫序的 VPN 即可走这套规则，实际效果待更多机型反馈确认",
-          "全量自动化测试通过（单元 1900 项、界面 16 项，0 失败），本地守护套件全绿",
-          "本版系统 VPN 三项修复已经过用户设备确认；上一正式版 6.0.0（60000011）保留可回滚"
+          "紫序 LilaShift 6.1.0 正式版 · 60000025\n\n本版内容：网络环境检测与端点检查修复（不再无限转圈、上下文变化自动重试）；多任务小窗改为一键开启/还原的简洁页；主屏幕整理可从工具搜索「桌面」找到；新增「老机型 AI 实验开启」（老机型伪装 iPhone 15 Pro 强开苹果智能，实验功能）；强开苹果智能相关修复（完整美版型号改为独立开关默认关、设备身份页补 iMessage/FaceTime 风险提示、恢复改为按备份还原）；独立 5G 在读不到运营商配置时提前说明并置灰；虚拟定位页 VPN 卡片重排（状态置顶、提供方一屏选择）。\n\n说明：本版未经真机验证即按要求转正式版，老机型 AI 等新功能属实验性质，请按页面提示谨慎使用。如遇问题，可回退上一正式版 6.0.0 / 60000014。"
         ],
-        "firstObservedAt": "2026-12-24T19:43:22.320Z",
+        "firstObservedAt": "2026-12-26T05:28:31.211Z",
         "packageVerified": true
       }
     ],
     "history": [
+      {
+        "track": "aurora",
+        "channel": "stable",
+        "version": "6.1.0",
+        "build": 60000025,
+        "releaseAt": "2026-12-26T05:25:52Z",
+        "notes": [
+          "紫序 LilaShift 6.1.0 正式版 · 60000025\n\n本版内容：网络环境检测与端点检查修复（不再无限转圈、上下文变化自动重试）；多任务小窗改为一键开启/还原的简洁页；主屏幕整理可从工具搜索「桌面」找到；新增「老机型 AI 实验开启」（老机型伪装 iPhone 15 Pro 强开苹果智能，实验功能）；强开苹果智能相关修复（完整美版型号改为独立开关默认关、设备身份页补 iMessage/FaceTime 风险提示、恢复改为按备份还原）；独立 5G 在读不到运营商配置时提前说明并置灰；虚拟定位页 VPN 卡片重排（状态置顶、提供方一屏选择）。\n\n说明：本版未经真机验证即按要求转正式版，老机型 AI 等新功能属实验性质，请按页面提示谨慎使用。如遇问题，可回退上一正式版 6.0.0 / 60000014。"
+        ],
+        "status": "historical-record"
+      },
       {
         "track": "aurora",
         "channel": "stable",

@@ -1,6 +1,8 @@
 {
-  "lastAttempt": "2026-12-26T05:04:07.248Z",
+  "lastAttempt": "2026-12-26T05:28:31.211Z",
   "lastSuccess": "2026-12-26T05:04:07.248Z",
-  "state": "verified",
-  "warnings": []
+  "state": "degraded",
+  "warnings": [
+    "通道 aurora-beta 的清单与可用安装包尚未共同验证"
+  ]
 }
