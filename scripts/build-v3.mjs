@@ -26,7 +26,7 @@ const site='https://fafa888.uk', hub='https://github.com/fafa888uk/LilaShift-3.0
 const help='/help/#feedback', telegram='https://t.me/LilaShiftUpdates', dev='https://t.me/steam8871';
 const logo='/assets/lila-icon.webp';
 const esc = x => String(x??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
-const e=esc, safe=x=>{if(typeof x==='string'&&/^mailto:[^\s<>"]+@[^\s<>"]+$/.test(x))return e(x);try{const u=new URL(x); if(u.protocol==='https:'&&['github.com','fafa888uk.github.io','t.me','fafa888.uk','vip.fafa888.uk','ai.fafa888.uk','support.apple.com','iloader.app','developer.apple.com','altstore.io','faq.altstore.io','docs.sidestore.io','liquidglass.onemorethink.dev'].includes(u.hostname)&&!u.username&&!u.password)return e(u.href);}catch{}return '#';};
+const e=esc, safe=x=>{if(typeof x==='string'&&/^mailto:[^\s<>"]+@[^\s<>"]+$/.test(x))return e(x);try{const u=new URL(x); if(u.protocol==='https:'&&['github.com','fafa888uk.github.io','t.me','fafa888.uk','install.fafa888.uk','vip.fafa888.uk','ai.fafa888.uk','support.apple.com','iloader.app','developer.apple.com','altstore.io','faq.altstore.io','docs.sidestore.io','liquidglass.onemorethink.dev'].includes(u.hostname)&&!u.username&&!u.password)return e(u.href);}catch{}return '#';};
 const date=x=>x?new Intl.DateTimeFormat('zh-CN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Shanghai'}).format(new Date(x))+' CST':'未公开';
 const ts=x=>x?`<time datetime="${e(x)}">${e(date(x))}</time>`:'未公开';
 const size=x=>x?`${(x/1048576).toFixed(1)} MiB`:'未公开';
@@ -89,7 +89,7 @@ const install={
   minimum,signing,fullSupport,
   short:[stable?.tag&&`正式版 ${stable.tag}`,fullSupport,requirements].filter(Boolean).join(' · '),
   ota:stableChannel?`App 内 OTA 已推送 · ${channelNames[stableChannel.id]} · ${stable.tag}`:'当前版本暂无已确认的 App 内 OTA 推送。',
-  direct:'网站仅提供安装包下载，暂不支持直接安装。'
+  direct:'官网提供证书签名直装（获取 UDID、卡密验证后直接安装），也可下载 IPA 自行签名。'
 };
 const freePack=verifiedDownload(featured)&&featured?.freeAsset?.status==='verified'
   &&featured.freeAsset.url===featured.asset.url.replace('_Full_','_Free_')
@@ -220,18 +220,30 @@ const tokenHelperPanel=()=>`<section id="token-helper" class="package-choice">
  <div class="hash"><code>${e(tokenHelper.sha256)}</code></div>
  <div class="actions">${copy(tokenHelper.sha256,'复制 SHA-256')}${copy(site+tokenHelper.url,'复制下载地址')}${a('/tutorial/#token','令牌助手教程 →','text-link')}</div></details>
  </section>`;
-const downloads=()=>mast('下载与安装','下载中心','先确认系统和签名条件，再下载对应的 IPA。签名前请核对原包的 SHA-256。')+`
+// 官网直装入口：流程页由既有超级签后端（install.fafa888.uk）承载——落地页输卡密取 UDID、
+// 已登记设备免卡密直装都在该站完成；下载页只放入口，不在静态站内重做流程。
+const directInstallUrl='https://install.fafa888.uk/';
+const directInstallPanel=()=>`<section class="package-choice direct-install" aria-label="官网直装">
+ <h3>证书签名 · 官网直装 <span>推荐</span></h3>
+ <p>用 iPhone 的 Safari 打开直装页，获取 UDID 并完成卡密验证，服务器自动签名后直接安装，不用电脑、不用全能签 / 轻松签。已登记过的设备再次打开直装页，免卡密直接安装。</p>
+ <div class="actions"><a class="button primary" href="${safe(directInstallUrl)}">开始官网直装 →</a></div>
+ <p>紫序软件免费。直装用作者的开发者证书签名，卡密对应苹果签名体系的证书费用，向作者购买；直装页里卡密按「邀请码」填写。没有卡密，或想用自己证书的，用下面的「下载 IPA 自行签名」。</p>
+ </section>`;
+const downloads=()=>mast('下载与安装','下载中心','两种安装方式二选一：证书签名官网直装，或下载 IPA 自行签名。签名前请核对原包的 SHA-256。')+`
  <section class="release-featured">${stable?`<article class="card featured" data-release="stable" id="${e(releaseId(stable))}">
  <span id="stable"></span><div class="release-head"><div>
  <p class="eyebrow">${downloadPin?'官网指定版本':'最新正式版'}</p><h2>${e(featured.tag)} <small>Build ${e(featured.build)}${tip('构建号是每一版紫序唯一的编号。下载时对照构建号与文件名，确认拿到的是同一版；Free 与 Full 不一定同时更新，选包时分别核对。')}</small></h2>
  <p>${e(downloadPin?requirements:fullSupport+' · '+requirements)}。${downloadPin?`官网正式版下载已回退至 Build ${e(downloadPin.build)}。`:''}</p>
  <p class="release-ota">${stable.status==='released'?'GitHub 已发布':'GitHub 发布状态待确认'} · ${e(install.ota)}</p></div>${qr()}</div>
+ ${directInstallPanel()}
+ <h3 class="package-grid-heading">下载 IPA 自行签名</h3>
+ <p class="package-grid-note">下载未签名 IPA，用全能签 / 轻松签等工具配合自己的证书签名安装；证书签名无需令牌。签名前请先核对原包的 SHA-256。</p>
  <div class="package-grid">
  ${packagePanel('full',verifiedDownload(featured)?featured.asset:null,'含网络隧道扩展。需带 packet-tunnel 权限的签名，主应用和扩展都要匹配。',primaryDownload)}
  ${packagePanel('free',freePack,'适用于免费 Apple 账户自签，保留分享扩展，不含内置 VPN 隧道。请核对包型和构建号。',freeDownload)}
  </div>
  <div class="actions">${a('/tutorial/#install','安装与使用教程 →','text-link')}${a('/help/#install-check','校验安装包 →','text-link')}${a('/tutorial/#certificate','证书与签名说明 →','text-link')}${a('/tutorial/#service','购买与远程协助 →','text-link')}${a(dev,'联系开发者 ↗','text-link')}</div>
- <p class="inline-tip">网站仅提供安装包下载。签名成功不代表设备支持所有功能。${a('/compatibility/','查看适配条件 →','text-link')}</p>
+ <p class="inline-tip">官网直装与下载 IPA 自行签名任选其一。签名成功不代表设备支持所有功能。${a('/compatibility/','查看适配条件 →','text-link')}</p>
  <details class="release-info"><summary>发布时间、更新与分享</summary>
  <p>GitHub 发布时间：${ts(stable.publishedAt)}</p>
  <div class="actions">${a('/ota/','App 内 OTA →','text-link')}${a('/changelog/#'+releaseId(stable),'本版更新 →','text-link')}${copy(site+releaseHref(stable),'分享此版本')}</div></details>

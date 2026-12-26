@@ -629,6 +629,12 @@ footer{background:var(--solid);border-top:var(--hair)}
 .package-grid .package-choice h3{min-height:42px;gap:12px}
 .package-grid:has(details[open]) .package-choice>p{margin-bottom:0}
 .release-featured .release-ota{font-size:14px;color:var(--mark)}
+.direct-install{margin-top:24px;border-radius:var(--r)}
+.direct-install p{color:var(--sub)}
+.direct-install .actions{margin-top:16px}
+.package-grid-heading{margin:28px 0 0;font-size:19px}
+.package-grid-note{margin-top:6px;color:var(--sub)}
+.package-grid-heading~.package-grid{margin-top:14px}
 .release-featured .featured{border-color:color-mix(in srgb,var(--gold) 56%,var(--line))}
 #token-helper{margin-top:var(--gap);background:var(--surface)}
 #token-helper>p{min-height:0}
