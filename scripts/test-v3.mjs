@@ -86,6 +86,13 @@ for(const html of [home,read('ota/index.html'),read('changelog/index.html')])ass
 assert.ok(read('manual/index.html').includes('href="/guide/"'));
 for(const text of ['自备证书','电脑和自己的 Apple ID','Apple ID 密码'])assert.ok(read('help/index.html').includes(text));
 const matrix=json('data/compatibility.json');
+const {from,through}=matrix.fullSupport;
+for(const version of [from,through])assert.match(version,/^\d{1,2}\.\d{1,2}$/);
+const supportLabel=`全面支持 iOS ${from}–${through}`;
+assert.ok(matrix.scope.includes(supportLabel));
+for(const path of ['index.html','downloads/index.html','compatibility/index.html','tutorial/index.html','guide/index.html','help/index.html','features/0/index.html']){
+  assert.ok(read(path).includes(supportLabel),path+' missing '+supportLabel);
+}
 for(const r of matrix.records){
   assert.ok(['device','ios','region','feature','source','date','version','build','result'].every(key=>r[key]));
   assert.match(r.ios,/^\d+\.\d+(\.\d+)?$/);

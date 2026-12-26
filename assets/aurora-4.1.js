@@ -37,6 +37,9 @@ if(form){
   const device=form.elements.device;
   // Compare whole components. For example 27.2.10 is later than 27.2.1.
   const number=v=>String(v).split(' ')[0].split('.').reduce((n,k,i)=>n+Number(k)*100**(2-i),0);
+  // The support range covers release lines, including patch releases on the upper line.
+  const line=version=>Math.floor(number(version)/100);
+  const {from,through}=data.fullSupport;
   function render(){
     const {device,ios,feature}=Object.fromEntries(new FormData(form));
     const keys=feature==='all'?['apple','esim','launch']:[feature];
@@ -45,27 +48,20 @@ if(form){
     result.replaceChildren(intro);
     const v=number(ios),beta=Number(ios.split(' ')[2]||0);
     const below=data.minimum&&v<number(data.minimum);
-    const special=v===number('27.3')&&beta===1;
-    const legacyBlocked=v>=number('27.3')&&!special;
+    const supported=!beta&&line(ios)>=line(from)&&line(ios)<=line(through);
     const reported=!beta&&(v===number('27.3')||v===number('27.3.1'));
-    const preview=beta&&v===number('27.4');
-    const usual=!beta&&v>=number(data.testedMinimum)&&v<=number('27.2.1');
     const context=document.createElement('p');
+    context.dataset.systemSupport='';
     if(below)context.textContent=`低于正式版安装要求 iOS ${data.minimum}。请勿按此版本的安装教程操作。`;
     else if(!data.minimum)context.textContent='暂无当前版本已确认的最低系统要求，请核对下载页。';
     else {
-      const current=reported?'项目记录了此系统版本的核心读写实测，仍需核对机型与权限。'
-        :preview?'27.4 Beta 在项目列出的范围内，具体功能以本机运行结果为准。'
-        :'请按机型、系统构建和权限核对目标功能。';
-      const reference=legacyBlocked?'从 27.3 beta 2 起不支持核心新写入。'
-        :special?'27.3 仅单独列出 beta 1，需核对构建。'
-        :usual?'处于核心预设主要适用范围 iOS 27.0–27.2.1。':'不在核心预设主要适用范围内。';
-      context.textContent=`达到安装门槛。${current}`;
-      if(keys.some(key=>data.features.find(item=>item.key===key)?.scope==='core')){
-        const legacy=document.createElement('small');
-        legacy.textContent='旧版教程（紫序 5.8）：'+reference;
-        context.append(legacy);
-      }
+      const status=document.createElement('b');
+      status.textContent=supported?`当前版紫序全面支持 iOS ${ios}。`
+        :beta&&v===number('27.4')?'iOS 27.4 Beta 在支持范围内，具体功能以本机运行结果为准。'
+        :beta?'这是 Beta 系统，请按具体构建号核对功能。'
+        :`此版本不在当前公布的全面支持范围（iOS ${from}–${through}）内。`;
+      context.append(status,`已达到安装门槛（最低 iOS ${data.minimum}）。`);
+      if(reported)context.append('此系统版本已有核心读写实测记录。');
     }
     result.append(context);
     for(const key of keys){
@@ -80,7 +76,7 @@ if(form){
         :item.scope==='carrier'?'由运营商确认'
         :!core?'单项条件另查'
         :reported?'有系统版本记录 · 机型待核对'
-        :preview?'Beta · 需本机验证':'需核对本机条件';
+        :beta?'Beta · 需本机验证':'需核对本机条件';
       note.textContent=below?'当前系统低于此版最低要求。':item.condition;
       if(!below&&['apple','siri','ai'].includes(key))note.textContent+=' 系统原生服务需另行确认。';
       if(!below&&key==='esim')note.textContent+=' 配置记录不代表套餐已激活。';
@@ -90,6 +86,18 @@ if(form){
     const source=document.createElement('small');
     source.textContent='结果依据公开条件整理，不代表此机型和地区已有实测记录。';
     result.append(source);
+    if(data.minimum&&!below&&keys.some(key=>data.features.find(item=>item.key===key)?.scope==='core')){
+      const special=v===number('27.3')&&beta===1;
+      const usual=!beta&&v>=number('27.0')&&v<=number('27.2.1');
+      const legacy=document.createElement('details');
+      const summary=document.createElement('summary'),reference=document.createElement('p');
+      summary.textContent='旧版教程说明（仅适用于紫序 5.8）';
+      reference.textContent=special?'27.3 仅单独列出 beta 1，需核对构建。'
+        :v>=number('27.3')?'从 27.3 beta 2 起不支持核心新写入。'
+        :usual?'处于核心预设主要适用范围 iOS 27.0–27.2.1。':'不在核心预设主要适用范围内。';
+      legacy.append(summary,reference);
+      result.append(legacy);
+    }
     result.hidden=false;
   }
   for(const a of document.querySelectorAll('[data-target]')){

@@ -83,9 +83,11 @@ const [media,matrix,highlights]=await Promise.all(['data/captures.json','data/co
 const stableChannel=otaPushFor(stable);
 const minimum=stableChannel?.minimumIOS??(stable?.build===58000047?'26.0':null);
 const signing=stable?.asset?.signing==='requires-resigning'?'IPA 需重新签名':'IPA 签名状态待确认';
+const fullSupport=`全面支持 iOS ${matrix.fullSupport.from}–${matrix.fullSupport.through}`;
+const requirements=[minimum&&`最低 iOS ${minimum}`,signing].filter(Boolean).join(' · ');
 const install={
-  minimum,signing,
-  short:[stable?.tag&&`正式版 ${stable.tag}`,minimum&&`iOS ${minimum} 起`,signing].filter(Boolean).join(' · '),
+  minimum,signing,fullSupport,
+  short:[stable?.tag&&`正式版 ${stable.tag}`,fullSupport,requirements].filter(Boolean).join(' · '),
   ota:stableChannel?`App 内 OTA 已推送 · ${channelNames[stableChannel.id]} · ${stable.tag}`:'当前版本暂无已确认的 App 内 OTA 推送。',
   direct:'网站仅提供安装包下载，暂不支持直接安装。'
 };
@@ -222,7 +224,7 @@ const downloads=()=>mast('下载与安装','下载中心','先确认系统和签
  <section class="release-featured">${stable?`<article class="card featured" data-release="stable" id="${e(releaseId(stable))}">
  <span id="stable"></span><div class="release-head"><div>
  <p class="eyebrow">${downloadPin?'官网指定版本':'最新正式版'}</p><h2>${e(featured.tag)} <small>Build ${e(featured.build)}${tip('构建号是每一版紫序唯一的编号。下载时对照构建号与文件名，确认拿到的是同一版；Free 与 Full 不一定同时更新，选包时分别核对。')}</small></h2>
- <p>${e([minimum&&'iOS '+minimum+' 起',signing].filter(Boolean).join(' · '))}。${downloadPin?`官网正式版下载已回退至 Build ${e(downloadPin.build)}。`:''}</p>
+ <p>${e(downloadPin?requirements:fullSupport+' · '+requirements)}。${downloadPin?`官网正式版下载已回退至 Build ${e(downloadPin.build)}。`:''}</p>
  <p class="release-ota">${stable.status==='released'?'GitHub 已发布':'GitHub 发布状态待确认'} · ${e(install.ota)}</p></div>${qr()}</div>
  <div class="package-grid">
  ${packagePanel('full',verifiedDownload(featured)?featured.asset:null,'含网络隧道扩展。需带 packet-tunnel 权限的签名，主应用和扩展都要匹配。',primaryDownload)}
@@ -257,12 +259,12 @@ const channelNotes=c=>{
 
 const changelog=()=>mast('RELEASE TIMELINE','更新日志','按发布通道筛选版本，展开查看更新内容、发布时间和下载状态。')+`<div class="notice"><p>当前正式版与测试版</p>${a('/experience/','查看真机演示 →','text-link')}</div>${compareVersions()}${filters()}<div class="timeline release-grid">${distinctReleases.map(r=>`<details class="card release" id="${e(releaseId(r))}" data-release="${r.prerelease?'beta':'stable'}"><summary><span><b>${e(r.tag)}</b> <small>${r.prerelease?'测试版':'正式版'}</small></span><span>${ts(r.publishedAt)}</span></summary><div class="notes">${publicNotes(r)}</div>${a('/downloads/#'+releaseId(r),'查看此版本下载状态 →','text-link')}</details>`).join('')}</div>`;
 const service=()=>mast('SYSTEM STATUS','服务状态','这是公开数据源的最近一次同步与验证结果，不代表所有服务持续在线。')+pubNotice()+`<div class="grid three">${card('SOURCE / OTA','OTA 根清单',`最近记录的序号：${catalog.ota.rootSequence}。根清单与通道状态分开核对。`,'/ota/','查看通道详情 →')}${card('SOURCE / RELEASE','公开版本目录',`最近记录包含 ${catalog.releases.length} 个公开版本。`,'/changelog/','在站内查看发布记录 →')}${card('SOURCE / SITE','官网数据服务','查看最近一次更新的时间与同步结果。','/data/sync.json','查看公开同步状态 →')}</div>`;
-const compatibility=()=>mast('兼容性','设备兼容性查询','输入机型、完整系统版本和销售地区，分别查看安装要求与单项功能条件。以下对照公开资料，不是设备检测。')+
+const compatibility=()=>mast('兼容性','设备兼容性查询',`当前版紫序${fullSupport}。按机型、系统版本和销售地区查询单项功能条件。这是版本对照，不是设备检测。`)+
  `<section id="checker">${present.checker()}</section>
  <section class="section">${sectionTitle('系统版本','安装与功能支持','符合安装要求，不代表每项功能都适用于你的设备。')}
  <div class="grid three">
- ${card('01 / 安装要求',minimum?'最低 iOS '+minimum:'最低版本待确认',install.short+'。安装前请核对证书与扩展权限。','/tutorial/#install','查看安装要求 →')}
- ${card('02 / 当前兼容性说明','核心读写条件','项目记录显示，iOS 27.3 和 27.3.1 已有核心读写实测。27.4 Beta 请以本机运行结果为准。没有对应机型记录时，请勿推断为已验证。','/tutorial/#backup','先备份配置 →')}
+ ${card('01 / 安装要求',minimum?'最低 iOS '+minimum:'最低版本待确认',signing+'。安装前请核对证书与扩展权限。','/tutorial/#install','查看安装要求 →')}
+ ${card('02 / 当前正式版',fullSupport,'iOS 27.3 和 27.3.1 已有核心读写实测记录。使用 Beta 系统时，请按具体构建号核对功能。','/tutorial/#backup','先备份配置 →')}
  ${card('03 / 旧版教程','紫序 5.8 的适用范围','5.8 的核心预设主要适用于 iOS 27.0–27.2.1。从 27.3 beta 2 起，5.8 不支持核心新写入。更换证书不会改变这一限制。','/guide/','查看目录版本 →')}
  </div></section>
  <section class="section"><h2>系统服务与运营商条件</h2>
@@ -299,15 +301,15 @@ const footer=()=>`<footer><div class="wrap footer-inner"><div>${brand}<p>独立�
  ].map(([title,links])=>`<nav aria-label="页脚${title}"><b>${title}</b>${links.map(([u,s])=>a(u,s)).join('')}</nav>`).join('')}</div></footer>`;
 
 const routes={
-  '/':['紫序 LilaShift｜iPhone 与 iPad 开源工具箱','查看紫序 LilaShift 真机界面与操作录屏，了解应用个性化、壁纸创作、签名安装与网络诊断。查询设备兼容性，下载已校验的正式版 IPA。',home],
+  '/':['紫序 LilaShift｜iPhone 与 iPad 开源工具箱',`紫序 LilaShift ${fullSupport}。查看真机演示，了解应用个性化、壁纸创作、签名安装与网络诊断，下载已校验的正式版 IPA。`,home],
   '/tutorial/':['使用教程与安装指南','从 Full 和 Free 安装、首次备份到每项功能的入口、操作、验证和恢复，按步骤学习使用紫序。',learn.tutorial],
   '/ota/':['OTA 更新中心','查看紫序 Ed25519 验证的 OTA 通道、构建、SHA-256 和最近同步状态。',ota],
   '/experience/':['产品体验与真机演示',`通过 ${media.captures[0].device} 的五个真机界面和八段操作演示，了解紫序首页、工具、网络、创作与配置备份。`,present.experience],
-  '/guide/':['功能中心',`按分类、名称或状态查找 ${catalogCount} 项紫序功能，查看使用条件、功能入口和验证记录。`,()=>mast('功能目录','功能中心',`按名称、别名或状态查找 ${groups.length} 类功能。目录版本：紫序 ${guide.sourceVersion}。`)+guidePanel()+`<section class="section" id="old-entries"><h2>已移除的入口</h2><p>以下 ${guide.archived.length} 项已移出当前目录，原链接仍可查看历史说明。</p><div class="related">${guide.archived.map(f=>`<a id="feature-${f.route}" href="/features/${f.route}/">${e(f.title)}</a>`).join('')}</div></section>`],
-  '/downloads/':['下载中心与 IPA 校验',`查看紫序 ${featured?.tag??''} 构建号、Full 与 Free 可用状态、签名要求、SHA-256、历史版本和 OTA 推送记录。`,downloads],
+  '/guide/':['功能中心',`按分类、名称或状态查找 ${catalogCount} 项紫序功能，查看使用条件、功能入口和验证记录。`,()=>mast('功能目录','功能中心',`当前版紫序${fullSupport}。按名称、别名或状态查找 ${groups.length} 类功能。目录基于紫序 ${guide.sourceVersion}。`)+guidePanel()+`<section class="section" id="old-entries"><h2>已移除的入口</h2><p>以下 ${guide.archived.length} 项已移出当前目录，原链接仍可查看历史说明。</p><div class="related">${guide.archived.map(f=>`<a id="feature-${f.route}" href="/features/${f.route}/">${e(f.title)}</a>`).join('')}</div></section>`],
+  '/downloads/':['下载中心与 IPA 校验',`当前版紫序${fullSupport}。查看紫序 ${featured?.tag??''} 构建号、Full 与 Free 可用状态、签名要求、SHA-256、历史版本和 OTA 推送记录。`,downloads],
   '/changelog/':['更新日志','查看紫序公开版本和 Aurora 测试版的更新记录。',changelog],
   '/status/':['服务状态','查看公开发布数据与 OTA 清单的最近一次同步结果。',service],
-  '/compatibility/':['设备兼容性','了解紫序设备、iOS 版本和签名的适用条件。',compatibility],
+  '/compatibility/':['设备兼容性',`当前版紫序${fullSupport}。按机型、系统版本和地区查询安装要求与功能条件。`,compatibility],
   '/help/':['帮助中心与安装排查','了解如何在 Windows、Mac 或 iPhone 上安装紫序，校验 IPA、管理签名、恢复备份和排查故障。',support],
   '/community/':['官方社群',`微信扫码加入紫序 LilaShift 官方交流群，交流版本更新、使用方法与问题反馈。当前二维码${communityConfig.qrExpiresLabel}有效。`,officialGroup],
   '/about/':['关于紫序','了解紫序开源项目、开发者与官方社区。',about],

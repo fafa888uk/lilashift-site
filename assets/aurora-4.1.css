@@ -52,7 +52,7 @@
 .compat-submit,.install-links,.download-panel{display:flex;gap:12px 24px;align-items:center;flex-wrap:wrap}
 .compat-submit{margin-top:24px}
 .compat-submit span,.install-links{color:var(--sub);font-size:14px}
-.compat-result{border-top:var(--hair);padding-top:20px;margin-top:24px}
+.compat-result{border-top:var(--hair);padding-top:20px;margin-top:24px;scroll-margin-top:calc(var(--nav) + var(--safe))}
 .compat-result>div{display:grid;grid-template-columns:1fr auto;column-gap:12px;margin-top:12px;padding:16px;background:var(--paper);border-radius:var(--sm)}
 .compat-result strong{font-size:16px;font-weight:590;color:var(--sub)}
 .compat-result>div p{grid-column:1/-1;font-size:15px}

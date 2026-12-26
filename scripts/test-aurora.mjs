@@ -468,7 +468,7 @@ for (const w of widths) {
    if(key==='device'||key==='ios')await item.fill(value);else await item.selectOption(value);
   }
   await p.tap('.compat-submit button');
-  assert.match(await p.innerText('[data-compat-result]'),/达到安装门槛/);assert.match(await p.innerText('[data-compat-result]'),/由运营商确认/);
+  assert.match(await p.innerText('[data-system-support]'),/全面支持 iOS 27\.0\.1。已达到安装门槛/);assert.match(await p.innerText('[data-compat-result]'),/由运营商确认/);
   await p.reload();
   assert.equal(await p.inputValue('#compat-ios'),'27.0.1');
   assert.match(await p.innerText('[data-compat-result]'),/运营商/);
@@ -607,17 +607,42 @@ for (const w of widths) {
  await p.fill('#compat-device','iPhone Air');
  await p.selectOption('#compat-region','cn');
  await p.selectOption('#compat-feature','all');
- for(const [os,expected] of [['25.9','未达到安装要求'],['26.0','不在核心预设主要适用范围'],['27.0','处于核心预设主要适用范围'],['27.2.1','处于核心预设主要适用范围'],['27.2.10','不在核心预设主要适用范围'],['27.3 beta 1','仅单独列出 beta 1'],['27.3 beta 2','不支持核心新写入'],['27.3','不支持核心新写入'],['27.3.1','不支持核心新写入'],['27.4 beta 1','不支持核心新写入']]){
+ const historicalLimit='不支持核心新写入';
+ for(const [os,fullySupported,legacyText] of [
+   ['25.9',false,null],
+   ['26.0',false,'不在核心预设主要适用范围'],
+   ['27.0',true,'处于核心预设主要适用范围'],
+   ['27.1',true,'处于核心预设主要适用范围'],
+   ['27.2.1',true,'处于核心预设主要适用范围'],
+   ['27.2.10',true,'不在核心预设主要适用范围'],
+   ['27.3 beta 1',false,'仅单独列出 beta 1'],
+   ['27.3 beta 2',false,historicalLimit],
+   ['27.3',true,historicalLimit],
+   ['27.3.1',true,historicalLimit],
+   ['27.4 beta 1',false,historicalLimit],
+   ['27.4',true,historicalLimit],
+   ['27.4.1',true,historicalLimit],
+   ['27.5',false,historicalLimit],
+   ['27.10',false,historicalLimit],
+ ]){
    await p.fill('#compat-ios',os);
    await p.tap('.compat-submit button');
    const states=await p.locator('[data-compat-result] strong').allTextContents();
    assert.equal(states.length,3,os);
-   const current=os==='25.9'?'未达到安装要求':['27.3','27.3.1'].includes(os)?'有系统版本记录 · 机型待核对':os==='27.4 beta 1'?'Beta · 需本机验证':'需核对本机条件';
+   const status=await p.innerText('[data-system-support]');
+   assert.equal(status.includes(`全面支持 iOS ${os}。`),fullySupported,os+' '+status);
+   if(os==='27.4 beta 1')assert.match(status,/27\.4 Beta 在支持范围内/);
+   if(['26.0','27.5','27.10'].includes(os))assert.match(status,/不在当前公布的全面支持范围/);
+   const current=os==='25.9'?'未达到安装要求':['27.3','27.3.1'].includes(os)?'有系统版本记录 · 机型待核对':os.includes('beta')?'Beta · 需本机验证':'需核对本机条件';
    assert.deepEqual(states.slice(0,2),[current,current],os);
-   if(os!=='25.9'){
-     const legacy=await p.innerText('[data-compat-result] p small');
-     assert.ok(legacy.includes('紫序 5.8')&&legacy.includes(expected),os+' '+legacy);
-   }
+   const legacy=p.locator('[data-compat-result] details');
+   assert.doesNotMatch(await p.innerText('[data-compat-result]'),/不支持核心新写入/);
+   if(legacyText){
+     assert.equal(await legacy.locator('p').isVisible(),false);
+     await legacy.locator('summary').click();
+     const text=await legacy.innerText();
+     assert.ok(text.includes('仅适用于紫序 5.8')&&text.includes(legacyText),os+' '+text);
+   }else assert.equal(await legacy.count(),0);
    assert.equal(states[2],os==='25.9'?'未达到安装要求':'单项条件另查');
  }
  await p.goto(B+'/experience/#video');

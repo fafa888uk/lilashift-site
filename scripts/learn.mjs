@@ -177,7 +177,7 @@ export function learning({guide,e,a,btn,copy,present,site,hub,groups,dev,install
           <h2 id="entry">功能入口</h2><p class="route-label">${e(f.entry)}</p>
           <h3>准备工作</h3><p>${e(f.prepare)}</p>
           ${f.kind==='预设'&&f.status!=='legacy'?`<p class="inline-tip">点按预设标题查看说明，星标仅用于收藏。操作前请区分本机数据与导入副本。暂存后需核对差异，预览不代表更改已生效。</p>`:''}
-          <h3>适用条件</h3><p>${e(f.conditions)}</p>
+          <h3>适用条件</h3>${f.status!=='legacy'&&f.conditions.includes('紫序 5.8')?`<p>当前版紫序${e(installInfo.fullSupport)}。${a('/compatibility/','查询当前版兼容性 →','text-link')}</p>`:''}<p>${e(f.conditions)}</p>
           <h3>所需权限</h3><p>${e(f.permissions)}</p>
         </section>
         <section class="learn-card">

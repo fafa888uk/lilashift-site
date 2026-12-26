@@ -50,14 +50,14 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
     <div class="compat-grid">
       <label>设备型号<input required id="compat-device" name="device" maxlength="60" list="models" placeholder="例如 iPhone Air" autocomplete="off"></label>
       <datalist id="models">${[...new Set(['iPhone Air','iPhone 17 Pro','iPhone 17 Pro Max','iPhone 17','iPhone 16 Pro','iPhone 16','iPhone 15 Pro','iPad Pro',...matrix.records.map(r=>r.device)])].map(d=>`<option value="${e(d)}"></option>`).join('')}</datalist>
-      <label>完整系统版本<input required id="compat-ios" name="ios" autocomplete="off" placeholder="例如 27.2.1" pattern="[0-9]{1,2}\\.[0-9]{1,2}(\\.[0-9]{1,2})?( [bB][eE][tT][aA] [1-9][0-9]?)?" title="如 27.2.1 或 27.3 beta 1" maxlength="18"></label>
+      <label>完整系统版本<input required id="compat-ios" name="ios" autocomplete="off" placeholder="例如 27.4" pattern="[0-9]{1,2}\\.[0-9]{1,2}(\\.[0-9]{1,2})?( [bB][eE][tT][aA] [1-9][0-9]?)?" title="如 27.4 或 27.4 beta 1" maxlength="18"></label>
       <label>销售地区<select required id="compat-region" name="region"><option value="">请选择地区</option>${[['cn','中国大陆'],['hk','中国香港'],['mo','中国澳门'],['tw','中国台湾'],['us','美国'],['jp','日本'],['sg','新加坡'],['other','其他地区']].map(([id,t])=>`<option value="${id}">${t}</option>`).join('')}</select></label>
       <label>目标功能<select required id="compat-feature" name="feature"><option value="all">智能、eSIM、启动图</option>${matrix.features.map(f=>`<option value="${e(f.key)}">${e(f.label)}</option>`).join('')}</select></label>
     </div>
     <div class="compat-submit"><button type="submit" class="button primary">查询兼容性 ${icon('arrow')}</button><span>按 ${e(stable?.tag??'当前版本')} 公开条件查询，不读取设备信息。</span></div>
     <div class="compat-result" data-compat-result role="status" hidden></div>
     <noscript>查询需要 JavaScript。${a('/guide/','查阅功能适用条件')}</noscript>
-    <script type="application/json" id="compat-data">${JSON.stringify({version:stable?.tag,build:stable?.build,minimum:install.minimum,testedMinimum:'27.0',allModels:false,features:matrix.features,records:matrix.records}).replace(/</g,'\\u003c')}</script>
+    <script type="application/json" id="compat-data">${JSON.stringify({version:stable?.tag,build:stable?.build,minimum:install.minimum,fullSupport:matrix.fullSupport,allModels:false,features:matrix.features,records:matrix.records}).replace(/</g,'\\u003c')}</script>
    </form>`;
 
   const capture=media.captures.find(c=>c.files.includes('native-tour'));
@@ -95,7 +95,7 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
           <a class="button primary" href="#versions" data-primary>${icon('down')}查看下载版本</a>
           <a class="button secondary watch" href="#video" data-watch>${icon('play')}观看真机演示</a>
         </div>
-        <p class="install-note">${install.minimum?'iOS '+e(install.minimum)+' 起　·　':''}${e(install.signing)}</p>
+        <p class="install-note">${e(install.fullSupport)}　·　${e(install.signing)}</p>
         <div class="quick-links">${a('/tutorial/#install','安装教程','text-link')}${a('#compatibility','查看兼容性','text-link')}${a('/guide/',count+' 项功能','text-link')}</div>
       </div>
     </div>
@@ -204,7 +204,7 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
   const faq=()=>`<section class="wrap section support-grid" id="help"><div><p class="eyebrow">帮助</p><h2>常见问题</h2>${a('/help/','前往帮助中心 →','text-link')}</div>
     <div class="questions">${[
       ['下载 IPA 后可以直接安装吗？','下载后需先校验原包并重新签名。Full 需要隧道权限；使用免费 Apple 账户自签时，请先确认有已校验的 Free 包。','/tutorial/#install'],
-      ['iOS 27.3 还能用紫序吗？','请区分版本。5.8 教程中的核心写入限制不适用于所有版本。请在兼容性页面查询当前版本的条件，单项功能还需核对机型和权限。','/compatibility/'],
+      ['紫序支持哪些 iOS 版本？',`当前版紫序${install.fullSupport}。教程中关于核心写入的版本限制仅适用于紫序 5.8。单项功能还需核对机型和权限。`,'/compatibility/'],
       ['备份已经导入，为什么系统没变？','保存到本地只增加一份可查阅的副本。确认来源、设备和差异后，才考虑恢复到设备。','/features/86/'],
       ['打开全局高刷就有 120 帧吗？','屏幕规格是上限，实际刷新率还取决于系统、画中画状态和应用。本版属于实验功能。','/features/104/']
     ].map(([q,answer,href])=>`<details name="home-faq"><summary>${q}</summary><p>${e(answer)}</p>${a(href,'查看详细说明 →','text-link')}</details>`).join('')}</div>
@@ -245,7 +245,7 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
     </section>
     ${common()}${frames()}${film()}</div>
     <section id="compatibility"><div class="wrap section"><h2>设备兼容性查询</h2>
-      <p>${install.minimum?'正式版要求 iOS '+e(install.minimum)+' 或更高版本。':''}输入机型与系统版本，查看目标功能的适用条件。结果不代表同机型实测。</p>${checker()}</div></section>
+      <p>当前版紫序${e(install.fullSupport)}${install.minimum?'，最低安装要求为 iOS '+e(install.minimum):''}。输入机型与系统版本，查看目标功能的适用条件。</p>${checker()}</div></section>
     ${gettingStarted()}${faq()}${community()}${sponsors()}${lightbox()}`;
   const experience=()=>`<section class="mast wrap" id="app-preview"><p class="eyebrow">产品体验</p><h1>浏览五个主界面</h1>
     <p>${e(source)}。左右滑动浏览录屏截帧，点按放大或打开对应教程。</p>
