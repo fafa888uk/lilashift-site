@@ -78,9 +78,9 @@ assert.ok(existsSync(new URL('assets/vendor/LICENSE-LilaShift.txt',base)));
 const experience=read('experience/index.html');
 assert.deepEqual([...experience.matchAll(/id="tab-([^"]+)"/g)].map(m=>m[1]),['home','tools','network','studio','profile']);
 assert.ok(!/id="tab-/.test(home));
-const order=['brand','highlights','intelligence','esim','create','video','tools','compatibility','versions','help','community'].map(id=>home.indexOf(`id="${id}"`));
+const order=['brand','highlights','versions','topics','intelligence','esim','create','tools','app-preview','video','compatibility','getting-started','help','community','sponsors'].map(id=>home.indexOf(`id="${id}"`));
 assert.ok(order.every((v,i)=>v>=0&&(!i||v>order[i-1])));
-for(const k of ['让你的 iPhone拥有更多可能。','iPhone 和 iPad 打造的开源工具箱','观看真机演示','从这里开始','先看系统支持，再看智能预设。','已配置，不等于已激活。','开屏的一瞬，换上喜欢的照片。','跟着录屏，找到入口。'])assert.ok(home.replaceAll('<br>','').includes(k),k);
+for(const k of ['让 iPhone 操作更清晰，更简单。','iPhone 与 iPad 的开源工具箱','查看下载版本','观看真机演示','快速入口','智能预设与系统服务','从配置到蜂窝联网','更换应用启动图','真机演示，按章节观看'])assert.ok(home.replace(/<[^>]*>/g,'').includes(k),k);
 for(const id of ['device','ios','region','feature'])assert.ok(home.includes(`id="compat-${id}"`));
 for(const html of [home,read('ota/index.html'),read('changelog/index.html')])assert.doesNotMatch(html,/CI 验证结论|XCTest|真机验收|占位桩|装包管线/);
 assert.ok(read('manual/index.html').includes('href="/guide/"'));
@@ -99,11 +99,22 @@ for(const html of [home,read('downloads/index.html')]){
   assert.equal(html.match(/data-ipa href="([^"]+)"/)?.[1],featuredAsset?.url);
   if(release?.asset?.signing==='requires-resigning')assert.match(html,/需重新签名/);
 }
+const downloads=read('downloads/index.html');
+assert.ok(downloads.includes('id="full"')&&downloads.includes('id="free"'));
+assert.ok(downloads.indexOf('id="full"')<downloads.indexOf('id="free"')&&downloads.indexOf('id="free"')<downloads.indexOf('id="history"'));
 assert.ok(read('downloads/index.html').includes('id="token-helper"'),'token helper card keeps its stable anchor');
 const files=[...pages.map(p=>(p?p+'/':'')+'index.html'),'404.html',...[...json('features.json').features,...json('features.json').archived].map(f=>`features/${f.route}/index.html`),'features/102/index.html','features/103/index.html'];
 const captures=json('data/captures.json').captures;
 const htmlPages=new Map(files.map(path=>[path,read(path)]));
+const titles=new Set(),descriptions=new Set();
 for(const [path,html] of htmlPages){
+ const title=html.match(/<title>([^<]+)<\/title>/)?.[1];
+ const desc=html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+ assert.ok(title&&!titles.has(title),path+' requires an independent title');
+ assert.ok(desc&&!descriptions.has(desc),path+' requires an independent description');
+ titles.add(title);descriptions.add(desc);
+ const bundles=[...html.matchAll(/(?:src|href)="(\/assets\/[^"?]+\.(?:css|js))(?:\?[^"]*)?"/g)].map(m=>m[1]);
+ assert.equal(bundles.length,new Set(bundles).size,path+' duplicate bundle');
  assert.doesNotMatch(html,/\s(?:href|src)="(?:#|)"/,path+' has an empty link');
  const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
  assert.equal(ids.length,new Set(ids).size,'Duplicate ID on '+path);
@@ -197,7 +208,10 @@ console.log(`Verified ${files.length} generated documents, release destinations,
    if(featuredFree?.status==='verified'&&featuredAsset?.status==='verified'){
      assert.ok(doc.includes('data-ipa href="'+featuredFree.url+'"'),path+' Free');
      if(path!=='index.html')assert.ok(doc.includes(featuredFree.sha256));
-   }else assert.ok(!doc.includes('data-ipa href="'+(featuredFree?.url||'')+'"'));
+   }else {
+     assert.doesNotMatch(doc,/data-ipa href="[^"]*_Free_/);
+     assert.ok(doc.includes('此构建暂无已校验的 Free 包'));
+   }
  }
  const sample={status:'released',tag:'v5.8.0',build:58000047,asset:{filename:'LilaShift_Full_5.8.0_58000047_unsigned.ipa'}};
  const name='LilaShift_Free_5.8.0_58000047_unsigned.ipa';

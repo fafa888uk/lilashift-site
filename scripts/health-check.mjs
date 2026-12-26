@@ -40,6 +40,23 @@ for (const c of catalog.ota.channels) {
 }
 const stable = catalog.releases.find(r => r.tag === catalog.latest.stable);
 for (const [name,asset] of [['Full',stable?.asset],['Free',stable?.freeAsset]]) {
+  // The sync source only emits a Free sibling when one exists for this build.
+  // Absence is distinct from a failed verification; never accept a guessed URL.
+  if (name==='Free' && stable && !Object.hasOwn(stable,'freeAsset')) {
+    const pinPath=new URL('data/download-pin.json',base);
+    const pin=existsSync(pinPath)?JSON.parse(read('data/download-pin.json')):null;
+    for(const file of ['index.html','downloads/index.html','help/index.html']){
+      const doc=read(file);
+      const links=[...doc.matchAll(/data-ipa href="([^"]+_Free_[^"]+)"/g)];
+      const unavailable=doc.includes('此构建暂无已校验的 Free 包');
+      if(pin ? links.length!==1 || links[0][1]!==pin.free?.url || pin.free?.status!=='verified'
+             : !unavailable || links.length || doc.includes('data-free-sha256=')){
+        problems.push(file+' Free availability conflicts with release data');
+      }
+    }
+    console.warn('Free: no sibling in '+stable.tag+'; checking published download state separately.');
+    continue;
+  }
   if (asset?.status !== 'verified' || !asset.url || !/^[a-f0-9]{64}$/i.test(asset.sha256) || !(asset.bytes>0)) {
     problems.push('latest stable '+catalog.latest.stable+' has no verified '+name+' download');
   }

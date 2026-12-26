@@ -1,7 +1,7 @@
 import {icon} from './presentation-v3.mjs';
 
 export const joinPath='/community/#wechat-join';
-const message='你好，我在使用紫序 v5.8.0（58000054）。\n设备型号 / iOS 版本：\n当前包型：未安装 / Free / Full\n需要：证书 / 签名 / 节点 / 网络环境 / 远程协助\n希望使用的功能：\n操作到哪一步、出现什么提示：\n是否已向开发者购买证书或节点：';
+const message='你好，我想咨询紫序的使用问题。\n紫序版本 / 构建号：\n设备型号 / iOS 版本：\n当前包型：未安装 / Free / Full\n需要：证书 / 签名 / 节点 / 网络环境 / 远程协助\n希望使用的功能：\n操作到哪一步、出现什么提示：\n是否已向开发者购买证书或节点：';
 const paths=[
  ['computer','电脑自签','免费账户 · 安装 Free','iloader'],
  ['shield','手机签名','已有证书 · 核对权限','bundle-id'],
@@ -14,14 +14,14 @@ export function handbook({e,a,btn,copy,dev}){
  const start=()=>`<div class="book-shortcuts">${paths.map(([i,title,desc,at])=>`<a href="#${at}"><span>${icon(i)}</span><b>${title}</b><small>${desc}</small>${icon('arrowRight')}</a>`).join('')}</div>`;
  const cover=()=>`<div class="guide-visual"><div class="orbit"></div><div class="cover-device" aria-hidden="true"><img src="/assets/shots/native-common.webp" width="448" height="960" alt="" fetchpriority="high"></div><a href="/experience/#video" class="mini-film">${icon('play')}<span>真机导览<small>44 秒 · 中文字幕</small></span></a></div>`;
  const kit=()=>`<div class="learn-card book-kit" id="prepare">
-  <h3>安装前，先准备这四样</h3>
+  <h3>安装准备清单</h3>
   <div class="kit-list">
-   <div><b>设备和系统</b><p>在「设置 → 通用 → 关于本机」记下机型和系统版本。最低 iOS 26.0；核心预设主要适用于 27.0–27.2.1。27.3 beta 2 起（含正式版）不支持核心新写入。先查你要用的那一项。</p></div>
+   <div><b>设备和系统</b><p>在「设置 → 通用 → 关于本机」记下机型和系统版本。请对照下载中心的最低系统要求，再单独查询目标功能的适用条件。</p></div>
    <div><b>签名工具</b><p>电脑自签：准备可传数据的线、本人 Apple 账户和一台电脑，选 iLoader、AltStore Classic 或 SideStore。手机签名：准备可信的签名工具、本人证书和匹配的描述文件。二选一即可。</p></div>
    <div><b>原包与空间</b><p>从官网取 Full 或 Free 原包。Safari 下载后点下载列表的放大镜，在「文件」里确认扩展名为 .ipa。为下载、解包、签名副本和安装同时留出空间，不要只看安装包大小。</p></div>
    <div><b>联网与备份</b><p>确保日期与时间正确、设备已完成网络登录、能收到账户验证提示。已安装的用户先在旧版导出备份，保存到紫序自身目录之外，再核对原签名团队和应用标识。</p></div>
   </div>
-  <p class="inline-tip">第一次试用？只用壁纸创作、浏览手册等基础功能，先选 Free。内置 VPN 需要 Full 和相应权限；健康中心另看 HealthKit。购买节点不会给应用增加签名权限。</p>
+  <p class="inline-tip">免费账户自签需要已校验的 Free 包。请先确认当前构建是否提供。内置 VPN 需要 Full 和相应权限；健康中心另看 HealthKit。购买节点不会给应用增加签名权限。</p>
   <div class="actions">${a('/compatibility/','核对兼容条件 →','text-link')}${a('#certificate','证书和签名怎么买 →','text-link')}${a('#service','请开发者协助 →','text-link')}</div>
  </div>`;
  const certificate=()=>`<p>用自己的免费 Apple 账户签 Free，不必先购买证书。需要内置 VPN、健康数据等特定能力，或希望开发者代为处理签名，可以直接联系开发者购买证书或签名服务。</p>

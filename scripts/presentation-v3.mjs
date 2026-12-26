@@ -28,10 +28,11 @@ export function icon(name) {
   return `<svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/></svg>`;
 }
 
-export function presentation({e,a,btn,features,stable,media,matrix,install,primaryDownload,freeDownload,telegram,dev,qr}) {
+export function presentation({e,a,btn,features,stable,media,matrix,install,primaryDownload,freeDownload,telegram,qr,community,card}) {
   const compare=()=>`<div class="art-compare" data-art>
     <div class="sample" data-sample aria-hidden="true"><span></span></div>
-    <small data-sample-note>紫序图标配色示例 · 仅演示对比操作，非 App 实拍</small>
+    <div><h3>启动图对比</h3><small data-sample-note>图标配色示例 · 仅演示对比操作，非 App 实拍</small>
+    <small>选择同一应用的两张截图，在本机切换对比。</small></div><div>
     <div role="group" aria-label="比较启动图" class="switches glass">
       <button type="button" data-side="before" aria-pressed="true">修改前</button>
       <button type="button" data-side="after" aria-pressed="false">修改后</button>
@@ -39,7 +40,7 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
     <p data-side-text aria-live="polite">先保存目标 App 的原始启动画面。</p>
     <div class="compare-actions"><button type="button" class="text-link" data-pick>选择修改前截图</button><button type="button" data-clear hidden>清除图片</button></div>
     <input type="file" accept="image/png,image/jpeg,image/webp" hidden aria-label="从本地选取截图">
-    <small>也可选择同一个 App 的两张截图，在本机对比。</small>
+    </div>
   </div>`;
   const lightbox=()=>`<dialog class="lightbox" data-lightbox-dialog aria-label="查看真机截图">
     <div class="lightbox-bar"><p data-lightbox-caption></p><button class="frame-next" type="button" data-next-image hidden>下一张</button><button class="icon" type="button" data-lightbox-close aria-label="关闭预览" autofocus>${icon('close')}</button></div>
@@ -53,7 +54,7 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
       <label>销售地区<select required id="compat-region" name="region"><option value="">请选择地区</option>${[['cn','中国大陆'],['hk','中国香港'],['mo','中国澳门'],['tw','中国台湾'],['us','美国'],['jp','日本'],['sg','新加坡'],['other','其他地区']].map(([id,t])=>`<option value="${id}">${t}</option>`).join('')}</select></label>
       <label>目标功能<select required id="compat-feature" name="feature"><option value="all">智能、eSIM、启动图</option>${matrix.features.map(f=>`<option value="${e(f.key)}">${e(f.label)}</option>`).join('')}</select></label>
     </div>
-    <div class="compat-submit"><button type="submit" class="button primary">查询兼容性 ${icon('arrow')}</button><span>按 ${e(stable?.tag??'当前版本')}（${e(stable?.build)}）的版本条件对照，不会读取设备。</span></div>
+    <div class="compat-submit"><button type="submit" class="button primary">查询兼容性 ${icon('arrow')}</button><span>按 ${e(stable?.tag??'当前版本')} 公开条件查询，不读取设备信息。</span></div>
     <div class="compat-result" data-compat-result role="status" hidden></div>
     <noscript>查询需要 JavaScript。${a('/guide/','查阅功能适用条件')}</noscript>
     <script type="application/json" id="compat-data">${JSON.stringify({version:stable?.tag,build:stable?.build,minimum:install.minimum,testedMinimum:'27.0',allModels:false,features:matrix.features,records:matrix.records}).replace(/</g,'\\u003c')}</script>
@@ -83,23 +84,18 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
         <div class="carousel-dots" data-carousel-dots role="group" aria-label="${label}"></div>
         <button type="button" class="carousel-btn" data-carousel-next aria-label="下一张">${icon('arrowRight')}</button>
       </div>`;
-  const dock=()=>`<nav aria-label="快捷操作" class="dock glass" hidden>
-    <a href="/tutorial/">使用教程</a><a href="#versions" class="button primary">下载紫序</a></nav>`;
   const hero=()=>`<section class="hero" id="brand"><span id="aurora"></span>
    <div class="wrap hero-grid">
     <div class="hero-copy">
-      <div class="product">
-        <img width="66" height="66" src="/assets/lila-icon.webp" alt="">
-        <div><strong>紫序 LilaShift</strong><a class="kicker" href="/changelog/#release-${e(stable?.tag)}">${e(stable?.tag)} 正式版 ${icon('arrowRight')}</a></div>
-      </div>
-      <h1>让你的 iPhone<br>拥有更多可能。</h1>
-      <p class="lead">从应用美化、壁纸创作，到签名续签与网络诊断。<br>为 iPhone 和 iPad 打造的开源工具箱。</p>
+      <a class="kicker" href="/changelog/#release-${e(stable?.tag)}"><span>正式版</span> ${e(stable?.tag)} ${icon('arrowRight')}</a>
+      <h1>让 iPhone 操作<br><span>更清晰，更简单。</span></h1>
+      <p class="lead">紫序 LilaShift，iPhone 与 iPad 的开源工具箱。<br>从应用美化、壁纸创作到签名安装与网络诊断，<br>在这里查看适用条件、操作教程和版本信息。</p>
       <div class="hero-actions">
         <div class="actions">
-          <a class="button primary" href="#versions" data-primary>${icon('down')}下载紫序</a>
+          <a class="button primary" href="#versions" data-primary>${icon('down')}查看下载版本</a>
           <a class="button secondary watch" href="#video" data-watch>${icon('play')}观看真机演示</a>
         </div>
-        <p class="install-note">iOS ${e(install.minimum||'26.0')} 起　·　IPA 需重新签名</p>
+        <p class="install-note">${install.minimum?'iOS '+e(install.minimum)+' 起　·　':''}${e(install.signing)}</p>
         <div class="quick-links">${a('/tutorial/#install','安装教程','text-link')}${a('#compatibility','查看兼容性','text-link')}${a('/guide/',count+' 项功能','text-link')}</div>
       </div>
     </div>
@@ -114,27 +110,30 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
           </div>
         </div>
       </div>
-      ${carouselNav('真机截图位置')}
+      <div class="hero-controls">
+        <button type="button" class="carousel-btn" data-carousel-prev aria-label="上一张">${icon('chevL')}</button>
       <div class="native-tabs glass" role="group" aria-label="切换真机界面" data-previews inert>
         ${screens.map(([id,label],i)=>`<button type="button" aria-pressed="${!i}" data-preview="${id}">${icon(id)}<span>${label}</span></button>`).join('')}
       </div>
-      <p class="source" aria-live="polite"><span data-current-screen>首页</span> · ${capture.version} 真机录屏截帧 · 点按放大</p>
+        <button type="button" class="carousel-btn" data-carousel-next aria-label="下一张">${icon('arrowRight')}</button>
+      </div>
+      <p class="source" aria-live="polite">${e(capture.device)} · 紫序 ${e(capture.version)}「<span data-current-screen>首页</span>」· 点按放大</p>
     </div>
    </div>
    <dialog class="movie" aria-label="观看真机演示"><div class="movie-top"><span>紫序 ${capture.version} · 真机导览</span><button class="icon" aria-label="关闭视频" type="button" autofocus>${icon('close')}</button></div><div data-screening></div></dialog>
   </section>`;
   const film=()=>`<section id="video" class="video-block"><div class="wrap">
-    <div><p class="eyebrow">${icon('play')} 真机导览</p><h2>跟着录屏，找到入口。</h2>
-    <p>选一段开始看。想动手操作，可以接着读旁边的图文教程。</p>
+    <div><p class="eyebrow">${icon('play')} 真机导览</p><h2>真机演示，按章节观看</h2>
+    <p>选择章节跳到对应操作，或打开图文教程逐步核对。</p>
     <div class="chapter-list">${[
       [0,'首页与设备状态',73],[4.5,'检查版本与更新',92],[10.5,'测量可清理缓存',99],[15,'启动图与图标预览',51],
       [18,'工具与修改后验收',70],[26.5,'订阅和 VPN 连接',96],[35,'创作工具',53],[38,'我的与配置备份',86]
     ].map(([time,title,route])=>`<div><button type="button" data-jump-time="${time}">${icon('play')}<time>00:${String(Math.floor(time)).padStart(2,'0')}</time>${title}</button>${a('/features/'+route+'/','教程 →')}</div>`).join('')}</div>
     <p class="source">${e(source)}<br>约 44 秒 · 真机录屏剪辑 · 无旁白，含中文字幕</p>
-    <div class="actions">${a('/experience/#tab-home','浏览五个页面 →','text-link')}</div></div>
+    <div class="actions">${a('/experience/#tab-home','浏览五个主界面 →','text-link')}</div></div>
     <div class="screening">
       <div class="playback" data-player>
-        <video controls muted playsinline preload="none" poster="/assets/shots/native-home.webp" width="448" height="960" aria-label="紫序 5.8 真机导览">
+        <video controls muted playsinline preload="none" poster="/assets/shots/native-home.webp" width="448" height="960" aria-label="紫序 ${e(capture.version)} 真机导览">
           <source src="/assets/native-tour.mp4" type="video/mp4">
           <track label="简体中文" srclang="zh" kind="captions" src="/assets/native-tour.vtt" default>
           <a href="/assets/native-tour.mp4">打开视频</a>
@@ -145,60 +144,74 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
     </div>
   </div></section>`;
   const overview=()=>`<section class="wrap overview" id="highlights">
-    <div class="section-heading"><h2>从这里开始</h2>${a('/tutorial/','全部教程 →','text-link')}</div>
+    <div class="section-heading"><div><h2>快速入口</h2><p>从安装准备到功能查询，快速找到需要的指南。</p></div>${a('/tutorial/','全部教程 →','text-link')}</div>
     <div class="start-grid">${[
-      ['down','下载与安装','选 Full 还是 Free？','/tutorial/#install'],
+      ['down','下载与安装','比较 Full 与 Free','/tutorial/#install'],
       ['shield','签名体检','查看证书与到期时间','/features/122/'],
-      ['backup','备份与恢复','把首次备份存到「文件」','/tutorial/#backup'],
-      ['search','查找功能','按名称、俗称和状态搜索','/guide/']
+      ['backup','备份与恢复','导出并核对本机备份','/tutorial/#backup'],
+      ['search','查找功能','按名称或状态筛选','/guide/']
     ].map(([symbol,name,desc,url])=>`<a href="${url}"><span class="start-symbol">${icon(symbol)}</span><span><b>${name}</b><small>${desc}</small></span>${icon('arrowRight')}</a>`).join('')}</div>
   </section>`;
   const topics=[
-    {id:'intelligence',label:'Apple 智能与 Siri',icon:'ai',title:'先看系统支持，<br>再看智能预设。',file:'native-display',alt:'首页的 Apple Intelligence 与国行 eSIM 入口',desc:'系统自带的 Apple 智能、紫序的能力预设和 Siri 的第三方扩展各有条件。用「设置」看原生服务，用「修改后验收」看配置记录。',condition:'iOS 27.3 对紫序核心新写入的限制，不等于系统原生智能服务不可用。',href:'/tutorial/#siri',action:'分清三种入口',target:'apple'},
-    {id:'esim',label:'eSIM 与地区',icon:'sim',title:'已配置，<br>不等于已激活。',file:'native-activation',alt:'国行 eSIM 突破页，显示已配置与地区代码',desc:'紫序显示的是本机配置。添加套餐、激活号码和蜂窝联网，需要在系统设置和运营商侧分别确认。',condition:'请保留正在使用的套餐。不要为了测试删除号码。',href:'/features/3/',action:'查看 eSIM 核对方法',target:'esim'},
-    {id:'create',label:'应用启动图',icon:'photo',title:'开屏的一瞬，<br>换上喜欢的照片。',file:'native-launch',alt:'应用启动图设置中的应用更改、恢复原值和图标预览',desc:'先保存原图，选照片后再冷启动应用。下方的图标和名称只作预览。你也可以在这里选两张自己的截图，切换对比。',condition:'仅适用于可读取启动图的应用。对比图片只在本机显示。',href:'/features/51/',action:'查看启动图教程',target:'launch'}
+    {id:'intelligence',label:'Apple 智能与 Siri',icon:'ai',title:'智能预设与系统服务',file:'native-display',alt:'首页的 Apple Intelligence 与国行 eSIM 入口',desc:'在「设置」核对系统服务，在「修改后验收」查看预设记录。Siri 扩展另有使用条件。',condition:'预设状态不代表模型已下载或服务已开通。',href:'/tutorial/#siri',action:'查看 Siri 教程',target:'apple'},
+    {id:'esim',label:'eSIM 与地区',icon:'sim',title:'从配置到蜂窝联网',file:'native-activation',alt:'国行 eSIM 页面显示本机配置和地区代码',desc:'紫序显示本机配置。请在系统和运营商侧分别确认套餐、激活与联网状态。',condition:'请保留现有套餐，勿为测试删除号码。',href:'/features/3/',action:'核对激活条件',target:'esim'},
+    {id:'create',label:'应用个性化',icon:'photo',title:'更换应用启动图',file:'native-launch',alt:'应用启动图设置中的应用更改、恢复原值和图标预览',desc:'先保存原图，再选择新照片。完全退出应用后重新打开，核对启动画面。',condition:'仅部分应用支持。图标与名称只作预览。',href:'/features/51/',action:'查看启动图教程',target:'launch'}
   ];
-  const topic=t=>`<section id="${t.id}" class="story-module ${t.id}" data-story-module="${t.id}">
-    <div class="wrap story-inner">
+  const topic=t=>`<article id="${t.id}" class="story-module ${t.id}" data-story-module="${t.id}">
       <div class="story-copy">
-        <p class="eyebrow">${icon(t.icon)} ${t.label}</p><h2>${t.title}</h2>
+        <p class="eyebrow">${icon(t.icon)} ${t.label}</p><h3>${t.title}</h3>
         <p class="story-lead">${t.desc}</p><p class="condition">${t.condition}</p>
       </div>
       <figure class="story-media">
         <div class="stage">${zoom(t.file,t.alt,'focus-shot')}</div>
-        <figcaption>${t.label} · ${capture.version} 真机录屏截帧</figcaption>
+        <figcaption>${t.id==='create'?'应用启动图':t.label} · ${capture.version} 真机录屏截帧</figcaption>
       </figure>
-      <div class="story-action">${t.id==='create'?compare():''}<a href="${t.href}" class="text-link">${t.action}${icon('arrow')}</a>
+      <div class="story-action"><a href="${t.href}" class="text-link">${t.action}${icon('arrow')}</a>
         <a class="text-link" data-target="${t.target}" href="#compatibility">查看适配</a></div>
-    </div></section>`;
+    </article>`;
 
   const common=()=>`<section class="wrap section more" id="tools">
     <span id="engine"></span><span id="security"></span>
-    <div class="section-heading"><h2>首页的八个常用工具</h2>${a('/guide/','浏览 '+count+' 项目录 →','text-link')}</div>
+    <div class="section-heading"><div><h2>常用工具</h2><p>查看操作步骤、验证方法和恢复说明。</p></div>${a('/guide/','全部 '+count+' 项功能 →','text-link')}</div>
     <div class="common-list">${[
       [97,'studio','应用液态玻璃','核对微信、QQ 等应用的显示效果。'],
-      [101,'phone','Duo 全屏适配','核对配置，分别记录内外屏布局。'],
+      [101,'phone','Duo 全屏适配','实验性检查，仅记录内外屏布局。'],
       [75,'network','网络环境检测','查看出口、DNS 与泄露检测结果。'],
       [96,'wifi','VPN 连接','Full 版的隧道与分流设置。'],
       [95,'certificate','签名与自动续签','核对到期时间和刷新结果。'],
-      [99,'box','真清缓存','测量、选择与复查释放量。'],
+      [99,'box','真清缓存','对比清理前后的可用空间。'],
       [14,'pulse','虚拟定位','分清配对、连接和模拟位置。'],
       [106,'tools','状态栏','预览文字调整，了解如何还原。']
     ].map(([id,g,title,desc])=>`<a ${id===75?'id="network"':''} href="/features/${id}/">${icon(g)}<span><b>${title}</b><small>${desc}</small></span>${icon('arrowRight')}</a>`).join('')}</div>
-    <div id="app-preview">${a('/experience/','五个底栏页面怎么用 →','text-link')}</div>
+  </section>`;
+  const frames=()=>`<section class="wrap section" id="app-preview">
+    <div class="section-heading"><div><h2>iPhone 真机界面</h2><p>${e(source)}。点按放大，当前版本布局可能不同。</p></div>${a('/experience/','浏览产品体验 →','text-link')}</div>
+    <div class="frame-tour" data-embla>
+      <div class="embla-viewport" data-embla-viewport><div class="grid three frame-grid embla-container">${[
+      ['common','首页 · 常用入口',73],['beauty','工具 · 美化与系统',53],['backup','我的 · 备份与恢复',86]
+    ].map(([key,label,id])=>`<figure>${zoom('native-'+key,label)}<figcaption><h3>${label}</h3>${feature(id,'查看教程 →')}</figcaption></figure>`).join('')}</div></div>
+      ${carouselNav('真机界面位置')}
+    </div>
+  </section>`;
+  const gettingStarted=()=>`<section class="wrap section" id="getting-started">
+    <div class="section-heading"><div><h2>安装与使用指南</h2><p>按顺序完成版本选择、签名安装和首次备份。</p></div>${a('/tutorial/','打开教程目录 →','text-link')}</div>
+    <div class="grid three">
+      ${card('01 / 选择版本','确认安装条件','核对系统版本、证书和扩展权限，再选 Full 或 Free。','/tutorial/#download','比较包型 →')}
+      ${card('02 / 签名安装','校验原包再签名','比对文件大小和 SHA-256，按所用设备选择签名方式。','/tutorial/#tools','查看安装步骤 →')}
+      ${card('03 / 首次使用','保存配置备份','确认本机信息，导出配置副本，修改前先了解恢复方法。','/tutorial/#backup','查看备份教程 →')}
+    </div>
   </section>`;
   const faq=()=>`<section class="wrap section support-grid" id="help"><div><p class="eyebrow">帮助</p><h2>常见问题</h2>${a('/help/','前往帮助中心 →','text-link')}</div>
     <div class="questions">${[
-      ['下载 IPA 后可以直接安装吗？','这是未签名的文件。用免费 Apple 账户签名请选 Free；Full 需要对应的隧道权限。','/tutorial/#install'],
-      ['iOS 27.3 还能用紫序吗？','可以安装。紫序 5.8 的 MobileGestalt 核心新写入受限，常亮、灵动岛等同类预设也受影响。其他工具分别看机型和权限。','/compatibility/'],
+      ['下载 IPA 后可以直接安装吗？','下载后需先校验原包并重新签名。Full 需要隧道权限；使用免费 Apple 账户自签时，请先确认有已校验的 Free 包。','/tutorial/#install'],
+      ['iOS 27.3 还能用紫序吗？','请区分版本。5.8 教程中的核心写入限制不适用于所有版本。请在兼容性页面查询当前版本的条件，单项功能还需核对机型和权限。','/compatibility/'],
       ['备份已经导入，为什么系统没变？','保存到本地只增加一份可查阅的副本。确认来源、设备和差异后，才考虑恢复到设备。','/features/86/'],
       ['打开全局高刷就有 120 帧吗？','屏幕规格是上限，实际刷新率还取决于系统、画中画状态和应用。本版属于实验功能。','/features/104/']
     ].map(([q,answer,href])=>`<details name="home-faq"><summary>${q}</summary><p>${e(answer)}</p>${a(href,'查看详细说明 →','text-link')}</details>`).join('')}</div>
-    <div id="community"><h3>与紫序保持联系</h3><a data-community-invite href="/community/">扫码加入微信群 →</a>${a('/community/','官方社群 →')}${a(telegram,'Telegram 更新频道 ↗')}${a('mailto:fa@fafa888.uk','fa@fafa888.uk')}${a('/help/#feedback','反馈问题 →')}</div>
     </section>`;
   const sponsors=()=>`<section class="wrap section sponsors" id="sponsors"><p class="eyebrow">致谢</p><h2>紫序首批赞助商</h2>
-    <p class="sponsors-note">感谢首批 13 位朋友的支持。这份心意将全部用于紫序的开发与服务器开销，名单长期保留。紫序免费开放，会一直做下去。</p>
-    <div class="sponsor-card glass"><ol class="sponsor-list">${[
+    <p class="sponsors-note">感谢以下 13 位朋友支持紫序的开发和服务器维护。</p>
+    <div class="sponsor-card card"><ol class="sponsor-list">${[
       ['早早睡','Air 27.3b1 6.0.0','¥20'],
       ['用大的16pro 26.5','','¥20'],
       ['18pm 27.01','',''],
@@ -214,17 +227,28 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
       ['ℒℴѵℯ 彼岸🥀花开 এ','15pm 27.3.1-6009','']
     ].map(([name,nick])=>`<li><span class="sponsor-name">${e(name)}</span>${nick?`<small>群昵称：${e(nick)}</small>`:''}</li>`).join('')}</ol></div>
   </section>`;
-  const home=()=>`${hero()}<div id="features">${overview()}${topics.map(topic).join('')}${film()}${common()}</div>
-    <section id="compatibility"><div class="wrap section"><p class="eyebrow">设备兼容性</p><h2>我的设备适合用哪些功能？</h2>
-      <p>iOS 26.0 起可安装。紫序 5.8 核心预设主要适用于 iOS 27.0–27.2.1。<br>27.3 正式版不支持 MobileGestalt 核心新写入，换证书也不改变此限制。</p>${checker()}</div></section>
-    <section class="wrap section" id="versions"><span id="download-section"></span><div class="download-panel" id="signing">
-      <div><p class="eyebrow">${e(install.short)}</p><h2>下载紫序 <span>${e(stable?.tag??'')}</span></h2>
-      <p>Full 含内置 VPN，需要 packet-tunnel 权限。<br>使用免费 Apple 账户自签，请选择 Free。</p></div>
-      ${qr()}<div class="actions">${primaryDownload()}${freeDownload()}${a('/downloads/','包型与文件校验 →','text-link')}</div></div>
-      <div class="install-links">${a('/tutorial/#install','签名安装教程 →','text-link')}${a('/tutorial/#certificate','没有证书？联系开发者 →','text-link')}${a('/ota/','查看 OTA 通道 →','text-link')}</div></section>
-    ${faq()}${sponsors()}${lightbox()}${dock()}`;
-  const experience=()=>`<section class="mast wrap" id="app-preview"><p class="eyebrow">产品体验</p><h1>认识紫序的五个页面</h1>
-    <p>${e(source)}。点按真机截帧可放大，逐项教程会告诉你下一步怎么做。</p>
+  const versions=()=>`<section class="wrap section" id="versions"><span id="download-section"></span>
+    <div class="download-panel" id="signing">
+      <div><p class="eyebrow">最新正式版</p><h2>紫序 ${e(stable?.tag)}</h2>
+        <p>${e(install.signing)}。Full 含内置 VPN，需 packet-tunnel 权限。免费 Apple 账户自签适用 Free，不含内置隧道。</p>
+        <small>${e(install.ota)}</small>
+      </div>
+      ${qr()}<div class="actions">${primaryDownload()}${freeDownload()}${a('/downloads/','比较包型与校验文件 →','text-link')}</div>
+    </div>
+    <div class="install-links">${a('/tutorial/#install','签名安装教程 →','text-link')}${a('/tutorial/#certificate','证书与签名说明 →','text-link')}${a('/ota/','查看 OTA 通道 →','text-link')}</div>
+    </section>`;
+  const home=()=>`${hero()}<div id="features">
+    ${overview()}${versions()}
+    <section class="wrap section" id="topics">
+      <div class="section-heading"><div><h2>功能专题</h2><p>结合真机截图，了解功能入口与使用限制。</p></div>${a('/guide/','进入功能中心 →','text-link')}</div>
+      <div class="grid three stories">${topics.map(topic).join('')}</div>${compare()}
+    </section>
+    ${common()}${frames()}${film()}</div>
+    <section id="compatibility"><div class="wrap section"><h2>设备兼容性查询</h2>
+      <p>${install.minimum?'正式版要求 iOS '+e(install.minimum)+' 或更高版本。':''}输入机型与系统版本，查看目标功能的适用条件。结果不代表同机型实测。</p>${checker()}</div></section>
+    ${gettingStarted()}${faq()}${community()}${sponsors()}${lightbox()}`;
+  const experience=()=>`<section class="mast wrap" id="app-preview"><p class="eyebrow">产品体验</p><h1>浏览五个主界面</h1>
+    <p>${e(source)}。左右滑动浏览录屏截帧，点按放大或打开对应教程。</p>
     <div class="actions"><a class="button primary" href="#video" data-jump-film>${icon('play')}播放真机录屏</a>${btn('/tutorial/','打开使用教程')}</div></section>
     <div class="wrap tour" data-embla>
       <div class="embla-viewport" data-embla-viewport>
@@ -236,7 +260,7 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
       ${carouselNav('五个页面位置')}
     </div>
     ${film()}
-    <section class="section wrap"><h2>接下来，试试这些功能</h2><div class="common-list">${[
+    <section class="section wrap"><h2>相关功能与教程</h2><div class="common-list">${[
       ['intelligence','Apple 智能',1],['esim','eSIM 与地区',3],['create','应用启动图',51],['network','网络环境检测',75],
       ['tools','IPA 检查',85],['engine','智能故障诊断',71],['security','配置备份',86],['dvt','虚拟定位',14]
     ].map(([id,title,n])=>`<a id="${id}" href="/features/${n}/">${icon('book')}<span>${title}</span>${icon('arrowRight')}</a>`).join('')}</div></section>${lightbox()}`;

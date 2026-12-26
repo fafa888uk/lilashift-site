@@ -6,13 +6,14 @@
 // Clicking a screenshot must still open the aurora lightbox, so clicks that
 // end a drag are swallowed in the capture phase, before the lightbox's own
 // bubble-phase click listener runs.
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 function guardDragClicks(viewport) {
   let downX = 0, downY = 0;
   viewport.addEventListener('pointerdown', event => {
     downX = event.clientX; downY = event.clientY;
   }, { capture: true, passive: true });
   viewport.addEventListener('click', event => {
-    if (Math.hypot(event.clientX - downX, event.clientY - downY) > 10) {
+    if (event.detail && Math.hypot(event.clientX - downX, event.clientY - downY) > 10) {
       event.preventDefault();
       event.stopPropagation();
     }
@@ -25,12 +26,13 @@ function wireNav(root, embla) {
   const dotsBox = root.querySelector('[data-carousel-dots]');
   let dots = [];
   const buildDots = () => {
+    if (!dotsBox) return;
     dots = embla.scrollSnapList().map((_, i) => {
       const dot = document.createElement('button');
       dot.type = 'button';
       dot.className = 'carousel-dot';
       dot.setAttribute('aria-label', `第 ${i + 1} 张`);
-      dot.addEventListener('click', () => embla.scrollTo(i));
+      dot.addEventListener('click', () => embla.scrollTo(i,reducedMotion.matches));
       dotsBox?.append(dot);
       return dot;
     });
@@ -45,8 +47,8 @@ function wireNav(root, embla) {
     if (prev) prev.disabled = !embla.canScrollPrev();
     if (next) next.disabled = !embla.canScrollNext();
   };
-  prev?.addEventListener('click', () => embla.scrollPrev());
-  next?.addEventListener('click', () => embla.scrollNext());
+  prev?.addEventListener('click', () => embla.scrollPrev(reducedMotion.matches));
+  next?.addEventListener('click', () => embla.scrollNext(reducedMotion.matches));
   embla.on('select', sync);
   embla.on('reInit', () => { dotsBox?.replaceChildren(); buildDots(); sync(); });
   buildDots();
@@ -68,6 +70,7 @@ if (gallery) {
     group?.removeAttribute('inert');
     const embla = window.EmblaCarousel(viewport, { loop: true, skipSnaps: false });
     const syncTabs = () => {
+      embla.slideNodes().forEach((slide,i)=>{slide.inert=i!==embla.selectedScrollSnap()});
       const tab = tabs[embla.selectedScrollSnap()];
       if (!tab) return;
       gallery.dataset.selected = tab.dataset.preview;
@@ -75,7 +78,7 @@ if (gallery) {
       if (current) current.textContent = tab.querySelector('span').textContent;
     };
     embla.on('select', syncTabs);
-    tabs.forEach((tab, i) => tab.addEventListener('click', () => embla.scrollTo(i)));
+    tabs.forEach((tab, i) => tab.addEventListener('click', () => embla.scrollTo(i,reducedMotion.matches)));
     wireNav(heroMedia, embla);
     guardDragClicks(viewport);
     syncTabs();
@@ -95,13 +98,26 @@ if (gallery) {
   }
 }
 
-/* Experience tour: figures become slides (3 / 2 / 1 per view via CSS). */
-const tour = document.querySelector('.tour[data-embla]');
+/* The additional home screenshots only need a carousel on small screens. */
+const tour = document.querySelector('.tour[data-embla],.frame-tour[data-embla]');
 if (tour && window.EmblaCarousel) {
   const viewport = tour.querySelector('[data-embla-viewport]');
   if (viewport) {
     tour.classList.add('showcase-live');
-    const embla = window.EmblaCarousel(viewport, { loop: false, align: 'start', skipSnaps: false });
+    const mobileOnly=tour.classList.contains('frame-tour');
+    const embla = window.EmblaCarousel(viewport, {
+      loop:false, align:'start', skipSnaps:false,
+      active:!mobileOnly, breakpoints:mobileOnly?{'(max-width: 640px)':{active:true}}:{}
+    });
+    // A fragment can point to a panel outside the initial carousel viewport.
+    const selectPanel = () => {
+      if(mobileOnly||!location.hash)return;
+      const i=embla.slideNodes().findIndex(s=>'#'+s.id===location.hash);
+      if(i>=0) embla.scrollTo(i,true);
+    };
+    if(!mobileOnly)addEventListener('hashchange',selectPanel);
+    embla.on('reInit',selectPanel);
+    selectPanel();
     wireNav(tour, embla);
     guardDragClicks(viewport);
   }
@@ -144,9 +160,9 @@ if (tipButtons.length && window.FloatingUIDOM) {
     cleanup = null;
   };
   for (const button of tipButtons) {
-    button.addEventListener('mouseenter', () => show(button));
+    button.addEventListener('pointerenter', e => {if(e.pointerType==='mouse')show(button)});
     button.addEventListener('mouseleave', hide);
-    button.addEventListener('focus', () => show(button));
+    button.addEventListener('focus', () => {if(button.matches(':focus-visible'))show(button)});
     button.addEventListener('blur', hide);
     button.addEventListener('click', event => {
       event.preventDefault();

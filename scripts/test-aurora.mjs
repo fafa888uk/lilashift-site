@@ -13,10 +13,10 @@ try {
 let failures = 0;
 const check = (name, fn) => { try { fn(); console.log('ok -', name); } catch (e) { failures++; console.error('FAIL -', name, e.message); } };
 
-const widths = [320, 360, 375, 390, 402, 430, 440, 768, 820, 1024, 1280, 1440, 1920, 2560, 3840];
+const widths = [320, 360, 375, 390, 402, 414, 430, 440, 768, 820, 1024, 1280, 1366, 1440, 1920, 2560, 3840];
 const pages = ['/', '/ota/', '/downloads/', '/guide/', '/tutorial/', '/community/', '/experience/', '/changelog/', '/help/', '/compatibility/', '/features/0/', '/features/51/', '/404.html', '/about/', '/legal/', '/status/', '/features/124/', '/features/125/', '/features/127/', '/features/129/', '/features/130/'];
 for (const w of widths) {
-  const ctx = await browser.newContext({ viewport: { width: w, height: w < 600 ? 844 : 900 } });
+  const ctx = await browser.newContext({ viewport: { width: w, height: w < 600 ? 844 : w===768 ? 1024 : w===1366 ? 768 : 900 } });
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(String(e)));
@@ -29,6 +29,37 @@ for (const w of widths) {
     }));
     check(`w${w} ${p} no overflow`, () => assert.ok(m.overflow <= 1, `overflow ${m.overflow}px`));
     check(`w${w} ${p} single h1`, () => assert.equal(m.h1, 1));
+    if(p==='/'||p==='/downloads/'||p==='/guide/'){
+      const layout=await page.evaluate(()=>{
+        const box=s=>document.querySelector(s).getBoundingClientRect();
+        const columns=s=>{
+          const items=[...document.querySelector(s).children].filter(el=>el.getClientRects().length);
+          const first=items[0].getBoundingClientRect();
+          return items.filter(el=>Math.abs(el.getBoundingClientRect().top-first.top)<1).length;
+        };
+        const result={navFits:document.querySelector('.nav-shell').scrollWidth<=box('.nav-shell').width+1};
+        if(document.querySelector('.hero')){
+          const copy=box('.hero-copy'),frame=box('.phone-frame'),title=box('.hero h1');
+          result.hero=innerWidth<=740 ? copy.bottom<=frame.top : copy.right<=frame.left;
+          result.lines=Math.round(title.height/parseFloat(getComputedStyle(document.querySelector('.hero h1')).lineHeight));
+          result.quick=columns('.start-grid');result.tools=columns('.common-list');
+        }else if(document.querySelector('.package-grid')){
+          result.packs=columns('.package-grid');
+          result.packHeights=Math.abs(box('#full').height-box('#free').height);
+        }else result.catalog=columns('.feature-group:not([data-single]) .feature-grid');
+        return result;
+      });
+      check(`w${w} ${p} responsive layout`,()=>{
+        assert.ok(layout.navFits,'navigation exceeds content bounds');
+        if(p==='/'){
+          assert.ok(layout.hero,'hero copy overlaps phone');assert.equal(layout.lines,2);
+          assert.equal(layout.quick,w<=980?2:4);assert.equal(layout.tools,layout.quick);
+        }else if(p==='/downloads/'){
+          assert.equal(layout.packs,w<=700?1:2);
+          if(w>700)assert.ok(layout.packHeights<1);
+        }else assert.equal(layout.catalog,w<=570?1:w<1120?2:3);
+      });
+    }
   }
   check(`w${w} no page errors`, () => assert.deepEqual(errors, []));
   await ctx.close();
@@ -51,7 +82,8 @@ for (const w of widths) {
       captions:mods.every(x=>x.querySelector('figcaption')?.textContent.length>4),
       alts:mods.every(x=>x.querySelector('.story-media img').alt.length>4),
       positions:mods.map(x=>{const img=x.querySelector('.story-media img');const copy=x.querySelector('.story-copy');return {img:getComputedStyle(img).position,mod:getComputedStyle(x).position,imgLeft:img.getBoundingClientRect().left<copy.getBoundingClientRect().left};}),
-      tops:mods.map(x=>x.getBoundingClientRect().top+scrollY),
+      cards:mods.map(x=>x.getBoundingClientRect().toJSON()),
+      actions:mods.map(x=>x.querySelector('.story-action a').getBoundingClientRect().bottom),
       lazy:mods.map(x=>x.querySelector('.story-media img').loading),
       links:mods.map(x=>x.querySelector('.story-action a')?.getAttribute('href')),
       legacy:!!document.querySelector('[data-story-stage],[data-rail],[data-app-tour]'),
@@ -63,8 +95,14 @@ for (const w of widths) {
   check('each module has exactly one main image with caption+alt',()=>{assert.ok(m.oneImg);assert.ok(m.captions);assert.ok(m.alts);});
   check('no image repeats across home modules',()=>assert.equal(new Set(m.srcs).size,m.srcs.length));
   check('images in normal flow, never sticky/fixed',()=>{for(const p of m.positions){assert.ok(!['sticky','fixed'].includes(p.img));assert.ok(!['sticky','fixed'].includes(p.mod));}});
-  check('desktop layout alternates left/right',()=>assert.deepEqual(m.positions.map(p=>p.imgLeft),m.positions.map((_,i)=>i%2===0)));
-  check('modules stack vertically in order',()=>assert.ok(m.tops.every((t,i)=>i===0||t>m.tops[i-1])));
+  check('three equal-height desktop story cards with aligned actions',()=>{
+    const first=m.cards[0];
+    for(const [i,c] of m.cards.entries()){
+      assert.equal(c.top,first.top);assert.equal(c.height,first.height);
+      assert.ok(!i||c.left>m.cards[i-1].right);
+      assert.ok(Math.abs(m.actions[i]-m.actions[0])<1);
+    }
+  });
   check('below-fold images lazy-load',()=>assert.ok(m.lazy.every(x=>x==='lazy')));
   check('every module has a detail link',()=>assert.ok(m.links.every(Boolean)));
   check('legacy sticky/rail/tab stage removed',()=>assert.equal(m.legacy,false));
@@ -135,6 +173,13 @@ for (const w of widths) {
   const page=await ctx.newPage();
   await page.goto(B+'/',{waitUntil:'load'});
   await page.click('.toggle');await page.waitForTimeout(150);
+  await page.click('.extra-nav summary');
+  const menuBottom=(await page.locator('#main-nav').boundingBox()).height;
+  assert.ok((await page.locator('main').boundingBox()).y>=menuBottom,'menu stays in flow');
+  await page.mouse.click(5,650);
+  assert.equal(await page.getAttribute('.toggle','aria-expanded'),'false');
+  assert.equal(await page.locator('.extra-nav').evaluate(el=>el.open),false);
+  await page.click('.toggle');
   await page.keyboard.press('Escape');await page.waitForTimeout(150);
   const nav=await page.evaluate(()=>({expanded:document.querySelector('.toggle').getAttribute('aria-expanded'),focus:document.activeElement?.classList.contains('toggle')}));
   check('nav ESC closes and focus returns to toggle',()=>{assert.equal(nav.expanded,'false');assert.equal(nav.focus,true);});
@@ -170,6 +215,14 @@ for (const w of widths) {
   await page.waitForTimeout(300);
   const all = await page.evaluate(() => document.querySelector('#guide-count').textContent);
   check('guide clear restores total', () => assert.ok(all.includes(String(total)), all));
+  await page.fill('#guide-query','没有这项功能');
+  assert.ok(await page.locator('#guide-empty').isVisible());
+  await page.click('#guide-empty-clear');
+  assert.equal(await page.locator('[data-feature]:visible').count(),total);
+  await page.click('[data-guide-category="备份与恢复"]');
+  await page.click('#feature-86 summary');
+  await page.locator('#guide-reader[data-selection]').waitFor();
+  assert.equal(await page.innerText('#guide-reader-title'),'配置备份');
   await ctx.close();
 }
 
@@ -364,6 +417,7 @@ for (const w of widths) {
    await p.goto(B+'/downloads/#'+betaId);
    const open=await p.locator('#history').evaluate(x=>x.open);
    check('direct Beta detail opens archive',()=>assert.equal(open,true));
+   assert.ok(await p.evaluate(id=>document.getElementById(id).open,betaId));
   }
   await p.goto(B+'/help/#feedback');
   const reporting=await p.locator('#feedback a[href^="mailto:"]').count();
@@ -379,7 +433,7 @@ for (const w of widths) {
   p.on('request',r=>{if(/^https:/.test(r.url()))external.push(r.url())});
   await p.goto(B+'/');
   await p.tap('.toggle');
-  assert.deepEqual(await p.locator('#main-nav a').allTextContents(),['产品体验','功能中心','使用教程','兼容性','官方社群','更新日志','帮助','高速原生家庭节点','AI 中转站']);
+  assert.deepEqual(await p.locator('#main-nav a').allTextContents(),['产品体验','功能中心','下载中心','使用教程','兼容性','更新日志','帮助中心','官方社群','OTA 更新','服务状态','高速原生家庭节点','AI 中转站']);
   await p.tap('#main-nav a[href="/compatibility/"]');
   await p.waitForURL('**/compatibility/');
   await p.goto(B+'/');
@@ -388,9 +442,13 @@ for (const w of widths) {
   const height=(await gallery.boundingBox()).height;
   for(const tab of ['tools','network','studio','profile','home']){
     await p.tap('[data-preview="'+tab+'"]');
-    assert.equal(await p.locator('.gallery .device:visible').getAttribute('data-screen'),tab);
+    const active=gallery.locator('.device:not([inert])');
+    assert.equal(await active.getAttribute('data-screen'),tab);
+    assert.ok(await active.evaluate(el=>Math.abs(el.getBoundingClientRect().left-el.closest('.embla-viewport').getBoundingClientRect().left)<1));
     assert.ok(Math.abs((await gallery.boundingBox()).height-height)<1);
   }
+  await p.tap('.frame-tour [data-carousel-next]');
+  assert.ok(await p.locator('.frame-grid figure').nth(1).evaluate(el=>Math.abs(el.getBoundingClientRect().left-el.closest('.embla-viewport').getBoundingClientRect().left)<1));
   await p.tap('[data-watch]');
   await p.waitForFunction(()=>document.querySelector('video').currentTime>0,{},{timeout:7000});
   assert.ok(await p.locator('video').evaluate(v=>v.muted&&v.controls&&!v.paused));
@@ -410,7 +468,7 @@ for (const w of widths) {
    if(key==='device'||key==='ios')await item.fill(value);else await item.selectOption(value);
   }
   await p.tap('.compat-submit button');
-  assert.match(await p.innerText('[data-compat-result]'),/主要适用范围/);assert.match(await p.innerText('[data-compat-result]'),/由运营商确认/);
+  assert.match(await p.innerText('[data-compat-result]'),/达到安装门槛/);assert.match(await p.innerText('[data-compat-result]'),/由运营商确认/);
   await p.reload();
   assert.equal(await p.inputValue('#compat-ios'),'27.0.1');
   assert.match(await p.innerText('[data-compat-result]'),/运营商/);
@@ -420,7 +478,7 @@ for (const w of widths) {
   await p.selectOption('#compat-feature','all');
   await p.tap('.compat-submit button');
   assert.equal(await p.locator('[data-compat-result] strong').count(),3);
-  await p.locator('.dock').waitFor({state:'hidden',timeout:2500});
+  assert.equal(await p.locator('.dock:visible').count(),0);
   const lastResult=await p.locator('[data-compat-result] > div').last().boundingBox();
   assert.ok(lastResult.y>=60&&lastResult.y+lastResult.height<=845,'all of the last result is visible');
   assert.match(await p.innerText('[data-compat-result]'),/低于正式版安装要求/);
@@ -549,12 +607,17 @@ for (const w of widths) {
  await p.fill('#compat-device','iPhone Air');
  await p.selectOption('#compat-region','cn');
  await p.selectOption('#compat-feature','all');
- for(const [os,expected] of [['25.9','未达到安装要求'],['26.0','范围外'],['27.0','主要适用范围内'],['27.2.1','主要适用范围内'],['27.2.10','范围外'],['27.3 beta 1','仅 beta 1'],['27.3 beta 2','不支持核心新写入'],['27.3','不支持核心新写入'],['27.3.1','不支持核心新写入']]){
+ for(const [os,expected] of [['25.9','未达到安装要求'],['26.0','不在核心预设主要适用范围'],['27.0','处于核心预设主要适用范围'],['27.2.1','处于核心预设主要适用范围'],['27.2.10','不在核心预设主要适用范围'],['27.3 beta 1','仅单独列出 beta 1'],['27.3 beta 2','不支持核心新写入'],['27.3','不支持核心新写入'],['27.3.1','不支持核心新写入'],['27.4 beta 1','不支持核心新写入']]){
    await p.fill('#compat-ios',os);
    await p.tap('.compat-submit button');
    const states=await p.locator('[data-compat-result] strong').allTextContents();
    assert.equal(states.length,3,os);
-   assert.ok(states[0].includes(expected)&&states[1].includes(expected),os+' '+states);
+   const current=os==='25.9'?'未达到安装要求':['27.3','27.3.1'].includes(os)?'有系统版本记录 · 机型待核对':os==='27.4 beta 1'?'Beta · 需本机验证':'需核对本机条件';
+   assert.deepEqual(states.slice(0,2),[current,current],os);
+   if(os!=='25.9'){
+     const legacy=await p.innerText('[data-compat-result] p small');
+     assert.ok(legacy.includes('紫序 5.8')&&legacy.includes(expected),os+' '+legacy);
+   }
    assert.equal(states[2],os==='25.9'?'未达到安装要求':'单项条件另查');
  }
  await p.goto(B+'/experience/#video');

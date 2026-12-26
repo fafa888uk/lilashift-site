@@ -1,7 +1,7 @@
 import { installation } from './installation.mjs';
 
 export const labels={
- verified:'正式版入口',conditional:'有条件',readonly:'只读 / 预览',creative:'创作 / 导出',
+ verified:'正式入口',conditional:'有条件',readonly:'只读 / 预览',creative:'创作 / 导出',
  pending:'待复验',experimental:'实验性',legacy:'已移除'
 };
 export const aliasFor=f=>f.alias??'';
@@ -16,26 +16,26 @@ export function helpContent(options){
  const block=(id,tag,title,items)=>`<section id="${id}" class="section help-article">${opt(tag)}<h2>${e(title)}</h2><ol>${items.map(x=>`<li>${e(x)}</li>`).join('')}</ol></section>`;
  const faqCats=['版本与更新','安装与签名','功能与资格','备份与数据','下载'];
  const faq=[
-  ['版本与更新','收到 OTA 更新就能直接安装吗？','不一定。OTA 清单签名验证发布内容，IPA 安装签名要另行核对；安装前请核对应用标识和签名。'],
-  ['功能与资格','安装成功，功能为什么没出现？','安装系统门槛与实际功能能力是两回事。核对设备型号、系统构建、权限和服务资格；能力标记不能增加硬件能力。'],
+  ['版本与更新','收到 OTA 更新就能直接安装吗？','OTA 清单验签只验证发布内容。安装 IPA 前仍需核对应用标识与签名，按包型要求重新签名。'],
+  ['功能与资格','安装成功，功能为什么没出现？','满足安装要求不代表支持所有功能。请核对机型、系统构建、权限和服务资格，预设标记不会改变硬件规格。'],
   ['安装与签名','证书过期或 App 闪退，是否要先卸载？','不要先卸载。核对 App 来源、安装包摘要、系统版本、证书及描述文件。能打开旧版本时先导出备份，再按合法签名工具流程续签。'],
   ['备份与数据','诊断报告或备份能直接发给开发者吗？','先检查并移除设备标识、账号、授权信息、密钥与网络地址。不要发送完整私密备份、证书或 Apple ID 验证码。'],
-  ['下载','为什么某个旧版本没有下载按钮？','旧记录可以查看；只有通过当前完整性与可用性校验的 IPA 才提供直接下载，撤回或未核验的文件不会推荐。'],
+  ['下载','为什么某个旧版本没有下载按钮？','历史版本保留发布记录。只有通过完整性和可用性校验的 IPA 才显示下载按钮。'],
   ['版本与更新','测试版比正式版旧，还能装吗？','通常建议保留正式版。先对照构建号和签名，确认备份可以使用，再决定是否切换。'],
   ['安装与签名','IPA 下载后怎么安装？没有证书怎么买？','先在安装教程里选择电脑或手机。已有签名工具和证书，可以直接在手机上操作。没有证书可以通过 Telegram 联系开发者购买。',dev,'联系开发者购买证书 ↗'],
-  ['功能与资格','国行强开 AI 后，Apple 智能就能用吗？','紫序可以查看 Apple Intelligence 的相关条件。目录中 AI 预设标注 iOS 27 起，能否使用具体服务仍取决于硬件、账号地区、语言和模型下载。请先查询对应设备的记录。'],
+  ['功能与资格','启用预设后，Apple 智能就能使用吗？','紫序可以查看 Apple Intelligence 的相关条件。目录中 AI 预设标注 iOS 27 起，能否使用具体服务仍取决于硬件、账号地区、语言和模型下载。请先查询对应设备的记录。'],
   ['功能与资格','能修改系统开机标志吗？','本站介绍的是部分 App 的启动画面。该功能仍在测试，建议保留原图，应用后重新打开同一个 App 进行核对。'],
   ['功能与资格','eSIM 开关打开了，为什么还是不能用？','地区设置只涉及对应的软件入口。添加套餐需要 eUICC 与运营商支持，套餐激活后还要单独核对蜂窝联网。'],
   ['备份与数据','恢复备份能把所有数据恢复吗？','不能保证。恢复以 App 内的可信记录为准，不跨通道、跨设备或跨系统版本假定可恢复；未知项目或校验失败时应停止。']
  ];
- return `<nav class="help-jumps" aria-label="帮助主题">${[['#install','安装教程'],['#first-use','首次使用'],['#recovery','备份与恢复'],['#troubleshoot','故障排查'],['#faq','常见问题']].map(([link,label])=>`<a class="button secondary" href="${link}">${label}</a>`).join('')}</nav>
+ return `<nav class="help-jumps" aria-label="帮助主题">${[['#install','安装教程'],['#install-check','文件校验'],['#first-use','首次使用'],['#recovery','备份与恢复'],['#troubleshoot','故障排查'],['#faq','常见问题']].map(([link,label])=>`<a class="button secondary" href="${link}">${label}</a>`).join('')}</nav>
  ${installation(options)}
  ${block('recovery','02 / RECOVERY','备份与恢复',[
    '升级、换设备或续签之前，先在仍然可用的 App 中导出配置备份，保留独立副本。',
    '记录备份创建版本与目标设备条件；不要假定可跨通道、跨设备或跨系统版本恢复。',
    '如需恢复且 App 提示兼容，使用其内置导入或恢复功能。遇到未知项目、校验失败或权限警告时停止，先保留原包并联系维护者。'
  ])}
- ${block('troubleshoot','03 / TROUBLESHOOT','安装失败与功能排查',[
+ ${block('troubleshoot','03 / TROUBLESHOOT','安装与使用故障排查',[
    '电脑找不到 iPhone？先解锁手机、确认信任，再换一根能传数据的线。先让 iTunes 或访达识别设备，再重新打开 AltServer。无线刷新时检查电脑和手机是否在同一局域网。',
    '手机找不到 IPA？用 Safari 重新打开下载页，点地址栏旁的下载按钮，再点文件旁的放大镜定位。请选 .ipa 文件，别选源码压缩包。',
    '提示无法验证或无法安装？检查设备网络与时间、系统版本、存储空间、文件校验结果、证书有效期，以及描述文件是否包含本机并匹配应用。不要安装来源不明的描述文件，也不要反复卸载。',
@@ -46,10 +46,10 @@ export function helpContent(options){
  <section class="section" id="faq">${opt('04 / FAQ')}<h2>常见问题</h2>
  <div class="faq-tools" role="search" aria-label="搜索常见问题">
   <div class="guide-field"><label for="faq-query">搜索问题</label><input type="search" id="faq-query" placeholder="例如 OTA、签名、eSIM、恢复"></div>
-  <div class="faq-chips" role="group" aria-label="按分类筛选常见问题"><button type="button" data-faq-cat="" aria-pressed="true">全部</button>${faqCats.map(c=>`<button type="button" data-faq-cat="${e(c)}" aria-pressed="false">${e(c)}</button>`).join('')}</div>
+  <div class="faq-chips" role="group" aria-label="筛选问题分类"><button type="button" data-faq-cat="" aria-pressed="true">全部</button>${faqCats.map(c=>`<button type="button" data-faq-cat="${e(c)}" aria-pressed="false">${e(c)}</button>`).join('')}</div>
   <p id="faq-count" aria-live="polite">共 ${faq.length} 条</p>
  </div>
  <div class="timeline">${faq.map(([cat,q,answer,href,label])=>`<details class="card" data-faq-item="${e(cat)}"><summary>${e(q)} <small>· ${e(cat)}</small></summary><p>${e(answer)}</p>${href?a(href,label,'text-link'):''}</details>`).join('')}</div>
- <div class="card" id="faq-empty" hidden><h3>没有匹配的问题</h3><p>换一个关键词，或清除分类筛选后再试。</p></div>
+ <div class="card" id="faq-empty" hidden><h3>没有匹配的问题</h3><p>试试更短的关键词，或选择「全部」重新搜索。</p></div>
  </section>`;
 }

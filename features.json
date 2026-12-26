@@ -28,7 +28,7 @@
       "english": "China Unlock (One-Tap)",
       "alias": "一键解锁 智能解锁 中国一键解锁",
       "status": "pending",
-      "purpose": "在同一页检查国行组合预设涉及的 eSIM、地区及 Apple 智能状态。",
+      "purpose": "在同一页面核对国行组合预设中的 eSIM、地区和 Apple 智能状态。",
       "entry": "工具 → 一键解锁",
       "conditions": "原生支持 Apple 智能的设备可能只列出 eSIM 与地区项。 紫序 5.8 的核心预设以 iOS 27.0–27.2.1 为主要适用范围；27.3 beta 2 起（含正式版）不支持核心新写入。",
       "steps": "打开「国行一键解锁」，点「读取本机」。如果显示正在编辑导入文件，先退出；文件预览不代表这台手机。\n看三栏：eSIM 是配置状态，地区码是本机读数，AI 栏是原生状态或已配置数量；把三栏分别记下。\n展开「查看包含的 AI 功能」。原生支持的设备会略过智能部分；若只关心 Siri，返回单项页面，不必操作整组。\n已暂存的方案用「查看更改」逐条比对。遇到蜂窝布局不支持或差异超出预期，取消确认，回到本机状态。",
@@ -39,7 +39,7 @@
       "permissions": "先确认本机兼容状态；签名成功不代表系统或相关服务支持。",
       "risk": "能力记录、系统界面和服务实际可用性要分开判断。",
       "source": "PresetCatalog.swift#L480-L485",
-      "verification": "正式版已有对应入口，仍需在目标设备上复验。",
+      "verification": "5.8.0 正式版已收录此入口，实际效果仍需在目标设备上复验。",
       "shot": "native-tools",
       "frames": [
         {
@@ -64,7 +64,7 @@
       "english": "Apple Intelligence Capability",
       "alias": "国行AI 苹果智能",
       "status": "conditional",
-      "purpose": "核对 Apple 智能单项状态，不等同于整套 AI 预设。",
+      "purpose": "查看 Apple 智能的单项状态，区分单项设置与组合预设。",
       "entry": "更多工具 → Apple 智能与地区 → Apple Intelligence → Apple 智能",
       "conditions": "先检查系统原生支持及设备可用空间。 紫序 5.8 的核心预设以 iOS 27.0–27.2.1 为主要适用范围；27.3 beta 2 起（含正式版）不支持核心新写入。",
       "steps": "在「Apple 智能与地区」查看主能力这一行，分清「尚未读取」「已配置」与「待应用」。\n再到系统「设置 → Apple 智能与 Siri」查看开关与提示；系统已提供时直接按引导开启即可。\n检查设备语言和 Siri 语言是否匹配。等待设备资源准备完成，期间保留足够存储空间和稳定连接。\n在备忘录输入不含隐私的短段落，选中文字，尝试系统提供的书写工具，查看校对或改写结果。",
@@ -75,7 +75,7 @@
       "permissions": "先确认本机兼容状态；签名成功不代表系统或相关服务支持。",
       "risk": "能力记录、系统界面和服务实际可用性要分开判断。",
       "source": "PresetCatalog.swift#L613-L618",
-      "verification": "按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。",
+      "verification": "依据 5.8.0 正式版目录与界面整理。单台设备的结果不代表其他机型。",
       "shot": "native-backup",
       "frames": [
         {
@@ -121,7 +121,7 @@
       "permissions": "先确认本机兼容状态；签名成功不代表系统或相关服务支持。",
       "risk": "能力记录、系统界面和服务实际可用性要分开判断。",
       "source": "PresetCatalog.swift#L621-L626",
-      "verification": "属于实验项目，未确认所有机型上的实际效果。",
+      "verification": "实验功能。不同机型的实际表现仍待验证。",
       "shot": "native-backup",
       "frames": [
         {
@@ -156,7 +156,7 @@
       "english": "Audio Intelligence",
       "alias": "",
       "status": "experimental",
-      "purpose": "核对音频智能能力与实际音频功能的关系。",
+      "purpose": "对照音频智能的能力记录，检查对应音频功能是否可用。",
       "entry": "更多工具 → Apple 智能与地区 → Apple Intelligence → 音频智能",
       "conditions": "依赖机型、音频硬件和相应模型，原生设备优先保留默认值。 紫序 5.8 的核心预设以 iOS 27.0–27.2.1 为主要适用范围；27.3 beta 2 起（含正式版）不支持核心新写入。",
       "steps": "在智能分组查看「音频智能」的当前状态和兼容提示，记下设备型号和构建号。\n打开「Apple 智能报告」查看本机识别结果；对照本项与系统能力读数是否一致。\n若报告指出有冲突或未能识别本机布局，保留原值，不要试图手工补齐。\n在系统明确支持的音频场景中，使用自己的短录音查找目标智能处理入口，与普通播放功能区分。",
@@ -167,7 +167,7 @@
       "permissions": "先确认本机兼容状态；签名成功不代表系统或相关服务支持。",
       "risk": "能力记录、系统界面和服务实际可用性要分开判断。",
       "source": "PresetCatalog.swift#L637-L642",
-      "verification": "属于实验项目，未确认所有机型上的实际效果。",
+      "verification": "实验功能。不同机型的实际表现仍待验证。",
       "shot": "native-backup",
       "frames": [
         {
@@ -213,7 +213,7 @@
       "permissions": "先确认本机兼容状态；签名成功不代表系统或相关服务支持。",
       "risk": "能力记录、系统界面和服务实际可用性要分开判断。",
       "source": "PresetCatalog.swift#L646-L651",
-      "verification": "按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。",
+      "verification": "依据 5.8.0 正式版目录与界面整理。单台设备的结果不代表其他机型。",
       "shot": "native-backup",
       "frames": [
         {
@@ -259,7 +259,7 @@
       "permissions": "先确认本机兼容状态；签名成功不代表系统或相关服务支持。",
       "risk": "能力记录、系统界面和服务实际可用性要分开判断。",
       "source": "PresetCatalog.swift#L654-L659",
-      "verification": "按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。",
+      "verification": "依据 5.8.0 正式版目录与界面整理。单台设备的结果不代表其他机型。",
       "shot": "native-backup",
       "frames": [
         {
@@ -305,7 +305,7 @@
       "permissions": "先确认本机兼容状态；签名成功不代表系统或相关服务支持。",
       "risk": "能力记录、系统界面和服务实际可用性要分开判断。",
       "source": "PresetCatalog.swift#L662-L667",
-      "verification": "正式版已有对应入口，仍需在目标设备上复验。",
+      "verification": "5.8.0 正式版已收录此入口，实际效果仍需在目标设备上复验。",
       "shot": "native-backup",
       "frames": [
         {
@@ -351,7 +351,7 @@
       "permissions": "先确认本机兼容状态；签名成功不代表系统或相关服务支持。",
       "risk": "能力记录、系统界面和服务实际可用性要分开判断。",
       "source": "PresetCatalog.swift#L670-L675",
-      "verification": "按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。",
+      "verification": "依据 5.8.0 正式版目录与界面整理。单台设备的结果不代表其他机型。",
       "shot": "native-backup",
       "frames": [
         {
@@ -397,7 +397,7 @@
       "permissions": "先确认本机兼容状态；签名成功不代表系统或相关服务支持。",
       "risk": "能力记录、系统界面和服务实际可用性要分开判断。",
       "source": "PresetCatalog.swift#L504-L509",
-      "verification": "按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。",
+      "verification": "依据 5.8.0 正式版目录与界面整理。单台设备的结果不代表其他机型。",
       "shot": "native-display",
       "frames": [
         {
@@ -433,7 +433,7 @@
       "permissions": "先确认本机兼容状态；签名成功不代表系统或相关服务支持。",
       "risk": "能力记录、系统界面和服务实际可用性要分开判断。",
       "source": "PresetCatalog.swift#L524-L529",
-      "verification": "属于实验项目，未确认所有机型上的实际效果。",
+      "verification": "实验功能。不同机型的实际表现仍待验证。",
       "shot": "native-tools",
       "frames": [
         {
@@ -469,7 +469,7 @@
       "permissions": "先确认本机兼容状态；签名成功不代表系统或相关服务支持。",
       "risk": "副卡可能读不出，不是 100% 成功；同时在线上限 2 条。升到 27.3 后不能新增 eSIM，已写的保留但不保证。地区代码 LL 是开国行 AI 用的，只写 eSIM 不用改；销售地区不要改，改了验机会飘红、影响二手。",
       "source": "PresetCatalog.swift#L595-L600",
-      "verification": "按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。",
+      "verification": "依据 5.8.0 正式版目录与界面整理。单台设备的结果不代表其他机型。",
       "shot": "native-backup",
       "frames": [
         {
@@ -515,7 +515,7 @@
       "permissions": "先确认本机兼容状态；签名成功不代表系统或相关服务支持。",
       "risk": "能力记录、系统界面和服务实际可用性要分开判断。",
       "source": "PresetCatalog.swift#L603-L608",
-      "verification": "正式版已有对应入口，仍需在目标设备上复验。",
+      "verification": "5.8.0 正式版已收录此入口，实际效果仍需在目标设备上复验。",
       "shot": "native-backup",
       "frames": [
         {
@@ -561,7 +561,7 @@
       "permissions": "先确认本机兼容状态；签名成功不代表系统或相关服务支持。",
       "risk": "能力记录、系统界面和服务实际可用性要分开判断。",
       "source": "PresetCatalog.swift#L426-L431",
-      "verification": "正式版已有对应入口，仍需在目标设备上复验。",
+      "verification": "5.8.0 正式版已收录此入口，实际效果仍需在目标设备上复验。",
       "shot": "native-backup",
       "frames": [
         {
@@ -596,7 +596,7 @@
       "english": "eSIM & Region",
       "alias": "eSIM 与地区 国行eSIM 突破 地区 两张 18 Pro Max A3718 写卡 双实体卡",
       "status": "conditional",
-      "purpose": "在「国行 eSIM 突破」页辨认当前配置和地区记录，区别于实际套餐。",
+      "purpose": "查看国行机型的 eSIM 配置与地区记录。套餐是否激活需另行确认。",
       "entry": "首页 → 解锁与适配 → 国行 eSIM 突破",
       "conditions": "需要相应硬件及运营商支持，添加数量受设备与服务规则限制。 紫序 5.8 的核心预设以 iOS 27.0–27.2.1 为主要适用范围；27.3 beta 2 起（含正式版）不支持核心新写入。",
       "steps": "在「国行 eSIM 突破」页读取本机。若页面标的是导入文件，只可用来查看该文件的记录。\n分别记录 eSIM 状态和地区码，确认原有实体卡、已装套餐是否仍被系统识别。\n打开已有的「查看更改」清单。这张卡不是 AI 组合；如还含智能或设备身份项目，先退出检查其他暂存项。\n回到 iPhone「设置 → 蜂窝网络」查看号码和添加入口。需要新套餐时通过运营商的正式激活流程办理。",
@@ -607,7 +607,7 @@
       "permissions": "先确认本机兼容状态；签名成功不代表系统或相关服务支持。",
       "risk": "能力记录、系统界面和服务实际可用性要分开判断。",
       "source": "PresetCatalog.swift#L544-L549",
-      "verification": "按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。",
+      "verification": "依据 5.8.0 正式版目录与界面整理。单台设备的结果不代表其他机型。",
       "shot": "native-display",
       "frames": [
         {
@@ -667,7 +667,7 @@
       "permissions": "先确认本机兼容状态；签名成功不代表系统或相关服务支持。",
       "risk": "能力记录、系统界面和服务实际可用性要分开判断。",
       "source": "PresetCatalog.swift#L679-L684",
-      "verification": "按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。",
+      "verification": "依据 5.8.0 正式版目录与界面整理。单台设备的结果不代表其他机型。",
       "shot": "native-backup",
       "frames": [
         {
@@ -713,7 +713,7 @@
       "permissions": "先确认本机兼容状态；签名成功不代表系统或相关服务支持。",
       "risk": "能力记录、系统界面和服务实际可用性要分开判断。",
       "source": "PresetCatalog.swift#L684-L689",
-      "verification": "按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。",
+      "verification": "依据 5.8.0 正式版目录与界面整理。单台设备的结果不代表其他机型。",
       "shot": "native-backup",
       "frames": [
         {
@@ -759,7 +759,7 @@
       "permissions": "先确认本机兼容状态；签名成功不代表系统或相关服务支持。",
       "risk": "能力记录、系统界面和服务实际可用性要分开判断。",
       "source": "PresetCatalog.swift#L688-L693",
-      "verification": "正式版已有对应入口，仍需在目标设备上复验。",
+      "verification": "5.8.0 正式版已收录此入口，实际效果仍需在目标设备上复验。",
       "shot": "native-backup",
       "frames": [
         {
@@ -805,7 +805,7 @@
       "permissions": "先确认本机兼容状态；签名成功不代表系统或相关服务支持。",
       "risk": "能力记录、系统界面和服务实际可用性要分开判断。",
       "source": "PresetCatalog.swift#L692-L697",
-      "verification": "正式版已有对应入口，仍需在目标设备上复验。",
+      "verification": "5.8.0 正式版已收录此入口，实际效果仍需在目标设备上复验。",
       "shot": "native-backup",
       "frames": [
         {
@@ -851,7 +851,7 @@
       "permissions": "先确认本机兼容状态；签名成功不代表系统或相关服务支持。",
       "risk": "能力记录、系统界面和服务实际可用性要分开判断。",
       "source": "PresetCatalog.swift#L696-L701",
-      "verification": "正式版已有对应入口，仍需在目标设备上复验。",
+      "verification": "5.8.0 正式版已收录此入口，实际效果仍需在目标设备上复验。",
       "shot": "native-backup",
       "frames": [
         {
@@ -897,7 +897,7 @@
       "permissions": "先确认本机兼容状态；签名成功不代表系统或相关服务支持。",
       "risk": "能力记录、系统界面和服务实际可用性要分开判断。",
       "source": "PresetCatalog.swift#L700-L705",
-      "verification": "属于实验项目，未确认所有机型上的实际效果。",
+      "verification": "实验功能。不同机型的实际表现仍待验证。",
       "shot": "native-backup",
       "frames": [
         {
@@ -932,7 +932,7 @@
       "english": "Disable Wallpaper Parallax",
       "alias": "动态背景",
       "status": "pending",
-      "purpose": "检查壁纸是否随设备倾斜而移动。此预设用来关闭视差。",
+      "purpose": "检查壁纸的视差效果，了解关闭视差后画面如何变化。",
       "entry": "更多工具 → 屏幕与锁屏 → 画面效果 → 关闭壁纸视差",
       "conditions": "需选择有视差的壁纸，并核对系统「减弱动态效果」。 紫序 5.8 的核心预设以 iOS 27.0–27.2.1 为主要适用范围；27.3 beta 2 起（含正式版）不支持核心新写入。",
       "steps": "保持图标和壁纸不变，轻轻倾斜设备，观察背景与图标边缘的相对位置。\n在紫序找「关闭壁纸视差」。注意开关的方向：「启用」这条预设表示停止视差运动，而非打开动效。\n若要减少位移，只在一个页面暂存并核对这一处变化，应用后按提示重载桌面。\n用同一角度轻倾设备，对照先前的图标边缘。壁纸原图与构图不应被替换。",
@@ -943,7 +943,7 @@
       "permissions": "先确认本机兼容状态；签名成功不代表系统或相关服务支持。",
       "risk": "能力记录、系统界面和服务实际可用性要分开判断。",
       "source": "PresetCatalog.swift#L704-L709",
-      "verification": "正式版已有对应入口，仍需在目标设备上复验。",
+      "verification": "5.8.0 正式版已收录此入口，实际效果仍需在目标设备上复验。",
       "shot": "native-backup",
       "frames": [
         {
@@ -989,7 +989,7 @@
       "permissions": "先确认本机兼容状态；签名成功不代表系统或相关服务支持。",
       "risk": "能力记录、系统界面和服务实际可用性要分开判断。",
       "source": "PresetCatalog.swift#L708-L713",
-      "verification": "正式版已有对应入口，仍需在目标设备上复验。",
+      "verification": "5.8.0 正式版已收录此入口，实际效果仍需在目标设备上复验。",
       "shot": "native-backup",
       "frames": [
         {
@@ -1035,7 +1035,7 @@
       "permissions": "先确认本机兼容状态；签名成功不代表系统或相关服务支持。",
       "risk": "能力记录、系统界面和服务实际可用性要分开判断。",
       "source": "PresetCatalog.swift#L712-L717",
-      "verification": "属于实验项目，未确认所有机型上的实际效果。",
+      "verification": "实验功能。不同机型的实际表现仍待验证。",
       "shot": "native-backup",
       "frames": [
         {
@@ -1081,7 +1081,7 @@
       "permissions": "先确认本机兼容状态；签名成功不代表系统或相关服务支持。",
       "risk": "能力记录、系统界面和服务实际可用性要分开判断。",
       "source": "PresetCatalog.swift#L716-L721",
-      "verification": "正式版已有对应入口，仍需在目标设备上复验。",
+      "verification": "5.8.0 正式版已收录此入口，实际效果仍需在目标设备上复验。",
       "shot": "native-backup",
       "frames": [
         {
@@ -1127,7 +1127,7 @@
       "permissions": "先确认本机兼容状态；签名成功不代表系统或相关服务支持。",
       "risk": "能力记录、系统界面和服务实际可用性要分开判断。",
       "source": "PresetCatalog.swift#L720-L725",
-      "verification": "属于实验项目，未确认所有机型上的实际效果。",
+      "verification": "实验功能。不同机型的实际表现仍待验证。",
       "shot": "native-backup",
       "frames": [
         {
@@ -1173,7 +1173,7 @@
       "permissions": "先确认本机兼容状态；签名成功不代表系统或相关服务支持。",
       "risk": "锁屏信息对旁人可见。",
       "source": "PresetCatalog.swift#L402-L407",
-      "verification": "正式版已有对应入口，仍需在目标设备上复验。",
+      "verification": "5.8.0 正式版已收录此入口，实际效果仍需在目标设备上复验。",
       "shot": "native-backup",
       "frames": [
         {
@@ -1219,7 +1219,7 @@
       "permissions": "使用自己的素材，仅选择需要的文件或照片。",
       "risk": "使用前核对设备、权限及备份。",
       "source": "FeatureCatalog.swift#L445-L448",
-      "verification": "按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。",
+      "verification": "依据 5.8.0 正式版目录与界面整理。单台设备的结果不代表其他机型。",
       "shot": "native-studio",
       "frames": [
         {
@@ -1255,7 +1255,7 @@
       "permissions": "按需授予页面所需权限；只查看说明无需额外授权。",
       "risk": "本版包含此入口，实际结果以本机为准。",
       "source": "FeatureCatalog.swift#L530-L533",
-      "verification": "按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。",
+      "verification": "依据 5.8.0 正式版目录与界面整理。单台设备的结果不代表其他机型。",
       "shot": "native-profile",
       "frames": [
         {
@@ -1291,7 +1291,7 @@
       "permissions": "先确认本机兼容状态；签名成功不代表系统或相关服务支持。",
       "risk": "能力记录、系统界面和服务实际可用性要分开判断。",
       "source": "PresetCatalog.swift#L735-L740",
-      "verification": "正式版已有对应入口，仍需在目标设备上复验。",
+      "verification": "5.8.0 正式版已收录此入口，实际效果仍需在目标设备上复验。",
       "shot": "native-backup",
       "frames": [
         {
@@ -1337,7 +1337,7 @@
       "permissions": "先确认本机兼容状态；签名成功不代表系统或相关服务支持。",
       "risk": "能力记录、系统界面和服务实际可用性要分开判断。",
       "source": "PresetCatalog.swift#L739-L744",
-      "verification": "正式版已有对应入口，仍需在目标设备上复验。",
+      "verification": "5.8.0 正式版已收录此入口，实际效果仍需在目标设备上复验。",
       "shot": "native-backup",
       "frames": [
         {
@@ -1383,7 +1383,7 @@
       "permissions": "先确认本机兼容状态；签名成功不代表系统或相关服务支持。",
       "risk": "能力记录、系统界面和服务实际可用性要分开判断。",
       "source": "PresetCatalog.swift#L743-L748",
-      "verification": "正式版已有对应入口，仍需在目标设备上复验。",
+      "verification": "5.8.0 正式版已收录此入口，实际效果仍需在目标设备上复验。",
       "shot": "native-backup",
       "frames": [
         {
@@ -1429,7 +1429,7 @@
       "permissions": "先确认本机兼容状态；签名成功不代表系统或相关服务支持。",
       "risk": "能力记录、系统界面和服务实际可用性要分开判断。",
       "source": "PresetCatalog.swift#L747-L752",
-      "verification": "正式版已有对应入口，仍需在目标设备上复验。",
+      "verification": "5.8.0 正式版已收录此入口，实际效果仍需在目标设备上复验。",
       "shot": "native-backup",
       "frames": [
         {
@@ -1475,7 +1475,7 @@
       "permissions": "先确认本机兼容状态；签名成功不代表系统或相关服务支持。",
       "risk": "能力记录、系统界面和服务实际可用性要分开判断。",
       "source": "PresetCatalog.swift#L751-L756",
-      "verification": "正式版已有对应入口，仍需在目标设备上复验。",
+      "verification": "5.8.0 正式版已收录此入口，实际效果仍需在目标设备上复验。",
       "shot": "native-backup",
       "frames": [
         {
@@ -1521,7 +1521,7 @@
       "permissions": "仅查看历史与设备状态，保留原设置。",
       "risk": "仅核对现状，不更改硬件身份或安全功能。",
       "source": "PresetCatalog.swift#L755-L760",
-      "verification": "正式版已有对应入口，仍需在目标设备上复验。",
+      "verification": "5.8.0 正式版已收录此入口，实际效果仍需在目标设备上复验。",
       "shot": "native-backup",
       "frames": [
         {
@@ -1567,7 +1567,7 @@
       "permissions": "先确认本机兼容状态；签名成功不代表系统或相关服务支持。",
       "risk": "能力记录、系统界面和服务实际可用性要分开判断。",
       "source": "PresetCatalog.swift#L759-L764",
-      "verification": "正式版已有对应入口，仍需在目标设备上复验。",
+      "verification": "5.8.0 正式版已收录此入口，实际效果仍需在目标设备上复验。",
       "shot": "native-backup",
       "frames": [
         {
@@ -1613,7 +1613,7 @@
       "permissions": "先确认本机兼容状态；签名成功不代表系统或相关服务支持。",
       "risk": "能力记录、系统界面和服务实际可用性要分开判断。",
       "source": "PresetCatalog.swift#L763-L768",
-      "verification": "正式版已有对应入口，仍需在目标设备上复验。",
+      "verification": "5.8.0 正式版已收录此入口，实际效果仍需在目标设备上复验。",
       "shot": "native-backup",
       "frames": [
         {
@@ -1659,7 +1659,7 @@
       "permissions": "先确认本机兼容状态；签名成功不代表系统或相关服务支持。",
       "risk": "能力记录、系统界面和服务实际可用性要分开判断。",
       "source": "PresetCatalog.swift#L767-L772",
-      "verification": "正式版已有对应入口，仍需在目标设备上复验。",
+      "verification": "5.8.0 正式版已收录此入口，实际效果仍需在目标设备上复验。",
       "shot": "native-backup",
       "frames": [
         {
@@ -1705,7 +1705,7 @@
       "permissions": "先确认本机兼容状态；签名成功不代表系统或相关服务支持。",
       "risk": "能力记录、系统界面和服务实际可用性要分开判断。",
       "source": "PresetCatalog.swift#L774-L779",
-      "verification": "正式版已有对应入口，仍需在目标设备上复验。",
+      "verification": "5.8.0 正式版已收录此入口，实际效果仍需在目标设备上复验。",
       "shot": "native-backup",
       "frames": [
         {
@@ -1751,7 +1751,7 @@
       "permissions": "仅查看历史与设备状态，保留原设置。",
       "risk": "它不是血压测量值或诊断。不要根据开关或是否收到通知来决定用药或治疗。",
       "source": "PresetCatalog.swift#L779-L784",
-      "verification": "正式版已有对应入口，仍需在目标设备上复验。",
+      "verification": "5.8.0 正式版已收录此入口，实际效果仍需在目标设备上复验。",
       "shot": "native-backup",
       "frames": [
         {
@@ -1797,7 +1797,7 @@
       "permissions": "先确认本机兼容状态；签名成功不代表系统或相关服务支持。",
       "risk": "能力记录、系统界面和服务实际可用性要分开判断。",
       "source": "PresetCatalog.swift#L785-L790",
-      "verification": "正式版已有对应入口，仍需在目标设备上复验。",
+      "verification": "5.8.0 正式版已收录此入口，实际效果仍需在目标设备上复验。",
       "shot": "native-backup",
       "frames": [
         {
@@ -1843,7 +1843,7 @@
       "permissions": "先确认本机兼容状态；签名成功不代表系统或相关服务支持。",
       "risk": "能力记录、系统界面和服务实际可用性要分开判断。",
       "source": "PresetCatalog.swift#L791-L796",
-      "verification": "正式版已有对应入口，仍需在目标设备上复验。",
+      "verification": "5.8.0 正式版已收录此入口，实际效果仍需在目标设备上复验。",
       "shot": "native-backup",
       "frames": [
         {
@@ -1889,7 +1889,7 @@
       "permissions": "先确认本机兼容状态；签名成功不代表系统或相关服务支持。",
       "risk": "能力记录、系统界面和服务实际可用性要分开判断。",
       "source": "PresetCatalog.swift#L797-L802",
-      "verification": "属于实验项目，未确认所有机型上的实际效果。",
+      "verification": "实验功能。不同机型的实际表现仍待验证。",
       "shot": "native-backup",
       "frames": [
         {
@@ -1924,7 +1924,7 @@
       "english": "System Personalization",
       "alias": "系统个性化 个性化中心／预设管理 快捷功能 收藏 最近使用",
       "status": "verified",
-      "purpose": "调整工具目录顺序、收藏优先和卡片显示。旧名称为系统个性化。",
+      "purpose": "调整工具顺序、收藏优先级和卡片样式。旧版名称为「系统个性化」。",
       "entry": "我的 → 外观与偏好 → 工具排序",
       "conditions": "这不是修改系统图标或状态栏的页面。",
       "steps": "在「我的 → 外观与偏好」打开「工具排序」。旧名称“系统个性化”指的就是这个入口，不是系统主题编辑器。\n在「目录排序」里选按名称、风险、分类或使用频率排序。想让常用项不随整体顺序沉到底部，可再开启「收藏优先」，看目录预览。\n进入更多工具的卡片选项，按实际需要显示或收起分组。看一眼已显示数目，避免把常用组误藏。\n在「诊断分区」用上下箭头调顺序，旁边开关决定该行是否显示。返回更多工具，检查排序与显示是否符合预期。\n若要保存自定义预设，起一个 1 至 32 字的名字，写用途和风险原因，选风险等级与不重复的成员。先阅读检查结果；保存预设只是记录组合，不等于执行。",
@@ -1935,7 +1935,7 @@
       "permissions": "按需授予页面所需权限；只查看说明无需额外授权。",
       "risk": "本版包含此入口，实际结果以本机为准。",
       "source": "FeatureCatalog.swift#L431-L434",
-      "verification": "按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。",
+      "verification": "依据 5.8.0 正式版目录与界面整理。单台设备的结果不代表其他机型。",
       "shot": "native-profile",
       "frames": [
         {
@@ -1971,7 +1971,7 @@
       "permissions": "按需授予页面所需权限；只查看说明无需额外授权。",
       "risk": "使用前核对设备、权限及备份。",
       "source": "FeatureCatalog.swift#L550-L553",
-      "verification": "按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。",
+      "verification": "依据 5.8.0 正式版目录与界面整理。单台设备的结果不代表其他机型。",
       "shot": "native-common",
       "frames": [
         {
@@ -2017,7 +2017,7 @@
       "permissions": "按需授予页面所需权限；只查看说明无需额外授权。",
       "risk": "使用前核对设备、权限及备份。",
       "source": "FeatureCatalog.swift#L554-L557",
-      "verification": "按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。",
+      "verification": "依据 5.8.0 正式版目录与界面整理。单台设备的结果不代表其他机型。",
       "shot": "native-beauty",
       "frames": [
         {
@@ -2042,7 +2042,7 @@
       "english": "App Badges",
       "alias": "红点 消息通知角标",
       "status": "pending",
-      "purpose": "检查和整理应用的红点数量，不会替你阅读消息。",
+      "purpose": "查看和整理应用红点角标，不改变消息的阅读状态。",
       "entry": "首页 → 美化与系统 → 应用红点角标",
       "conditions": "先确认应用通知权限和备份状态。",
       "steps": "打开首页「美化与系统 → 应用红点角标」，用应用名或 Bundle ID 找到目标，先看当前角标。\n返回目标应用核对未读、待办或更新项。若数字确实来自未读消息，优先在原应用处理。\n只是不想看到红点时，在系统「设置 → 通知」选中对应应用，按需调整「标记」。这与锁屏通知、声音是不同选项。\n回到主屏幕核对，再等一条正常的新通知。紫序里的单项数字或文本、清除和全部清除作用范围不同，不要为一个图标选择全局清理。",
@@ -2053,7 +2053,7 @@
       "permissions": "按需授予页面所需权限；只查看说明无需额外授权。",
       "risk": "效果待复验，请以设备上的实际结果为准。",
       "source": "FeatureCatalog.swift#L558-L561",
-      "verification": "正式版已有对应入口，仍需在目标设备上复验。",
+      "verification": "5.8.0 正式版已收录此入口，实际效果仍需在目标设备上复验。",
       "shot": "native-beauty",
       "frames": [
         {
@@ -2089,7 +2089,7 @@
       "permissions": "按需授予页面所需权限；只查看说明无需额外授权。",
       "risk": "效果待复验，请以设备上的实际结果为准。",
       "source": "FeatureCatalog.swift#L562-L565",
-      "verification": "正式版已有对应入口，仍需在目标设备上复验。",
+      "verification": "5.8.0 正式版已收录此入口，实际效果仍需在目标设备上复验。",
       "shot": "native-beauty",
       "frames": [
         {
@@ -2125,7 +2125,7 @@
       "permissions": "按需授予页面所需权限；只查看说明无需额外授权。",
       "risk": "使用前核对设备、权限及备份。",
       "source": "FeatureCatalog.swift#L566-L569",
-      "verification": "按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。",
+      "verification": "依据 5.8.0 正式版目录与界面整理。单台设备的结果不代表其他机型。",
       "shot": "native-files",
       "frames": [
         {
@@ -2150,7 +2150,7 @@
       "english": "WeChat Liquid Glass",
       "alias": "微信液态玻璃 微信与 QQ 液态玻璃 微信 淘宝 小红书 哔哩哔哩 微博 X 企业微信 应用液态玻璃扩展 抖音玻璃",
       "status": "pending",
-      "purpose": "检查微信、QQ 等应用的液态玻璃效果。",
+      "purpose": "查看微信、QQ 等应用的液态玻璃效果，实际显示仍需在目标设备上复验。",
       "entry": "首页 → 常用 → 应用液态玻璃",
       "conditions": "应用版本及可读状态不同；抖音本版仅作探查，不列为支持。",
       "steps": "从首页「常用 → 应用液态玻璃」进入；若在美化中心看到“微信液态玻璃”，它也指向本页。\n按名称确认目标。页面列有微信、QQ、淘宝、小红书、哔哩哔哩、微博、X、企业微信，以及单独标注的抖音。\n把“未检查”“开启”“关闭”和账号明细区分开。查看“批量状态与还原”时注意，批量检查与批量还原不是同一个动作。\n用应用本身提供的外观选项对照，检查底部标签栏、顶部导航和滚动时的文字可读性。对抖音，本版只提供只读检查，不属于批量更改范围。",
@@ -2161,7 +2161,7 @@
       "permissions": "按需授予页面所需权限；只查看说明无需额外授权。",
       "risk": "效果待复验，请以设备上的实际结果为准。",
       "source": "FeatureCatalog.swift#L570-L573",
-      "verification": "正式版已有对应入口，仍需在目标设备上复验。",
+      "verification": "5.8.0 正式版已收录此入口，实际效果仍需在目标设备上复验。",
       "shot": "native-common",
       "frames": [
         {
@@ -2197,7 +2197,7 @@
       "permissions": "按需授予页面所需权限；只查看说明无需额外授权。",
       "risk": "效果待复验，请以设备上的实际结果为准。",
       "source": "FeatureCatalog.swift#L590-L593",
-      "verification": "正式版已有对应入口，仍需在目标设备上复验。",
+      "verification": "5.8.0 正式版已收录此入口，实际效果仍需在目标设备上复验。",
       "shot": "native-enhance",
       "frames": [
         {
@@ -2299,7 +2299,7 @@
       "permissions": "按需授予页面所需权限；只查看说明无需额外授权。",
       "risk": "实验性功能，请先了解限制并保留原始记录。",
       "source": "FeatureCatalog.swift#L610-L613",
-      "verification": "属于实验项目，未确认所有机型上的实际效果。",
+      "verification": "实验功能。不同机型的实际表现仍待验证。",
       "shot": "native-experimental",
       "frames": [
         {
@@ -2335,7 +2335,7 @@
       "permissions": "按需授予页面所需权限；只查看说明无需额外授权。",
       "risk": "保持录音提示可听，在通话双方都同意后再录音。",
       "source": "FeatureCatalog.swift#L626-L629",
-      "verification": "属于实验项目，未确认所有机型上的实际效果。",
+      "verification": "实验功能。不同机型的实际表现仍待验证。",
       "shot": "native-enhance",
       "frames": [
         {
@@ -2371,7 +2371,7 @@
       "permissions": "按需授予页面所需权限；只查看说明无需额外授权。",
       "risk": "实验性功能，请先了解限制并保留原始记录。",
       "source": "FeatureCatalog.swift#L630-L633",
-      "verification": "属于实验项目，未确认所有机型上的实际效果。",
+      "verification": "实验功能。不同机型的实际表现仍待验证。",
       "shot": "native-files",
       "frames": [
         {
@@ -2420,7 +2420,7 @@
       "permissions": "按需授予页面所需权限；只查看说明无需额外授权。",
       "risk": "使用前核对设备、权限及备份。",
       "source": "FeatureCatalog.swift#L638-L641",
-      "verification": "按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。",
+      "verification": "依据 5.8.0 正式版目录与界面整理。单台设备的结果不代表其他机型。",
       "shot": "native-beauty",
       "frames": [
         {
@@ -2445,7 +2445,7 @@
       "english": "Duo Full-Screen Adaptation",
       "alias": "抖音全屏 黑边 内屏 布局 iPhone Duo qpsp",
       "status": "experimental",
-      "purpose": "核对 Duo 全屏适配前后的内容比例、触控和边缘布局。",
+      "purpose": "检查 Duo 内外屏的内容比例、触控和边缘布局。此实验功能仅记录配置与反馈，不强制应用全屏。",
       "entry": "首页 → 解锁与适配 → Duo 全屏适配",
       "conditions": "先确认目标应用版本和原状，保留回退条件。",
       "steps": "进入首页「解锁与适配 → Duo 全屏适配」，在「搜索应用」输入名称。点应用名称进入「兼容性详情」；复核布局不必勾选批量调整。\n先在外屏打开应用，再展开设备，分别转成横屏、竖屏。对比内容宽度、导航按钮和键盘位置，再切到后台并返回。\n完全退出后从内屏重新打开，合上再展开，检查按钮的实际触控区域是否跟着图标移动。\n在「我的实测」分别记外屏、内屏横向、内屏纵向。没有实际试过的方向保留“待实测”。\n抖音横向视频两边有空白不一定是布局错误。重点看顶部频道栏是否重叠，以及底部首页、加号和消息的图标与点击位置是否一致。",
@@ -2481,7 +2481,7 @@
       "kind": "页面",
       "status": "experimental",
       "alias": "Dock 亮边 高光 阴影 边框 透明度 锁屏 平面图标",
-      "purpose": "用示意预览读懂亮边、黑影和滑杆，区分桌面各区域、锁屏与 SwiftUI 控件的材质变化。",
+      "purpose": "通过示意图预览亮边、阴影与滑杆效果，比较桌面、锁屏和 SwiftUI 控件的材质差异。",
       "entry": "首页 → 美化与系统 → 液态玻璃定制",
       "conditions": "先检查原值备份与页面的可用状态。与单独 App 的液态玻璃开关不同。",
       "permissions": "界面明确显示支持时才使用更改选项。",
@@ -2604,7 +2604,7 @@
       "kind": "页面",
       "status": "experimental",
       "alias": "构建号 状态栏 秒针 壁纸视差 禁用 开关",
-      "purpose": "区分本版提供的三个调整项与七个禁用项目，逐项核对状态栏、时钟与壁纸表现。",
+      "purpose": "核对状态栏、时钟与壁纸选项，区分 3 项可调整设置和 7 项已禁用设置。",
       "entry": "首页 → 美化与系统 → 系统调整",
       "conditions": "需要页面判断本机适用，操作前独立保存原值。",
       "permissions": "不支持或不可用项目保持原状，不需要为禁用项购买证书。",
@@ -2647,7 +2647,7 @@
       "english": "App Launch Images",
       "alias": "App 启动图／壁纸管理 开屏画面 启动页 闪屏",
       "status": "conditional",
-      "purpose": "更换受支持 App 启动瞬间显示的图片。",
+      "purpose": "为支持的应用更换启动画面。图标和名称仅供预览。",
       "entry": "首页 → 美化与系统 → 应用启动图",
       "conditions": "目标 App 必须有能读取的启动图；先关闭目标应用并保留原图。",
       "steps": "从首页「美化与系统 → 应用启动图」打开列表，等读取完成；对照图标下的标识确认目标，避免选到同名应用。\n如果列表中已有可读的启动图，点进详情查看原图。需要留底时用「保存当前启动图」，允许添加照片后去相册核对。\n用「选择照片」从自己的相册选图，在草稿里检查人脸、标题和边缘是否被裁掉。没有满意的效果就选「放弃更改」。\n只核对已有配置时先退出目标应用，再重新打开，观察首帧。后台恢复的是上次界面，不适合作为启动图验收依据。",
@@ -2658,7 +2658,7 @@
       "permissions": "按需授予页面所需权限；只查看说明无需额外授权。",
       "risk": "使用前核对设备、权限及备份。",
       "source": "FeatureCatalog.swift#L435-L438",
-      "verification": "按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。",
+      "verification": "依据 5.8.0 正式版目录与界面整理。单台设备的结果不代表其他机型。",
       "shot": "native-beauty",
       "frames": [
         {
@@ -2703,7 +2703,7 @@
       "english": "Wallpaper Studio",
       "alias": "视频壁纸 动态壁纸 spbz",
       "status": "creative",
-      "purpose": "组合背景与透明前景，导出一张静态 PNG。",
+      "purpose": "将背景与透明前景合成为壁纸，导出静态 PNG 图片。",
       "entry": "创作 → 创作工具 → 壁纸工坊",
       "conditions": "「我的作品」导入图片支持 PNG、JPEG、HEIC，单张不超过 5 MB，最长边不超过 4096 像素。",
       "steps": "在「创作 → 创作工具」打开「壁纸工坊」。若想生成视频包，请改搜“视频海报帧导出”，这里处理静态图片。\n选「背景」，先看竖幅预览，把主体和要保留的地平线留在画面内。\n点「选择 PNG 前景」，选抠图结果。观察透明处是否能看见背景；要重新选，可先移除前景。\n拖动横向取景滑块，比较两侧的裁切；偏移过大可按「图层居中」。给顶部时钟和底部操作按钮留出空间。\n点「将 PNG 存储到“文件”」，选目标文件夹与文件名。到“文件”打开成品；想放进紫序作品库可再选「创作 → 我的作品 → 导入 → 导入图片文件」。",
@@ -2714,7 +2714,7 @@
       "permissions": "只选取需要的素材。存到「照片」时按系统提示允许添加，导出到「文件」时确认目标文件夹。",
       "risk": "保留原素材，分享前检查作品内容与隐私。",
       "source": "FeatureCatalog.swift#L470-L473",
-      "verification": "已核对创作工具入口。预览、导出成品和在系统中设置墙纸是三个不同步骤。",
+      "verification": "已核对创作入口。预览、导出和设置系统墙纸需分别完成。",
       "shot": "native-studio",
       "frames": [
         {
@@ -2770,7 +2770,7 @@
       "permissions": "只选取需要的素材。存到「照片」时按系统提示允许添加，导出到「文件」时确认目标文件夹。",
       "risk": "保留原素材，分享前检查作品内容与隐私。",
       "source": "FeatureCatalog.swift#L478-L481",
-      "verification": "已核对创作工具入口。预览、导出成品和在系统中设置墙纸是三个不同步骤。",
+      "verification": "已核对创作入口。预览、导出和设置系统墙纸需分别完成。",
       "shot": "native-studio",
       "frames": [
         {
@@ -2806,7 +2806,7 @@
       "permissions": "只选取需要的素材。存到「照片」时按系统提示允许添加，导出到「文件」时确认目标文件夹。",
       "risk": "保留原素材，分享前检查作品内容与隐私。",
       "source": "FeatureCatalog.swift#L482-L485",
-      "verification": "已核对创作工具入口。预览、导出成品和在系统中设置墙纸是三个不同步骤。",
+      "verification": "已核对创作入口。预览、导出和设置系统墙纸需分别完成。",
       "shot": "native-studio",
       "frames": [
         {
@@ -2842,7 +2842,7 @@
       "permissions": "只选取需要的素材。存到「照片」时按系统提示允许添加，导出到「文件」时确认目标文件夹。",
       "risk": "保留原素材，分享前检查作品内容与隐私。",
       "source": "FeatureCatalog.swift#L486-L489",
-      "verification": "已核对创作工具入口。预览、导出成品和在系统中设置墙纸是三个不同步骤。",
+      "verification": "已核对创作入口。预览、导出和设置系统墙纸需分别完成。",
       "shot": "native-studio",
       "frames": [
         {
@@ -2878,7 +2878,7 @@
       "permissions": "只选取需要的素材。存到「照片」时按系统提示允许添加，导出到「文件」时确认目标文件夹。",
       "risk": "保留原素材，分享前检查作品内容与隐私。",
       "source": "FeatureCatalog.swift#L490-L493",
-      "verification": "已核对创作工具入口。预览、导出成品和在系统中设置墙纸是三个不同步骤。",
+      "verification": "已核对创作入口。预览、导出和设置系统墙纸需分别完成。",
       "shot": "native-studio",
       "frames": [
         {
@@ -2903,7 +2903,7 @@
       "english": "",
       "alias": "视频海报帧导出 视频壁纸生成 动态壁纸 150 帧 tendies",
       "status": "creative",
-      "purpose": "把短视频生成 .tendies 视频壁纸包，或单独提取一张海报 PNG，区分导出、导入和设置墙纸。",
+      "purpose": "将短视频导出为 .tendies 壁纸包，或提取一帧保存为 PNG 海报。导出后需另行导入和设置。",
       "entry": "创作 → 创作工具 → 视频海报帧导出 → 视频壁纸生成",
       "conditions": "按 12、18 或 24 帧每秒规划，帧预算最多 150 帧。",
       "steps": "在「创作」搜索“视频海报帧导出”，进入后的标题是「视频壁纸生成」。点「选择视频」，核对真实时长、画面尺寸及本机屏幕规格。\n选择 12、18 或 24 FPS。预算按时长乘帧率再向上取整，最多 150 帧。举例：5 秒 × 24 = 120 帧；8 秒 × 24 = 192 帧超额，改 18 FPS 则为 144 帧。\n选「标准单向循环」让末尾回到开头，或选「无缝乒乓往返」正放再倒放。区分“循环帧数”和原始“帧预算”。\n只要静态图时点「海报帧」，预览出现后再点「导出海报帧」。它自动取视频中点与第 0.5 秒中较早的时间，并非任意拖动选帧。\n要保留动态文件时选「导出 .tendies」，存到“文件”。只想确认包结构，可用「X-Ray 透视与导出」查看。\n若选择「生成视频壁纸并导入」，等待结果明确显示是否加入壁纸画廊。加入成功后仍需自己到系统「设置 → 墙纸」选择，不会直接替换当前锁屏。",
@@ -2914,7 +2914,7 @@
       "permissions": "只选取需要的素材。存到「照片」时按系统提示允许添加，导出到「文件」时确认目标文件夹。",
       "risk": "保留原素材，分享前检查作品内容与隐私。",
       "source": "FeatureCatalog.swift#L494-L497",
-      "verification": "已核对创作工具入口。预览、导出成品和在系统中设置墙纸是三个不同步骤。",
+      "verification": "已核对创作入口。预览、导出和设置系统墙纸需分别完成。",
       "shot": "native-studio",
       "frames": [
         {
@@ -2950,7 +2950,7 @@
       "permissions": "只选取需要的素材。存到「照片」时按系统提示允许添加，导出到「文件」时确认目标文件夹。",
       "risk": "保留原素材，分享前检查作品内容与隐私。",
       "source": "FeatureCatalog.swift#L498-L501",
-      "verification": "已核对创作工具入口。预览、导出成品和在系统中设置墙纸是三个不同步骤。",
+      "verification": "已核对创作入口。预览、导出和设置系统墙纸需分别完成。",
       "shot": "native-studio",
       "frames": [
         {
@@ -2986,7 +2986,7 @@
       "permissions": "使用自己的素材，仅选择需要的文件或照片。",
       "risk": "只读或预览；导出前检查个人信息。",
       "source": "FeatureCatalog.swift#L502-L505",
-      "verification": "本页按查看、试用或导出说明，不代表已对系统生效。",
+      "verification": "此页仅说明查看、试用或导出方式，不代表系统设置已改变。",
       "shot": "native-studio",
       "frames": [
         {
@@ -3022,7 +3022,7 @@
       "permissions": "使用自己的素材，仅选择需要的文件或照片。",
       "risk": "使用前核对设备、权限及备份。",
       "source": "FeatureCatalog.swift#L506-L509",
-      "verification": "按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。",
+      "verification": "依据 5.8.0 正式版目录与界面整理。单台设备的结果不代表其他机型。",
       "shot": "native-studio",
       "frames": [
         {
@@ -3058,7 +3058,7 @@
       "permissions": "只选取需要的素材。存到「照片」时按系统提示允许添加，导出到「文件」时确认目标文件夹。",
       "risk": "保留原素材，分享前检查作品内容与隐私。",
       "source": "FeatureCatalog.swift#L510-L513",
-      "verification": "已核对创作工具入口。预览、导出成品和在系统中设置墙纸是三个不同步骤。",
+      "verification": "已核对创作入口。预览、导出和设置系统墙纸需分别完成。",
       "shot": "native-studio",
       "frames": [
         {
@@ -3123,7 +3123,7 @@
       "permissions": "仅读取所选内容；导出前确认不含个人资料。",
       "risk": "只读或预览；导出前检查个人信息。",
       "source": "FeatureCatalog.swift#L348-L351",
-      "verification": "本页按查看、试用或导出说明，不代表已对系统生效。",
+      "verification": "此页仅说明查看、试用或导出方式，不代表系统设置已改变。",
       "shot": "native-tools",
       "frames": [
         {
@@ -3148,7 +3148,7 @@
       "english": "SafePatch Simulator",
       "alias": "",
       "status": "readonly",
-      "purpose": "在提交配置之前模拟变更，了解可能影响。",
+      "purpose": "模拟配置变更，预览可能的影响。模拟结果不代表实际写入。",
       "entry": "工具 → 搜索「SafePatch 模拟器」",
       "conditions": "需有可供预览的候选项。",
       "steps": "打开「SafePatch 模拟器」，没有当前设备数据就点「读取本机」。\n在「方案」中切换一键解锁、Apple Intelligence、国行 eSIM 或仅 Siri AI 模式；先选与你目标最接近的一项。\n看「模拟已通过」或「模拟已阻止」，再逐行读阻止原因、警告和「原值 → 目标值」。留意风险标签以及原值是已记录、首次记录还是原本不存在。\n展开「显示前置检查」，核对快照、依赖、冲突、备份与恢复前提。若显示不会更改任何内容，再看「已跳过」里是否已有原生支持。\n切换第二个方案重看字段数量与差异。下方「生效状态」把暂存、文件写入、重启回读和实际验证分开列出。",
@@ -3159,7 +3159,7 @@
       "permissions": "仅读取所选内容；导出前确认不含个人资料。",
       "risk": "只读或预览；导出前检查个人信息。",
       "source": "FeatureCatalog.swift#L352-L355",
-      "verification": "本页按查看、试用或导出说明，不代表已对系统生效。",
+      "verification": "此页仅说明查看、试用或导出方式，不代表系统设置已改变。",
       "shot": "native-check",
       "frames": [
         {
@@ -3195,7 +3195,7 @@
       "permissions": "仅读取所选内容；导出前确认不含个人资料。",
       "risk": "只读或预览；导出前检查个人信息。",
       "source": "FeatureCatalog.swift#L356-L359",
-      "verification": "本页按查看、试用或导出说明，不代表已对系统生效。",
+      "verification": "此页仅说明查看、试用或导出方式，不代表系统设置已改变。",
       "shot": "native-metrics",
       "frames": [
         {
@@ -3231,7 +3231,7 @@
       "permissions": "仅读取所选内容；导出前确认不含个人资料。",
       "risk": "只读或预览；导出前检查个人信息。",
       "source": "FeatureCatalog.swift#L360-L363",
-      "verification": "本页按查看、试用或导出说明，不代表已对系统生效。",
+      "verification": "此页仅说明查看、试用或导出方式，不代表系统设置已改变。",
       "shot": "native-check",
       "frames": [
         {
@@ -3267,7 +3267,7 @@
       "permissions": "仅读取所选内容；导出前确认不含个人资料。",
       "risk": "只读或预览；导出前检查个人信息。",
       "source": "FeatureCatalog.swift#L364-L367",
-      "verification": "本页按查看、试用或导出说明，不代表已对系统生效。",
+      "verification": "此页仅说明查看、试用或导出方式，不代表系统设置已改变。",
       "shot": "native-metrics",
       "frames": [
         {
@@ -3303,7 +3303,7 @@
       "permissions": "仅读取所选内容；导出前确认不含个人资料。",
       "risk": "只读或预览；导出前检查个人信息。",
       "source": "FeatureCatalog.swift#L368-L371",
-      "verification": "本页按查看、试用或导出说明，不代表已对系统生效。",
+      "verification": "此页仅说明查看、试用或导出方式，不代表系统设置已改变。",
       "shot": "native-check",
       "frames": [
         {
@@ -3338,7 +3338,7 @@
       "english": "Smart Fault Diagnosis",
       "alias": "",
       "status": "readonly",
-      "purpose": "将一个具体故障与可能原因对应起来。",
+      "purpose": "根据故障现象查找可能的原因。",
       "entry": "工具 → 搜索「智能故障诊断」",
       "conditions": "先准备复现步骤和出错时间，避免导入敏感日志。",
       "steps": "打开「智能故障诊断」，按提示读取本机。若诊断的是上一次修改，按事实设置「应用后我已重启设备」。\n先看与你现象相符的故障标题与解释，再点「显示详情」找「证据」。核实它引用的是这次记录，而非更早的操作。\n展开看「建议的修复方法」。例如文件缺失应先定位原备份，验证失败要保留文件、暂停恢复，两者处理不同。\n按建议先做只读检查。回「修改后验收」或「配置备份」核对对应记录，再重读看证据是否改变。",
@@ -3349,7 +3349,7 @@
       "permissions": "仅读取所选内容；导出前确认不含个人资料。",
       "risk": "只读或预览；导出前检查个人信息。",
       "source": "FeatureCatalog.swift#L372-L375",
-      "verification": "本页按查看、试用或导出说明，不代表已对系统生效。",
+      "verification": "此页仅说明查看、试用或导出方式，不代表系统设置已改变。",
       "shot": "native-diagnosis",
       "frames": [
         {
@@ -3385,7 +3385,7 @@
       "permissions": "仅读取所选内容；导出前确认不含个人资料。",
       "risk": "只读或预览；导出前检查个人信息。",
       "source": "FeatureCatalog.swift#L376-L379",
-      "verification": "本页按查看、试用或导出说明，不代表已对系统生效。",
+      "verification": "此页仅说明查看、试用或导出方式，不代表系统设置已改变。",
       "shot": "native-check",
       "frames": [
         {
@@ -3421,7 +3421,7 @@
       "permissions": "仅读取所选内容；导出前确认不含个人资料。",
       "risk": "只读或预览；导出前检查个人信息。",
       "source": "FeatureCatalog.swift#L385-L388",
-      "verification": "本页按查看、试用或导出说明，不代表已对系统生效。",
+      "verification": "此页仅说明查看、试用或导出方式，不代表系统设置已改变。",
       "shot": "native-profile",
       "frames": [
         {
@@ -3467,7 +3467,7 @@
       "permissions": "仅读取所选内容；导出前确认不含个人资料。",
       "risk": "只读或预览；导出前检查个人信息。",
       "source": "FeatureCatalog.swift#L389-L392",
-      "verification": "本页按查看、试用或导出说明，不代表已对系统生效。",
+      "verification": "此页仅说明查看、试用或导出方式，不代表系统设置已改变。",
       "shot": "native-logs",
       "frames": [
         {
@@ -3503,7 +3503,7 @@
       "permissions": "仅读取所选内容；导出前确认不含个人资料。",
       "risk": "只读或预览；导出前检查个人信息。",
       "source": "FeatureCatalog.swift#L393-L396",
-      "verification": "本页按查看、试用或导出说明，不代表已对系统生效。",
+      "verification": "此页仅说明查看、试用或导出方式，不代表系统设置已改变。",
       "shot": "native-signing",
       "frames": [
         {
@@ -3528,7 +3528,7 @@
       "english": "Network Diagnostics",
       "alias": "网络诊断 网络探针 风控 风控值 纯净度 IP类型 DNS泄露 DNS泄漏 WebRTC STUN IPv6 ping0 hj",
       "status": "readonly",
-      "purpose": "在本机检查当前网络出口、DNS、IPv6 和 WebRTC 等报告。",
+      "purpose": "在本机查看网络出口、DNS、IPv6 和 WebRTC 检测报告。",
       "entry": "首页 → 常用 → 网络环境检测",
       "conditions": "保持同一网络，先阅读检测会联系的外部服务。",
       "steps": "首页「常用」打开「网络环境检测」。等待「检测中…」结束；本轮完成前不要来回切换网络。\n先核对「当前 IP」、归属地和运营商。页面上的家庭宽带、移动网络、机房等是识别结果，不代表线路一定独享，归属地也不是实时位置。\n阅读「分数怎么来的」，区分哪些项目有返回、哪些缺数据。紫序的风控值和纯净度是本地评估，不是第三方平台的官方打分。\n继续看「泄露检测」的 DNS、WebRTC / STUN、IPv6、时区、语言地区及代理状态。把没有返回的项目单独记下，不当作通过。\n需要复核时保持同一网络，点「重新检测」一次。若结果不一致，记下检测时间、网络类型和异常项目，以便对照同一设备的后续结果。",
@@ -3539,7 +3539,7 @@
       "permissions": "需要联网，第三方服务能看到请求来源。",
       "risk": "只读或预览；导出前检查个人信息。",
       "source": "FeatureCatalog.swift#L397-L400",
-      "verification": "本页按查看、试用或导出说明，不代表已对系统生效。",
+      "verification": "此页仅说明查看、试用或导出方式，不代表系统设置已改变。",
       "shot": "native-common",
       "frames": [
         {
@@ -3612,7 +3612,7 @@
       "permissions": "仅读取所选内容；导出前确认不含个人资料。",
       "risk": "只读或预览；导出前检查个人信息。",
       "source": "FeatureCatalog.swift#L407-L410",
-      "verification": "本页按查看、试用或导出说明，不代表已对系统生效。",
+      "verification": "此页仅说明查看、试用或导出方式，不代表系统设置已改变。",
       "shot": "native-check",
       "frames": [
         {
@@ -3648,7 +3648,7 @@
       "permissions": "仅读取所选内容；导出前确认不含个人资料。",
       "risk": "只读或预览；导出前检查个人信息。",
       "source": "FeatureCatalog.swift#L411-L414",
-      "verification": "本页按查看、试用或导出说明，不代表已对系统生效。",
+      "verification": "此页仅说明查看、试用或导出方式，不代表系统设置已改变。",
       "shot": "native-check",
       "frames": [
         {
@@ -3684,7 +3684,7 @@
       "permissions": "检查会联系所选服务，不要在地址栏粘贴私有订阅。",
       "risk": "只读或预览；导出前检查个人信息。",
       "source": "FeatureCatalog.swift#L415-L418",
-      "verification": "本页按查看、试用或导出说明，不代表已对系统生效。",
+      "verification": "此页仅说明查看、试用或导出方式，不代表系统设置已改变。",
       "shot": "native-connection",
       "frames": [
         {
@@ -3720,7 +3720,7 @@
       "permissions": "仅读取所选内容；导出前确认不含个人资料。",
       "risk": "只读或预览；导出前检查个人信息。",
       "source": "FeatureCatalog.swift#L449-L452",
-      "verification": "本页按查看、试用或导出说明，不代表已对系统生效。",
+      "verification": "此页仅说明查看、试用或导出方式，不代表系统设置已改变。",
       "shot": "native-reports",
       "frames": [
         {
@@ -3756,7 +3756,7 @@
       "permissions": "仅读取所选内容；导出前确认不含个人资料。",
       "risk": "只读或预览；导出前检查个人信息。",
       "source": "FeatureCatalog.swift#L453-L456",
-      "verification": "本页按查看、试用或导出说明，不代表已对系统生效。",
+      "verification": "此页仅说明查看、试用或导出方式，不代表系统设置已改变。",
       "shot": "native-metrics",
       "frames": [
         {
@@ -3792,7 +3792,7 @@
       "permissions": "仅读取所选内容；导出前确认不含个人资料。",
       "risk": "只读或预览；导出前检查个人信息。",
       "source": "FeatureCatalog.swift#L462-L465",
-      "verification": "本页按查看、试用或导出说明，不代表已对系统生效。",
+      "verification": "此页仅说明查看、试用或导出方式，不代表系统设置已改变。",
       "shot": "native-metrics",
       "frames": [
         {
@@ -3828,7 +3828,7 @@
       "permissions": "外部查询服务可以看到此次连接来源。",
       "risk": "只读或预览；导出前检查个人信息。",
       "source": "FeatureCatalog.swift#L466-L469",
-      "verification": "本页按查看、试用或导出说明，不代表已对系统生效。",
+      "verification": "此页仅说明查看、试用或导出方式，不代表系统设置已改变。",
       "shot": "native-connection",
       "frames": [
         {
@@ -3853,7 +3853,7 @@
       "english": "True Cache Cleaner",
       "alias": "真清缓存与容器管理 清理 空间 释放缓存",
       "status": "conditional",
-      "purpose": "测量紫序缓存，核实清理前后的实际空间。",
+      "purpose": "测量缓存大小，对比清理前后的可用空间。",
       "entry": "首页 → 文件与清理 → 真清缓存",
       "conditions": "先确认文件和作品已备份；缓存删除不等于卸载或清空应用。",
       "steps": "进入「真清缓存」，先看「紫序自身缓存」，点「测量紫序缓存」。等待可清理数量和大小出现。\n核对可清理与受保护的区别。若只想知道占用，到这里就可以退出；不是所有应用数据都属于缓存。\n决定释放空间时，点「清理紫序缓存」，在「清理紫序自身缓存？」对话框中再次核对目标后才点「确认清理」。\n看结果中的已删除、释放量、跳过受保护和失败数量。再测一次，用同一页面的结果做前后对比。",
@@ -3864,7 +3864,7 @@
       "permissions": "清理会删除文件。不要把原始文档或离线唯一副本当作缓存。",
       "risk": "使用前核对设备、权限及备份。",
       "source": "FeatureCatalog.swift#L598-L601",
-      "verification": "按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。",
+      "verification": "依据 5.8.0 正式版目录与界面整理。单台设备的结果不代表其他机型。",
       "shot": "native-common",
       "frames": [
         {
@@ -3899,7 +3899,7 @@
       "kind": "页面",
       "status": "readonly",
       "alias": "电池 电芯 功率 瓦数 温度 PD 充电器 电流 电压 充电诊断",
-      "purpose": "看懂充电器标称功率、协议上限、适配器实测输入与电芯功率，分辨测量值和估算值。",
+      "purpose": "对照充电器标称功率、协议上限、适配器输入和电芯功率，区分实测值与估算值。",
       "entry": "首页 → 实验功能 → 充电速率",
       "conditions": "接上正常工作的充电器，保持设备状态相近再比较读数。",
       "permissions": "只读；不同设备可用的测量项有差异。",
@@ -4002,7 +4002,7 @@
       "permissions": "仅读取所选内容；导出前确认不含个人资料。",
       "risk": "只读或预览；导出前检查个人信息。",
       "source": "FeatureCatalog.swift#L427-L430",
-      "verification": "本页按查看、试用或导出说明，不代表已对系统生效。",
+      "verification": "此页仅说明查看、试用或导出方式，不代表系统设置已改变。",
       "shot": "native-backup",
       "frames": [
         {
@@ -4038,7 +4038,7 @@
       "permissions": "按需授予页面所需权限；只查看说明无需额外授权。",
       "risk": "使用前核对设备、权限及备份。",
       "source": "FeatureCatalog.swift#L419-L422",
-      "verification": "按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。",
+      "verification": "依据 5.8.0 正式版目录与界面整理。单台设备的结果不代表其他机型。",
       "shot": "native-backup",
       "frames": [
         {
@@ -4073,7 +4073,7 @@
       "english": "Backups",
       "alias": "备份 备份管理 首次备份 导入 恢复到设备",
       "status": "conditional",
-      "purpose": "为紫序配置保留可验证的副本，区分导入和真正恢复。",
+      "purpose": "保存并验证紫序配置副本。导入备份不等于恢复配置。",
       "entry": "首页 → 常用 → 备份，或我的 → 备份与恢复 → 配置备份",
       "conditions": "请同时做好整机备份。配置备份不等于整机、网络资料或桌面布局备份。",
       "steps": "打开「配置备份」，先读「备份范围」，点「创建备份」。灰色时检查是否已经读取设备、是否有任务正在进行。\n在列表找到新卡片，核对日期、来源、版本和大小。点星标收藏，再点「备份备注」写清用途，例如「更新前 · 尚未调整外观」。\n点「查看备份内容」辨认字段，再用「对比当前设备配置」检查差异。只想核对内容时，不需要进入「恢复到设备」。\n要保留可回退的文件，在同机原件上点「导出备份 → 完整导出」，保存到自己控制的私人目录。确认在「文件」中能找到副本，再继续别的操作。\n日后需要导入时点「选择配置备份文件」，一次选一份原始完整文件。阅读类型、原备份时间、验证结果和差异；选「保存到本地副本」或「稍后恢复」可先把导入与恢复分开。\n确认确实要覆盖当前设备配置时，先为现在的状态另存备份。找准要回退的卡片，点「恢复到设备」，检查差异后再确认。仅保存到工作区不等于恢复到设备。\n查看「最近一次恢复」与「上次恢复报告」，逐项确认哪些步骤通过。需要重启时先重启、回读，再点「重新验收」，最后查看系统对应功能。",
@@ -4084,7 +4084,7 @@
       "permissions": "涉及本机配置，备份仅自己保存，不要发送到公共群或公开网盘。",
       "risk": "使用前核对设备、权限及备份。",
       "source": "FeatureCatalog.swift#L423-L426",
-      "verification": "按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。",
+      "verification": "依据 5.8.0 正式版目录与界面整理。单台设备的结果不代表其他机型。",
       "shot": "native-backup",
       "frames": [
         {
@@ -4159,7 +4159,7 @@
       "permissions": "迁移包可能含私人资料，请使用本机受保护的储存位置。",
       "risk": "使用前核对设备、权限及备份。",
       "source": "FeatureCatalog.swift#L614-L617",
-      "verification": "按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。",
+      "verification": "依据 5.8.0 正式版目录与界面整理。单台设备的结果不代表其他机型。",
       "shot": "native-files",
       "frames": [
         {
@@ -4195,7 +4195,7 @@
       "permissions": "按需授予页面所需权限；只查看说明无需额外授权。",
       "risk": "使用前核对设备、权限及备份。",
       "source": "FeatureCatalog.swift#L634-L637",
-      "verification": "按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。",
+      "verification": "依据 5.8.0 正式版目录与界面整理。单台设备的结果不代表其他机型。",
       "shot": "native-beauty",
       "frames": [
         {
@@ -4231,7 +4231,7 @@
       "permissions": "按需授予页面所需权限；只查看说明无需额外授权。",
       "risk": "使用前核对设备、权限及备份。",
       "source": "FeatureCatalog.swift#L646-L649",
-      "verification": "按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。",
+      "verification": "依据 5.8.0 正式版目录与界面整理。单台设备的结果不代表其他机型。",
       "shot": "native-diagnosis",
       "frames": [
         {
@@ -4267,7 +4267,7 @@
       "permissions": "仅查看历史与设备状态，保留原设置。",
       "risk": "仅核对现状，不更改硬件身份或安全功能。",
       "source": "PresetCatalog.swift#L804-L809",
-      "verification": "属于实验项目，未确认所有机型上的实际效果。",
+      "verification": "实验功能。不同机型的实际表现仍待验证。",
       "shot": "native-backup",
       "frames": [
         {
@@ -4313,7 +4313,7 @@
       "permissions": "仅查看历史与设备状态，保留原设置。",
       "risk": "仅核对现状，不更改硬件身份或安全功能。",
       "source": "PresetCatalog.swift#L808-L813",
-      "verification": "属于实验项目，未确认所有机型上的实际效果。",
+      "verification": "实验功能。不同机型的实际表现仍待验证。",
       "shot": "native-backup",
       "frames": [
         {
@@ -4359,7 +4359,7 @@
       "permissions": "仅查看历史与设备状态，保留原设置。",
       "risk": "仅核对现状，不更改硬件身份或安全功能。",
       "source": "PresetCatalog.swift#L812-L817",
-      "verification": "属于实验项目，未确认所有机型上的实际效果。",
+      "verification": "实验功能。不同机型的实际表现仍待验证。",
       "shot": "native-backup",
       "frames": [
         {
@@ -4405,7 +4405,7 @@
       "permissions": "仅查看历史与设备状态，保留原设置。",
       "risk": "仅核对现状，不更改硬件身份或安全功能。",
       "source": "PresetCatalog.swift#L816-L821",
-      "verification": "属于实验项目，未确认所有机型上的实际效果。",
+      "verification": "实验功能。不同机型的实际表现仍待验证。",
       "shot": "native-backup",
       "frames": [
         {
@@ -4451,7 +4451,7 @@
       "permissions": "按需授予页面所需权限；只查看说明无需额外授权。",
       "risk": "使用前核对设备、权限及备份。",
       "source": "FeatureCatalog.swift#L439-L442",
-      "verification": "按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。",
+      "verification": "依据 5.8.0 正式版目录与界面整理。单台设备的结果不代表其他机型。",
       "shot": "native-files",
       "frames": [
         {
@@ -4487,7 +4487,7 @@
       "permissions": "按需授予页面所需权限；只查看说明无需额外授权。",
       "risk": "使用前核对设备、权限及备份。",
       "source": "FeatureCatalog.swift#L514-L517",
-      "verification": "按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。",
+      "verification": "依据 5.8.0 正式版目录与界面整理。单台设备的结果不代表其他机型。",
       "shot": "native-metrics",
       "frames": [
         {
@@ -4523,7 +4523,7 @@
       "permissions": "仅读取所选内容；导出前确认不含个人资料。",
       "risk": "只读或预览；导出前检查个人信息。",
       "source": "FeatureCatalog.swift#L518-L521",
-      "verification": "本页按查看、试用或导出说明，不代表已对系统生效。",
+      "verification": "此页仅说明查看、试用或导出方式，不代表系统设置已改变。",
       "shot": "native-logs",
       "frames": [
         {
@@ -4559,7 +4559,7 @@
       "permissions": "按需授予页面所需权限；只查看说明无需额外授权。",
       "risk": "使用前核对设备、权限及备份。",
       "source": "FeatureCatalog.swift#L594-L597",
-      "verification": "按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。",
+      "verification": "依据 5.8.0 正式版目录与界面整理。单台设备的结果不代表其他机型。",
       "shot": "native-files",
       "frames": [
         {
@@ -4595,7 +4595,7 @@
       "permissions": "按需授予页面所需权限；只查看说明无需额外授权。",
       "risk": "实验性功能，请先了解限制并保留原始记录。",
       "source": "FeatureCatalog.swift#L606-L609",
-      "verification": "属于实验项目，未确认所有机型上的实际效果。",
+      "verification": "实验功能。不同机型的实际表现仍待验证。",
       "shot": "native-experimental",
       "frames": [
         {
@@ -4631,7 +4631,7 @@
       "permissions": "按需授予页面所需权限；只查看说明无需额外授权。",
       "risk": "使用前核对设备、权限及备份。",
       "source": "FeatureCatalog.swift#L618-L621",
-      "verification": "按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。",
+      "verification": "依据 5.8.0 正式版目录与界面整理。单台设备的结果不代表其他机型。",
       "shot": "native-files",
       "frames": [
         {
@@ -4667,7 +4667,7 @@
       "permissions": "需要本地网络权限；不通过这个入口传输证书、密钥或订阅资料。",
       "risk": "使用前核对设备、权限及备份。",
       "source": "FeatureCatalog.swift#L622-L625",
-      "verification": "按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。",
+      "verification": "依据 5.8.0 正式版目录与界面整理。单台设备的结果不代表其他机型。",
       "shot": "native-signing",
       "frames": [
         {
@@ -4692,7 +4692,7 @@
       "english": "Global High Refresh",
       "alias": "首页重排与全局高刷 120帧 120Hz 120fps 高刷 画中画 PiP",
       "status": "experimental",
-      "purpose": "观察画中画运行时的自适应刷新表现，不是强制所有 App 锁定 120 帧。",
+      "purpose": "观察画中画运行时的自适应刷新率。此实验功能不保证所有应用以 120 帧运行。",
       "entry": "首页 → 常用 → 全局高刷",
       "conditions": "需显示屏、系统和目标应用支持。本版透明小窗效果待复验。",
       "steps": "从首页「常用」打开「全局高刷」。先在未启动时用固定列表滚动几次，作为对比基准。\n读「使用前须知」，在小窗模式中先看视频通话型透明小窗。播放型小窗尺寸可能较大，不同机型视觉效果有差异。\n保持紫序在前台，点「启动画中画」。等待状态显示已启动；若还在等待系统就绪，不要重复触发。\n看「实时诊断」的模式状态、小窗尺寸和实测帧率。区分小窗内容的入队帧率与显示链接的采样值。\n回到刚才的列表重复同样滚动，比较耗电、发热和流畅度。结束后回紫序点「停止画中画」。",
@@ -4703,7 +4703,7 @@
       "permissions": "按需授予页面所需权限；只查看说明无需额外授权。",
       "risk": "实验性功能，请先了解限制并保留原始记录。",
       "source": "FeatureCatalog.swift#L650-L653",
-      "verification": "属于实验项目，未确认所有机型上的实际效果。",
+      "verification": "实验功能。不同机型的实际表现仍待验证。",
       "shot": "native-display",
       "frames": [
         {
@@ -4785,7 +4785,7 @@
       "permissions": "仅读取所选内容；导出前确认不含个人资料。",
       "risk": "只读或预览；导出前检查个人信息。",
       "source": "FeatureCatalog.swift#L658-L661",
-      "verification": "本页按查看、试用或导出说明，不代表已对系统生效。",
+      "verification": "此页仅说明查看、试用或导出方式，不代表系统设置已改变。",
       "shot": "native-signing",
       "frames": [
         {
@@ -4821,7 +4821,7 @@
       "permissions": "按需授予页面所需权限；只查看说明无需额外授权。",
       "risk": "使用前核对设备、权限及备份。",
       "source": "FeatureCatalog.swift#L662-L665",
-      "verification": "按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。",
+      "verification": "依据 5.8.0 正式版目录与界面整理。单台设备的结果不代表其他机型。",
       "shot": "native-signing",
       "frames": [
         {
@@ -4867,7 +4867,7 @@
       "permissions": "不在教程、群聊或反馈中输入 API 密钥、账户密码或聊天记录。",
       "risk": "效果待复验，请以设备上的实际结果为准。",
       "source": "FeatureCatalog.swift#L666-L669",
-      "verification": "正式版已有对应入口，仍需在目标设备上复验。",
+      "verification": "5.8.0 正式版已收录此入口，实际效果仍需在目标设备上复验。",
       "shot": "native-signing",
       "frames": [
         {
@@ -4892,7 +4892,7 @@
       "english": "dvt.catalog.title",
       "alias": "DVT 开发者定位模拟 模拟定位 地图",
       "status": "conditional",
-      "purpose": "为自己的开发与测试场景核对连接及模拟位置状态。",
+      "purpose": "在开发测试中核对设备连接与模拟位置状态。",
       "entry": "首页 → 网络与代理 → 虚拟定位",
       "conditions": "需要设备开发环境和有效的本机连接。验证素材不展示真实坐标。",
       "steps": "从「网络与代理」打开虚拟定位，看当前连接和模拟状态。系统要求开发环境时，先按官方开发文档确认本机条件。\n在地图中选取测试位置，先检查经纬方向、缩放和预览。路线测试可选择自己的 GPX 文件，核对起点和终点。\n一次只测试一种模式。先在自己的测试应用中记录静止位置响应，再做短距离路径回放，观察更新频率。\n使用摇杆前分清选点与模拟运行状态；松开摇杆只是停止移动，不等于会话已结束。\n点停止并等待模拟状态退出，回自己的测试应用重新请求一次定位，核对恢复情况。",
@@ -4903,7 +4903,7 @@
       "permissions": "按需授予页面所需权限；只查看说明无需额外授权。",
       "risk": "使用前核对设备、权限及备份。",
       "source": "FeatureCatalog.swift#L678-L681",
-      "verification": "按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。",
+      "verification": "依据 5.8.0 正式版目录与界面整理。单台设备的结果不代表其他机型。",
       "shot": "native-common",
       "frames": [
         {
@@ -4939,7 +4939,7 @@
       "permissions": "仅读取所选内容；导出前确认不含个人资料。",
       "risk": "只读或预览；导出前检查个人信息。",
       "source": "AuroraFeatureRegistry.swift#L403-L408",
-      "verification": "本页按查看、试用或导出说明，不代表已对系统生效。",
+      "verification": "此页仅说明查看、试用或导出方式，不代表系统设置已改变。",
       "shot": "native-tools",
       "frames": [
         {
@@ -4975,7 +4975,7 @@
       "permissions": "按需授予页面所需权限；只查看说明无需额外授权。",
       "risk": "本版包含此入口，实际结果以本机为准。",
       "source": "AuroraFeatureRegistry.swift#L417-L422",
-      "verification": "按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。",
+      "verification": "依据 5.8.0 正式版目录与界面整理。单台设备的结果不代表其他机型。",
       "shot": "native-backup",
       "frames": [
         {
@@ -5000,7 +5000,7 @@
       "english": "VPN connection",
       "alias": "内置 VPN 与规则导入 分流 内置VPN 规则 隧道",
       "status": "conditional",
-      "purpose": "使用已配置的个人节点，查看系统 VPN 状态和规则选择。",
+      "purpose": "在 Full 版中使用已配置的个人节点，核对系统 VPN 状态与分流规则。",
       "entry": "网络 → VPN 连接",
       "conditions": "限 Full 版，主程序及隧道扩展需要匹配的签名与 packet-tunnel 权限。",
       "steps": "在「签名体检」确认装的是 Full，描述文件允许 Packet Tunnel，隧道扩展没有在重签时被删。先记录原有 VPN 和按需连接设置。\n打开「网络 → 节点」。先在当前分组测试一条可用线路，记录名称及结果，退出其他正在占用系统 VPN 的连接。\n在「VPN 连接」核对所选节点与当前模式。初次使用先保留默认 DNS 与规则，不要同时导入多组自定义规则。\n点「连接」。首次出现系统添加 VPN 配置的请求，只在确认发起方和用途后允许，并由本人在手机上完成验证。\n等状态从「连接中」转为「已连接」。回网络概览查看连接时间与已测出口，打开常用网站实际加载，再用网络环境检测复核。\n需要切换时先保存正在上传的内容。若页面提示先断开，点「断开」等待结束，再选新线路重连；最后核对出口与应用访问。",
@@ -5011,7 +5011,7 @@
       "permissions": "只使用可信来源的配置，订阅凭据、节点地址和密钥不要公开。",
       "risk": "使用前核对设备、权限及备份。",
       "source": "AuroraFeatureRegistry.swift#L430-L435",
-      "verification": "按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。",
+      "verification": "依据 5.8.0 正式版目录与界面整理。单台设备的结果不代表其他机型。",
       "shot": "native-common",
       "frames": [
         {
@@ -5066,7 +5066,7 @@
       "english": "Node subscriptions",
       "alias": "网络中心 订阅 导入节点 资料库 节点购买 购买节点 订阅链接 二维码 节点导入 剩余流量 自动更新 订阅过期",
       "status": "conditional",
-      "purpose": "整理自己的订阅和节点，区分刷新成功与 VPN 连接。",
+      "purpose": "管理订阅与节点，分别核对订阅刷新结果和 VPN 连接状态。",
       "entry": "网络 → 资料库 → 导入节点或订阅",
       "conditions": "需要本人有效的服务资料。使用内置隧道另需 Full 版及对应权限。",
       "steps": "打开「网络 → 资料库 → 导入节点或订阅」。要管理已有来源，先看「我的订阅」，避免反复添加同一个地址。\n选对应的导入类型。链接用「从剪贴板粘贴」，本地配置点「从文件导入」。用二维码时可选相册或相机，识别后内容只会填入输入框。\n输入订阅名称，检查来源域名和内容类型。若单行地址触发用途选择，提供方发的是订阅就选「作为订阅地址导入」；不确定先取消并询问提供方。\n点「导入」，读完成功、跳过和不支持项目的提示。返回「我的订阅」确认该来源已启用、本次节点数和上次成功时间。\n进入「节点」，清除旧筛选，按分组或名称找到刚导入的一条，点「测试」。测试建连和启用系统 VPN 是两件事。\n可刷新来源可在「我的订阅」单独更新。多个来源一起更新后，先看各自结果，再点「仅重试失败项」。本地静态文件要重新取得新版。",
@@ -5077,7 +5077,7 @@
       "permissions": "刷新时会访问相应服务；公开截图前隐藏订阅地址、二维码与账户。",
       "risk": "使用前核对设备、权限及备份。",
       "source": "AuroraFeatureRegistry.swift#L438-L443",
-      "verification": "按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。",
+      "verification": "依据 5.8.0 正式版目录与界面整理。单台设备的结果不代表其他机型。",
       "shot": "native-network",
       "frames": [
         {
@@ -5133,7 +5133,7 @@
       "permissions": "按需授予页面所需权限；只查看说明无需额外授权。",
       "risk": "本版包含此入口，实际结果以本机为准。",
       "source": "AuroraFeatureRegistry.swift#L445-L450",
-      "verification": "按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。",
+      "verification": "依据 5.8.0 正式版目录与界面整理。单台设备的结果不代表其他机型。",
       "shot": "native-update",
       "frames": [
         {
@@ -5158,7 +5158,7 @@
       "english": "Signing & renewal",
       "alias": "签名 自动续签 补签 免费签 Apple ID 证书 到期提醒 证书购买 签名购买 到期 个人团队 免费签名 描述文件 p12 mobileprovision",
       "status": "conditional",
-      "purpose": "核对个人应用签名，查看到期提醒和续签结果。",
+      "purpose": "查看应用签名的到期时间、续签提醒和刷新结果。",
       "entry": "首页 → 常用 → 签名与自动续签，或「我的 → 应用签名」",
       "conditions": "仅处理自己有权安装的 IPA。免费 Apple 账户优先选 Free，续签能力取决于工具和权限。",
       "steps": "准备自己有权签名的原始 IPA。到正式版下载页核对版本、包型及签名前的 SHA-256；保留原包、旧版数据和到期记录。\n在「我的 → 应用签名」或首页「签名与自动续签」确认当前安装团队与可用签名方式。使用个人团队时优先为 Free 签名。\n使用自己的证书时核对证书有效期、配套描述文件、应用标识和设备范围。证书密码、Apple 账户验证都在本人设备上完成。\n导入待签 IPA，核对原包名与拟安装的包名。需要覆盖时应与已有版本的团队、标识保持匹配；若将形成另一份安装，先停下核查。\n查看扩展清单再点「签名并安装」。等待签名和系统安装分别完成。首次启动检查版本、签名体检及原有数据是否保留。\n在续签记录里看到期时间，必要时先「立即续签」。到期日确实延后后，再按需开启自动续签，留一个到期前的提醒。",
@@ -5169,7 +5169,7 @@
       "permissions": "签名私钥、描述文件、账户密码和验证码仅留在可信设备。",
       "risk": "使用前核对设备、权限及备份。",
       "source": "AuroraFeatureRegistry.swift#L460-L465",
-      "verification": "按 5.8.0 正式版目录和界面整理，单机结果不代表全部设备。",
+      "verification": "依据 5.8.0 正式版目录与界面整理。单台设备的结果不代表其他机型。",
       "shot": "native-common",
       "frames": [
         {

@@ -29,7 +29,7 @@
   }
 }
 
-// Compatibility: minimum iOS 26.0; core features best on iOS 27.0-27.2.1.
+// Keep the 5.8 handbook's boundaries separate from the current compatibility matrix.
 const form=document.querySelector('[data-compat-form]');
 if(form){
   const data=JSON.parse(document.querySelector('#compat-data').textContent);
@@ -46,15 +46,27 @@ if(form){
     const v=number(ios),beta=Number(ios.split(' ')[2]||0);
     const below=data.minimum&&v<number(data.minimum);
     const special=v===number('27.3')&&beta===1;
-    const blocked=v>=number('27.3')&&!special;
+    const legacyBlocked=v>=number('27.3')&&!special;
+    const reported=!beta&&(v===number('27.3')||v===number('27.3.1'));
+    const preview=beta&&v===number('27.4');
     const usual=!beta&&v>=number(data.testedMinimum)&&v<=number('27.2.1');
     const context=document.createElement('p');
     if(below)context.textContent=`低于正式版安装要求 iOS ${data.minimum}。请勿按此版本的安装教程操作。`;
     else if(!data.minimum)context.textContent='暂无当前版本已确认的最低系统要求，请核对下载页。';
-    else if(blocked)context.textContent='达到安装门槛。自 iOS 27.3 beta 2 起（含正式版），紫序 5.8 不支持 MobileGestalt 核心新写入，原有修改可能重置。更换证书不会改变系统限制。';
-    else if(special)context.textContent='达到安装门槛。项目单独列出 27.3 beta 1，请核对具体构建；这项说明不适用于 beta 2 或正式版。';
-    else if(usual)context.textContent='达到安装门槛，处于核心预设主要适用范围 iOS 27.0–27.2.1。仍需核对机型、权限与服务资格。27.2.1 已关闭签名，停在此版本请勿升级或恢复。';
-    else context.textContent='达到安装门槛，但不在已列出的核心预设主要适用范围（iOS 27.0–27.2.1）。请单独核对系统构建。';
+    else {
+      const current=reported?'项目记录了此系统版本的核心读写实测，仍需核对机型与权限。'
+        :preview?'27.4 Beta 在项目列出的范围内，具体功能以本机运行结果为准。'
+        :'请按机型、系统构建和权限核对目标功能。';
+      const reference=legacyBlocked?'从 27.3 beta 2 起不支持核心新写入。'
+        :special?'27.3 仅单独列出 beta 1，需核对构建。'
+        :usual?'处于核心预设主要适用范围 iOS 27.0–27.2.1。':'不在核心预设主要适用范围内。';
+      context.textContent=`达到安装门槛。${current}`;
+      if(keys.some(key=>data.features.find(item=>item.key===key)?.scope==='core')){
+        const legacy=document.createElement('small');
+        legacy.textContent='旧版教程（紫序 5.8）：'+reference;
+        context.append(legacy);
+      }
+    }
     result.append(context);
     for(const key of keys){
       const item=data.features.find(f=>f.key===key);
@@ -67,17 +79,16 @@ if(form){
         :!data.minimum?'安装门槛待核对'
         :item.scope==='carrier'?'由运营商确认'
         :!core?'单项条件另查'
-        :blocked?'不支持核心新写入'
-        :special?'仅 beta 1 · 核对构建'
-        :usual?'主要适用范围内 · 待核对':'范围外 · 待核对';
+        :reported?'有系统版本记录 · 机型待核对'
+        :preview?'Beta · 需本机验证':'需核对本机条件';
       note.textContent=below?'当前系统低于此版最低要求。':item.condition;
-      if(!below&&blocked&&['apple','siri','ai'].includes(key))note.textContent+=' 这项限制不代表系统原生功能不可用。';
-      if(!below&&blocked&&key==='esim')note.textContent+=' 已装套餐可能仍可使用；本版不支持通过紫序新增配置。';
+      if(!below&&['apple','siri','ai'].includes(key))note.textContent+=' 系统原生服务需另行确认。';
+      if(!below&&key==='esim')note.textContent+=' 配置记录不代表套餐已激活。';
       row.append(label,title,note);
       result.append(row);
     }
     const source=document.createElement('small');
-    source.textContent='本页只对照公开版本条件，没有在该机型和地区实测。';
+    source.textContent='结果依据公开条件整理，不代表此机型和地区已有实测记录。';
     result.append(source);
     result.hidden=false;
   }

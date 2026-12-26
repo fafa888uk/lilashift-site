@@ -16,31 +16,16 @@ addEventListener('hashchange',forwardTour);
 forwardTour();
 
 const header=document.querySelector('.top');
-const dock=document.querySelector('.dock');
-const primary=document.querySelector('[data-primary]');
-const dockEnd=document.getElementById('compatibility')||document.getElementById('versions');
 let queued=false;
 function updateChrome(){
   queued=false;
   header?.toggleAttribute('data-scrolled',scrollY>8);
-  if(!dock||!primary||!dockEnd)return;
-  const editing=document.activeElement?.matches('input,select,textarea,[contenteditable=true]');
-  const playing=document.querySelector('.screening video');
-  const overVideo=playing&&playing.getBoundingClientRect().top<innerHeight&&playing.getBoundingClientRect().bottom>0;
-  const visible=!overVideo&&primary.getBoundingClientRect().bottom<=header.getBoundingClientRect().bottom
-    && dockEnd.getBoundingClientRect().top>=innerHeight && !editing
-    && !document.querySelector('dialog[open],#main-nav[data-open]')
-    && !document.fullscreenElement && (!window.visualViewport || window.visualViewport.height>innerHeight*.72);
-  dock.hidden=!visible;
 }
 function scheduleChrome(){
   if(!queued){queued=true;requestAnimationFrame(updateChrome)}
 }
-for(const name of ['pageshow','scroll','resize','focusin','focusout','fullscreenchange'])addEventListener(name,scheduleChrome,{passive:true});
-window.visualViewport?.addEventListener('resize',scheduleChrome);
-document.addEventListener('close',scheduleChrome,true);
-document.addEventListener('toggle',scheduleChrome,true);
-if(window.ResizeObserver&&dock)new ResizeObserver(scheduleChrome).observe(document.querySelector('main'));
+for(const name of ['pageshow','scroll'])addEventListener(name,scheduleChrome,{passive:true});
+
 updateChrome();
 if(/MicroMessenger|QQ\//i.test(navigator.userAgent)){
   for(const hint of document.querySelectorAll('.browser-tip'))hint.hidden=false;
@@ -52,9 +37,9 @@ const mobile = matchMedia('(max-width: 960px)');
 function setMenu(open, focus=false){
   if(!nav||!menu)return;
   nav.toggleAttribute('data-open',open);
+  if(!open)nav.querySelector('.extra-nav').open=false;
   menu.setAttribute('aria-expanded',String(open));
   menu.setAttribute('aria-label',open?'关闭导航':'打开导航');
-  scheduleChrome();
   if(focus)menu.focus();
 }
 if(menu&&nav){
@@ -207,6 +192,7 @@ if(query&&cat){
      readerBody.replaceChildren();
      return;
    }
+   reader.scrollTop=0;
    readerTitle.textContent=row.querySelector('.feature-title').textContent;
    readerCategory.textContent=row.dataset.category.split(' · ').at(-1);
    const body=row.querySelector('.feature-body');
@@ -266,6 +252,7 @@ if(query&&cat){
    for(const group of sections){
      const total=visibleByCategory.get(group.dataset.guideGroup)??0;
      group.hidden=total===0;
+     group.toggleAttribute('data-single',total===1);
      group.querySelector('[data-guide-group-count]').textContent=total+' 项';
    }
    const countFor=category=>category?(matchedByCategory.get(category)??0):matches;

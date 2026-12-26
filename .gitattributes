@@ -8,6 +8,7 @@
 *.webmanifest text eol=lf
 *.yml text eol=lf
 *.xml text eol=lf
+robots.txt text eol=lf
 *.md text eol=lf
 *.mp4 binary
 *.webp binary

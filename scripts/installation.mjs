@@ -14,10 +14,10 @@ export function installation({e,a,btn,opt,copy,dev,install,stable,primaryDownloa
   const steps=rows=>`<ol class="install-steps">${rows.map(([name,body])=>`<li><strong>${e(name)}</strong>${body}</li>`).join('')}</ol>`;
   const docs=(url,title)=>a(url,title+' ↗','text-link');
   const finish=`<div class="actions">${link('first-use','已装好，看看怎么用 →')}${link('troubleshoot','安装遇到问题')}</div>`;
-  const getIPA=`用 Safari 打开${a('/downloads/','下载中心')}，选择正式版：免费 Apple 账户请点「下载 Free」；带 packet-tunnel 权限的证书才选 Full。在「文件 → 浏览 → 下载项」或 Safari 指定的下载位置找到 .ipa 文件。${a(help('install-check'),'签名前先核对文件')}。`;
+  const getIPA=`用 Safari 打开${a('/downloads/','下载中心')}，选择正式版：免费 Apple 账户自签仅适用已校验的 Free 包；Full 需具备 packet-tunnel 权限的证书。在「文件 → 浏览 → 下载项」或 Safari 指定的下载位置找到 .ipa 文件。${a(help('install-check'),'签名前先核对文件')}。`;
 
   const computer=method('install-computer','computer','电脑安装','Windows 或 Mac · 使用自己的 Apple 账户',`
-    <p>有电脑和自己的 Apple ID（Apple 账户），请选 Free 包。可以先试 AltStore Classic 或${a('/tutorial/#iloader','iLoader')}，无需另购证书。免费签名有有效期，扩展和共享权限也可能受限。</p>
+    <p>使用电脑和自己的 Apple ID（Apple 账户）签名时，请先确认下载中心有已校验的 Free 包。可以先试 AltStore Classic 或${a('/tutorial/#iloader','iLoader')}，无需另购证书。免费签名有有效期，扩展和共享权限也可能受限。</p>
     ${steps([
       ['在电脑上安装 AltServer',`打开${a('https://altstore.io/','AltStore 官网')}，选择 AltStore Classic，按系统下载 AltServer。
         <div class="platforms">
@@ -54,7 +54,7 @@ export function installation({e,a,btn,opt,copy,dev,install,stable,primaryDownloa
     <div class="actions">${a('/ota/','查看 OTA 通道 →','text-link')}${link('recovery','备份与恢复 →')}</div>`);
 
   const verify=method('install-check','shield','校验下载的 IPA','签名前核对文件大小和 SHA-256',`
-    ${verified?`<p>此处只核对当前正式版的原始 IPA，按文件内容识别包型。重签后文件会变化，旧版请去${a('/downloads/','下载中心')}核对对应版本。</p>
+    ${verified?`<p>此处只核对当前正式版的原始 IPA，按文件大小和摘要识别包型。重签后文件会变化，旧版请去${a('/downloads/','下载中心')}核对对应版本。</p>
       <div class="hash"><b>${e(pack.filename)}</b><span>${e(pack.bytes)} 字节 · SHA-256</span><code>${e(pack.sha256)}</code></div>
       ${freePack?`<div class="hash"><b>${e(freePack.filename)}</b><span>${e(freePack.bytes)} 字节 · SHA-256</span><code>${e(freePack.sha256)}</code></div>`:''}
       <div data-ipa-check data-bytes="${e(pack.bytes)}" data-sha256="${e(pack.sha256)}"${freePack?` data-free-bytes="${e(freePack.bytes)}" data-free-sha256="${e(freePack.sha256)}"`:''} hidden>
@@ -68,12 +68,12 @@ export function installation({e,a,btn,opt,copy,dev,install,stable,primaryDownloa
     ${link('install','返回安装教程 ↑')}`);
 
   return `<section class="section install-guide" id="install" aria-labelledby="install-title">
-    <div class="install-heading"><div>${opt('01 / INSTALL')}<h2 id="install-title">选择安装方式</h2><p>${e(install.short)}。首次安装请选正式版，更新前请先${a(help('recovery'),'备份')}。</p></div>
+    <div class="install-heading"><div>${opt('01 / INSTALL')}<h2 id="install-title">选择安装方式</h2><p>${e(install.short)}。下载后先校验文件。更新前请先${a(help('recovery'),'备份')}。</p></div>
       <div class="actions">${primaryDownload()}${freeDownload()}${a('/downloads/','版本与校验 →','text-link')}</div>
     </div>
     <div class="install-layout">
       <aside id="certificate" aria-labelledby="certificate-title">
-        ${icon('certificate')}<h3 id="certificate-title">没有证书？</h3>
+        ${icon('certificate')}<h3 id="certificate-title">证书与签名咨询</h3>
         <p>免费 Apple 账户可以签 Free。若需专用证书，请说明机型、系统版本、包型和 VPN / Siri / 健康权限需求。价格与使用条件以开发者回复为准。</p>
         ${btn(dev,'联系开发者购买证书 ↗',true)}
         <div class="contact-tools">${copy(handle,'复制 '+handle)}${a('mailto:fa@fafa888.uk','邮件咨询','text-link')}</div>
@@ -84,7 +84,7 @@ export function installation({e,a,btn,opt,copy,dev,install,stable,primaryDownloa
     <p class="install-limits">上述工具提供不同的签名方式，紫序未逐一验证所有组合。主应用与扩展需获得匹配的授权。若缺少共同的 App Group（共享数据权限），可能出现能打开紫序、却无法从其他 App 分享文件的情况。</p>
   </section>
   <section class="section" id="first-use" aria-labelledby="first-use-title">
-    <div class="section-head">${opt('QUICK START')}<h2 id="first-use-title">第一次打开紫序</h2><p>先确认版本和设备信息，再试一个不改动配置的功能。</p></div>
+    <div class="section-head">${opt('QUICK START')}<h2 id="first-use-title">首次使用紫序</h2><p>先核对版本与设备，再查看诊断信息。以下为紫序 5.8.0 真机截帧。</p></div>
     <div class="grid three first-look">
       ${[
         ['profile','核对版本','打开「我的」，对照下载页的版本和构建号。升级前，在这里找到「配置备份」，把副本保存到 App 以外。','我的'],
