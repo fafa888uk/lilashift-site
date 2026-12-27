@@ -227,7 +227,7 @@ const directInstallPanel=()=>`<section class="package-choice direct-install" ari
  <h3>证书签名 · 官网直装 <span>推荐</span></h3>
  <p>用 iPhone 的 Safari 打开直装页，获取 UDID 并完成卡密验证，服务器自动签名后直接安装，不用电脑、不用全能签 / 轻松签。已登记过的设备再次打开直装页，免卡密直接安装。</p>
  <div class="actions"><a class="button primary" href="${safe(directInstallUrl)}">开始官网直装 →</a></div>
- <p>紫序软件免费。直装用作者的开发者证书签名，卡密对应苹果签名体系的证书费用，向作者购买；直装页里卡密按「邀请码」填写。没有卡密，或想用自己证书的，用下面的「下载 IPA 自行签名」。</p>
+ <p>紫序软件免费。直装用作者的开发者证书签名，证书 58 元、质保一年（质保期内掉签免费补签），装上即带全权限；向作者购买后，直装页里卡密按「邀请码」填写。没有卡密，或想用自己证书的，用下面的「下载 IPA 自行签名」。</p>
  </section>`;
 const downloads=()=>mast('下载与安装','下载中心','两种安装方式二选一：证书签名官网直装，或下载 IPA 自行签名。签名前请核对原包的 SHA-256。')+`
  <section class="release-featured">${stable?`<article class="card featured" data-release="stable" id="${e(releaseId(stable))}">
