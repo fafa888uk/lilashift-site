@@ -1,7 +1,7 @@
 {
-  "state": "verified",
+  "state": "stale",
   "lastSuccess": "2026-12-27T11:44:04.685Z",
-  "lastAttempt": "2026-12-27T11:44:04.685Z",
+  "lastAttempt": "2026-12-27T16:38:15.624Z",
   "items": [
     {
       "file": "INSTALL_ZH-CN.md",
