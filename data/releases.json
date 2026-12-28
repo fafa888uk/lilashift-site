@@ -1,18 +1,37 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-28T01:03:15.616Z",
+  "checkedAt": "2026-12-28T03:02:03.014Z",
   "latest": {
-    "stable": "v6.1.8-60000033",
+    "stable": "v6.2.0-60000034",
     "beta": "v6.1.0-60000024"
   },
   "releases": [
+    {
+      "tag": "v6.2.0-60000034",
+      "name": "LilaShift 6.2.0 (60000034)",
+      "prerelease": false,
+      "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.2.0-60000034",
+      "publishedAt": "2026-12-28T02:59:27Z",
+      "build": 60000034,
+      "status": "released",
+      "notes": "## LilaShift 6.2.0（60000034）\n\n基于 6.1.8（60000033）正式线。完整验证：Codemagic lilashift-ios #104，XCTest 2120 条全过（逻辑 2104 + UI 16）；打包 lilashift-ios-package #43 成功。\n\n### 新功能\n- 应用源首启内置六个官方源（AltStore / SideStore 官方、SideStore 精选、UTM、Provenance、DolphiniOS），用户删除后不复活\n- 伪装三模式自选（完整 / 轻伪装 / 仅能力保面容）+ 按真实机型自动推荐\n- 一键解锁小白清单：逐项开关、人话说明、推荐标签，支持子集暂存\n- 解锁向导第二、三步：同卡连接 VPN（AI 下载专用分流规则）下载模型\n- 钥匙串设备锚点：删 App 重装后识别设备、找回伪装身份备份\n- 一键还原补齐：UIKit 偏好键补原值记录并纳入；锁屏/动态壁纸、屏幕使用时间纳入；其余如实披露\n- Live Update 资源热更新引擎（首期内容随后经 beta 通道验证后推送）\n\n### 说明\n- 本版未经逐项真机验证，问题请在官方群反馈\n- Live Update 的玻璃键集热更新尚未包含在内，玻璃配置仍随版本内置\n",
+      "asset": {
+        "id": 955846246,
+        "filename": "LilaShift_Full_6.2.0_60000034_resign.ipa",
+        "bytes": 37515342,
+        "sha256": "d31c2521860d7942ca343a04d368b1c23dc85b564afc9ad35f2de61f3efe9a34",
+        "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.2.0-60000034/LilaShift_Full_6.2.0_60000034_resign.ipa",
+        "signing": "requires-resigning",
+        "status": "verified"
+      }
+    },
     {
       "tag": "v6.1.8-60000033",
       "name": "紫序 LilaShift v6.1.8（60000033）",
       "prerelease": false,
       "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.1.8-60000033",
       "publishedAt": "2026-12-27T21:31:41Z",
-      "build": 60000033,
+      "build": null,
       "status": "released",
       "notes": "# 紫序 LilaShift v6.1.8（构建 60000033）\n\n基于 v6.1.5（60000030）的合并正式版，含三处改动：\n\n## 本版改动\n- **淘宝角标改用单键组合**：60000030 的角标修复在两颗布局键上脱离上游写法，本版收窄为一颗——保留容器键关闭（60000031 单键包已隔离确认角标修复由它决定），叠层布局恢复上游原值（两颗都改时，选中态的首页图标不显示）。\n- **SpringBoard 调整页中文化补全**：该页此前有 100 条文字（46 条开关标题、46 条说明、8 个分组名）从未收进翻译目录、只能显示英文，现已全部补齐（含简体/繁体中文及全部发行语言）。\n- **抖音玻璃标注为不可用**：多台设备实测证明抖音 41.6.0 的底栏玻璃由抖音服务端按账号下发，本地写入无法生效（断网冷启动亦然）。卡片已改为不可用说明、不再提供开关，批量检查/恢复自动跳过；待抖音改版后重新评估。\n\n## 验证状态\n- 云端完整验证（构建 #97，提交 e5a9f362）：XCTest 2115 项全过（逻辑 2099 + 界面 16），0 失败。仅最后的签名候选导出步骤因未配置苹果签名材料失败（长期已知缺口，与历次正式版相同）。\n- 淘宝角标修复本体已在 60000030 真机验证；本版的单键组合与调整页中文化随本版推送，待真机复核。\n- 其余功能沿用 v6.1.2 / v6.1.5 的验证状态。\n\n## 已知事项\n- 抖音底栏玻璃不可用（服务端按账号下发，见上）。\n- 系统字体替换在 iOS 26/27 不可行，字体安装器页已如实说明（系统级注册需要苹果单独审批的字体安装权限，当前签名不具备）。\n\n## 回滚\n- 上一正式版 v6.1.5 / 60000030（OTA sequence 28）。\n",
       "asset": {
@@ -20,9 +39,9 @@
         "filename": "LilaShift_Full_6.1.8_60000033_resign.ipa",
         "bytes": 37070764,
         "sha256": "d6ff1541e1a07b588d42ee2c60e166e7d5500bf86899d6717e85168951688759",
-        "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.1.8-60000033/LilaShift_Full_6.1.8_60000033_resign.ipa",
+        "url": null,
         "signing": "requires-resigning",
-        "status": "verified"
+        "status": "not-checked"
       }
     },
     {
@@ -955,25 +974,36 @@
         "id": "aurora-stable",
         "channel": "stable",
         "status": "published",
-        "version": "6.1.8",
-        "build": 60000033,
-        "sequence": 29,
-        "releaseAt": "2026-12-27T21:32:08Z",
+        "version": "6.2.0",
+        "build": 60000034,
+        "sequence": 30,
+        "releaseAt": "2026-12-28T03:00:03Z",
         "minimumIOS": "26.0",
         "minimumSupportedVersion": "5.4.0",
-        "bytes": 37070764,
-        "sha256": "d6ff1541e1a07b588d42ee2c60e166e7d5500bf86899d6717e85168951688759",
+        "bytes": 37515342,
+        "sha256": "d31c2521860d7942ca343a04d368b1c23dc85b564afc9ad35f2de61f3efe9a34",
         "signature": "verified",
         "rollout": 100,
-        "location": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.1.8-60000033/LilaShift_Full_6.1.8_60000033_resign.ipa",
+        "location": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.2.0-60000034/LilaShift_Full_6.2.0_60000034_resign.ipa",
         "notes": [
-          "紫序 LilaShift 6.1.8 正式版 · 60000033\n\n合并更新版，含三处改动：①淘宝角标改用单键组合——60000030 的角标修复在两颗布局键上脱离上游写法，本版收窄为一颗（保留容器键关闭，60000031 单键包已隔离确认角标修复由它决定；叠层布局恢复上游原值，两颗都改时选中态的首页图标不显示）；②SpringBoard 调整页中文化补全——该页此前有 100 条文字（46 条开关标题、46 条说明、8 个分组名）只能显示英文，现已全部补齐简体/繁体中文及全部发行语言；③抖音玻璃标注为不可用——多台设备实测证明抖音 41.6.0 的底栏玻璃由抖音服务端按账号下发、本地写入无法生效，卡片已改为不可用说明并去掉开关，待抖音改版后重新评估。本版已通过全部 2115 项自动化测试。\n\n已知事项：淘宝单键组合与调整页中文化随本版推送、待真机复核（角标修复本体已在 60000030 真机验证）；其余应用玻璃效果与 6.1"
+          "紫序 LilaShift 6.2.0 正式版 · 60000034\n\n功能更新版：①软件源第一次打开自带 6 个官方源（AltStore、SideStore 官方与精选、UTM、Provenance、DolphiniOS），不想要的删掉就行，不会自己恢复；②伪装页三种方式自选（完整伪装／轻伪装／仅能力保面容），并按你的真实机型自动推荐、默认停在推荐档；③一键解锁改成清单模式——每一项都有开关、大白话说明和推荐标签，默认按推荐摆好，可以只选几项暂存；④解锁向导第二、三步——解锁完重启回来，同一张卡选个节点就能连 VPN 下载模型，专用分流只有苹果服务的流量走 VPN，其他流量直连，下完断开即可；⑤删了紫序重装回来能认人——伪装的原始身份备份存在系统钥匙串里，打开伪装页自动找回，备份页也有重装识别名单（备份文件本体仍在软件里、随删随没，页面已写明）；⑥一键还原补齐——以前漏掉的 UIKit 偏好键已补上原值记录并纳入一键，锁屏与动态"
         ],
-        "firstObservedAt": "2026-12-27T21:33:38.040Z",
+        "firstObservedAt": "2026-12-28T03:02:03.014Z",
         "packageVerified": true
       }
     ],
     "history": [
+      {
+        "track": "aurora",
+        "channel": "stable",
+        "version": "6.2.0",
+        "build": 60000034,
+        "releaseAt": "2026-12-28T03:00:03Z",
+        "notes": [
+          "紫序 LilaShift 6.2.0 正式版 · 60000034\n\n功能更新版：①软件源第一次打开自带 6 个官方源（AltStore、SideStore 官方与精选、UTM、Provenance、DolphiniOS），不想要的删掉就行，不会自己恢复；②伪装页三种方式自选（完整伪装／轻伪装／仅能力保面容），并按你的真实机型自动推荐、默认停在推荐档；③一键解锁改成清单模式——每一项都有开关、大白话说明和推荐标签，默认按推荐摆好，可以只选几项暂存；④解锁向导第二、三步——解锁完重启回来，同一张卡选个节点就能连 VPN 下载模型，专用分流只有苹果服务的流量走 VPN，其他流量直连，下完断开即可；⑤删了紫序重装回来能认人——伪装的原始身份备份存在系统钥匙串里，打开伪装页自动找回，备份页也有重装识别名单（备份文件本体仍在软件里、随删随没，页面已写明）；⑥一键还原补齐——以前漏掉的 UIKit 偏好键已补上原值记录并纳入一键，锁屏与动态"
+        ],
+        "status": "historical-record"
+      },
       {
         "track": "aurora",
         "channel": "stable",
