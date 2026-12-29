@@ -233,7 +233,7 @@ const directInstallPanel=()=>`<section class="package-choice direct-install" ari
 const ipaFileUrl='https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.2.1-60000035/LilaShift_Full_6.2.1_60000035_resign.ipa';
 const ipaPage=()=>mast('下载 IPA','下载 IPA · 自行签名安装','紫序 LilaShift 正式版 v6.2.1（构建 60000035）Full 完整版安装包。软件本身免费开源，IPA 需要用证书签名后才能安装到 iPhone。')+`
  <section class="section"><div class="package-choice direct-install">
- <h3>更省事的选择 · 证书直装</h3>
+ <h3>更省事的选择 · 证书直装 <span class="ipa-rec">推荐</span></h3>
  <p class="ipa-lede">输入激活码当场签名安装，后续更新免激活码，不用自己折腾签名。</p>
  <ul class="ipa-points">
  <li>打开直装页输入激活码，系统当场为你签名并安装，不用电脑、不用签名工具、不用自己准备证书。</li>
@@ -243,10 +243,12 @@ const ipaPage=()=>mast('下载 IPA','下载 IPA · 自行签名安装','紫序 L
  </ul>
  <div class="actions">${btn(directInstallUrl,'立即直装',true)}</div>
  </div></section>
- <section class="section">${sectionTitle('DOWNLOAD','IPA 自签版','这是供自行签名的 IPA 安装包。没有证书直装激活码、想自己签名的，下载这个文件，再用自己的证书和签名工具签名安装。')}
- <div class="actions">${btn(ipaFileUrl,'下载 IPA 文件',true)}</div>
- <p class="muted">版本 6.2.1 · 构建 60000035 · 约 37.5 MB · 全面支持 iOS 27.0–27.4</p>
- </section>
+ <section class="section"><div class="package-choice self-sign">
+ <h3>IPA 自签版</h3>
+ <p>这是供自行签名的 IPA 安装包。没有证书直装激活码、想自己签名的，下载这个文件，再用自己的证书和签名工具签名安装。</p>
+ <div class="ipa-filebar">${btn(ipaFileUrl,'下载 IPA 文件',true)}<ul class="ipa-badges"><li>版本 6.2.1</li><li>构建 60000035</li><li>约 37.5 MB</li><li>支持 iOS 27.0–27.4</li></ul></div>
+ <p class="ipa-next">签名前，先看下面两张卡确认你的证书。</p>
+ </div></section>
  <section class="section">${sectionTitle('SIGNING','签名前，先确认你的证书')}
  <div class="grid two">
  <article class="card">${opt('01 / 有证书')}<h3>有证书</h3><p>请确保你的证书是带完整权限的证书（包含 VPN 隧道权限）。权限不全的证书也能装上，但 VPN、自动保活、分享导入等功能会用不了。用全能签、轻松签等签名工具签名后安装即可。</p></article>
