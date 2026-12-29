@@ -239,7 +239,7 @@ const ipaPage=()=>mast('下载 IPA','下载 IPA · 自行签名安装','紫序 L
  <section class="section">${sectionTitle('SIGNING','签名前，先确认你的证书')}
  <div class="grid two">
  <article class="card">${opt('01 / 有证书')}<h3>有证书</h3><p>请确保你的证书是带完整权限的证书（包含 VPN 隧道权限）。权限不全的证书也能装上，但 VPN、自动保活、分享导入等功能会用不了。用全能签、轻松签等签名工具签名后安装即可。</p></article>
- <article class="card">${opt('02 / 没证书')}<h3>没证书</h3><p>可以联系开发者购买，邮箱 ${a('mailto:fa@fafa888.uk','fa@fafa888.uk')}，或进官网社群联系管理员。证书 58 元，质保一年，掉签免费补签，装上即带全权限。</p>${a('/community/','进官网社群 →','text-link')}</article>
+ <article class="card">${opt('02 / 没证书')}<h3>没证书</h3><p>可以联系开发者购买，邮箱 ${a('mailto:fa@fafa888.uk','fa@fafa888.uk')}，或进官网社群联系管理员。证书 58 元，质保一年，掉签免费补签，装上即带全权限。</p><a class="text-link" data-community-invite href="/community/">一键加入微信群 →</a></article>
  </div></section>
  <section class="section"><div class="package-choice direct-install">
  <h3>更省事的选择 · 证书直装</h3>

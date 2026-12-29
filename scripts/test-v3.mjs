@@ -112,6 +112,8 @@ assert.ok(home.includes('<a href="/ipa/" class="button primary">下载 IPA</a>')
 for(const text of ['下载 IPA · 自行签名安装','签名前，先确认你的证书','带完整权限的证书（包含 VPN 隧道权限）','证书 58 元，质保一年，掉签免费补签','更省事的选择 · 证书直装','后续版本更新也直接在官网直装页装新版'])assert.ok(ipa.replace(/<[^>]*>/g,'').includes(text),'ipa page copy: '+text);
 assert.ok(ipa.includes('href="https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.2.1-60000035/LilaShift_Full_6.2.1_60000035_resign.ipa"'),'ipa page file download link');
 assert.ok(ipa.includes('href="https://install.fafa888.uk/"'),'ipa page direct install link');
+assert.ok(ipa.includes('<a class="text-link" data-community-invite href="/community/">一键加入微信群 →</a>'),'ipa page community invite opens popup in place');
+assert.ok(!ipa.includes('进官网社群 →'),'ipa page old community link removed');
 assert.ok(downloads.includes('id="full"')&&downloads.includes('id="free"'));
 assert.ok(downloads.indexOf('id="full"')<downloads.indexOf('id="free"')&&downloads.indexOf('id="free"')<downloads.indexOf('id="history"'));
 assert.ok(read('downloads/index.html').includes('id="token-helper"'),'token helper card keeps its stable anchor');
