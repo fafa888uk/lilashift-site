@@ -243,7 +243,7 @@ const ipaPage=()=>mast('下载 IPA','下载 IPA · 自行签名安装','紫序 L
  </ul>
  <div class="actions">${btn(directInstallUrl,'立即直装',true)}</div>
  </div></section>
- <section class="section">
+ <section class="section">${sectionTitle('DOWNLOAD','IPA 自签版','这是供自行签名的 IPA 安装包。没有证书直装激活码、想自己签名的，下载这个文件，再用自己的证书和签名工具签名安装。')}
  <div class="actions">${btn(ipaFileUrl,'下载 IPA 文件',true)}</div>
  <p class="muted">版本 6.2.1 · 构建 60000035 · 约 37.5 MB · 全面支持 iOS 27.0–27.4</p>
  </section>
