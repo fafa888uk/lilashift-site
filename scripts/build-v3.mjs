@@ -229,6 +229,24 @@ const directInstallPanel=()=>`<section class="package-choice direct-install" ari
  <div class="actions"><a class="button primary" href="${safe(directInstallUrl)}">开始官网直装 →</a></div>
  <p>紫序软件免费。直装用作者的开发者证书签名，证书 58 元、质保一年（质保期内掉签免费补签），装上即带全权限；向作者购买后，直装页里卡密按「邀请码」填写。没有卡密，或想用自己证书的，用下面的「下载 IPA 自行签名」。</p>
  </section>`;
+// 下载 IPA 说明页（/ipa/）：页头「下载 IPA」按钮的落点。先讲清自行签名的证书条件，再突出官网直装。
+const ipaFileUrl='https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.2.1-60000035/LilaShift_Full_6.2.1_60000035_resign.ipa';
+const ipaPage=()=>mast('下载 IPA','下载 IPA · 自行签名安装','紫序 LilaShift 正式版 v6.2.1（构建 60000035）Full 完整版安装包。软件本身免费开源，IPA 需要用证书签名后才能安装到 iPhone。')+`
+ <section class="section">
+ <div class="actions">${btn(ipaFileUrl,'下载 IPA 文件',true)}</div>
+ <p class="muted">版本 6.2.1 · 构建 60000035 · 约 37.5 MB · 全面支持 iOS 27.0–27.4</p>
+ </section>
+ <section class="section">${sectionTitle('SIGNING','签名前，先确认你的证书')}
+ <div class="grid two">
+ <article class="card">${opt('01 / 有证书')}<h3>有证书</h3><p>请确保你的证书是带完整权限的证书（包含 VPN 隧道权限）。权限不全的证书也能装上，但 VPN、自动保活、分享导入等功能会用不了。用全能签、轻松签等签名工具签名后安装即可。</p></article>
+ <article class="card">${opt('02 / 没证书')}<h3>没证书</h3><p>可以联系开发者购买，邮箱 ${a('mailto:fa@fafa888.uk','fa@fafa888.uk')}，或进官网社群联系管理员。证书 58 元，质保一年，掉签免费补签，装上即带全权限。</p>${a('/community/','进官网社群 →','text-link')}</article>
+ </div></section>
+ <section class="section"><div class="package-choice direct-install">
+ <h3>更省事的选择 · 证书直装</h3>
+ <p>不想自己折腾签名，可以用官网直装：打开直装页，输入激活码，系统当场为你签名并安装。不用电脑、不用签名工具、不用自己准备证书，权限一次签全，不会出现自己签漏权限导致功能用不了的情况。后续版本更新也直接在官网直装页装新版，不需要再用签名工具导入；已登记的设备重装、更新都免激活码，点开就能装。</p>
+ <div class="actions">${btn(directInstallUrl,'立即直装',true)}</div>
+ </div>
+ <p class="inline-tip">本站所有安装包均需重新签名后安装；功能与适用条件以${a('/compatibility/','兼容性页面','text-link')}为准。</p></section>`;
 const downloads=()=>mast('下载与安装','下载中心','两种安装方式二选一：证书签名官网直装，或下载 IPA 自行签名。签名前请核对原包的 SHA-256。')+`
  <section class="release-featured">${stable?`<article class="card featured" data-release="stable" id="${e(releaseId(stable))}">
  <span id="stable"></span><div class="release-head"><div>
@@ -303,7 +321,7 @@ const siteHeader=path=>`<header class="top glass"><div class="nav-shell wrap">
   <button type="button" class="icon toggle" aria-label="打开导航" aria-expanded="false" aria-controls="main-nav">${icon('menu')}${icon('close')}</button>
   <nav id="main-nav" aria-label="主导航">${nav.map(n=>navLink(path,n)).join('')}<details class="extra-nav"><summary>更多 ${icon('chevron')}</summary><div>${moreNav.map(n=>navLink(path,n)).join('')}</div></details></nav>
   <div class="nav-actions"><button class="icon mode" data-mode type="button" aria-label="切换外观" hidden>${icon('sun')}${icon('moon')}</button><a href="${hub}" class="icon github" aria-label="GitHub 项目"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.9 2.7 1.4 3.4 1.1.1-.7.4-1.2.8-1.5-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.5 4.7 18.5 5 18.5 5c.7 1.6.3 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .5Z"/></svg></a>
-   <a href="https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.2.1-60000035/LilaShift_Full_6.2.1_60000035_resign.ipa" class="button primary">下载 IPA</a></div></div></header>`;
+   <a href="/ipa/" class="button primary">下载 IPA</a></div></div></header>`;
 const footer=()=>`<footer><div class="wrap footer-inner"><div>${brand}<p>独立开源项目 · 与 Apple Inc. 无关联</p><a class="text-link" href="/">fafa888.uk</a></div>
  ${[
   ['产品',[['/experience/','产品体验'],['/guide/','功能中心'],['/downloads/','下载中心'],['/tutorial/','使用教程'],['/compatibility/','兼容性']]],
@@ -319,6 +337,7 @@ const routes={
   '/experience/':['产品体验与真机演示',`通过 ${media.captures[0].device} 的五个真机界面和八段操作演示，了解紫序首页、工具、网络、创作与配置备份。`,present.experience],
   '/guide/':['功能中心',`按分类、名称或状态查找 ${catalogCount} 项紫序功能，查看使用条件、功能入口和验证记录。`,()=>mast('功能目录','功能中心',`当前版紫序${fullSupport}。按名称、别名或状态查找 ${groups.length} 类功能。目录基于紫序 ${guide.sourceVersion}。`)+guidePanel()+`<section class="section" id="old-entries"><h2>已移除的入口</h2><p>以下 ${guide.archived.length} 项已移出当前目录，原链接仍可查看历史说明。</p><div class="related">${guide.archived.map(f=>`<a id="feature-${f.route}" href="/features/${f.route}/">${e(f.title)}</a>`).join('')}</div></section>`],
   '/downloads/':['下载中心与 IPA 校验',`当前版紫序${fullSupport}。查看紫序 ${featured?.tag??''} 构建号、Full 与 Free 可用状态、签名要求、SHA-256、历史版本和 OTA 推送记录。`,downloads],
+  '/ipa/':['下载 IPA 与自行签名安装','下载紫序 LilaShift 正式版 v6.2.1（构建 60000035）Full 完整版 IPA，确认证书权限后用签名工具自行签名安装，或改走官网证书直装。',ipaPage],
   '/changelog/':['更新日志','查看紫序公开版本和 Aurora 测试版的更新记录。',changelog],
   '/status/':['服务状态','查看公开发布数据与 OTA 清单的最近一次同步结果。',service],
   '/compatibility/':['设备兼容性',`当前版紫序${fullSupport}。按机型、系统版本和地区查询安装要求与功能条件。`,compatibility],
