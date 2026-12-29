@@ -80,7 +80,7 @@ assert.deepEqual([...experience.matchAll(/id="tab-([^"]+)"/g)].map(m=>m[1]),['ho
 assert.ok(!/id="tab-/.test(home));
 const order=['brand','highlights','versions','topics','intelligence','esim','create','tools','app-preview','video','compatibility','getting-started','help','community','sponsors'].map(id=>home.indexOf(`id="${id}"`));
 assert.ok(order.every((v,i)=>v>=0&&(!i||v>order[i-1])));
-for(const k of ['让 iPhone 操作更清晰，更简单。','iPhone 与 iPad 的开源工具箱','查看下载版本','观看真机演示','快速入口','智能预设与系统服务','从配置到蜂窝联网','更换应用启动图','真机演示，按章节观看'])assert.ok(home.replace(/<[^>]*>/g,'').includes(k),k);
+for(const k of ['让 iPhone 操作更清晰，更简单。','iPhone 与 iPad 的开源工具箱','立即安装','观看真机演示','快速入口','智能预设与系统服务','从配置到蜂窝联网','更换应用启动图','真机演示，按章节观看'])assert.ok(home.replace(/<[^>]*>/g,'').includes(k),k);
 for(const id of ['device','ios','region','feature'])assert.ok(home.includes(`id="compat-${id}"`));
 for(const html of [home,read('ota/index.html'),read('changelog/index.html')])assert.doesNotMatch(html,/CI 验证结论|XCTest|真机验收|占位桩|装包管线/);
 assert.ok(read('manual/index.html').includes('href="/guide/"'));

@@ -92,7 +92,7 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
       <p class="lead">紫序 LilaShift，iPhone 与 iPad 的开源工具箱。<br>从应用美化、壁纸创作到签名安装与网络诊断，<br>在这里查看适用条件、操作教程和版本信息。</p>
       <div class="hero-actions">
         <div class="actions">
-          <a class="button primary" href="#versions" data-primary>${icon('down')}查看下载版本</a>
+          <a class="button primary" href="https://install.fafa888.uk/" data-primary>${icon('down')}立即安装</a>
           <a class="button secondary watch" href="#video" data-watch>${icon('play')}观看真机演示</a>
         </div>
         <p class="install-note">${e(install.fullSupport)}　·　${e(install.signing)}</p>
