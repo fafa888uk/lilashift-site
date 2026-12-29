@@ -114,6 +114,9 @@ assert.ok(ipa.includes('href="https://github.com/fafa888uk/LilaShift-3.0/release
 assert.ok(ipa.includes('href="https://install.fafa888.uk/"'),'ipa page direct install link');
 assert.ok(ipa.includes('<a class="text-link" data-community-invite href="/community/">一键加入微信群 →</a>'),'ipa page community invite opens popup in place');
 assert.ok(!ipa.includes('进官网社群 →'),'ipa page old community link removed');
+assert.ok(ipa.indexOf('更省事的选择 · 证书直装')<ipa.indexOf('下载 IPA 文件'),'ipa page direct install block before self-sign block');
+assert.ok(ipa.includes('class="button primary ipa-sticky-cta"'),'ipa page sticky direct install button');
+assert.ok(!home.includes('ipa-sticky-cta')&&!read('downloads/index.html').includes('ipa-sticky-cta'),'sticky button only on ipa page');
 assert.ok(downloads.includes('id="full"')&&downloads.includes('id="free"'));
 assert.ok(downloads.indexOf('id="full"')<downloads.indexOf('id="free"')&&downloads.indexOf('id="free"')<downloads.indexOf('id="history"'));
 assert.ok(read('downloads/index.html').includes('id="token-helper"'),'token helper card keeps its stable anchor');
@@ -262,6 +265,7 @@ console.log('V3 routes, legacy anchors, metadata, guide count, and fail-closed r
   assert.ok(communityPage.includes('data-community-save')&&communityPage.includes('data-community-open'),'community page actions');
   assert.ok(communityPage.includes('data-community-join')&&communityPage.includes(cfg.joinUrl)&&communityPage.includes('点击申请加入'),'community page join apply button');
   assert.ok(popupJs.includes('data-community-join')&&popupJs.includes('点击申请加入'),'popup join apply button');
+  assert.ok(popupJs.includes('紫序 LilaShift 官方交流群 2群备用'),'popup names backup group 2');
   assert.ok(communityPage.includes(cfg.qrExpiresLabel),'community page expiry label from config');
 }
 console.log('Community popup, shared QR config and nav rename passed.');

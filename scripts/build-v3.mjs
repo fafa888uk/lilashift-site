@@ -232,6 +232,17 @@ const directInstallPanel=()=>`<section class="package-choice direct-install" ari
 // 下载 IPA 说明页（/ipa/）：页头「下载 IPA」按钮的落点。先讲清自行签名的证书条件，再突出官网直装。
 const ipaFileUrl='https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.2.1-60000035/LilaShift_Full_6.2.1_60000035_resign.ipa';
 const ipaPage=()=>mast('下载 IPA','下载 IPA · 自行签名安装','紫序 LilaShift 正式版 v6.2.1（构建 60000035）Full 完整版安装包。软件本身免费开源，IPA 需要用证书签名后才能安装到 iPhone。')+`
+ <section class="section"><div class="package-choice direct-install">
+ <h3>更省事的选择 · 证书直装</h3>
+ <p class="ipa-lede">输入激活码当场签名安装，后续更新免激活码，不用自己折腾签名。</p>
+ <ul class="ipa-points">
+ <li>打开直装页输入激活码，系统当场为你签名并安装，不用电脑、不用签名工具、不用自己准备证书。</li>
+ <li>权限一次签全，不会出现自己签漏权限导致功能用不了的情况。</li>
+ <li>后续版本更新也直接在官网直装页装新版，不需要再用签名工具导入。</li>
+ <li>已登记的设备重装、更新都免激活码，点开就能装。</li>
+ </ul>
+ <div class="actions">${btn(directInstallUrl,'立即直装',true)}</div>
+ </div></section>
  <section class="section">
  <div class="actions">${btn(ipaFileUrl,'下载 IPA 文件',true)}</div>
  <p class="muted">版本 6.2.1 · 构建 60000035 · 约 37.5 MB · 全面支持 iOS 27.0–27.4</p>
@@ -240,13 +251,9 @@ const ipaPage=()=>mast('下载 IPA','下载 IPA · 自行签名安装','紫序 L
  <div class="grid two">
  <article class="card">${opt('01 / 有证书')}<h3>有证书</h3><p>请确保你的证书是带完整权限的证书（包含 VPN 隧道权限）。权限不全的证书也能装上，但 VPN、自动保活、分享导入等功能会用不了。用全能签、轻松签等签名工具签名后安装即可。</p></article>
  <article class="card">${opt('02 / 没证书')}<h3>没证书</h3><p>可以联系开发者购买，邮箱 ${a('mailto:fa@fafa888.uk','fa@fafa888.uk')}，或进官网社群联系管理员。证书 58 元，质保一年，掉签免费补签，装上即带全权限。</p><a class="text-link" data-community-invite href="/community/">一键加入微信群 →</a></article>
- </div></section>
- <section class="section"><div class="package-choice direct-install">
- <h3>更省事的选择 · 证书直装</h3>
- <p>不想自己折腾签名，可以用官网直装：打开直装页，输入激活码，系统当场为你签名并安装。不用电脑、不用签名工具、不用自己准备证书，权限一次签全，不会出现自己签漏权限导致功能用不了的情况。后续版本更新也直接在官网直装页装新版，不需要再用签名工具导入；已登记的设备重装、更新都免激活码，点开就能装。</p>
- <div class="actions">${btn(directInstallUrl,'立即直装',true)}</div>
  </div>
- <p class="inline-tip">本站所有安装包均需重新签名后安装；功能与适用条件以${a('/compatibility/','兼容性页面','text-link')}为准。</p></section>`;
+ <p class="inline-tip">本站所有安装包均需重新签名后安装；功能与适用条件以${a('/compatibility/','兼容性页面','text-link')}为准。</p></section>
+ <a class="button primary ipa-sticky-cta" href="${safe(directInstallUrl)}">立即直装</a>`;
 const downloads=()=>mast('下载与安装','下载中心','两种安装方式二选一：证书签名官网直装，或下载 IPA 自行签名。签名前请核对原包的 SHA-256。')+`
  <section class="release-featured">${stable?`<article class="card featured" data-release="stable" id="${e(releaseId(stable))}">
  <span id="stable"></span><div class="release-head"><div>
