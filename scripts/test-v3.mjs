@@ -266,6 +266,8 @@ console.log('V3 routes, legacy anchors, metadata, guide count, and fail-closed r
   assert.ok(communityPage.includes('data-community-join')&&communityPage.includes(cfg.joinUrl)&&communityPage.includes('点击申请加入'),'community page join apply button');
   assert.ok(popupJs.includes('data-community-join')&&popupJs.includes('点击申请加入'),'popup join apply button');
   assert.ok(popupJs.includes('紫序 LilaShift 官方交流群 2群备用'),'popup names backup group 2');
+  assert.ok(communityPage.includes(cfg.groupName),'community page names backup group 2 from config');
+  assert.ok(!communityPage.includes('官方交流群微信群二维码')&&!communityPage.includes('官方交流群 · 微信扫码加入'),'community page old main-group naming removed');
   assert.ok(communityPage.includes(cfg.qrExpiresLabel),'community page expiry label from config');
 }
 console.log('Community popup, shared QR config and nav rename passed.');
