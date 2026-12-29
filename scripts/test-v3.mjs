@@ -116,6 +116,7 @@ assert.ok(ipa.includes('<a class="text-link" data-community-invite href="/commun
 assert.ok(!ipa.includes('进官网社群 →'),'ipa page old community link removed');
 assert.ok(ipa.indexOf('更省事的选择 · 证书直装')<ipa.indexOf('下载 IPA 文件'),'ipa page direct install block before self-sign block');
 assert.ok(ipa.includes('class="button primary ipa-sticky-cta"'),'ipa page sticky direct install button');
+assert.ok(ipa.indexOf('ipa-sticky-cta')>ipa.indexOf('</footer>'),'ipa sticky cta sits after footer as a direct child of body');
 assert.ok(!home.includes('ipa-sticky-cta')&&!read('downloads/index.html').includes('ipa-sticky-cta'),'sticky button only on ipa page');
 assert.ok(downloads.includes('id="full"')&&downloads.includes('id="free"'));
 assert.ok(downloads.indexOf('id="full"')<downloads.indexOf('id="free"')&&downloads.indexOf('id="free"')<downloads.indexOf('id="history"'));
