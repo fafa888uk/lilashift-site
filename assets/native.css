@@ -773,12 +773,17 @@ footer{background:var(--solid);border-top:var(--hair)}
 [data-page=ipa] .ipa-points li::before{content:"";position:absolute;left:2px;top:.52em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
 [data-page=ipa] .ipa-sticky-cta{display:none}
 @media(max-width:819px){
- [data-page=ipa] .mast{padding-top:20px;padding-bottom:10px}
- [data-page=ipa] .mast>p:last-of-type{margin-top:10px;font-size:16px}
- [data-page=ipa] .inner .section{margin-block:26px}
- [data-page=ipa] .direct-install{padding:18px}
- [data-page=ipa] .ipa-points{gap:7px}
- [data-page=ipa] .ipa-points li{font-size:14.5px}
+ [data-page=ipa] .mast{padding-top:14px;padding-bottom:6px}
+ [data-page=ipa] .mast .eyebrow{margin-bottom:8px}
+ [data-page=ipa] .mast h1{font-size:30px;line-height:1.15}
+ [data-page=ipa] .mast>p:last-of-type{margin-top:8px;font-size:14.5px;line-height:1.55}
+ [data-page=ipa] .inner .section{margin-block:18px}
+ [data-page=ipa] .direct-install{padding:15px 16px}
+ [data-page=ipa] .direct-install h3{font-size:21px;line-height:1.3}
+ [data-page=ipa] .ipa-lede{font-size:15px;line-height:1.5;margin-top:8px}
+ [data-page=ipa] .ipa-points{margin-top:10px;gap:6px}
+ [data-page=ipa] .ipa-points li{font-size:14px;line-height:1.5}
+ [data-page=ipa] .direct-install .actions{margin-top:12px}
  [data-page=ipa] .grid{gap:12px}
  [data-page=ipa] .card{padding:15px 17px;border-radius:17px}
  [data-page=ipa] .card h3{font-size:19px}
