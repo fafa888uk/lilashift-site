@@ -824,3 +824,19 @@ footer{background:var(--solid);border-top:var(--hair)}
  [data-page=ipa] .grid{align-items:stretch}
  [data-page=ipa] .grid .card{height:100%}
 }
+/* Duo 双屏展开跨屏（第四种形态）：horizontal-viewport-segments:2 时按左右窗格排，
+   网格列宽取窗格宽度、列间距取铰链宽度，内容不压铰链；不支持该特性的浏览器不命中、回落三档断点 */
+@media(horizontal-viewport-segments:2){
+ [data-page=ipa] .wrap{max-width:none;width:100%}
+ [data-page=ipa] main{display:grid;grid-template-columns:env(viewport-segment-width 0 0) env(viewport-segment-width 1 0);column-gap:calc(env(viewport-segment-left 1 0) - env(viewport-segment-width 0 0));padding-bottom:0}
+ [data-page=ipa] main>*{min-width:0;padding-inline:20px}
+ [data-page=ipa] main>.mast{grid-column:1;grid-row:1}
+ [data-page=ipa] main>section:nth-of-type(2){grid-column:1;grid-row:2}
+ [data-page=ipa] main>section:nth-of-type(3){grid-column:2;grid-row:1}
+ [data-page=ipa] main>section:nth-of-type(4){grid-column:2;grid-row:2}
+ [data-page=ipa] .direct-install{display:flex}
+ [data-page=ipa] .direct-install .ipa-points{grid-template-columns:1fr}
+ [data-page=ipa] .grid{grid-template-columns:1fr}
+ [data-page=ipa] .ipa-sticky-cta{display:none}
+ [data-page=ipa] footer{padding-bottom:var(--bottom)}
+}
