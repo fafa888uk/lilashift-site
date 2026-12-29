@@ -1,18 +1,56 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-29T10:01:21.070Z",
+  "checkedAt": "2026-12-29T15:00:57.861Z",
   "latest": {
-    "stable": "v6.2.1-60000035",
-    "beta": "v6.1.0-60000024"
+    "stable": "v6.3-60000036",
+    "beta": "v6.3-beta-60000036"
   },
   "releases": [
+    {
+      "tag": "v6.3-60000036",
+      "name": "LilaShift 6.3 (60000036)",
+      "prerelease": false,
+      "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.3-60000036",
+      "publishedAt": "2026-12-29T14:59:26Z",
+      "build": 60000036,
+      "status": "released",
+      "notes": "# 紫序 LilaShift 6.3 测试版（60000036）\n\n**未真机验收**：本包通过云端全量测试（XCTest 2224/2224 全绿、Python 仓库套件 973 全绿），全部新功能待真机逐项验收后再转正式版。\n\n## 本期内容（全量集成）\n- 工具箱差距审计约 130 项主题逐项销账：14 条施工线全部合入（键批目录扩至 227 键、美化全集、文件管理、Watch 配对、APFS 暂存舱、载体四件、签名多身份重试、重启持久性三件等）\n- VPN 自动重连修复：连接意图改为持久化存储（App 重启后可复装按需连接规则），保存失败有界重试，断睡不拆隧道，单节点健康检查\n- OTA 交接变体判定与现行组件集对齐（旧组合继续失败关闭）\n- Lara 谱系对账 28 项（新做 4 项，其余为已有或附硬证据排除）\n- 版本号校验对两段版本号（6.3）的适配\n\n## 包信息\n- 版本 6.3 / 构建 60000036，Full 包（主 App + 分享扩展 + 隧道扩展 + Widgets 扩展）\n- SHA-256：8eace7cbea9bba87e5e7ecf4d010b56c5676719ee44eb1779fe85b481993aff0\n- 云端构建：验证 #136 全绿 + 打包 #49 验包通过；源码提交 76a89053\n\n## 已知口径\n- 全部功能未真机验收，问题请附机型与 iOS 版本反馈\n- 本测试版不替换正式版 6.2.1（60000035）\n",
+      "asset": {
+        "id": 965718453,
+        "filename": "LilaShift_Full_6.3_60000036_resign.ipa",
+        "bytes": 42355185,
+        "sha256": "8eace7cbea9bba87e5e7ecf4d010b56c5676719ee44eb1779fe85b481993aff0",
+        "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.3-60000036/LilaShift_Full_6.3_60000036_resign.ipa",
+        "signing": "requires-resigning",
+        "status": "verified"
+      }
+    },
+    {
+      "tag": "v6.3-beta-60000036",
+      "name": "LilaShift 6.3 测试版 (60000036)",
+      "prerelease": true,
+      "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.3-beta-60000036",
+      "publishedAt": "2026-12-29T14:47:34Z",
+      "build": null,
+      "status": "released",
+      "notes": "# 紫序 LilaShift 6.3 测试版（60000036）\n\n**未真机验收**：本包通过云端全量测试（XCTest 2224/2224 全绿、Python 仓库套件 973 全绿），全部新功能待真机逐项验收后再转正式版。\n\n## 本期内容（全量集成）\n- 工具箱差距审计约 130 项主题逐项销账：14 条施工线全部合入（键批目录扩至 227 键、美化全集、文件管理、Watch 配对、APFS 暂存舱、载体四件、签名多身份重试、重启持久性三件等）\n- VPN 自动重连修复：连接意图改为持久化存储（App 重启后可复装按需连接规则），保存失败有界重试，断睡不拆隧道，单节点健康检查\n- OTA 交接变体判定与现行组件集对齐（旧组合继续失败关闭）\n- Lara 谱系对账 28 项（新做 4 项，其余为已有或附硬证据排除）\n- 版本号校验对两段版本号（6.3）的适配\n\n## 包信息\n- 版本 6.3 / 构建 60000036，Full 包（主 App + 分享扩展 + 隧道扩展 + Widgets 扩展）\n- SHA-256：8eace7cbea9bba87e5e7ecf4d010b56c5676719ee44eb1779fe85b481993aff0\n- 云端构建：验证 #136 全绿 + 打包 #49 验包通过；源码提交 76a89053\n\n## 已知口径\n- 全部功能未真机验收，问题请附机型与 iOS 版本反馈\n- 本测试版不替换正式版 6.2.1（60000035）\n",
+      "asset": {
+        "id": 965659120,
+        "filename": "LilaShift_Full_6.3_60000036_resign.ipa",
+        "bytes": 42355185,
+        "sha256": "8eace7cbea9bba87e5e7ecf4d010b56c5676719ee44eb1779fe85b481993aff0",
+        "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.3-beta-60000036/LilaShift_Full_6.3_60000036_resign.ipa",
+        "signing": "requires-resigning",
+        "status": "verified"
+      }
+    },
     {
       "tag": "v6.2.1-60000035",
       "name": "LilaShift 6.2.1 (60000035)",
       "prerelease": false,
       "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.2.1-60000035",
       "publishedAt": "2026-12-28T16:56:04Z",
-      "build": 60000035,
+      "build": null,
       "status": "released",
       "notes": "## LilaShift 6.2.1（60000035）\n\n基于 6.2.0（60000034）正式线。修复版，只含 Siri 资格修复三项，其余与 6.2.0 一致。完整验证：Codemagic lilashift-ios #108，XCTest 2133 条全过；打包 lilashift-ios-package #46 成功。\n\n### 修复内容\n- 伪装同批暂存地区码：以前用伪装开启 Apple Intelligence 时，紫序只改设备身份，不动地区码；而 Siri 的资格校验有一道硬门槛——地区码是中国区就过不去。只走伪装的用户，资格永远算不过，表现就是 Siri 一直显示「更新中」、长按说话没有反应。现在开启伪装时，如果地区码还是中国区，会在同一批里自动改成 LL（美国），不用再单独去一键解锁里改；还原身份时地区码保留（资格要靠它持续成立），原始值记在身份备份里，整表还原时能找回\n- 伪装页新增「Siri 资格自检」（只读）：地区码、设备语言、AI 组开关现值与类型逐项列出，按资格判定的门槛逐项标明过没过；Siri 语言程序读不到可靠值，列为去系统设置核对的一项。哪里没过一眼就能看到，不再是改完了没反应、也不知道差在哪\n- 文案纠偏：模型下载完成后 Siri 仍无反应时，页面提示先看自检区，不再一律说「还没下完，再等等」\n\n### 验证状态\n- 自动化测试 2133 项全过（Codemagic lilashift-ios #108，证据包已核）\n- Siri 修复的真机端到端效果待用户按自检指引确认：已伪装的用户更新后打开伪装页看自检区，地区码应为 LL；设备语言与 Siri 语言需为 English (US)，资格判定才会通过\n\n### 说明\n- 本版为定向修复版，不含其他新功能；如遇异常请在官方群反馈功能名与现象，可回退 6.2.0（60000034）\n",
       "asset": {
@@ -20,9 +58,9 @@
         "filename": "LilaShift_Full_6.2.1_60000035_resign.ipa",
         "bytes": 37526953,
         "sha256": "f92c886977c01fa9a7e28733d23a90ea8d2c66e564642693ab35a008a58bf845",
-        "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.2.1-60000035/LilaShift_Full_6.2.1_60000035_resign.ipa",
+        "url": null,
         "signing": "requires-resigning",
-        "status": "verified"
+        "status": "not-checked"
       }
     },
     {
@@ -153,9 +191,9 @@
         "filename": "LilaShift_Full_6.1.0_60000024_resign.ipa",
         "bytes": 36660041,
         "sha256": "fc75f0962ac9bde8b3159ddd8cbdb75f0a207fbe6c409176ce153982d23680fc",
-        "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.1.0-60000024/LilaShift_Full_6.1.0_60000024_resign.ipa",
+        "url": null,
         "signing": "requires-resigning",
-        "status": "verified"
+        "status": "not-checked"
       }
     },
     {
@@ -993,25 +1031,36 @@
         "id": "aurora-stable",
         "channel": "stable",
         "status": "published",
-        "version": "6.2.1",
-        "build": 60000035,
-        "sequence": 31,
-        "releaseAt": "2026-12-28T16:56:43Z",
+        "version": "6.3",
+        "build": 60000036,
+        "sequence": 32,
+        "releaseAt": "2026-12-29T14:58:05Z",
         "minimumIOS": "26.0",
         "minimumSupportedVersion": "5.4.0",
-        "bytes": 37526953,
-        "sha256": "f92c886977c01fa9a7e28733d23a90ea8d2c66e564642693ab35a008a58bf845",
+        "bytes": 42355185,
+        "sha256": "8eace7cbea9bba87e5e7ecf4d010b56c5676719ee44eb1779fe85b481993aff0",
         "signature": "verified",
         "rollout": 100,
-        "location": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.2.1-60000035/LilaShift_Full_6.2.1_60000035_resign.ipa",
+        "location": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.3-60000036/LilaShift_Full_6.3_60000036_resign.ipa",
         "notes": [
-          "紫序 LilaShift 6.2.1 正式版 · 60000035\n\n修复版，只修 Siri 资格这一件事：①伪装同批处理地区码——以前伪装只改设备身份、不动地区码，而 Siri 的资格校验有一道硬门槛，地区码是中国区就过不去；只走伪装的用户资格永远算不过，表现就是 Siri 一直显示「更新中」、长按说话没有反应。现在开启伪装时，地区码还是中国区的会同一批自动改成 LL（美国），不用再单独去改；还原身份时地区码保留，原始值记在身份备份里。②伪装页新增「Siri 资格自检」（只读）：地区码、设备语言、AI 组开关现值与类型逐项列出，按资格门槛标明过没过，Siri 语言列为去系统设置核对的一项，卡在哪一眼就能看到。③文案纠偏：模型下载完成后 Siri 仍无反应时，页面提示先看自检区，不再一律说还没下完。本版已通过全部 2133 项自动化测试。\n\n已知事项：Siri 修复的真机端到端效果待按自检指引确认（设备语言与 Siri 语言需为"
+          "紫序 LilaShift 6.3 正式版 · 60000036\n\n全量集成版，主要更新：①VPN 断开后不自动重连已修：连接意图改成持久保存，App 重启后也能恢复自动连接，保存失败会自动重试，休眠不再拆隧道。②工具箱大批补齐：系统键批目录扩到 227 项，新增一页式访问探针（各项能力通不通一页看清）、Watch 配对、文件管理补齐、已装壁纸图库、控制中心布局等新页面。③重启持久性专项：查清了部分修改重启后恢复的原因，按原位写方式修了持久性。④OTA 包型判定跟上现行组件，旧包继续严格拦截。本版已通过全部 2224 项自动化测试。\n\n已知事项：本版功能多，真机逐项验收还在进行中；如遇异常请反馈功能名与现象，可回退 6.2.1（60000035）。"
         ],
-        "firstObservedAt": "2026-12-28T16:58:36.758Z",
+        "firstObservedAt": "2026-12-29T15:00:57.861Z",
         "packageVerified": true
       }
     ],
     "history": [
+      {
+        "track": "aurora",
+        "channel": "stable",
+        "version": "6.3",
+        "build": 60000036,
+        "releaseAt": "2026-12-29T14:58:05Z",
+        "notes": [
+          "紫序 LilaShift 6.3 正式版 · 60000036\n\n全量集成版，主要更新：①VPN 断开后不自动重连已修：连接意图改成持久保存，App 重启后也能恢复自动连接，保存失败会自动重试，休眠不再拆隧道。②工具箱大批补齐：系统键批目录扩到 227 项，新增一页式访问探针（各项能力通不通一页看清）、Watch 配对、文件管理补齐、已装壁纸图库、控制中心布局等新页面。③重启持久性专项：查清了部分修改重启后恢复的原因，按原位写方式修了持久性。④OTA 包型判定跟上现行组件，旧包继续严格拦截。本版已通过全部 2224 项自动化测试。\n\n已知事项：本版功能多，真机逐项验收还在进行中；如遇异常请反馈功能名与现象，可回退 6.2.1（60000035）。"
+        ],
+        "status": "historical-record"
+      },
       {
         "track": "aurora",
         "channel": "stable",
