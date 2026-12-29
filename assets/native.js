@@ -121,3 +121,20 @@ if (picker) {
   for (const event of ['resize','scroll','pageshow']) addEventListener(event,enqueue,{passive:true});
   sync();
 }
+
+// /ipa/ 页吸底条智能显隐：观察直装卡内的「立即直装」按钮，它在视口内时吸底条保持隐藏，
+// 离开视口后才给吸底条加 .is-on 淡入；无 JS 时吸底条带 hidden 属性不显示，卡内按钮照常可用。
+{
+  const stickyCta = document.querySelector('.ipa-sticky-cta');
+  if (stickyCta) {
+    const cardBtn = document.querySelector('[data-page="ipa"] .direct-install .actions .button');
+    stickyCta.hidden = false;
+    if (cardBtn && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        stickyCta.classList.toggle('is-on', !entry.isIntersecting);
+      }, { threshold: 0 }).observe(cardBtn);
+    } else {
+      stickyCta.classList.add('is-on');
+    }
+  }
+}

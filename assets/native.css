@@ -763,33 +763,64 @@ footer{background:var(--solid);border-top:var(--hair)}
  .video-block .screening video{max-height:58svh}
 }
 @media(max-width:355px){.unit-aside{padding-inline:12px}.walk-pager button{width:34px;padding-inline:2px}}
-/* /ipa/ 说明页：直装优先版式（仅本页 body[data-page=ipa]，其他页面无此结构不受影响） */
+/* /ipa/ 说明页：直装优先版式（仅本页 body[data-page=ipa]，其他页面无此结构不受影响）
+   断点三档：手机 ≤640px / 平板 641–1024px / 桌面 ≥1025px */
 [data-page=ipa]{overflow-x:clip}
+[data-page=ipa] .wrap{max-width:1180px}
+[data-page=ipa] img{max-width:100%}
 [data-page=ipa] main{transform:none;filter:none;-webkit-backdrop-filter:none;backdrop-filter:none;will-change:auto}
 [data-page=ipa] .direct-install{margin-top:0}
 [data-page=ipa] .ipa-lede{min-height:0;margin-top:10px;font-size:17px;font-weight:620;color:var(--ink)}
 [data-page=ipa] .ipa-points{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:9px}
 [data-page=ipa] .ipa-points li{position:relative;padding-left:20px;line-height:1.55;color:var(--sub)}
 [data-page=ipa] .ipa-points li::before{content:"";position:absolute;left:2px;top:.52em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+[data-page=ipa] .card .text-link{display:inline-block;padding:12px 12px 12px 0;margin-top:-4px}
+[data-page=ipa] .button:focus-visible,[data-page=ipa] .text-link:focus-visible{outline:2px solid var(--mark);outline-offset:2px}
 [data-page=ipa] .ipa-sticky-cta{display:none}
-@media(max-width:819px){
+[data-page=ipa] .ipa-sticky-cta[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){
+ [data-page=ipa] .ipa-sticky-cta{transition:none}
+}
+/* 手机 ≤640px：首屏装下页头+H1+导语+直装卡四点+卡内按钮；吸底条默认藏起，卡内按钮离屏后由 JS 加 .is-on 淡入 */
+@media(max-width:640px){
  [data-page=ipa] .mast{padding-top:14px;padding-bottom:6px}
  [data-page=ipa] .mast .eyebrow{margin-bottom:8px}
  [data-page=ipa] .mast h1{font-size:30px;line-height:1.15}
- [data-page=ipa] .mast>p:last-of-type{margin-top:8px;font-size:14.5px;line-height:1.55}
+ [data-page=ipa] .mast>p:last-of-type{margin-top:8px;font-size:15px;line-height:1.55}
  [data-page=ipa] .inner .section{margin-block:18px}
  [data-page=ipa] .direct-install{padding:15px 16px}
- [data-page=ipa] .direct-install h3{font-size:21px;line-height:1.3}
+ [data-page=ipa] .direct-install h3{font-size:22px;line-height:1.3}
  [data-page=ipa] .ipa-lede{font-size:15px;line-height:1.5;margin-top:8px}
  [data-page=ipa] .ipa-points{margin-top:10px;gap:6px}
- [data-page=ipa] .ipa-points li{font-size:14px;line-height:1.5}
+ [data-page=ipa] .ipa-points li{font-size:14.5px;line-height:1.5}
  [data-page=ipa] .direct-install .actions{margin-top:12px}
  [data-page=ipa] .grid{gap:12px}
  [data-page=ipa] .card{padding:15px 17px;border-radius:17px}
  [data-page=ipa] .card h3{font-size:19px}
- [data-page=ipa] .card p{font-size:14.5px;line-height:1.6}
- [data-page=ipa] .ipa-sticky-cta{display:inline-flex;position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:15;justify-content:center;min-height:52px;font-size:16px;color:#291e0c;background:linear-gradient(135deg,#f6da9e,#ebc278);border:1px solid #c98f2e;box-shadow:0 -8px 28px #17191f33,0 12px 30px -10px #a46c1973;transform:translateZ(0)}
- [data-page=ipa] .card .text-link{display:inline-block;padding:12px 12px 12px 0;margin-top:-4px}
+ [data-page=ipa] .card p{font-size:15px;line-height:1.6}
+ [data-page=ipa] .muted{font-size:12.5px}
+ [data-page=ipa] .ipa-sticky-cta{display:inline-flex;position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:15;justify-content:center;min-height:52px;font-size:16px;color:#291e0c;background:linear-gradient(135deg,#f6da9e,#ebc278);border:1px solid #c98f2e;box-shadow:0 -8px 28px #17191f33,0 12px 30px -10px #a46c1973;opacity:0;visibility:hidden;transform:translateY(10px);pointer-events:none;transition:opacity .25s ease,transform .25s ease,visibility .25s}
+ [data-page=ipa] .ipa-sticky-cta.is-on{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
  [data-page=ipa] main{padding-bottom:118px}
  [data-page=ipa] footer{padding-bottom:calc(118px + env(safe-area-inset-bottom))}
+}
+/* 平板 641–1024px：居中档字号与内边距，不显示吸底条 */
+@media(min-width:641px) and (max-width:1024px){
+ [data-page=ipa] .mast h1{font-size:34px;line-height:1.2}
+ [data-page=ipa] .inner .section{margin-block:22px}
+ [data-page=ipa] .direct-install{padding:22px}
+ [data-page=ipa] .direct-install h3{font-size:24px}
+ [data-page=ipa] .ipa-points li{font-size:15px}
+ [data-page=ipa] .grid{gap:16px}
+}
+/* 桌面 ≥1025px：直装横幅横向布局（左文案右按钮垂直居中），四点两列；两卡等高；不显示吸底条 */
+@media(min-width:1025px){
+ [data-page=ipa] .direct-install{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title actions" "lede actions" "points actions";column-gap:40px;align-items:start;padding:28px 32px}
+ [data-page=ipa] .direct-install h3{grid-area:title}
+ [data-page=ipa] .direct-install .ipa-lede{grid-area:lede}
+ [data-page=ipa] .direct-install .ipa-points{grid-area:points;grid-template-columns:1fr 1fr;column-gap:30px}
+ [data-page=ipa] .direct-install .actions{grid-area:actions;align-self:center;margin-top:0}
+ [data-page=ipa] .direct-install .actions .button{font-size:17px;min-height:56px;padding:14px 36px}
+ [data-page=ipa] .grid{align-items:stretch}
+ [data-page=ipa] .grid .card{height:100%}
 }
