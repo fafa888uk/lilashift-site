@@ -65,7 +65,7 @@ function showPhotoView(file, status) {
       <button class="community-popup-close" type="button" data-photo-close aria-label="关闭">✕</button>
       <h2 id="community-photo-title">保存到相册</h2>
       <p class="community-popup-sub">长按下方二维码图片，选择「存储到照片」，即可直接保存到手机相册。</p>
-      <img class="community-photo-img" alt="紫序 LilaShift 官方交流群 2群备用微信群二维码照片">
+      <img class="community-photo-img" alt="紫序 LilaShift 官方交流群 3群微信群二维码照片">
       <div class="community-actions">
         <button class="community-btn community-btn-wechat" type="button" data-photo-open>${WECHAT_ICON}打开微信</button>
         <button class="community-btn community-btn-continue" type="button" data-photo-close>完成</button>
@@ -219,7 +219,7 @@ function buildPopup() {
       <img class="community-popup-logo" src="/assets/lila-icon.webp" width="54" height="54" alt="">
       <h2 id="community-popup-title">加入紫序官方交流群 2 群</h2>
       <p class="community-popup-sub" id="community-popup-sub">第一时间获取版本更新、安装教程与使用帮助，和更多紫序用户一起交流。</p>
-      <img class="community-popup-qr" data-community-qr alt="紫序 LilaShift 官方交流群 2群备用微信群二维码">
+      <img class="community-popup-qr" data-community-qr alt="紫序 LilaShift 官方交流群 3群微信群二维码">
       <p class="community-popup-hint" data-community-hint></p>
       <div class="community-actions">
         <a class="community-btn community-btn-join" data-community-join>${WECHAT_ICON}点击申请加入</a>
