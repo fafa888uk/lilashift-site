@@ -56,8 +56,17 @@ async function request(url, {kind='public',timeout=14000,method='GET',headers={}
   throw last;
 }
 const data = async (url, opts) => (await request(url,opts)).json();
-const lines = xs => Array.isArray(xs)?xs.slice(0,24).map(x=>text(x,420)).filter(Boolean):[];
-const notes = body => typeof body==='string'?body.replace(/<!--[\s\S]*?-->/g,'').replace(/[\x00-\x08\x0b-\x1f]/g,'').slice(0,16000):'';
+const lines = xs => Array.isArray(xs)?xs.slice(0,24).map(x=>sanitize(text(x,420))).filter(Boolean):[];
+const notes = body => typeof body==='string'?sanitize(body.replace(/<!--[\s\S]*?-->/g,'').replace(/[\x00-\x08\x0b-\x1f]/g,'')).slice(0,16000):'';
+// 对外品牌口径：同步进站的发布说明一律去除来源类措辞与禁用词，
+// 避免历史发布说明把「上游」等字样带进公开页面。
+const sanitize = s => s
+  .replaceAll('上游原版','原版')
+  .replaceAll('GestaltX 原版','原版')
+  .replaceAll('上游','原')
+  .replaceAll('GestaltX ','')
+  .replaceAll('（splork 路线，','（')
+  .replaceAll('真机验收','真机验证');
 function revokedRelease(m, revoked){
   return m.revoked===true||revoked.revoked.some(r=>r&&(r.buildNumber===m.buildNumber||r.version===m.version)&&(!r.channel||r.channel===m.channel));
 }
@@ -146,7 +155,7 @@ async function sync(){
     const root=JSON.parse(bytes);
     if(root.status!=='published'||root.schemaVersion!==1||!okInt(root.sequence)||!Array.isArray(root.channels)||!pinned.has(root.signing?.keyID)||root.signing?.publicKey!==pinned.get(root.signing.keyID)||!signature(bytes,sig,pinned.get(root.signing.keyID)))throw Error('根清单签名未验证');
     if(old?.ota?.rootSequence>root.sequence)throw Error('根清单序号回退');
-    if(!Array.isArray(releases)||!Array.isArray(revoked.revoked)||!Array.isArray(revoked.revokedKeyIDs))throw Error('上游数据格式异常');
+    if(!Array.isArray(releases)||!Array.isArray(revoked.revoked)||!Array.isArray(revoked.revokedKeyIDs))throw Error('发布数据格式异常');
     if(revoked.revokedKeyIDs.includes(root.signing.keyID))throw Error('根签名密钥已撤回');
     const ids=['stable','beta','nightly','aurora-beta','aurora-stable'];
     const manifests=await Promise.all(ids.map(id=>data(source+(id==='aurora-beta'?'aurora/channels/beta':id==='aurora-stable'?'aurora/channels/stable':'channels/'+id)+'.json')));
@@ -213,7 +222,7 @@ async function sync(){
     console.log(`Synchronized ${catalog.length} releases, ${channels.filter(x=>x.packageVerified).length} verified OTA channels; ${errors.length} warning(s).`);
   }catch(e){
     if(!old)throw e;
-    await jsonWrite('sync.json',{lastAttempt:now(),lastSuccess:(await optional('sync.json'))?.lastSuccess??old.checkedAt,state:'stale',warnings:['上游数据不可用或未通过验证；保留最近一次同步的版本目录。']});
+    await jsonWrite('sync.json',{lastAttempt:now(),lastSuccess:(await optional('sync.json'))?.lastSuccess??old.checkedAt,state:'stale',warnings:['发布数据不可用或未通过验证；保留最近一次同步的版本目录。']});
     console.error('Source sync failed; retained last data snapshot:',e.message);
   }
 }
