@@ -239,11 +239,8 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
     </section>`;
   const nextPreview=()=>`<section class="wrap section" id="next-preview">
     <div class="download-panel">
-      <div><p class="eyebrow">下一版预告 · 测试中</p><h2>动口不动手。</h2>
-        <p>紫序正在打磨一项全新的能力——语音操控手机。</p>
-        <p>无需触碰屏幕，只需开口说一句，点按、滑动、输入，一气呵成。</p>
-        <p>它不是外挂，不是插件，而是深度内置于紫序本身：一次安装，完整体验；一如既往，免费开放。</p>
-        <p>目前正在封闭测试中。好东西，值得等。</p>
+      <div><p class="eyebrow">下一版预告 · 测试中</p><h2>语音操控手机</h2>
+        <p>紫序正在开发语音操控手机——开口说一句，就能帮你点、滑、打字。全部内置、免费使用，正在测试中，敬请期待。</p>
       </div>
     </div>
     </section>`;
