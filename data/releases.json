@@ -1,11 +1,30 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-30T05:12:10.311Z",
+  "checkedAt": "2026-12-30T06:45:02.113Z",
   "latest": {
-    "stable": "v6.4.2-60000039",
+    "stable": "v6.4.3-60000040",
     "beta": "v6.3-beta-60000036"
   },
   "releases": [
+    {
+      "tag": "v6.4.3-60000040",
+      "name": "LilaShift 6.4.3 (60000040)",
+      "prerelease": false,
+      "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.4.3-60000040",
+      "publishedAt": "2026-12-30T06:42:42Z",
+      "build": 60000040,
+      "status": "released",
+      "notes": "紫序 LilaShift 6.4.3 · 60000040 小修复\n\n① 虚拟定位：Full 版新装默认改用紫序内置回环通道，不再默认指向已下架的 LocalDevVPN，内置回环在通道列表排第一位；自己选过的通道不会被改动；Free 版默认改走小火箭路线。\n② 云备份：绑定码输入会自动去掉连字符并统一大写，还差几位会直接提示，满 8 位才能点绑定，失败会说清是过期还是输错，绑定请求 20 秒超时不再整页卡住。\n③ 绑定码有效期统一为 30 分钟（App 与发码页口径已对齐）。\n\n已知事项：本版尚未完成真机逐项验证。\n",
+      "asset": {
+        "id": 969942062,
+        "filename": "LilaShift_Full_6.4.3_60000040_resign.ipa",
+        "bytes": 40882813,
+        "sha256": "dff21591380a0b4326db51a9700c8e09dbcb1ddaa711fba536aa95bea944205a",
+        "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.4.3-60000040/LilaShift_Full_6.4.3_60000040_resign.ipa",
+        "signing": "requires-resigning",
+        "status": "verified"
+      }
+    },
     {
       "tag": "v6.4.2-60000039",
       "name": "LilaShift 6.4.2 (60000039)",
@@ -20,9 +39,9 @@
         "filename": "LilaShift_Full_6.4.2_60000039_resign.ipa",
         "bytes": 40874600,
         "sha256": "1a777ad341e73b71abaa6638377bc43fd31da72e7489853c18628e390677d5ac",
-        "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.4.2-60000039/LilaShift_Full_6.4.2_60000039_resign.ipa",
+        "url": null,
         "signing": "requires-resigning",
-        "status": "verified"
+        "status": "not-checked"
       }
     },
     {
@@ -1088,25 +1107,38 @@
         "id": "aurora-stable",
         "channel": "stable",
         "status": "published",
-        "version": "6.4.2",
-        "build": 60000039,
-        "sequence": 36,
-        "releaseAt": "2026-12-30T02:56:00Z",
+        "version": "6.4.3",
+        "build": 60000040,
+        "sequence": 37,
+        "releaseAt": "2026-12-30T06:43:00Z",
         "minimumIOS": "26.0",
         "minimumSupportedVersion": "5.4.0",
-        "bytes": 40874600,
-        "sha256": "1a777ad341e73b71abaa6638377bc43fd31da72e7489853c18628e390677d5ac",
+        "bytes": 40882813,
+        "sha256": "dff21591380a0b4326db51a9700c8e09dbcb1ddaa711fba536aa95bea944205a",
         "signature": "verified",
         "rollout": 100,
-        "location": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.4.2-60000039/LilaShift_Full_6.4.2_60000039_resign.ipa",
+        "location": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.4.3-60000040/LilaShift_Full_6.4.3_60000040_resign.ipa",
         "notes": [
-          "紫序 LilaShift 6.4.2 · 60000039 小修复\n\n① 更新导入：加固『导入更新包』环节——个别设备上导入被系统拒绝（错误码 1）的情况已做多重兜底处理，失败时也会明确显示卡在哪一步。② 字体导入：压缩包（.zip）现在可以选中，选中后会提示先解压再导入里面的字体文件。\n\n已知事项：本版尚未完成真机逐项验证。"
+          "紫序 LilaShift 6.4.3 · 60000040 小修复\n\n① 虚拟定位：Full 版新装默认改用紫序内置回环通道，不再默认指向已下架的 LocalDevVPN，内置回环在通道列表排第一位；自己选过的通道不会被改动；Free 版默认改走小火箭路线。② 云备份：绑定码输入会自动去掉连字符并统一大写，还差几位会直接提示，满 8 位才能点绑定，失败会说清是过期还是输错，绑定请求 20 秒超时不再整页卡住；绑定码有效期统一为 30 分钟。\n\n已知事项：本版尚未完成真机逐项验证。"
         ],
-        "firstObservedAt": "2026-12-30T02:58:43.672Z",
+        "firstObservedAt": "2026-12-30T06:45:02.113Z",
         "packageVerified": true
       }
     ],
     "history": [
+      {
+        "track": "aurora",
+        "channel": "stable",
+        "version": "6.4.3",
+        "build": 60000040,
+        "releaseAt": "2026-12-30T06:43:00Z",
+        "notes": [
+          "紫序 LilaShift 6.4.3 · 60000040 小修复\n\n① 虚拟定位：Full 版新装默认改用紫序内置回环通道，不再默认指向已下架的 LocalDevVPN，内置回环在通道列表排第一位；自己选过的通道不会被改动；Free 版默认改走小火箭路线。② 云备份：绑定码输入会自动去掉连字符并统一大写，还差几位会直接提示，满 8 位才能点绑定，失败会说清是过期还是输错，绑定请求 20 秒超时不再整页卡住；绑定码有效期统一为 30 分钟。\n\n已知事项：本版尚未完成真机逐项验证。"
+        ],
+        "status": "historical-record",
+        "sha256": "dff21591380a0b4326db51a9700c8e09dbcb1ddaa711fba536aa95bea944205a",
+        "sequence": 37
+      },
       {
         "track": "aurora",
         "channel": "stable",
@@ -2057,6 +2089,15 @@
         "sequence": 36,
         "sha256": "1a777ad341e73b71abaa6638377bc43fd31da72e7489853c18628e390677d5ac",
         "releaseAt": "2026-12-30T02:56:00Z"
+      },
+      {
+        "id": "aurora-stable",
+        "channel": "stable",
+        "version": "6.4.3",
+        "build": 60000040,
+        "sequence": 37,
+        "sha256": "dff21591380a0b4326db51a9700c8e09dbcb1ddaa711fba536aa95bea944205a",
+        "releaseAt": "2026-12-30T06:43:00Z"
       }
     ]
   }

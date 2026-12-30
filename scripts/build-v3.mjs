@@ -241,8 +241,8 @@ const directInstallPanel=()=>`<section class="package-choice direct-install" ari
  <p>紫序软件免费。直装用作者的开发者证书签名，证书 58 元、质保一年（质保期内掉签免费补签），装上即带全权限；向作者购买后，直装页里卡密按「邀请码」填写。没有卡密，或想用自己证书的，用下面的「下载 IPA 自行签名」。</p>
  </section>`;
 // 下载 IPA 说明页（/ipa/）：页头「下载 IPA」按钮的落点。先讲清自行签名的证书条件，再突出官网直装。
-const ipaFileUrl='https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.4.2-60000039/LilaShift_Full_6.4.2_60000039_resign.ipa';
-const ipaPage=()=>mast('下载 IPA','下载 IPA · 先选安装方式','紫序 LilaShift 正式版 v6.4.2（构建 60000039）Full 完整版。软件本身免费开源，安装需要证书签名，一共有两条路：用激活码在官网直装（推荐），或者下载 IPA 自己签名。下面挨个说清。')+`
+const ipaRel=stable,ipaVer=ipaRel.tag.replace(/^v/,'').split('-')[0],ipaFileUrl=ipaRel.asset.url,ipaSize=(ipaRel.asset.bytes/1e6).toFixed(1);
+const ipaPage=()=>mast('下载 IPA','下载 IPA · 先选安装方式',`紫序 LilaShift 正式版 v${ipaVer}（构建 ${ipaRel.build}）Full 完整版。软件本身免费开源，安装需要证书签名，一共有两条路：用激活码在官网直装（推荐），或者下载 IPA 自己签名。下面挨个说清。`)+`
  <section class="section"><div class="package-choice direct-install">
  <h3>更省事的选择 · 证书直装 <span class="ipa-rec">推荐</span></h3>
  <p class="ipa-lede">输入激活码，当场签名安装——不用电脑、不用签名工具、不用自己准备证书。</p>
@@ -257,7 +257,7 @@ const ipaPage=()=>mast('下载 IPA','下载 IPA · 先选安装方式','紫序 L
  <section class="section"><div class="package-choice self-sign">
  <h3>IPA 自签版</h3>
  <p>这是给自签用户准备的 IPA 安装包。已经有证书的，下载这个文件，用自己的证书和签名工具签名后安装。提醒一句：证书必须是带完整权限的，权限不全，装上也用不了 VPN 等功能——下面两张卡说得更细。</p>
- <div class="ipa-filebar">${btn(ipaFileUrl,'下载 IPA 文件',true)}<ul class="ipa-badges"><li>版本 6.4.2</li><li>构建 60000039</li><li>约 40.9 MB</li><li>支持 iOS 26.0–27.4 Beta</li></ul></div>
+ <div class="ipa-filebar">${btn(ipaFileUrl,'下载 IPA 文件',true)}<ul class="ipa-badges"><li>版本 ${ipaVer}</li><li>构建 ${ipaRel.build}</li><li>约 ${ipaSize} MB</li><li>支持 iOS 26.0–27.4 Beta</li></ul></div>
  <p class="ipa-next">签名前，先看下面两张卡，确认你的证书合不合格。</p>
  </div></section>
  <section class="section">${sectionTitle('SIGNING','签名前，先确认你的证书')}
@@ -356,7 +356,7 @@ const routes={
   '/experience/':['产品体验与真机演示',`通过 ${media.captures[0].device} 的五个真机界面和八段操作演示，了解紫序首页、工具、网络、创作与配置备份。`,present.experience],
   '/guide/':['功能中心',`按分类、名称或状态查找 ${catalogCount} 项紫序功能，查看使用条件、功能入口和验证记录。`,()=>mast('功能目录','功能中心',`当前版紫序${fullSupport}。按名称、别名或状态查找 ${groups.length} 类功能。目录基于紫序 ${guide.sourceVersion}。`)+guidePanel()+`<section class="section" id="old-entries"><h2>已移除的入口</h2><p>以下 ${guide.archived.length} 项已移出当前目录，原链接仍可查看历史说明。</p><div class="related">${guide.archived.map(f=>`<a id="feature-${f.route}" href="/features/${f.route}/">${e(f.title)}</a>`).join('')}</div></section>`],
   '/downloads/':['下载中心与 IPA 校验',`当前版紫序${fullSupport}。查看紫序 ${featured?.tag??''} 构建号、Full 与 Free 可用状态、签名要求、SHA-256、历史版本和 OTA 推送记录。`,downloads],
-  '/ipa/':['下载 IPA · 先选安装方式','下载紫序 LilaShift 正式版 v6.4.2（构建 60000039）Full 完整版 IPA，确认证书权限后用签名工具自行签名安装，或改走官网证书直装。',ipaPage],
+  '/ipa/':['下载 IPA · 先选安装方式',`下载紫序 LilaShift 正式版 v${ipaVer}（构建 ${ipaRel.build}）Full 完整版 IPA，确认证书权限后用签名工具自行签名安装，或改走官网证书直装。`,ipaPage],
   '/changelog/':['更新日志','查看紫序公开版本和 Aurora 测试版的更新记录。',changelog],
   '/status/':['服务状态','查看公开发布数据与 OTA 清单的最近一次同步结果。',service],
   '/compatibility/':['设备兼容性',`当前版紫序${fullSupport}。按机型、系统版本和地区查询安装要求与功能条件。`,compatibility],
