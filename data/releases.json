@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-30T03:44:30.594Z",
+  "checkedAt": "2026-12-30T04:58:55.775Z",
   "latest": {
     "stable": "v6.4.2-60000039",
     "beta": "v6.3-beta-60000036"
@@ -31,7 +31,7 @@
       "prerelease": false,
       "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.4.1-60000038",
       "publishedAt": "2026-12-30T02:05:54Z",
-      "build": null,
+      "build": 60000038,
       "status": "released",
       "notes": "紫序 LilaShift 6.4.1 · 60000038 小修复\n\n主要更新：\n- 钱包卡面：修复扫描可能认错目录层、明明有卡却报「没有卡」的问题，报错标题改为按真实原因显示。\n- 字体安装器：与系统同名的字体改为明确提示无法重复注册预览，不再误报失败。\n\n已知事项：本版尚未完成真机逐项验收；从旧版在 App 内更新仍可能遇到「导入更新包」失败（修复已在路上），可改走官网下载或直装站重装，不受影响。\n\n下载：LilaShift_Full_6.4.1_60000038_resign.ipa（40,873,699 字节）\nSHA-256：d39a23e21c1914791d76942c2b4dea601fb19459f7ef7220bc30219a15edc4dd\n\n---\n\nLilaShift 6.4.1 · 60000038 — minor fixes\n\nHighlights:\n- Wallet Cards: fixed a scan issue that could look in the wrong directory level and report \"no cards\" when cards exist; error headings now reflect the actual cause.\n- Font Installer: fonts whose names duplicate system fonts now get a clear notice that preview registration is not possible, instead of a misleading failure.\n\nKnown issues: this build has not yet completed on-device item-by-item acceptance; updating in-app from an older version may still hit the \"import update package\" failure (a fix is on the way) — downloading from the official site or reinstalling via the direct-install site is unaffected.\n\nDownload: LilaShift_Full_6.4.1_60000038_resign.ipa (40,873,699 bytes)\nSHA-256: d39a23e21c1914791d76942c2b4dea601fb19459f7ef7220bc30219a15edc4dd\n",
       "asset": {
@@ -50,7 +50,7 @@
       "prerelease": false,
       "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.4-60000037",
       "publishedAt": "2026-12-30T01:02:11Z",
-      "build": null,
+      "build": 60000037,
       "status": "released",
       "notes": "紫序 LilaShift 6.4 正式版 · 60000037\n\n主要更新：\n- 台前调度：关闭与还原的问题修好了，改完能正常关、还原也回得来。\n- 新增 TikTok 玻璃效果。\n- QQ、小红书、企业微信的玻璃效果改为精确还原，和原版对得上。\n- 新增云备份：重要数据可以备份到云端，换机、重装不怕丢。\n- 换了新图标。\n\n质量：本版已通过全部 2261 项自动化测试（XCTest 2261/2261 全绿）。\n\n已知事项：本版尚未完成真机逐项验收，真机验证还在进行中；如遇异常请反馈功能名与现象，可回退 6.3（60000036）。\n\n下载：LilaShift_Full_6.4_60000037_resign.ipa（40,867,004 字节）\nSHA-256：faf3fe09219fb9637984eb31ab90f80d5d6ea3d3c5971fb108b28e5443fdfb5a\n",
       "asset": {
@@ -64,31 +64,12 @@
       }
     },
     {
-      "tag": "ota-fix-60000036",
-      "name": "OTA fix: 6.3 (60000036) 3-piece package for 6.2.1 in-app update",
-      "prerelease": false,
-      "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/ota-fix-60000036",
-      "publishedAt": "2026-12-29T23:33:47Z",
-      "build": null,
-      "status": "released",
-      "notes": "Channel-level fix package for the stable OTA channel only. Same 6.3 / 60000036 build as v6.3-60000036, with the Widgets appex removed so the package matches the Full 3-piece component set that the 6.2.1 in-app updater accepts. Not a new version release; the v6.3-60000036 release and its original 4-piece asset are unchanged.",
-      "asset": {
-        "id": 968162564,
-        "filename": "LilaShift_Full_6.3_60000036_resign.ipa",
-        "bytes": 40275253,
-        "sha256": "879375dbbb9187c4037bb24c873e62a3f3f3dffb82adf195729c860f5f085a32",
-        "url": null,
-        "signing": "requires-resigning",
-        "status": "not-checked"
-      }
-    },
-    {
       "tag": "v6.3-60000036",
       "name": "LilaShift 6.3 (60000036)",
       "prerelease": false,
       "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.3-60000036",
       "publishedAt": "2026-12-29T14:59:26Z",
-      "build": null,
+      "build": 60000036,
       "status": "released",
       "notes": "# 紫序 LilaShift 6.3 测试版（60000036）\n\n**未真机验证**：本包通过云端全量测试（XCTest 2224/2224 全绿、Python 仓库套件 973 全绿），全部新功能待真机逐项验收后再转正式版。\n\n## 本期内容（全量集成）\n- 工具箱差距审计约 130 项主题逐项销账：14 条施工线全部合入（键批目录扩至 227 键、美化全集、文件管理、Watch 配对、APFS 暂存舱、载体四件、签名多身份重试、重启持久性三件等）\n- VPN 自动重连修复：连接意图改为持久化存储（App 重启后可复装按需连接规则），保存失败有界重试，断睡不拆隧道，单节点健康检查\n- OTA 交接变体判定与现行组件集对齐（旧组合继续失败关闭）\n- Lara 谱系对账 28 项（新做 4 项，其余为已有或附硬证据排除）\n- 版本号校验对两段版本号（6.3）的适配\n\n## 包信息\n- 版本 6.3 / 构建 60000036，Full 包（主 App + 分享扩展 + 隧道扩展 + Widgets 扩展）\n- SHA-256：8eace7cbea9bba87e5e7ecf4d010b56c5676719ee44eb1779fe85b481993aff0\n- 云端构建：验证 #136 全绿 + 打包 #49 验包通过；源码提交 76a89053\n\n## 已知口径\n- 全部功能未真机验证，问题请附机型与 iOS 版本反馈\n- 本测试版不替换正式版 6.2.1（60000035）\n",
       "asset": {
@@ -107,7 +88,7 @@
       "prerelease": true,
       "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.3-beta-60000036",
       "publishedAt": "2026-12-29T14:47:34Z",
-      "build": null,
+      "build": 60000036,
       "status": "released",
       "notes": "# 紫序 LilaShift 6.3 测试版（60000036）\n\n**未真机验证**：本包通过云端全量测试（XCTest 2224/2224 全绿、Python 仓库套件 973 全绿），全部新功能待真机逐项验收后再转正式版。\n\n## 本期内容（全量集成）\n- 工具箱差距审计约 130 项主题逐项销账：14 条施工线全部合入（键批目录扩至 227 键、美化全集、文件管理、Watch 配对、APFS 暂存舱、载体四件、签名多身份重试、重启持久性三件等）\n- VPN 自动重连修复：连接意图改为持久化存储（App 重启后可复装按需连接规则），保存失败有界重试，断睡不拆隧道，单节点健康检查\n- OTA 交接变体判定与现行组件集对齐（旧组合继续失败关闭）\n- Lara 谱系对账 28 项（新做 4 项，其余为已有或附硬证据排除）\n- 版本号校验对两段版本号（6.3）的适配\n\n## 包信息\n- 版本 6.3 / 构建 60000036，Full 包（主 App + 分享扩展 + 隧道扩展 + Widgets 扩展）\n- SHA-256：8eace7cbea9bba87e5e7ecf4d010b56c5676719ee44eb1779fe85b481993aff0\n- 云端构建：验证 #136 全绿 + 打包 #49 验包通过；源码提交 76a89053\n\n## 已知口径\n- 全部功能未真机验证，问题请附机型与 iOS 版本反馈\n- 本测试版不替换正式版 6.2.1（60000035）\n",
       "asset": {
@@ -126,7 +107,7 @@
       "prerelease": false,
       "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.2.1-60000035",
       "publishedAt": "2026-12-28T16:56:04Z",
-      "build": null,
+      "build": 60000035,
       "status": "released",
       "notes": "## LilaShift 6.2.1（60000035）\n\n基于 6.2.0（60000034）正式线。修复版，只含 Siri 资格修复三项，其余与 6.2.0 一致。完整验证：Codemagic lilashift-ios #108，XCTest 2133 条全过；打包 lilashift-ios-package #46 成功。\n\n### 修复内容\n- 伪装同批暂存地区码：以前用伪装开启 Apple Intelligence 时，紫序只改设备身份，不动地区码；而 Siri 的资格校验有一道硬门槛——地区码是中国区就过不去。只走伪装的用户，资格永远算不过，表现就是 Siri 一直显示「更新中」、长按说话没有反应。现在开启伪装时，如果地区码还是中国区，会在同一批里自动改成 LL（美国），不用再单独去一键解锁里改；还原身份时地区码保留（资格要靠它持续成立），原始值记在身份备份里，整表还原时能找回\n- 伪装页新增「Siri 资格自检」（只读）：地区码、设备语言、AI 组开关现值与类型逐项列出，按资格判定的门槛逐项标明过没过；Siri 语言程序读不到可靠值，列为去系统设置核对的一项。哪里没过一眼就能看到，不再是改完了没反应、也不知道差在哪\n- 文案纠偏：模型下载完成后 Siri 仍无反应时，页面提示先看自检区，不再一律说「还没下完，再等等」\n\n### 验证状态\n- 自动化测试 2133 项全过（Codemagic lilashift-ios #108，证据包已核）\n- Siri 修复的真机端到端效果待用户按自检指引确认：已伪装的用户更新后打开伪装页看自检区，地区码应为 LL；设备语言与 Siri 语言需为 English (US)，资格判定才会通过\n\n### 说明\n- 本版为定向修复版，不含其他新功能；如遇异常请在官方群反馈功能名与现象，可回退 6.2.0（60000034）\n",
       "asset": {
@@ -145,7 +126,7 @@
       "prerelease": false,
       "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.2.0-60000034",
       "publishedAt": "2026-12-28T02:59:27Z",
-      "build": null,
+      "build": 60000034,
       "status": "released",
       "notes": "## LilaShift 6.2.0（60000034）\n\n基于 6.1.8（60000033）正式线。完整验证：Codemagic lilashift-ios #104，XCTest 2120 条全过（逻辑 2104 + UI 16）；打包 lilashift-ios-package #43 成功。\n\n### 新功能\n- 应用源首启内置六个官方源（AltStore / SideStore 官方、SideStore 精选、UTM、Provenance、DolphiniOS），用户删除后不复活\n- 伪装三模式自选（完整 / 轻伪装 / 仅能力保面容）+ 按真实机型自动推荐\n- 一键解锁小白清单：逐项开关、人话说明、推荐标签，支持子集暂存\n- 解锁向导第二、三步：同卡连接 VPN（AI 下载专用分流规则）下载模型\n- 钥匙串设备锚点：删 App 重装后识别设备、找回伪装身份备份\n- 一键还原补齐：UIKit 偏好键补原值记录并纳入；锁屏/动态壁纸、屏幕使用时间纳入；其余如实披露\n- Live Update 资源热更新引擎（首期内容随后经 beta 通道验证后推送）\n\n### 说明\n- 本版未经逐项真机验证，问题请在官方群反馈\n- Live Update 的玻璃键集热更新尚未包含在内，玻璃配置仍随版本内置\n",
       "asset": {
@@ -164,7 +145,7 @@
       "prerelease": false,
       "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.1.8-60000033",
       "publishedAt": "2026-12-27T21:31:41Z",
-      "build": null,
+      "build": 60000033,
       "status": "released",
       "notes": "# 紫序 LilaShift v6.1.8（构建 60000033）\n\n基于 v6.1.5（60000030）的合并正式版，含三处改动：\n\n## 本版改动\n- **淘宝角标改用单键组合**：60000030 的角标修复在两颗布局键上脱离原写法，本版收窄为一颗——保留容器键关闭（60000031 单键包已隔离确认角标修复由它决定），叠层布局恢复原原值（两颗都改时，选中态的首页图标不显示）。\n- **SpringBoard 调整页中文化补全**：该页此前有 100 条文字（46 条开关标题、46 条说明、8 个分组名）从未收进翻译目录、只能显示英文，现已全部补齐（含简体/繁体中文及全部发行语言）。\n- **抖音玻璃标注为不可用**：多台设备实测证明抖音 41.6.0 的底栏玻璃由抖音服务端按账号下发，本地写入无法生效（断网冷启动亦然）。卡片已改为不可用说明、不再提供开关，批量检查/恢复自动跳过；待抖音改版后重新评估。\n\n## 验证状态\n- 云端完整验证（构建 #97，提交 e5a9f362）：XCTest 2115 项全过（逻辑 2099 + 界面 16），0 失败。仅最后的签名候选导出步骤因未配置苹果签名材料失败（长期已知缺口，与历次正式版相同）。\n- 淘宝角标修复本体已在 60000030 真机验证；本版的单键组合与调整页中文化随本版推送，待真机复核。\n- 其余功能沿用 v6.1.2 / v6.1.5 的验证状态。\n\n## 已知事项\n- 抖音底栏玻璃不可用（服务端按账号下发，见上）。\n- 系统字体替换在 iOS 26/27 不可行，字体安装器页已如实说明（系统级注册需要苹果单独审批的字体安装权限，当前签名不具备）。\n\n## 回滚\n- 上一正式版 v6.1.5 / 60000030（OTA sequence 28）。\n",
       "asset": {
@@ -183,7 +164,7 @@
       "prerelease": false,
       "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.1.5-60000030",
       "publishedAt": "2026-12-27T19:07:25Z",
-      "build": null,
+      "build": 60000030,
       "status": "released",
       "notes": "# 紫序 LilaShift 6.1.5 正式版 · 60000030\n\n6.1.5 是淘宝应用玻璃的角标修复版，只改这一处，其余内容与 6.1.2 完全相同。本版已通过全部 2115 项自动化测试，本版改动已在真机验证通过（iPhone Air）。\n\n## 本版修复\n\n- 淘宝：消息角标此前渲染异常，只显示为一个空白的白色圆点，位置还偏离了消息图标。本版调整了淘宝玻璃启用键集中的两颗布局键，角标恢复正常显示（橙色数字、位置归位）。真机验证：角标显示正常，底栏其余图标与点按不受影响。\n\n## 已知事项\n\n- 淘宝玻璃：停在「首页」时，底栏第一个图标暂不显示（图标位置可正常点按，功能不受影响）。该现象自淘宝玻璃移植以来一直存在，与本版改动无关，正在继续排查；其余图标显示正常。\n- 抖音玻璃：经多台设备实测，抖音 41.6.0 的底栏玻璃由抖音服务端按账号下发，本地写入无法使其生效，目前不可用；待抖音改版后重新评估。紫序内的抖音写入代码保留，开关打开不会影响抖音正常使用。\n- 6.1.2 的其余应用玻璃效果与遗留真机验证项（VPN 长连接、Face ID、独立 5G 驻留）状态不变，仍在逐项点验中；如遇异常请反馈应用名与现象，可随时回退 6.1.2（60000027）。\n",
       "asset": {
@@ -202,7 +183,7 @@
       "prerelease": false,
       "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.1.2-60000027",
       "publishedAt": "2026-12-27T11:42:44Z",
-      "build": null,
+      "build": 60000027,
       "status": "released",
       "notes": "# 紫序 LilaShift 6.1.2 正式版 · 60000027\n\n6.1.2 是应用玻璃的通道修复版，集中修复 6.1.1 之后真机反馈的「玻璃很多应用不能使用」。本版已通过全部 2115 项自动化测试；各应用玻璃的实际界面效果需要真机逐个点验，本版发布时尚未完成真机验证，升级后如遇异常请保留现象并反馈，可随时回退 6.1.1（60000026）。\n\n## 应用玻璃（本版重点）\n\n- 京东、QQ、TikTok、小红书：这四个应用的玻璃此前只走老式令牌授权，容器靠系统代理或遍历容器根目录定位；在 iOS 27.0.1 绑定包名签名下两条路都被系统拒绝，表现为「未取得文件访问权限」或直接无反应。本版改为优先走与微信、淘宝等应用相同的 GX 租约通道，容器先经通用解析（启动缓存／清单提示／inode 扫描，均带身份核对）定位，再回落旧路线。\n- 抖音：容器定位在清单未命中之后补上同一道通用解析，不再直接撞根目录的权限拒绝。\n- Facebook、Instagram、Messenger：此前把「授权并遍历共享容器根目录」当主路定位分组容器，该遍历在真机上被拒；现改走已验的分组容器解析，根扫描降为兜底。\n- 大众点评、YouTube：经复查入口本来就经共享的容器包装层授权，该层现已随本次迁移走新通道，无需单独改动。\n- 其余应用（微信、淘宝、哔哩哔哩、哔哩哔哩国际、微博、X、企业微信）走的通道本来就是可用的，本版未动；淘宝已在真机写入成功。\n- 17 个应用已逐个全链路审计（写入器、容器定位、授权通道、目标文件）。部分应用有正常前提（先打开目标应用生成缓存、先登录），属预期行为。\n\n## 其他\n\n- 修复一个重复文件扫描测试的偶发竞速（仅测试代码，产品行为不变；删文件前的哈希复核不受影响）。\n- 版本号与更新日志、README 标注已全仓对齐（6.1.2 / 60000027）。\n\n## 已知事项\n\n- 各应用玻璃的实际界面效果仍需真机逐个确认；第三方应用改版后目标文件可能漂移，如某个应用仍不可用请反馈应用名与现象。\n- 6.1.1 遗留的真机验证项（VPN 长连接、Face ID、独立 5G 驻留）仍未完成，本版未改变其状态。\n",
       "asset": {
@@ -221,7 +202,7 @@
       "prerelease": false,
       "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.1.1-60000026",
       "publishedAt": "2026-12-27T02:23:51Z",
-      "build": null,
+      "build": 60000026,
       "status": "released",
       "notes": "# 紫序 LilaShift 6.1.1 正式版 · 60000026\n\n6.1.1 是稳定性修复版，集中修复 6.1.0 之后反馈与三轮审计确认的问题。本版已通过全部 2115 项自动化测试；需要真机长时间使用才能确认的项目（VPN 长连接、Face ID、独立 5G 驻留、玻璃实际界面效果）尚未完成真机验证，升级后如遇异常请保留日志并反馈，可随时回退 6.1.0（60000025）。\n\n## VPN 稳定性（本版重点）\n- 修复挂后台十几分钟后自动断开的一组根因：切换 Wi-Fi 时网络变化检测失效导致核心抱着失效会话假连；断网后遗留的延迟重置在网络恢复后误触发；旧连接的结束回调误杀新连接；手动断开后迟到的「已连接」回调把按需连接重新拉起。四处均已修复。\n- 新增本地连接诊断时间轴（只存本机、条数与体积有上限、不记录 IP、域名与密钥），断线后可在 App 内查看断开前后发生了什么。\n- 节点与订阅：测速与排序口径修正，订阅刷新状态如实显示。\n\n## 独立 5G\n- 改为正向识别：只有确切识别为中国移动的卡才推荐对应的解锁文件；联通、电信、广电、境外卡或读取失败时如实说明「暂不推荐」，不再误推荐。\n- 每张卡单独显示识别依据与当前状态，不再一键批量误改。\n\n## 应用玻璃\n- 17 个应用的玻璃开关状态改为如实读取：读不到就显示「未知」，不再误报已开启或已关闭；抖音的三处误判已修复。\n- 写入后的状态统一标注「已写入 · 待验证」，实际界面效果以真机显示为准。\n\n## AI 与设备身份\n- 修复设置暂存假成功、实际未写入的问题，这是部分 AI 设置无效果的原因之一。\n- 旧版本留下的未完成记录新增处置流程：已生效的接回恢复入口，未生效的可经确认删除，不可读的提供只读诊断，不再卡住。\n- 身份备份改为三态如实报告（已应用／已一致／待处理），损坏或他人的恢复日志不会被误消耗。\n- 变更身份后 Face ID 可能不可用的风险提示与恢复路径已完善；区域自动化与 OTA 拦截页的同类假暂存问题一并修复。\n\n## iMessage / FaceTime\n- 身份伪装三项的风险提示齐全，恢复陷阱已修复，恢复按备份执行。\n\n## 其他修复\n- 导出数据脱敏加强：改为白名单导出，分享前再独立复核一遍。\n- 录音导出改为结构化导出并回读验证，部分成功时如实报告哪些成功、哪些失败。\n- 重复文件报告不再静默截断，删除前逐个复验。\n- 网络环境检测结论更严谨：只有确定结论才计分，黑名单逐来源计数，检测代次守卫防串扰。\n- sing-box 版本声明全仓同步为实际使用的 1.14.11。\n- 三轮审计确认的 13 项缺陷（LS-AUDIT-0001～0013）已全部修复并通过回归测试。\n\n## 已知事项\n- VPN 长连接（2 小时／整夜）、Face ID 实际可用性、5G 驻留 SA、17 个应用玻璃的实际界面效果需要真机长时间验证，本版发布时尚未完成。\n- 超级签分发侧的 App Groups 尚未配置，可能影响 VPN 在部分场景下的后台表现，配置完成后另行通知。\n- Beta 通道清单此前与实际文件不一致，本版已一并修正为如实描述。\n",
       "asset": {
@@ -259,7 +240,7 @@
       "prerelease": true,
       "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.1.0-60000024",
       "publishedAt": "2026-12-26T03:47:28Z",
-      "build": null,
+      "build": 60000024,
       "status": "released",
       "notes": "6.1.0 测试版 60000024 小更新：多任务小窗（原台前调度）已放进首页「常用」区，点进去直接开关；主预设页与预设实验室里的名字同步统一为「多任务小窗」。其余内容与 60000023 相同。仍为测试版，未经真机验证不转正式版。\n",
       "asset": {
@@ -278,7 +259,7 @@
       "prerelease": true,
       "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.1.0-60000023",
       "publishedAt": "2026-12-26T02:57:13Z",
-      "build": null,
+      "build": 60000023,
       "status": "released",
       "notes": "紫序 LilaShift 6.1.0 测试版发布\n构建号 60000023 · 测试版\n\n本次更新\n\n液态玻璃全面扩容\n· 新增 TikTok、B站国际版、大众点评、京东、Facebook、Instagram、Messenger、YouTube\n· 130 个 App 逐个探查适配，键集支持热更新\n· QQ、微信、小红书、X 修复补强\n\n新功能\n· 多任务小窗（台前调度完整版）\n· 动态壁纸：视频壁纸、壁纸包导入\n· 钱包卡面：56 款图库、批量更换、皮肤包\n· 独立 5G 补齐漫游功能\n· 侧载更新追踪\n\n新工具\n· AI 整理桌面、OTA 更新阻断、描述文件管理、AirDrop 常开、重复文件清理等\n\n修复优化\n· 一键还原提速并改为写回原值\n· 缓存清理增强、拨号键盘清晰度修复\n\n说明：本版为测试版，新功能未经全面真机验证，尝鲜请先备份；正式版仍为 6.0.0。问题反馈请回群里说明机型与系统版本。\n",
       "asset": {
@@ -297,7 +278,7 @@
       "prerelease": false,
       "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.0.0-60000014",
       "publishedAt": "2026-12-24T19:39:52Z",
-      "build": null,
+      "build": 60000014,
       "status": "released",
       "notes": "紫序 LilaShift 6.0.0（Build 60000014）正式版\n\n本版主修系统 VPN、钱包点卡与 Siri 规则三组真机反馈问题：\n- 修复系统设置里 VPN 开关打不开：连接时把配置一并存进系统档案，系统设置里拨开关可用上次配置直接重连\n- 修复 App 与系统显示状态不一致，并清理换签安装攒出的重复档案\n- 连接时不再出现「配置未能写入共享容器」的误报提示\n- 修复钱包点开卡片闪退（用户已确认修好）\n- 补回 Siri 与 Apple Intelligence 共存规则 14 条，内置默认规则共 1,665 条\n- 全量自动化测试通过（单元 1900 项、界面 16 项，0 失败）\n\n系统 VPN 三项已经过用户设备确认；Siri 共存规则的实际效果待更多机型反馈确认。上一正式版 6.0.0（60000011）保留可回滚。",
       "asset": {
@@ -316,7 +297,7 @@
       "prerelease": false,
       "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.0.0-60000011",
       "publishedAt": "2026-12-24T08:36:18Z",
-      "build": null,
+      "build": 60000011,
       "status": "released",
       "notes": "紫序 LilaShift 6.0.0（Build 60000011）正式版\n\n## 本版变更\n\n- **修复美化目录误报「系统封堵」**：目录页的探针测了一条没有任何功能实际会走的路径，它在 iOS 27.3.1 上失败，就把微信液态玻璃、液态玻璃定制、Duo 全屏适配、状态栏、自定义图标、应用角标、桌面预设、在线图标主题一并标成已封堵——实际上点进去能正常修改。本版改为各功能按自己的通道分别实测（玻璃与 Facet 类走授权实测、容器类走容器实测），测到可用就放行；首页检测卡的「容器」标记也改读容器通道的实测结果。\n- **修复应用声音库入口被假门禁用**：入口原先只看系统构建号就置灰并显示封堵指引，但声音库实际走核心通道分发、与构建号无关，页面自身会逐个应用测可用性；假门已拆除。\n- **修复系统设置页（锁屏文字）永远不可用**：该页的访问层原先没有接通真实通道，任何系统上都读不到、写不了；本版接回核心通道的真实获取路径。\n- **修复 VPN 约 20 分钟自动断开**：隧道核心的内存预算贴得太近扩展的系统上限，活跃使用一段时间后进程被系统杀掉、VPN 开关随之关闭且不自恢复；本版把堆上限由 42MB 收紧到 32MB、回收更积极，给运行时与缓冲留足余量。\n- **测试**：全量自动化测试通过（单元 1884 项、界面 16 项，0 失败），本地守护套件全绿；打包产物经拆包复验（版本、包名、系统组与 mach-lookup 声明、隧道扩展、HealthKit 均在包内）。\n\n## 如实说明\n\n- 本版**未经真机实测**，美化各功能、VPN 长时连接、锁屏文字与核心读写的实际表现待真机反馈确认。\n- 已知问题：钱包点卡闪退仍在定位，遇到的请把 .ips 崩溃日志发官方群。\n- 上一正式版 6.0.0（60000009）保留可回滚。\n\n## Stable update: 6.0.0 (Build 60000011)\n\n- Fixed false \"system blocked\" verdicts in the beautify catalog: the catalog probed a path no feature actually opens, and its failure on iOS 27.3.1 stamped WeChat liquid glass, glass customization, Duo full-screen, the status bar, custom icons, app badges, home-screen presets and online icon themes as blocked — while the features themselves worked when opened. Each channel is now measured on its own route and a measured pass releases the entry.\n- Fixed the App Sound Library tile being disabled by a build-number-only gate unrelated to its real channel; the gate is removed and the page measures availability per app itself.\n- Fixed the System Settings page (lock-screen footnote) being permanently unusable: its access layer was never wired to the real channel; it now acquires through the real core channel dispatch.\n- Fixed the VPN dropping after about 20 minutes: the tunnel core's memory budget sat too close to the extension limit, so iOS killed the process under sustained use; the heap cap is tightened from 42 MB to 32 MB with more eager collection.\n- Full automated test suite passes (1884 unit tests, 16 UI tests, 0 failures); the package was verified after download (version, bundle ID, system-group and mach-lookup declarations, packet tunnel extension, HealthKit).\n- Disclosure: this build has not been verified on real devices yet. Known issue: the wallet-card crash is still being investigated; please send the .ips crash log to the official group.\n- The previous stable 6.0.0 (60000009) remains available for rollback.\n",
       "asset": {
@@ -335,7 +316,7 @@
       "prerelease": false,
       "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.0.0-60000009",
       "publishedAt": "2026-12-23T10:07:28Z",
-      "build": null,
+      "build": 60000009,
       "status": "released",
       "notes": "紫序 LilaShift 6.0.0（Build 60000009）正式版\n\n## 本版变更\n\n- **全源码严格审计一轮**：逐模块与原版对照，共修复 60 多项差异；新增守护测试与本地全量检查均已通过，审计报告随项目档案留存。\n- **应用容器管理改走正确路线**：此前容器根目录能列出 368 个条目、却进不去每个容器读元数据，名单最终只剩紫序自己——根因是令牌只覆盖根目录这一层。本版名单以系统应用清单为准，再用核心通道逐个容器授权访问、逐个回读验证，失败原因具名显示；真清缓存与开屏广告名单同源受益。\n- **核心读写与原对齐 8 项**：获取路径恢复原分发、沙盒令牌改走原消费方式、写租约拆分并同租约提交、可写判定改文件级试开仲裁等，逐项与 原版比对后修正。\n- **Facet 修复 22 项**：删除两处假授权、钱包不再写坏文件、角标回读校验后才删快照、提示音回滚名单修正、符号链接只解除链接本体、逐工具独立探针等。\n- **网络修复 11 项**：EMP 校验和与重放窗口、VMess 参数消费、Clash 转换补齐、Hysteria v1 具名提示、订阅校验修正、配额提醒计数持久化等。\n- **美化恢复**：玻璃材质与透明度、背景三层恢复到此前实测通过版本的数值，并去掉逐卡合成开销（同为卡顿嫌疑之一）。\n- **接线修复**：健康后台同步的假开关改为失败回滚开关与界面状态、壁纸目录开关改为即时落盘；纯说明小字按口径清理，风险警告与功能性披露保留。\n\n## 如实说明\n\n- 本版**未经真机实测**，容器枚举、核心读写、冷重启持久性与 Facet 各工具的实际表现待真机反馈确认。\n- 已知问题：钱包点卡闪退仍在定位，遇到的请把 .ips 崩溃日志发官方群。\n- 上一正式版 6.0.0（60000008）保留可回滚。\n\n## Stable update: 6.0.0 (Build 60000009)\n\n- Full-source strict audit: every module compared line by line against its upstream original, with 60+ discrepancies fixed; new guard tests and the local full check suite pass.\n- App container management now takes the correct route: the list comes from the system application inventory, then each container is accessed through the core channel with per-container grants and read-back verification — previously the root listed entries but no container metadata could be read, collapsing the list to LilaShift itself. Cache cleaning and the splash-ad list benefit from the same fix.\n- Core read/write aligned with upstream in 8 places; 22 Facet fixes (fake grants removed, wallet no longer writes corrupted files, badge read-back verification); 11 network fixes.\n- Appearance restored to the values that passed device acceptance (glass material/opacity, three-layer background), per-card compositing overhead removed.\n- Disclosure: this build has not been verified on real devices yet. Known issue: the wallet-card crash is still being investigated; please send the .ips crash log to the official group.\n- The previous stable 6.0.0 (60000008) remains available for rollback.\n",
       "asset": {
@@ -354,7 +335,7 @@
       "prerelease": false,
       "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.0.0-60000008",
       "publishedAt": "2026-12-23T07:59:19Z",
-      "build": null,
+      "build": 60000008,
       "status": "released",
       "notes": "紫序 LilaShift 6.0.0（Build 60000008）正式版\n\n## 本版变更\n\n- **梯子导入修复**：sub:// 订阅链接现可直接导入（此前类型里写着支持、实际在校验环节就被拒）；小火箭 / v2rayN 的老式 vless、vmess 链接（地址整段 Base64 包裹、参数名是 peer/pbk/sid 那一套）现已识别；从系统分享进来的导入路径一并修复；一份内容里混有坏节点时逐条跳过并汇总说明，不再整单失败；不支持的节点改为具名中文提示，写明是哪种情况、怎么办。\n- **节点与订阅可复制链接导出**：节点可一键复制为标准链接、订阅可复制为 https 或 sub:// 链接，粘贴到小火箭等客户端即可导入。\n- **真清缓存与应用容器名单修复**：应用名单改走系统应用清单——此前名单判据借错了功能、又依赖 iOS 27.3 起已被封的旧通道，名单会塌到只剩紫序自己；现在列不出的应用会计数说明，失败原因（授权被拒、目录读不到等）具名显示，不再用一句泛化提示带过。\n- **开屏广告名单同修**：与容器名单同源的问题一并修复，页面提示按实际情况分开写明。\n- **应用液态玻璃按签名分档**：绑定包名证书、通配证书、免费签走自授权，不再被弹窗要求粘贴 blobswap 令牌；失败时按签名档位写清真实原因。\n- **左滑返回卡顿修复一处**：进页面时在转场动画期间同步写「最近使用」记录会触发全树重渲染，已改为转场后再落盘；其余结构性嫌疑待对比后再定。\n- **一键还原入口进「我的」页**：在「我的」页第一屏显眼位置新增入口，与工具页原入口指向同一页面。\n- **App 内令牌助手下载换官网 1.0.5**（60000007 的遗留项，本版补上）。\n- 附带修正：iOS 27.3 正式版曾被版本哨兵误判为可用通道，相关提示与拦截未生效，本版已修正。\n\n## 如实说明\n\n- 本版**未经真机实测**，导入、容器名单与液态玻璃分档的实际表现待真机反馈确认。\n- 已知问题：钱包点卡闪退仍在定位，遇到的请把 .ips 崩溃日志发官方群。\n- 上一正式版 6.0.0（60000007）保留可回滚。\n\n## Stable update: 6.0.0 (Build 60000008)\n\n- Node import fixes: sub:// subscription links now import directly (previously rejected at validation despite being listed as supported); legacy Shadowrocket / v2rayN vless and vmess links (Base64-wrapped authority, peer/pbk/sid parameter names) are now recognized; the system share-sheet import path is fixed; bad nodes inside a file are skipped one by one with a summary instead of failing the whole import; unsupported nodes now get named Chinese explanations.\n- Copy-link export: nodes can be copied as standard URIs and subscriptions as https or sub:// links, ready to paste into Shadowrocket and similar clients.\n- Cache cleaning and app-container list fix: the app list now comes from the system application inventory (the old source borrowed another feature's filter and depended on a channel blocked since iOS 27.3, collapsing the list to LilaShift itself); skipped apps are counted and failure reasons are named on the page.\n- Splash-ad list fixed from the same root cause.\n- App liquid glass is now tiered by signing type: bound-bundle-ID, wildcard and free signing use self-grant and are no longer asked to paste blobswap tokens; failures report the real reason per tier.\n- One swipe-back lag fix: the \"recently used\" write during the push transition caused a full re-render and now happens after the transition.\n- One-Tap Restore entry added to the Profile tab; the in-app token helper download now points to the official 1.0.5 file.\n- Disclosure: this build has not been verified on real devices yet. Known issue: the wallet-card crash is still being investigated; please send the .ips crash log to the official group.\n- The previous stable 6.0.0 (60000007) remains available for rollback.\n",
       "asset": {
@@ -373,7 +354,7 @@
       "prerelease": false,
       "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.0.0-60000007",
       "publishedAt": "2026-12-23T06:04:10Z",
-      "build": null,
+      "build": 60000007,
       "status": "released",
       "notes": "紫序 LilaShift 6.0.0（Build 60000007）正式版\n\n## 本版变更\n\n- **节点导入全覆盖与转换修复**：Reality 节点常见的 spx、tfo、mptcp 等参数现已正确处理——此前部分机场节点能导入却连不上、只报一句英文错，现在可以正常连接；导入时若有参数不支持，会直接用中文写明哪个参数不支持、应该怎么办，不再等到连接时才报错。\n- **新增 anytls 与 WireGuard 节点全链路支持**：导入、转换、隧道核心均已打通；sing-box JSON 导入直通已核实可用。\n- **仍不支持**（导入时会中文说明原因）：SSR、Hysteria v1、XHTTP 传输、VLESS 的 mlkem 加密——这几项是隧道核心本身没有实现。\n- **新增「一键还原」**：位于工具页「备份与还原」分组，把紫序改过的 16 类内容（设备参数整表、系统偏好、状态栏、角标、钱包卡面、自定义图标、应用液态玻璃、微信实验室、温控、禁止系统升级、Duo 适配、自定义分辨率等）一键恢复到紫序首次记录的原始状态。不是恢复出厂设置；设备参数还原前会自动再备一份当前状态，可从备份页反悔；还原后需冷重启生效。请把一键还原放到最后测试——地区等设备参数会一并还原，靠紫序解锁的国行 AI / eSIM 标记会随之回到原样。\n\n## 如实说明\n\n- 本版**未经真机实测**，导入转换与一键还原的实际表现待真机反馈确认。\n- 已知问题：钱包点卡闪退仍在定位，遇到的请把 .ips 崩溃日志发官方群。\n- 上一正式版 6.0.0（60000006）保留可回滚。\n\n## Stable update: 6.0.0 (Build 60000007)\n\n- Import coverage and conversion fixes: Reality node parameters such as spx, tfo and mptcp are now handled correctly (some airport nodes previously imported but could not connect, showing only an English error). Unsupported parameters are now reported in Chinese at import time, naming the parameter and the remedy.\n- anytls and WireGuard nodes are now supported end to end (import, conversion, tunnel core); the sing-box JSON passthrough has been verified.\n- Still unsupported (explained in Chinese at import): SSR, Hysteria v1, XHTTP transport and VLESS mlkem encryption — the tunnel core has no implementation for these.\n- New One-Tap Restore in Tools → Backup & Restore: restores 16 categories of changes (device parameters, system preferences, status bar, badges, wallet cards, custom icons, app liquid glass, WeChat Lab, thermal, OTA block, Duo adaptation, custom resolution, and more) back to the original values LilaShift first recorded. It is not a factory reset; the current device state is backed up again before restoring, and a cold reboot is required afterwards. Test it last: region and other device parameters are restored too, so region-based Apple Intelligence / eSIM unlock marks return to their original state.\n- Disclosure: this build has not been verified on real devices yet. Known issue: the wallet-card crash is still being investigated; please send the .ips crash log to the official group.\n- The previous stable 6.0.0 (60000006) remains available for rollback.\n",
       "asset": {
@@ -392,7 +373,7 @@
       "prerelease": false,
       "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.0.0-60000006",
       "publishedAt": "2026-12-23T04:33:56Z",
-      "build": null,
+      "build": 60000006,
       "status": "released",
       "notes": "# 紫序 LilaShift 6.0.0（Build 60000006）正式版\n\n## 本版变更\n- **令牌分档**：绑定包名证书、通配证书、免费签本来就不需要令牌，首页令牌行改为灰字「当前签名无需令牌」，不再红点误报；只有随机包名证书才需要令牌助手。\n- **令牌失败不落锁**：令牌验证失败不再毒化本进程会话，回到首页自动重试，不用杀 App 重开。\n- **随机包名一键重生成引导**：令牌失效时首页直接给出去向——打开令牌助手 1.0.5 自动生成，点「复制令牌并回到紫序」即可自动导入（重启后令牌失效属系统机制，照此一分钟恢复）。\n- **Facet 写入加固**：多处写入增加写前校验、逐字节回读与失败回滚，降低写坏风险。\n- **原访问层补齐**：补齐 iOS 26 legacy 查询标志回退等原最新修复，访问层与原保持一致。\n- **文案清理**：App 内用户可见文案已移除第三方开源项目名称与作者署名，许可证全文保留。\n- **助手下载换官网链**：App 内令牌助手下载指向官网自托管地址（1.0.4）；助手 1.0.5 已同步上架官网下载页。\n\n## 验收状态（如实标注）\n- **本版未经真机实测**：按发布决定直接转正式，核心读写、令牌新流程与各机型表现待真机反馈确认。\n- 已知问题：钱包点卡闪退仍在定位，遇到的请把 .ips 崩溃日志发官方群；iOS 27.4 写入待复测。\n- 上一正式版 6.0.0（60000005）保留可回滚。\n",
       "asset": {
@@ -411,7 +392,7 @@
       "prerelease": false,
       "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.0.0-60000005",
       "publishedAt": "2026-12-23T02:39:41Z",
-      "build": null,
+      "build": 60000005,
       "status": "released",
       "notes": "紫序 LilaShift 6.0.0（Build 60000005）正式版。\n\n本次更新（获取层路线修复）：\n- iOS 27.3 及以上：获取设备访问改为直达 mgcache 路线，不再先走 legacy 老路线\n- iOS 27.2 及以下：新增实测覆盖校验，授权句柄当场验真，杜绝「假成功」句柄\n- 解决多台 iPhone Duo 与 iOS 27.3 设备读取失败、写入被 cachesWritable=false 拦截的问题（已在 iPhone Duo / iOS 27.3 真机实测读写通过）\n- 包含 60000004 全部修复：首页检测卡死、写入单一租约与验真可写、地区两档（仅改区域 LL 默认 / 完整美版 LL + LL/A）\n\n已知问题：\n- 钱包点卡闪退仍在定位，遇到的请把 .ips 崩溃日志发官方群\n- 其余机型持续收集反馈中\n\n上一正式版 6.0.0（60000004）与 6.0.0（60000002）保留可回滚。\n",
       "asset": {
@@ -430,7 +411,7 @@
       "prerelease": false,
       "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.0.0-60000004",
       "publishedAt": "2026-12-23T02:10:59Z",
-      "build": null,
+      "build": 60000004,
       "status": "released",
       "notes": "紫序 LilaShift 6.0.0（Build 60000004）正式版\n\n本版修复（针对 60000002 群测反馈）：\n- 首页检测卡死已修复：检测改为限时异步，不再长时间停在「未检测」。\n- 写入报 errno=1 已修复：写入全程单一租约、先验真可写、失败自动重试，并给出定性原因提示，不再只剩一句英文错误。\n- 新增地区两档：一键解锁与 eSIM 地区可选「仅改区域 LL」（默认，保留国行双卡兼容）或「完整美版 LL + LL/A」（含对应美版 A 型号，带醒目风险提示；本机机型不在型号表内则不写型号并注明）。\n- 失败提示定性：签名缺父授权等情况会直接说明原因与改签办法。\n\n已知问题（如实标注）：\n- iOS 27.4 写入请重点复测，本版改善情况以真机结果为准，不保证全部可用。\n- 钱包点卡闪退个案仍在定位中，请把 .ips 崩溃日志发官方群。\n- Duo 写入后在紫序内读回显示问题，修复已完成、将在下一包（60000005）发布。\n- 同一功能在不同设备/签名下可用性可能不同；写入失败请把机型、iOS 版本、证书类型与截图发官方群。\n\n上一正式版 6.0.0（Build 60000002，Release v6.0.0）保留作回滚。\n",
       "asset": {
@@ -449,7 +430,7 @@
       "prerelease": false,
       "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.0.0",
       "publishedAt": "2026-12-23T01:13:35Z",
-      "build": null,
+      "build": 60000002,
       "status": "released",
       "notes": "# 紫序 6.0.0 正式版（60000002）\n\n- 核心读写已在 iOS 27.3（Duo）、27.3.1（18 Pro Max）真机修改成功，27.2 读取已验证；\n- 令牌助手请用 1.0.4（补齐 Library 令牌）；Facet 随机包名证书需导入三条令牌；\n- 已知问题：iOS 27.4 写入目前仍可能失败（原因已定位、正在修复）；个别设备首页检测可能长时间停在未检测（下一版修复）；钱包点卡闪退个案定位中；\n- 同一功能在不同设备/签名下可用性可能不同，写入失败请把机型、iOS 版本、证书类型与截图发官方群；\n- 上一正式版 5.8.0（58000063）保留可回滚。\n\n---\n\n# LilaShift 6.0.0 Stable (Build 60000002)\n\n- Core read/write verified working on real devices: iOS 27.3 (Duo) and 27.3.1 (18 Pro Max); read verified on 27.2.\n- Use Token Helper 1.0.4 (adds the Library token); Facet with a random-bundle-ID certificate needs all three tokens imported.\n- Known issues: writing may still fail on iOS 27.4 (cause identified, fix in progress); on some devices the home-page check may stay on \"not checked\" for a long time (fixed in the next build); isolated wallet-card crash reports are being investigated.\n- Availability of the same feature can differ by device and signing setup; if a write fails, please send your model, iOS version, certificate type and a screenshot to the official group.\n- The previous stable 5.8.0 (58000063) remains available for rollback.\n",
       "asset": {
@@ -490,7 +471,7 @@
       "prerelease": true,
       "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v5.7.0-beta.57000011",
       "publishedAt": "2026-12-18T22:16:21Z",
-      "build": null,
+      "build": 57000011,
       "status": "released",
       "notes": "紫序 LilaShift 5.7.0 测试版 RC（Build 57000011，Full 版）\n\n测试版，未真机验证通过，不替代正式版 5.6.0。\n\n本版：Apple ID 登录、VPN、主页新功能重排（Facet 四项上主页）等修复尝试。\n已知问题：界面繁体未修好；导入 IPA 签名安装可能报未知错误。57000012 修复中。\n\n证书要求：Full 版含 VPN 隧道，需带 packet-tunnel 权限的证书签名；随机包名证书须改包名签名，Facet 须另装助手贴 blobswap 令牌；免费 Apple ID 请用 Free 版（本 RC 仅 Full）。\n\nSHA-256: 883e558c29ce193100a3342ea04e9ef29cc451b036658cabf8f5ec95c6911add\n",
       "asset": {
@@ -699,7 +680,7 @@
       "prerelease": true,
       "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/5.5.0-aurora-rc.4",
       "publishedAt": "2026-12-05T12:51:32Z",
-      "build": null,
+      "build": 55000012,
       "status": "released",
       "notes": "## 本版要点\n\n- 恢复原 MobileGestalt 实时访问引擎：读取、写入、还原重新可用。根因是 Aurora 产品线的「产品隔离」把引擎排除在正式包外（见仓库 DEFECTS D-27/D-29），本版已拆除隔离、删除占位桩、设备访问改走原版获取路径。\n- 真机状态：读取已由用户在 iPhone Air / iOS 27.0.1 实测通过（2026-12-05）；写入、备份、恢复待同轮补验，通过前不转正式版。\n- 本包即 OTA beta 通道推送的同一文件（SHA-256 132ebb3b8de8874c4e76aa0615a9fff96f6bc55cf6df1a7508fe52e45df45dd6）。\n\n## 安装\n\nad-hoc 签名，用你惯用的方式重签后安装。Bundle ID：com.fafa.lilashift.aurora；含分享扩展，不含 Packet Tunnel。",
       "asset": {
@@ -1135,7 +1116,9 @@
         "notes": [
           "紫序 LilaShift 6.4.2 · 60000039 小修复\n\n① 更新导入：加固『导入更新包』环节——个别设备上导入被系统拒绝（错误码 1）的情况已做多重兜底处理，失败时也会明确显示卡在哪一步。② 字体导入：压缩包（.zip）现在可以选中，选中后会提示先解压再导入里面的字体文件。\n\n已知事项：本版尚未完成真机逐项验收。"
         ],
-        "status": "historical-record"
+        "status": "historical-record",
+        "sha256": "1a777ad341e73b71abaa6638377bc43fd31da72e7489853c18628e390677d5ac",
+        "sequence": 36
       },
       {
         "track": "aurora",
@@ -1146,7 +1129,9 @@
         "notes": [
           "紫序 LilaShift 6.4.1 · 60000038 小修复\n\n① 钱包卡面：修复扫描可能认错目录层、明明有卡却报「没有卡」的问题，报错标题改为按真实原因显示。② 字体安装器：与系统同名的字体改为明确提示无法重复注册预览，不再误报失败。\n\n已知事项：本版尚未完成真机逐项验收；从旧版在 App 内更新仍可能遇到「导入更新包」失败（修复已在路上），可改走官网下载或直装站重装，不受影响。"
         ],
-        "status": "historical-record"
+        "status": "historical-record",
+        "sha256": "d39a23e21c1914791d76942c2b4dea601fb19459f7ef7220bc30219a15edc4dd",
+        "sequence": 35
       },
       {
         "track": "aurora",
@@ -1157,7 +1142,9 @@
         "notes": [
           "紫序 LilaShift 6.4 正式版 · 60000037\n\n主要更新：①台前调度：关闭与还原的问题修好了，改完能正常关、还原也回得来。②新增 TikTok 玻璃效果。③QQ、小红书、企业微信的玻璃效果改为精确还原，和原版对得上。④新增云备份：重要数据可以备份到云端，换机、重装不怕丢。⑤换了新图标。本版已通过全部 2261 项自动化测试。\n\n已知事项：本版尚未完成真机逐项验收；如遇异常请反馈功能名与现象，可回退 6.3（60000036）。"
         ],
-        "status": "historical-record"
+        "status": "historical-record",
+        "sha256": "faf3fe09219fb9637984eb31ab90f80d5d6ea3d3c5971fb108b28e5443fdfb5a",
+        "sequence": 34
       },
       {
         "track": "aurora",
@@ -1168,7 +1155,9 @@
         "notes": [
           "紫序 LilaShift 6.3 正式版 · 60000036\n\n全量集成版，主要更新：①VPN 断开后不自动重连已修：连接意图改成持久保存，App 重启后也能恢复自动连接，保存失败会自动重试，休眠不再拆隧道。②工具箱大批补齐：系统键批目录扩到 227 项，新增一页式访问探针（各项能力通不通一页看清）、Watch 配对、文件管理补齐、已装壁纸图库、控制中心布局等新页面。③重启持久性专项：查清了部分修改重启后恢复的原因，按原位写方式修了持久性。④OTA 包型判定跟上现行组件，旧包继续严格拦截。本版已通过全部 2224 项自动化测试。\n\n已知事项：本版功能多，真机逐项验收还在进行中；如遇异常请反馈功能名与现象，可回退 6.2.1（60000035）。"
         ],
-        "status": "historical-record"
+        "status": "historical-record",
+        "sha256": "8eace7cbea9bba87e5e7ecf4d010b56c5676719ee44eb1779fe85b481993aff0",
+        "sequence": 32
       },
       {
         "track": "aurora",
@@ -1179,7 +1168,9 @@
         "notes": [
           "紫序 LilaShift 6.2.1 正式版 · 60000035\n\n修复版，只修 Siri 资格这一件事：①伪装同批处理地区码——以前伪装只改设备身份、不动地区码，而 Siri 的资格校验有一道硬门槛，地区码是中国区就过不去；只走伪装的用户资格永远算不过，表现就是 Siri 一直显示「更新中」、长按说话没有反应。现在开启伪装时，地区码还是中国区的会同一批自动改成 LL（美国），不用再单独去改；还原身份时地区码保留，原始值记在身份备份里。②伪装页新增「Siri 资格自检」（只读）：地区码、设备语言、AI 组开关现值与类型逐项列出，按资格门槛标明过没过，Siri 语言列为去系统设置核对的一项，卡在哪一眼就能看到。③文案纠偏：模型下载完成后 Siri 仍无反应时，页面提示先看自检区，不再一律说还没下完。本版已通过全部 2133 项自动化测试。\n\n已知事项：Siri 修复的真机端到端效果待按自检指引确认（设备语言与 Siri 语言需为"
         ],
-        "status": "historical-record"
+        "status": "historical-record",
+        "sha256": "f92c886977c01fa9a7e28733d23a90ea8d2c66e564642693ab35a008a58bf845",
+        "sequence": 31
       },
       {
         "track": "aurora",
@@ -1190,7 +1181,9 @@
         "notes": [
           "紫序 LilaShift 6.2.0 正式版 · 60000034\n\n功能更新版：①软件源第一次打开自带 6 个官方源（AltStore、SideStore 官方与精选、UTM、Provenance、DolphiniOS），不想要的删掉就行，不会自己恢复；②伪装页三种方式自选（完整伪装／轻伪装／仅能力保面容），并按你的真实机型自动推荐、默认停在推荐档；③一键解锁改成清单模式——每一项都有开关、大白话说明和推荐标签，默认按推荐摆好，可以只选几项暂存；④解锁向导第二、三步——解锁完重启回来，同一张卡选个节点就能连 VPN 下载模型，专用分流只有苹果服务的流量走 VPN，其他流量直连，下完断开即可；⑤删了紫序重装回来能认人——伪装的原始身份备份存在系统钥匙串里，打开伪装页自动找回，备份页也有重装识别名单（备份文件本体仍在软件里、随删随没，页面已写明）；⑥一键还原补齐——以前漏掉的 UIKit 偏好键已补上原值记录并纳入一键，锁屏与动态"
         ],
-        "status": "historical-record"
+        "status": "historical-record",
+        "sha256": "d31c2521860d7942ca343a04d368b1c23dc85b564afc9ad35f2de61f3efe9a34",
+        "sequence": 30
       },
       {
         "track": "aurora",
@@ -1201,7 +1194,9 @@
         "notes": [
           "紫序 LilaShift 6.1.8 正式版 · 60000033\n\n合并更新版，含三处改动：①淘宝角标改用单键组合——60000030 的角标修复在两颗布局键上脱离原写法，本版收窄为一颗（保留容器键关闭，60000031 单键包已隔离确认角标修复由它决定；叠层布局恢复原原值，两颗都改时选中态的首页图标不显示）；②SpringBoard 调整页中文化补全——该页此前有 100 条文字（46 条开关标题、46 条说明、8 个分组名）只能显示英文，现已全部补齐简体/繁体中文及全部发行语言；③抖音玻璃标注为不可用——多台设备实测证明抖音 41.6.0 的底栏玻璃由抖音服务端按账号下发、本地写入无法生效，卡片已改为不可用说明并去掉开关，待抖音改版后重新评估。本版已通过全部 2115 项自动化测试。\n\n已知事项：淘宝单键组合与调整页中文化随本版推送、待真机复核（角标修复本体已在 60000030 真机验证）；其余应用玻璃效果与 6.1"
         ],
-        "status": "historical-record"
+        "status": "historical-record",
+        "sha256": "d6ff1541e1a07b588d42ee2c60e166e7d5500bf86899d6717e85168951688759",
+        "sequence": 29
       },
       {
         "track": "aurora",
@@ -1212,7 +1207,9 @@
         "notes": [
           "紫序 LilaShift 6.1.5 正式版 · 60000030\n\n淘宝应用玻璃角标修复版，只改这一处，其余内容与 6.1.2 完全相同。淘宝消息角标此前渲染异常，只显示为一个空白的白色圆点，位置还偏离了消息图标；本版调整淘宝玻璃启用键集中的两颗布局键，角标恢复正常显示（橙色数字、位置归位），已在真机验证通过。本版已通过全部 2115 项自动化测试。\n\n已知事项：淘宝停在「首页」时，底栏第一个图标暂不显示（可正常点按，功能不受影响），该现象自淘宝玻璃移植以来一直存在，正在继续排查；抖音 41.6.0 的底栏玻璃由抖音服务端按账号下发，本地写入无法使其生效，目前不可用，待抖音改版后重新评估。其余应用玻璃效果与 6.1.2 相同，仍在逐项点验中；如遇异常请反馈应用名与现象，可回退 6.1.2（60000027）。"
         ],
-        "status": "historical-record"
+        "status": "historical-record",
+        "sha256": "17670c1d11a9b0b4ef417255e122d0dd53fe5019126f136e2f863b6e246a6d2c",
+        "sequence": 28
       },
       {
         "track": "aurora",
@@ -1223,7 +1220,9 @@
         "notes": [
           "紫序 LilaShift 6.1.2 正式版 · 60000027\n\n应用玻璃通道修复版。京东、QQ、TikTok、小红书：此前只走老式令牌授权、容器靠代理或遍历根目录定位，在 iOS 27.0.1 绑定包名签名下被系统拒绝，表现为未取得文件访问权限或无反应；本版改走与微信、淘宝相同的 GX 租约通道，容器先经通用解析（启动缓存／清单提示／inode 扫描，均带身份核对）定位。抖音：清单未命中后补上同一道通用解析，不再直接撞根目录权限拒绝。Facebook、Instagram、Messenger：分组容器改走已验的分组容器解析，根扫描降为兜底。大众点评、YouTube 经复查本来就经共享包装层授权，随本次迁移走新通道。其余应用（微信、淘宝、哔哩哔哩、哔哩哔哩国际、微博、X、企业微信）通道原本可用，未改动；淘宝已在真机写入成功。17 个应用已逐个全链路审计。另修复一个重复文件扫描测试的偶发竞速（仅测试代码）。\n\n说明：本版已通过全"
         ],
-        "status": "historical-record"
+        "status": "historical-record",
+        "sha256": "fb41fa2649c1a7193fe524eba578c2ea2477e12dd96ac171bac38287480c2d42",
+        "sequence": 27
       },
       {
         "track": "aurora",
@@ -1234,7 +1233,9 @@
         "notes": [
           "紫序 LilaShift 6.1.1 正式版 · 60000026\n\n稳定性修复版。VPN：修复挂后台十几分钟自动断开的一组根因（切换 Wi-Fi 时网络变化检测失效、断网后遗留的延迟重置在恢复后误触发、旧连接的结束回调误杀新连接、手动断开后迟到的已连接回调把按需连接重新拉起），新增本地连接诊断时间轴（只存本机、不记录 IP 与域名）。独立 5G：改为正向识别，只有确切识别为中国移动的卡才推荐对应解锁文件，联通、电信、广电、境外卡或读取失败时如实说明，每张卡单独显示依据，不再一键批量误改。应用玻璃：17 个应用的开关状态改为如实读取，读不到显示「未知」，抖音三处误判已修复，写入后状态标注「已写入 · 待验证」。AI 与设备身份：修复设置暂存假成功、实际未写入的问题（部分 AI 设置无效果的原因之一）；旧版本未完成记录新增处置流程；身份备份改为三态如实报告；变更身份后 Face ID 的风险提示与恢复路径完善；区域自动化与 OTA"
         ],
-        "status": "historical-record"
+        "status": "historical-record",
+        "sha256": "e0cff87100ac190e348d1bcc3cb74c6be090def6c470c08a953daaf15d671323",
+        "sequence": 26
       },
       {
         "track": "aurora",
@@ -1245,7 +1246,9 @@
         "notes": [
           "紫序 LilaShift 6.1.0 正式版 · 60000025\n\n本版内容：网络环境检测与端点检查修复（不再无限转圈、上下文变化自动重试）；多任务小窗改为一键开启/还原的简洁页；主屏幕整理可从工具搜索「桌面」找到；新增「老机型 AI 实验开启」（老机型伪装 iPhone 15 Pro 强开苹果智能，实验功能）；强开苹果智能相关修复（完整美版型号改为独立开关默认关、设备身份页补 iMessage/FaceTime 风险提示、恢复改为按备份还原）；独立 5G 在读不到运营商配置时提前说明并置灰；虚拟定位页 VPN 卡片重排（状态置顶、提供方一屏选择）。\n\n说明：本版未经真机验证即按要求转正式版，老机型 AI 等新功能属实验性质，请按页面提示谨慎使用。如遇问题，可回退上一正式版 6.0.0 / 60000014。"
         ],
-        "status": "historical-record"
+        "status": "historical-record",
+        "sha256": "b7ef52b3823ebec99bffff216e13a5761735d63b750f3df18a4fc54b73a1e981",
+        "sequence": 25
       },
       {
         "track": "aurora",
@@ -1263,7 +1266,9 @@
           "全量自动化测试通过（单元 1900 项、界面 16 项，0 失败），本地守护套件全绿",
           "本版系统 VPN 三项修复已经过用户设备确认；上一正式版 6.0.0（60000011）保留可回滚"
         ],
-        "status": "historical-record"
+        "status": "historical-record",
+        "sha256": "012c4e6f90fdd963e3a89826ce4bf47faef858b41edb6f2b9e7e4d448c23398f",
+        "sequence": 24
       },
       {
         "track": "aurora",
@@ -1281,7 +1286,9 @@
           "如实说明：本版未经真机实测，美化各功能、VPN 长时连接与锁屏文字的实际表现待真机反馈确认；已知问题：钱包点卡闪退仍在定位，遇到的请把 .ips 崩溃日志发官方群",
           "上一正式版 6.0.0（60000009）保留可回滚"
         ],
-        "status": "historical-record"
+        "status": "historical-record",
+        "sha256": "57de02d32d0748cc628b476b9270041cdddd301dea2da5bdc28620578b795c7b",
+        "sequence": 23
       },
       {
         "track": "aurora",
@@ -1300,7 +1307,9 @@
           "如实说明：本版未经真机实测，容器枚举、核心读写与 Facet 各工具的实际表现待真机反馈确认；已知问题：钱包点卡闪退仍在定位，遇到的请把 .ips 崩溃日志发官方群",
           "上一正式版 6.0.0（60000008）保留可回滚"
         ],
-        "status": "historical-record"
+        "status": "historical-record",
+        "sha256": "7fd40174e512e992cad19be93c25939407c88e83a0d30184dbde16762396a5fd",
+        "sequence": 22
       },
       {
         "track": "aurora",
@@ -1318,7 +1327,9 @@
           "如实说明：本版未经真机实测，导入、容器名单与液态玻璃分档的实际表现待真机反馈确认；已知问题：钱包点卡闪退仍在定位，遇到的请把 .ips 崩溃日志发官方群",
           "上一正式版 6.0.0（60000007）保留可回滚"
         ],
-        "status": "historical-record"
+        "status": "historical-record",
+        "sha256": "7940c5ed078cf8de5b7aee090bcf0864b753adfed823a9f539b46d50367d8712",
+        "sequence": 21
       },
       {
         "track": "aurora",
@@ -1335,7 +1346,9 @@
           "如实说明：本版未经真机实测，导入转换与一键还原的实际表现待真机反馈确认；已知问题：钱包点卡闪退仍在定位，遇到的请把 .ips 崩溃日志发官方群",
           "上一正式版 6.0.0（60000006）保留可回滚"
         ],
-        "status": "historical-record"
+        "status": "historical-record",
+        "sha256": "7643b6bd387038f15058bcb337999872e28446f87223d3f6ca130043e654af0e",
+        "sequence": 20
       },
       {
         "track": "aurora",
@@ -1353,7 +1366,9 @@
           "如实说明：本版未经真机实测，核心读写与各机型表现待真机反馈确认；已知问题：钱包点卡闪退仍在定位，遇到的请把 .ips 崩溃日志发官方群；iOS 27.4 写入待复测",
           "上一正式版 6.0.0（60000005）保留可回滚"
         ],
-        "status": "historical-record"
+        "status": "historical-record",
+        "sha256": "7feedda769798bd1391daaad0a05d88d7bb868672d302021282af0b5950190d3",
+        "sequence": 19
       },
       {
         "track": "aurora",
@@ -1370,7 +1385,9 @@
           "已知问题：钱包点卡闪退仍在定位，遇到的请把 .ips 崩溃日志发官方群；其余机型持续收集反馈中",
           "上一正式版 6.0.0（60000004）保留可回滚"
         ],
-        "status": "historical-record"
+        "status": "historical-record",
+        "sha256": "330db26d20f7c98f67044cdf134a0eb3867c0065b6f79dd9e38815914ae6e331",
+        "sequence": 18
       },
       {
         "track": "aurora",
@@ -1384,7 +1401,9 @@
           "已知问题：iOS 27.4 写入待复测；钱包点卡闪退个案定位中；Duo 读回显示问题将在下一包修复",
           "上一正式版 6.0.0（60000002）保留可回滚"
         ],
-        "status": "historical-record"
+        "status": "historical-record",
+        "sha256": "11b4b505d5f8120719c84145e1257a5952f25d00bfdcbf2a3e6830897d88bac3",
+        "sequence": 17
       },
       {
         "track": "aurora",
@@ -1398,7 +1417,9 @@
           "已知问题：iOS 27.4 写入目前仍可能失败（原因已定位、正在修复）；个别设备首页检测可能长时间停在未检测（下一版修复）；钱包点卡闪退个案定位中",
           "上一正式版 5.8.0（58000063）保留可回滚"
         ],
-        "status": "historical-record"
+        "status": "historical-record",
+        "sha256": "e51f6893f5a398b8bbae85ec4241e6288e5099ed7741b5e1686a1db9497cf780",
+        "sequence": 16
       },
       {
         "track": "aurora",
@@ -1412,7 +1433,9 @@
           "新增 父授权移植（实验入口）",
           "钱包点卡与父授权未经真机验证"
         ],
-        "status": "historical-record"
+        "status": "historical-record",
+        "sha256": "0254d090f4ff9c2204917c254d6f75a74ce3787046d64749dfd3ed2426e97e20",
+        "sequence": 15
       },
       {
         "track": "aurora",
@@ -1426,7 +1449,9 @@
           "含 58000059 全部内容",
           "本版未经真机验证"
         ],
-        "status": "historical-record"
+        "status": "historical-record",
+        "sha256": "f4b80c0d21d90a4afed76c52a7df19271575ae2d7a6e5cd4e09572924d4e54ee",
+        "sequence": 14
       },
       {
         "track": "aurora",
@@ -1441,7 +1466,9 @@
           "自定义图标恢复二修、钱包卡面闪退修复、CarPlay 壁纸编解码、系统调整假开关清除",
           "本版未经真机验证，安装前请知悉；上一正式版 58000050 保留可回滚"
         ],
-        "status": "historical-record"
+        "status": "historical-record",
+        "sha256": "df39890ed09451d038150103e6fd168fa9ad5e10a03a44f0b600fdb33cd1f343",
+        "sequence": 13
       },
       {
         "track": "aurora",
@@ -1454,7 +1481,9 @@
           "极致美化与 120Hz 流畅优化，微信/QQ 液态玻璃修复",
           "通话提示音、视频壁纸、布局备份、VPN 规则导入"
         ],
-        "status": "historical-record"
+        "status": "historical-record",
+        "sha256": "4a0ebe54a9ba77d689e6681f4b86d3231be3a97cab87f6062e85006f0a5a7c0e",
+        "sequence": 7
       },
       {
         "track": "aurora",
@@ -1467,7 +1496,9 @@
           "极致美化与 120Hz 流畅优化，微信/QQ 液态玻璃修复",
           "通话提示音、视频壁纸、布局备份、VPN 规则导入"
         ],
-        "status": "historical-record"
+        "status": "historical-record",
+        "sha256": "70d14289d21893d3899d5fe187a0cde01c03ca00cfd75299098b000a80563766",
+        "sequence": 7
       },
       {
         "track": "aurora",
@@ -1480,7 +1511,9 @@
           "简体中文锁定、hotd0g 令牌导入诊断、微信液态玻璃修复",
           "VPN 保活与连接竞态修复，节点连接稳定"
         ],
-        "status": "historical-record"
+        "status": "historical-record",
+        "sha256": "eee7932e804a7ad2692f73a99ea03a5cb86c9de56d4004b102020ba6af8d6638",
+        "sequence": 6
       },
       {
         "track": "aurora",
@@ -1493,7 +1526,9 @@
           "简体中文锁定、hotd0g 令牌导入诊断、微信液态玻璃修复",
           "VPN 保活与连接竞态修复，节点连接稳定"
         ],
-        "status": "historical-record"
+        "status": "historical-record",
+        "sha256": "b7b1b7ec399dffed42b8d6bcda13d143e7f42d24c5a8d105a89c93359eed60c3",
+        "sequence": 6
       },
       {
         "track": "aurora",
@@ -1506,7 +1541,9 @@
           "Apple ID 签名、证书导入、内置 VPN、Facet",
           "微信液态玻璃、Siri 大模型与九项新工具"
         ],
-        "status": "historical-record"
+        "status": "historical-record",
+        "sha256": "89533b22348c6522533a71650526bb5997db2ddaa2512e0b94f8789b98f3bc56",
+        "sequence": 5
       },
       {
         "track": "aurora",
@@ -1519,7 +1556,9 @@
           "Apple ID 签名、证书导入、内置 VPN、Facet",
           "微信液态玻璃、Siri 大模型与九项新工具"
         ],
-        "status": "historical-record"
+        "status": "historical-record",
+        "sha256": "edeeb2a2d30a3e88b7043b43c5ec27224a4ff28f79fdcd682181ac43078a15d0",
+        "sequence": 5
       },
       {
         "track": "aurora",
@@ -1534,7 +1573,9 @@
           "补齐 8 个语言文件（es/fa/ja/ko/ru/vi/zh-Hant-HK/zh-Hant-TW）缺失的 W12 指南字符串，并从生成脚本主表与各语言文件清理 16 条旧版措辞键，本地化目录一致性校验通过",
           "品牌与设计全量落地：原 logo 透明版成为应用图标、应用内标志与关于页品牌图；状态色与品牌色改 trait 适配（浅色、深色、增加对比度三态均有实算对比度）；首页重排为设备概览、重点功能、最近修改、全部分类四段；新增首启品牌页与三页介绍，安全须知增加「先随便看看」只读出口；关于页重组并加入联系作者（fa@fafa888.uk 与 fafa5@muse.ai）；「我的」页撞名的经典还原枢纽改名「恢复」"
         ],
-        "status": "historical-record"
+        "status": "historical-record",
+        "sha256": "537bef92b61a7cbda1fd5f0cf4ea6c19cfe0a0aa8db9027e76035e829b3a3f69",
+        "sequence": 1
       },
       {
         "track": "aurora",
@@ -1547,7 +1588,9 @@
           "启动画面说明 iOS 访问限制，支持本地预览、保存到相册与恢复默认",
           "桌面图标、应用内标识与启动页换上配套的浅色与深色 Aurora 图案"
         ],
-        "status": "historical-record"
+        "status": "historical-record",
+        "sha256": "3a98863a15cfd0f9ecdc0915f77c9ba63ba9760fa619a724c24507b62ea48e01",
+        "sequence": 5
       },
       {
         "track": "aurora",
@@ -1560,7 +1603,9 @@
           "拆除把引擎排除在包外的产品隔离，删除恒失败的占位实现",
           "读取与写入均走实时访问通道，待真机验证"
         ],
-        "status": "historical-record"
+        "status": "historical-record",
+        "sha256": "da8fd2ce74151f6d138d78314919db7fb9828ee9d73aba96ca7a476e81bfcd6d",
+        "sequence": 4
       },
       {
         "track": "aurora",
@@ -1573,7 +1618,9 @@
           "设备访问改走原版获取路径，与原 一致",
           "拆除把引擎排除在包外的产品隔离，并删除占位实现"
         ],
-        "status": "historical-record"
+        "status": "historical-record",
+        "sha256": "132ebb3b8de8874c4e76aa0615a9fff96f6bc55cf6df1a7508fe52e45df45dd6",
+        "sequence": 3
       },
       {
         "track": "classic",
@@ -1587,7 +1634,9 @@
           "新增远程资源中心：网络规则、设备数据库、MG 键名、教程等资源可在线更新、回滚与恢复默认",
           "新增消息中心与远程功能开关；并入 5.1.3 性能修复（采样上限、IPA 审计空白页、静态卡片玻璃优化）"
         ],
-        "status": "historical-record"
+        "status": "historical-record",
+        "sha256": "5ae9d0c46ac69d78b43def002f2efd7f26b12e26bf7fff993238b74f0b9b4f1d",
+        "sequence": 2
       },
       {
         "track": "classic",
@@ -1598,7 +1647,416 @@
         "notes": [
           "LilaShift 5.1.2 正式版"
         ],
-        "status": "historical-record"
+        "status": "historical-record",
+        "sha256": "d73a0e53b60db79c3a50d1b347df9df86dbaaded4b6d45bd39b367ccaf285c1f",
+        "sequence": null
+      }
+    ],
+    "records": [
+      {
+        "id": "stable",
+        "channel": "stable",
+        "version": "5.3.0",
+        "build": 53000001,
+        "sequence": 2,
+        "sha256": "5ae9d0c46ac69d78b43def002f2efd7f26b12e26bf7fff993238b74f0b9b4f1d",
+        "releaseAt": "2026-12-02T08:28:09Z"
+      },
+      {
+        "id": "aurora-beta",
+        "channel": "beta",
+        "version": "5.5.0",
+        "build": 55000012,
+        "sequence": 3,
+        "sha256": "132ebb3b8de8874c4e76aa0615a9fff96f6bc55cf6df1a7508fe52e45df45dd6",
+        "releaseAt": "2026-12-05T12:52:07Z"
+      },
+      {
+        "id": "aurora-beta",
+        "channel": "beta",
+        "version": "5.5.0",
+        "build": 55000015,
+        "sequence": 4,
+        "sha256": "da8fd2ce74151f6d138d78314919db7fb9828ee9d73aba96ca7a476e81bfcd6d",
+        "releaseAt": "2026-12-06T08:01:59Z"
+      },
+      {
+        "id": "aurora-beta",
+        "channel": "beta",
+        "version": "5.5.0",
+        "build": 55000016,
+        "sequence": 5,
+        "sha256": "3a98863a15cfd0f9ecdc0915f77c9ba63ba9760fa619a724c24507b62ea48e01",
+        "releaseAt": "2026-12-06T10:32:20Z"
+      },
+      {
+        "id": "aurora-stable",
+        "channel": "stable",
+        "version": "5.5.0",
+        "build": 55000020,
+        "sequence": 1,
+        "sha256": "537bef92b61a7cbda1fd5f0cf4ea6c19cfe0a0aa8db9027e76035e829b3a3f69",
+        "releaseAt": "2026-12-08T07:44:58Z"
+      },
+      {
+        "id": "aurora-stable",
+        "channel": "stable",
+        "version": "5.5.1",
+        "build": 55010001,
+        "sequence": 2,
+        "sha256": "dc62d903f441f506d7dc949130f4c9354e142d07b5dbdcff5a5ff81ab5e191ac",
+        "releaseAt": "2026-12-12T06:21:03Z"
+      },
+      {
+        "id": "aurora-stable",
+        "channel": "stable",
+        "version": "5.5.2",
+        "build": 55020001,
+        "sequence": 3,
+        "sha256": "12775fecfa7446ace63b2f34d88b402d862d8360dccd995a5eebd976952de085",
+        "releaseAt": "2026-12-12T11:49:44Z"
+      },
+      {
+        "id": "aurora-stable",
+        "channel": "stable",
+        "version": "5.6.0",
+        "build": 56000001,
+        "sequence": 4,
+        "sha256": "20164a1fba9a65f04a67f9f386b23708f3b09e10af2e160166c8cbd7b27d0386",
+        "releaseAt": "2026-12-13T10:44:37Z"
+      },
+      {
+        "id": "aurora-beta",
+        "channel": "beta",
+        "version": "5.7.0",
+        "build": 57000011,
+        "sequence": 6,
+        "sha256": "883e558c29ce193100a3342ea04e9ef29cc451b036658cabf8f5ec95c6911add",
+        "releaseAt": "2026-12-18T22:16:25Z"
+      },
+      {
+        "id": "aurora-stable",
+        "channel": "stable",
+        "version": "5.7.0",
+        "build": 57000012,
+        "sequence": 5,
+        "sha256": "edeeb2a2d30a3e88b7043b43c5ec27224a4ff28f79fdcd682181ac43078a15d0",
+        "releaseAt": "2026-12-19T10:57:38Z"
+      },
+      {
+        "id": "aurora-stable",
+        "channel": "stable",
+        "version": "5.7.0",
+        "build": 57000016,
+        "sequence": 6,
+        "sha256": "b7b1b7ec399dffed42b8d6bcda13d143e7f42d24c5a8d105a89c93359eed60c3",
+        "releaseAt": "2026-12-19T15:32:23Z"
+      },
+      {
+        "id": "aurora-stable",
+        "channel": "stable",
+        "version": "5.8.0",
+        "build": 58000005,
+        "sequence": 7,
+        "sha256": "70d14289d21893d3899d5fe187a0cde01c03ca00cfd75299098b000a80563766",
+        "releaseAt": "2026-12-19T18:39:01Z"
+      },
+      {
+        "id": "aurora-stable",
+        "channel": "stable",
+        "version": "5.8.0",
+        "build": 58000046,
+        "sequence": 8,
+        "sha256": "dd4f7f7ff2464ecf7ae8d9a70571230c9e89ea61b58d6d9073a626fb095c6c3a",
+        "releaseAt": "2026-12-20T05:10:31Z"
+      },
+      {
+        "id": "aurora-stable",
+        "channel": "stable",
+        "version": "5.8.0",
+        "build": 58000047,
+        "sequence": 9,
+        "sha256": "9443a3b0c6005fa25ff296a447f17894c2064b811e0ae701f4e5bda87adefc85",
+        "releaseAt": "2026-12-20T05:26:42Z"
+      },
+      {
+        "id": "aurora-stable",
+        "channel": "stable",
+        "version": "5.8.0",
+        "build": 58000050,
+        "sequence": 10,
+        "sha256": "fb7a41152c771ee36f74fd4a48809756066141149f8f4429c56c7f25e81da4d9",
+        "releaseAt": "2026-12-21T01:29:50Z"
+      },
+      {
+        "id": "aurora-stable",
+        "channel": "stable",
+        "version": "5.8.0",
+        "build": 58000050,
+        "sequence": 12,
+        "sha256": "fb7a41152c771ee36f74fd4a48809756066141149f8f4429c56c7f25e81da4d9",
+        "releaseAt": "2026-12-21T15:49:50Z"
+      },
+      {
+        "id": "aurora-stable",
+        "channel": "stable",
+        "version": "5.8.0",
+        "build": 58000054,
+        "sequence": 11,
+        "sha256": "4b80371b9c6852476b1b7fed585c6dadb0051bb7c904889f0b12333594561f97",
+        "releaseAt": "2026-12-21T12:38:36Z"
+      },
+      {
+        "id": "aurora-stable",
+        "channel": "stable",
+        "version": "5.8.0",
+        "build": 58000059,
+        "sequence": 13,
+        "sha256": "df39890ed09451d038150103e6fd168fa9ad5e10a03a44f0b600fdb33cd1f343",
+        "releaseAt": "2026-12-22T00:46:02Z"
+      },
+      {
+        "id": "aurora-stable",
+        "channel": "stable",
+        "version": "5.8.0",
+        "build": 58000060,
+        "sequence": 14,
+        "sha256": "f4b80c0d21d90a4afed76c52a7df19271575ae2d7a6e5cd4e09572924d4e54ee",
+        "releaseAt": "2026-12-22T01:24:33Z"
+      },
+      {
+        "id": "aurora-stable",
+        "channel": "stable",
+        "version": "5.8.0",
+        "build": 58000063,
+        "sequence": 15,
+        "sha256": "0254d090f4ff9c2204917c254d6f75a74ce3787046d64749dfd3ed2426e97e20",
+        "releaseAt": "2026-12-22T16:14:37Z"
+      },
+      {
+        "id": "aurora-stable",
+        "channel": "stable",
+        "version": "6.0.0",
+        "build": 60000002,
+        "sequence": 16,
+        "sha256": "e51f6893f5a398b8bbae85ec4241e6288e5099ed7741b5e1686a1db9497cf780",
+        "releaseAt": "2026-12-23T01:17:00Z"
+      },
+      {
+        "id": "aurora-stable",
+        "channel": "stable",
+        "version": "6.0.0",
+        "build": 60000004,
+        "sequence": 17,
+        "sha256": "11b4b505d5f8120719c84145e1257a5952f25d00bfdcbf2a3e6830897d88bac3",
+        "releaseAt": "2026-12-23T02:11:00Z"
+      },
+      {
+        "id": "aurora-stable",
+        "channel": "stable",
+        "version": "6.0.0",
+        "build": 60000005,
+        "sequence": 18,
+        "sha256": "330db26d20f7c98f67044cdf134a0eb3867c0065b6f79dd9e38815914ae6e331",
+        "releaseAt": "2026-12-23T02:40:00Z"
+      },
+      {
+        "id": "aurora-stable",
+        "channel": "stable",
+        "version": "6.0.0",
+        "build": 60000006,
+        "sequence": 19,
+        "sha256": "7feedda769798bd1391daaad0a05d88d7bb868672d302021282af0b5950190d3",
+        "releaseAt": "2026-12-23T04:34:10Z"
+      },
+      {
+        "id": "aurora-stable",
+        "channel": "stable",
+        "version": "6.0.0",
+        "build": 60000007,
+        "sequence": 20,
+        "sha256": "7643b6bd387038f15058bcb337999872e28446f87223d3f6ca130043e654af0e",
+        "releaseAt": "2026-12-23T06:04:25Z"
+      },
+      {
+        "id": "aurora-stable",
+        "channel": "stable",
+        "version": "6.0.0",
+        "build": 60000008,
+        "sequence": 21,
+        "sha256": "7940c5ed078cf8de5b7aee090bcf0864b753adfed823a9f539b46d50367d8712",
+        "releaseAt": "2026-12-23T07:58:56Z"
+      },
+      {
+        "id": "aurora-stable",
+        "channel": "stable",
+        "version": "6.0.0",
+        "build": 60000009,
+        "sequence": 22,
+        "sha256": "7fd40174e512e992cad19be93c25939407c88e83a0d30184dbde16762396a5fd",
+        "releaseAt": "2026-12-23T10:06:59Z"
+      },
+      {
+        "id": "aurora-stable",
+        "channel": "stable",
+        "version": "6.0.0",
+        "build": 60000011,
+        "sequence": 23,
+        "sha256": "57de02d32d0748cc628b476b9270041cdddd301dea2da5bdc28620578b795c7b",
+        "releaseAt": "2026-12-24T08:39:24Z"
+      },
+      {
+        "id": "aurora-stable",
+        "channel": "stable",
+        "version": "6.0.0",
+        "build": 60000014,
+        "sequence": 24,
+        "sha256": "012c4e6f90fdd963e3a89826ce4bf47faef858b41edb6f2b9e7e4d448c23398f",
+        "releaseAt": "2026-12-24T19:40:17Z"
+      },
+      {
+        "id": "aurora-beta",
+        "channel": "beta",
+        "version": "6.1.0",
+        "build": 60000023,
+        "sequence": 7,
+        "sha256": "3f12b05e382ace608349aa83c96f06d28e0b85a0bd16cf86a3e8c6213f904dfc",
+        "releaseAt": "2026-12-26T02:57:38Z"
+      },
+      {
+        "id": "aurora-beta",
+        "channel": "beta",
+        "version": "6.1.0",
+        "build": 60000024,
+        "sequence": 8,
+        "sha256": "fc75f0962ac9bde8b3159ddd8cbdb75f0a207fbe6c409176ce153982d23680fc",
+        "releaseAt": "2026-12-26T03:47:38Z"
+      },
+      {
+        "id": "aurora-beta",
+        "channel": "beta",
+        "version": "6.1.0",
+        "build": 60000025,
+        "sequence": 9,
+        "sha256": "8e1717baa14428cdc90704fb9dc41bddfa23281396c1f1dbd6ddeeea267f07e6",
+        "releaseAt": "2026-12-26T05:02:31Z"
+      },
+      {
+        "id": "aurora-beta",
+        "channel": "beta",
+        "version": "6.1.0",
+        "build": 60000025,
+        "sequence": 10,
+        "sha256": "b7ef52b3823ebec99bffff216e13a5761735d63b750f3df18a4fc54b73a1e981",
+        "releaseAt": "2026-12-26T05:02:31Z"
+      },
+      {
+        "id": "aurora-stable",
+        "channel": "stable",
+        "version": "6.1.0",
+        "build": 60000025,
+        "sequence": 25,
+        "sha256": "b7ef52b3823ebec99bffff216e13a5761735d63b750f3df18a4fc54b73a1e981",
+        "releaseAt": "2026-12-26T05:25:52Z"
+      },
+      {
+        "id": "aurora-stable",
+        "channel": "stable",
+        "version": "6.1.1",
+        "build": 60000026,
+        "sequence": 26,
+        "sha256": "e0cff87100ac190e348d1bcc3cb74c6be090def6c470c08a953daaf15d671323",
+        "releaseAt": "2026-12-27T02:24:43Z"
+      },
+      {
+        "id": "aurora-stable",
+        "channel": "stable",
+        "version": "6.1.2",
+        "build": 60000027,
+        "sequence": 27,
+        "sha256": "fb41fa2649c1a7193fe524eba578c2ea2477e12dd96ac171bac38287480c2d42",
+        "releaseAt": "2026-12-27T11:43:24Z"
+      },
+      {
+        "id": "aurora-stable",
+        "channel": "stable",
+        "version": "6.1.5",
+        "build": 60000030,
+        "sequence": 28,
+        "sha256": "17670c1d11a9b0b4ef417255e122d0dd53fe5019126f136e2f863b6e246a6d2c",
+        "releaseAt": "2026-12-27T19:07:43Z"
+      },
+      {
+        "id": "aurora-stable",
+        "channel": "stable",
+        "version": "6.1.8",
+        "build": 60000033,
+        "sequence": 29,
+        "sha256": "d6ff1541e1a07b588d42ee2c60e166e7d5500bf86899d6717e85168951688759",
+        "releaseAt": "2026-12-27T21:32:08Z"
+      },
+      {
+        "id": "aurora-stable",
+        "channel": "stable",
+        "version": "6.2.0",
+        "build": 60000034,
+        "sequence": 30,
+        "sha256": "d31c2521860d7942ca343a04d368b1c23dc85b564afc9ad35f2de61f3efe9a34",
+        "releaseAt": "2026-12-28T03:00:03Z"
+      },
+      {
+        "id": "aurora-stable",
+        "channel": "stable",
+        "version": "6.2.1",
+        "build": 60000035,
+        "sequence": 31,
+        "sha256": "f92c886977c01fa9a7e28733d23a90ea8d2c66e564642693ab35a008a58bf845",
+        "releaseAt": "2026-12-28T16:56:43Z"
+      },
+      {
+        "id": "aurora-stable",
+        "channel": "stable",
+        "version": "6.3",
+        "build": 60000036,
+        "sequence": 32,
+        "sha256": "8eace7cbea9bba87e5e7ecf4d010b56c5676719ee44eb1779fe85b481993aff0",
+        "releaseAt": "2026-12-29T14:58:05Z"
+      },
+      {
+        "id": "aurora-stable",
+        "channel": "stable",
+        "version": "6.3",
+        "build": 60000036,
+        "sequence": 33,
+        "sha256": "879375dbbb9187c4037bb24c873e62a3f3f3dffb82adf195729c860f5f085a32",
+        "releaseAt": "2026-12-29T23:34:22Z"
+      },
+      {
+        "id": "aurora-stable",
+        "channel": "stable",
+        "version": "6.4",
+        "build": 60000037,
+        "sequence": 34,
+        "sha256": "faf3fe09219fb9637984eb31ab90f80d5d6ea3d3c5971fb108b28e5443fdfb5a",
+        "releaseAt": "2026-12-30T01:05:00Z"
+      },
+      {
+        "id": "aurora-stable",
+        "channel": "stable",
+        "version": "6.4.1",
+        "build": 60000038,
+        "sequence": 35,
+        "sha256": "d39a23e21c1914791d76942c2b4dea601fb19459f7ef7220bc30219a15edc4dd",
+        "releaseAt": "2026-12-30T02:06:00Z"
+      },
+      {
+        "id": "aurora-stable",
+        "channel": "stable",
+        "version": "6.4.2",
+        "build": 60000039,
+        "sequence": 36,
+        "sha256": "1a777ad341e73b71abaa6638377bc43fd31da72e7489853c18628e390677d5ac",
+        "releaseAt": "2026-12-30T02:56:00Z"
       }
     ]
   }

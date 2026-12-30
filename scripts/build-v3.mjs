@@ -70,9 +70,20 @@ const card=(tag,title,desc,link,label)=>`<article class="card">${opt(tag)}<h3>${
 const paragraph=(s)=>e(s).replace(/\n/g,'<br>');
 
 const packageInfo=r=>r?.asset?.signing==='requires-resigning'?'需重新签名':'IPA 签名未独立确认；安装前请核对';
+const otaRecords=catalog.ota.records??[];
 const otaPushFor=r=>{
-  if(!verifiedDownload(r)||!r?.asset?.sha256)return null;
-  return channels.find(c=>available(c)&&c.build===r.build&&c.sha256===r.asset.sha256&&c.bytes===r.asset.bytes&&c.location===r.asset.url)??null;
+  if(r?.asset?.sha256&&verifiedDownload(r)){
+    const c=channels.find(c=>available(c)&&c.build===r.build&&c.sha256===r.asset.sha256&&c.bytes===r.asset.bytes&&c.location===r.asset.url);
+    if(c)return c;
+  }
+  // Historical pushes no longer sit in a live channel manifest. Prove them
+  // from the signed channel-manifest records instead: the record must match
+  // this release's exact buildNumber and the asset's SHA-256.
+  if(Number.isSafeInteger(r?.build)&&r?.asset?.sha256){
+    const rec=otaRecords.filter(x=>x.build===r.build&&x.sha256===r.asset.sha256).sort((p,q)=>q.sequence-p.sequence)[0];
+    if(rec)return {id:rec.id,sequence:rec.sequence};
+  }
+  return null;
 };
 const otaPushText=r=>{
   if(r.status==='withdrawn')return '已撤回';
@@ -185,7 +196,7 @@ const phaseStrip=c=>{
 };
 const ota=()=>mast('OTA UPDATE CENTER','OTA 更新中心','只有公开清单通过验签、与可访问安装包的大小和摘要一致，才标为实际 OTA 推送。GitHub 已发布不等于 OTA 已推送，两者分别核对。')+pubNotice()+filters(true)+`<div class="grid three">${channels.map(otaBlock).join('')}</div>
  <section class="section">${sectionTitle('PUSH PHASES','安装包与推送进度','在应用内检查更新时，请确认所选通道与版本。')}<div class="grid two">${[auroraStable,aurora].filter(Boolean).map(phaseStrip).join('')}</div></section>
- <section class="section">${sectionTitle('HISTORY','通道历史','旧版本仅供查阅。请在 App 中确认当前可用的更新。')}<div class="timeline">${[...new Map((catalog.ota.history??[]).map(h=>[h.version+'|'+h.build+'|'+h.channel+'|'+h.track,h])).values()].map(h=>`<details class="card" data-release="${e(channelGroup(h.track==='aurora'?'aurora-'+h.channel:h.channel))}"><summary><b>${e(h.version)} · Build ${e(h.build)}</b> <small>${e(h.track==='aurora'?'Aurora / '+h.channel:h.channel)} · ${ts(h.releaseAt)}</small></summary><p>${e(h.status==='withdrawn'?'已撤回。':'历史记录；不推荐旧包。')}</p><ul>${channelNotes(h).map(l=>`<li>${e(l)}</li>`).join('')}</ul></details>`).join('')}</div></section>
+ <section class="section">${sectionTitle('HISTORY','通道历史','旧版本仅供查阅。请在 App 中确认当前可用的更新。')}<div class="timeline">${[...new Map((catalog.ota.history??[]).map(h=>[h.version+'|'+h.build+'|'+h.channel+'|'+h.track,h])).values()].map(h=>`<details class="card" data-release="${e(channelGroup(h.track==='aurora'?'aurora-'+h.channel:h.channel))}"><summary><b>${e(h.version)} · Build ${e(h.build)}</b> <small>${e(h.track==='aurora'?'Aurora / '+h.channel:h.channel)} · ${ts(h.releaseAt)}${h.sequence?` · 清单序号 ${e(h.sequence)}`:''}</small></summary><p>${e(h.status==='withdrawn'?'已撤回。':'历史记录；不推荐旧包。')}</p><ul>${channelNotes(h).map(l=>`<li>${e(l)}</li>`).join('')}</ul></details>`).join('')}</div></section>
 `;
 
 const compareTable=()=>{const row=(label,fn)=>`<tr><th scope="row">${e(label)}</th>${[featured,beta].map(r=>`<td>${r?fn(r):'暂无公开版本'}</td>`).join('')}</tr>`;
@@ -246,7 +257,7 @@ const ipaPage=()=>mast('下载 IPA','下载 IPA · 先选安装方式','紫序 L
  <section class="section"><div class="package-choice self-sign">
  <h3>IPA 自签版</h3>
  <p>这是给自签用户准备的 IPA 安装包。已经有证书的，下载这个文件，用自己的证书和签名工具签名后安装。提醒一句：证书必须是带完整权限的，权限不全，装上也用不了 VPN 等功能——下面两张卡说得更细。</p>
- <div class="ipa-filebar">${btn(ipaFileUrl,'下载 IPA 文件',true)}<ul class="ipa-badges"><li>版本 6.4.2</li><li>构建 60000039</li><li>约 40.9 MB</li><li>支持 iOS 27.0–27.4</li></ul></div>
+ <div class="ipa-filebar">${btn(ipaFileUrl,'下载 IPA 文件',true)}<ul class="ipa-badges"><li>版本 6.4.2</li><li>构建 60000039</li><li>约 40.9 MB</li><li>支持 iOS 26.0–27.4 Beta</li></ul></div>
  <p class="ipa-next">签名前，先看下面两张卡，确认你的证书合不合格。</p>
  </div></section>
  <section class="section">${sectionTitle('SIGNING','签名前，先确认你的证书')}

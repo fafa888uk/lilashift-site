@@ -132,6 +132,30 @@ async function jsonWrite(name,x){
 }
 async function optional(name){try{return JSON.parse(await readFile(out+name,'utf8'));}catch{return null;}}
 
+const channelPaths={stable:'ota/channels/stable.json',beta:'ota/channels/beta.json',nightly:'ota/channels/nightly.json','aurora-beta':'ota/aurora/channels/beta.json','aurora-stable':'ota/aurora/channels/stable.json'};
+// Every OTA push commits a new signed channel manifest, so the commit history
+// of each channel file is the authoritative push record set. Records are keyed
+// by exact buildNumber + SHA-256; nothing is inferred from tags or summaries.
+async function channelRecords(){
+  const records=[];
+  for(const [id,path] of Object.entries(channelPaths)){
+    const commits=await data(`https://api.github.com/repos/${owner}/${app}/commits?path=${encodeURIComponent(path)}&per_page=60`,{kind:'api'});
+    if(!Array.isArray(commits))continue;
+    for(const commit of commits){
+      if(!/^[a-f0-9]{40}$/.test(commit?.sha??''))continue;
+      try{
+        const m=await data(`https://raw.githubusercontent.com/${owner}/${app}/${commit.sha}/${path}`);
+        const sha=hex.test(m?.sha256??'')?m.sha256.toLowerCase():null;
+        if(!okInt(m?.buildNumber)||!okInt(m?.sequence)||!sha||!text(m?.version))continue;
+        records.push({id,channel:text(m.channel,25),version:text(m.version,35),build:m.buildNumber,sequence:m.sequence,sha256:sha,releaseAt:iso(m.releaseDate)});
+      }catch{/* one unreadable historical manifest must not sink the sync */}
+    }
+  }
+  const seen=new Set();
+  return records.filter(r=>{const k=`${r.id}|${r.build}|${r.sequence}|${r.sha256}`;if(seen.has(k))return false;seen.add(k);return true;})
+    .sort((p,q)=>(p.build-q.build)||(p.sequence-q.sequence));
+}
+
 export function freeSibling(r,assets){
   if(!Array.isArray(assets)||r?.status!=='released'||r.prerelease||!okInt(r.build)||!/^v\d+\.\d+\.\d+$/.test(r.tag))return null;
   const suffix=r.tag.slice(1)+'_'+r.build+'_unsigned.ipa';
@@ -164,6 +188,13 @@ async function sync(){
       const last=old?.ota?.channels?.find(x=>x.id===c.id);
       if(c.status==='published'&&last?.sequence>c.sequence)throw Error('已发布通道序号回退');
     }
+    const records=await channelRecords().catch(e=>{console.error('Channel history unavailable:',e.message);return [];});
+    const otaBuilds=new Set([...records.map(r=>r.build),
+      ...[stableHistory,auroraHistory].flatMap(x=>(Array.isArray(x?.releases)?x.releases:[]).map(m=>m?.buildNumber).filter(okInt))]);
+    const recordFor=(id,build,sha)=>{
+      const list=records.filter(x=>x.id===id&&x.build===build);
+      return list.find(x=>x.sha256===sha)??list.sort((p,q)=>q.sequence-p.sequence)[0]??null;
+    };
     const errors=[];
     const catalog=releases.filter(r=>!r.draft&&iso(r.published_at)&&text(r.tag_name)&&r.html_url===upstream+'/releases/tag/'+encodeURIComponent(r.tag_name)).map(r=>{
       const official=(Array.isArray(r.assets)?r.assets:[]).filter(a=>a.state==='uploaded'&&packageUrl(a.browser_download_url)&&okInt(a.size));
@@ -171,7 +202,11 @@ async function sync(){
       const a=matched.length===1?matched[0]:official.length===1?official[0]:null;
       const digest=typeof a?.digest==='string'?a.digest.replace(/^sha256:/i,''):null;
       const channel=channels.find(c=>c.location===a?.browser_download_url);
-      const build=channel?.build??(/^Build\s+(\d{5,})\b/i.exec(notes(r.body))?.[1] ? Number(/^Build\s+(\d{5,})\b/i.exec(notes(r.body))[1]):null);
+      const fromNotes=/^Build\s+(\d{5,})\b/i.exec(notes(r.body))?.[1];
+      const candidate=Number(/-(\d{6,})$/.exec(r.tag_name)?.[1]??/_(\d{6,})_(?:resign|unsigned)\.ipa$/i.exec(a?.name??'')?.[1]??NaN);
+      // A build number printed in a tag or filename is only trusted when an
+      // OTA channel/history record carries that exact buildNumber.
+      const build=channel?.build??(fromNotes?Number(fromNotes):(otaBuilds.has(candidate)?candidate:null));
       const hasRevocation=channels.some(c=>c.status==='withdrawn'&&(c.location===a?.browser_download_url||c.build===build&&build!==null))||
         revoked.revoked.some(x=>x&&(x.version===r.tag_name.replace(/^v/,'')||okInt(build)&&x.buildNumber===build)&&(!x.channel||x.channel===(r.prerelease?'beta':'stable')));
       return {tag:text(r.tag_name,85),name:text(r.name,130)||text(r.tag_name,85),prerelease:r.prerelease===true,url:r.html_url,publishedAt:r.published_at,build,
@@ -212,12 +247,16 @@ async function sync(){
     for(const r of catalog)if(r.asset&&r.asset.status!=='verified')r.asset.url=null;
     for(const c of channels)if(!c.packageVerified)c.location=null;
     const history=[['classic',stableHistory],['aurora',auroraHistory]].flatMap(([track,x])=>{
-      return (Array.isArray(x.releases)?x.releases:[]).slice(0,100).filter(m=>iso(m.releaseDate)&&okInt(m.buildNumber)&&text(m.version)).map(m=>({
+      return (Array.isArray(x.releases)?x.releases:[]).slice(0,100).filter(m=>iso(m.releaseDate)&&okInt(m.buildNumber)&&text(m.version)).map(m=>{
+        const sha=hex.test(m.sha256??'')?m.sha256.toLowerCase():null;
+        const rec=recordFor(track==='aurora'?'aurora-'+text(m.channel,25):text(m.channel,25),m.buildNumber,sha);
+        return {
         track,channel:text(m.channel,25),version:text(m.version,35),build:m.buildNumber,releaseAt:m.releaseDate,notes:lines(m.changelog?.zh),
-        status:revokedRelease(m,revoked)?'withdrawn':'historical-record'
-      }));
+        status:revokedRelease(m,revoked)?'withdrawn':'historical-record',sha256:sha,sequence:rec?.sequence??null
+        };
+      });
     }).sort((a,b)=>Date.parse(b.releaseAt)-Date.parse(a.releaseAt));
-    await jsonWrite('releases.json',{schema:1,checkedAt:observed,latest,releases:catalog,ota:{rootSequence:root.sequence,rootGeneratedAt:iso(root.generatedAt),channels,history}});
+    await jsonWrite('releases.json',{schema:1,checkedAt:observed,latest,releases:catalog,ota:{rootSequence:root.sequence,rootGeneratedAt:iso(root.generatedAt),channels,history,records}});
     await jsonWrite('sync.json',{lastAttempt:observed,lastSuccess:errors.length?((await optional('sync.json'))?.lastSuccess??null):observed,state:errors.length?'degraded':'verified',warnings:[...new Set(errors)]});
     console.log(`Synchronized ${catalog.length} releases, ${channels.filter(x=>x.packageVerified).length} verified OTA channels; ${errors.length} warning(s).`);
   }catch(e){
