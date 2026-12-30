@@ -237,15 +237,8 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
     </div>
     <div class="install-links">${a('/tutorial/#install','签名安装教程 →','text-link')}${a('/tutorial/#certificate','证书与签名说明 →','text-link')}${a('/ota/','查看 OTA 通道 →','text-link')}</div>
     </section>`;
-  const nextPreview=()=>`<section class="wrap section" id="next-preview">
-    <div class="download-panel">
-      <div><p class="eyebrow">下一版预告 · 测试中</p><h2>语音操控手机</h2>
-        <p>紫序正在开发语音操控手机——开口说一句，就能帮你点、滑、打字。全部内置、免费使用，正在测试中，敬请期待。</p>
-      </div>
-    </div>
-    </section>`;
   const home=()=>`${hero()}<div id="features">
-    ${overview()}${versions()}${nextPreview()}
+    ${overview()}${versions()}
     <section class="wrap section" id="topics">
       <div class="section-heading"><div><h2>功能专题</h2><p>结合真机截图，了解功能入口与使用限制。</p></div>${a('/guide/','进入功能中心 →','text-link')}</div>
       <div class="grid three stories">${topics.map(topic).join('')}</div>${compare()}
