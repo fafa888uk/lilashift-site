@@ -66,6 +66,7 @@ const sanitize = s => s
   .replaceAll('上游','原')
   .replaceAll('GestaltX ','')
   .replaceAll('（splork 路线，','（')
+  .replaceAll('真机逐项验收','真机逐项验证')
   .replaceAll('真机验收','真机验证');
 function revokedRelease(m, revoked){
   return m.revoked===true||revoked.revoked.some(r=>r&&(r.buildNumber===m.buildNumber||r.version===m.version)&&(!r.channel||r.channel===m.channel));
