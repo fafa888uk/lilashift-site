@@ -1,4 +1,4 @@
-// 官方社群：主动点按邀请弹窗 + 社群页「点击申请加入 / 保存二维码 / 打开微信」。
+// 官方社群：首页首次空闲邀请 + 主动点按 + 社群页「点击申请加入 / 保存二维码 / 打开微信」。
 // joinUrl 是群二维码解码出的入群申请链接，与二维码同为 7 天有效，换二维码时必须同步更新 data/community.json 的 joinUrl。
 // 二维码配置来自 data/community.json（构建时嵌入页面），弹窗与社群页共用同一份。
 // 展示记录只存 localStorage 的固定键，换二维码、改版都不会重置，老用户不会被重复打扰。
@@ -65,7 +65,7 @@ function showPhotoView(file, status) {
       <button class="community-popup-close" type="button" data-photo-close aria-label="关闭">✕</button>
       <h2 id="community-photo-title">保存到相册</h2>
       <p class="community-popup-sub">长按下方二维码图片，选择「存储到照片」，即可直接保存到手机相册。</p>
-      <img class="community-photo-img" alt="紫序 LilaShift 官方交流群 3群微信群二维码照片">
+      <img class="community-photo-img" alt="微信群二维码照片">
       <div class="community-actions">
         <button class="community-btn community-btn-wechat" type="button" data-photo-open>${WECHAT_ICON}打开微信</button>
         <button class="community-btn community-btn-continue" type="button" data-photo-close>完成</button>
@@ -217,9 +217,9 @@ function buildPopup() {
     <div class="community-popup-card">
       <button class="community-popup-close" type="button" data-community-close aria-label="关闭">✕</button>
       <img class="community-popup-logo" src="/assets/lila-icon.webp" width="54" height="54" alt="">
-      <h2 id="community-popup-title">加入紫序官方交流群 2 群</h2>
+      <h2 id="community-popup-title">加入官方交流群</h2>
       <p class="community-popup-sub" id="community-popup-sub">第一时间获取版本更新、安装教程与使用帮助，和更多紫序用户一起交流。</p>
-      <img class="community-popup-qr" data-community-qr alt="紫序 LilaShift 官方交流群 3群微信群二维码">
+      <img class="community-popup-qr" data-community-qr alt="微信群二维码">
       <p class="community-popup-hint" data-community-hint></p>
       <div class="community-actions">
         <a class="community-btn community-btn-join" data-community-join>${WECHAT_ICON}点击申请加入</a>
@@ -230,7 +230,11 @@ function buildPopup() {
       <p class="community-status" data-community-status aria-live="polite"></p>
       <p class="community-popup-foot">随时可通过顶部「官方社群」再次进入。</p>
     </div>`;
-  dialog.querySelector('[data-community-qr]').src = qrImage;
+  const group = config?.groupName || '紫序官方交流群';
+  dialog.querySelector('#community-popup-title').textContent = '加入' + group;
+  const img = dialog.querySelector('[data-community-qr]');
+  img.alt = group + '微信群二维码';
+  img.src = qrImage;
   return dialog;
 }
 
@@ -287,7 +291,29 @@ function preloadQr() {
 }
 
 if (isCommunityPage) enhanceCommunityPage();
-// The invite is opt-in. Never block a deep link or interrupt reading a lesson.
+// One idle homepage invitation per browser. Fail closed if storage is blocked.
+function alreadyInvited() {
+  try { return localStorage.getItem(SEEN_KEY) !== null; } catch { return true; }
+}
+if (['/', '/index.html'].includes(location.pathname) && !location.hash && !location.search &&
+    !qrExpired() && !alreadyInvited() && globalThis.HTMLDialogElement?.prototype.showModal) {
+  const stop = new AbortController();
+  for (const type of ['keydown','pointerdown','touchstart','scroll','pagehide']) {
+    window.addEventListener(type, () => stop.abort(), {once:true, passive:true, signal:stop.signal});
+  }
+  const idle = () => !stop.signal.aborted && !document.hidden && !location.hash &&
+    !document.querySelector('dialog[open]') && !popupDialog && !qrExpired() && !alreadyInvited();
+  setTimeout(async () => {
+    try {
+      if (idle() && await preloadQr() && idle()) {
+        try { localStorage.setItem(SEEN_KEY, JSON.stringify({seenAt:new Date().toISOString(),source:'home'})); }
+        catch { return; }
+        await showPopup();
+      }
+    } finally { stop.abort(); }
+  }, 3500);
+}
+// Manual invitation always works, even after the first view.
 for (const link of document.querySelectorAll('[data-community-invite]')) {
   let loading = false;
   link.addEventListener('click', async event => {

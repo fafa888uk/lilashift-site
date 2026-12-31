@@ -240,7 +240,7 @@ const directInstallPanel=()=>`<section class="package-choice direct-install" ari
  <div class="actions"><a class="button primary" href="${safe(directInstallUrl)}">开始官网直装 →</a></div>
  <p>紫序软件免费。直装用作者的开发者证书签名，证书 58 元、质保一年（质保期内掉签免费补签），装上即带全权限；向作者购买后，直装页里卡密按「邀请码」填写。没有卡密，或想用自己证书的，用下面的「下载 IPA 自行签名」。</p>
  </section>`;
-// 下载 IPA 说明页（/ipa/）：页头「下载 IPA」按钮的落点。先讲清自行签名的证书条件，再突出官网直装。
+// 下载 IPA 说明页（/ipa/）：保留安装方式说明，导航直达已校验的正式版 Full。先讲清自行签名的证书条件，再突出官网直装。
 const ipaRel=stable,ipaVer=ipaRel.tag.replace(/^v/,'').split('-')[0],ipaFileUrl=ipaRel.asset.url,ipaSize=(ipaRel.asset.bytes/1e6).toFixed(1);
 const ipaPage=()=>mast('下载 IPA','下载 IPA · 先选安装方式',`紫序 LilaShift 正式版 v${ipaVer}（构建 ${ipaRel.build}）Full 完整版。软件本身免费开源，安装需要证书签名，一共有两条路：用激活码在官网直装（推荐），或者下载 IPA 自己签名。下面挨个说清。`)+`
  <section class="section"><div class="package-choice direct-install">
@@ -340,7 +340,7 @@ const siteHeader=path=>`<header class="top glass"><div class="nav-shell wrap">
   <button type="button" class="icon toggle" aria-label="打开导航" aria-expanded="false" aria-controls="main-nav">${icon('menu')}${icon('close')}</button>
   <nav id="main-nav" aria-label="主导航">${nav.map(n=>navLink(path,n)).join('')}<details class="extra-nav"><summary>更多 ${icon('chevron')}</summary><div>${moreNav.map(n=>navLink(path,n)).join('')}</div></details></nav>
   <div class="nav-actions"><button class="icon mode" data-mode type="button" aria-label="切换外观" hidden>${icon('sun')}${icon('moon')}</button><a href="${hub}" class="icon github" aria-label="GitHub 项目"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.9 2.7 1.4 3.4 1.1.1-.7.4-1.2.8-1.5-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.5 4.7 18.5 5 18.5 5c.7 1.6.3 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .5Z"/></svg></a>
-   <a href="/ipa/" class="button primary">下载 IPA</a></div></div></header>`;
+   <a href="${verifiedDownload(ipaRel) && /^LilaShift_Full_/.test(ipaRel.asset.filename) ? safe(ipaFileUrl) : '/ipa/'}" class="button primary" data-header-ipa>下载 IPA</a></div></div></header>`;
 const footer=()=>`<footer><div class="wrap footer-inner"><div>${brand}<p>独立开源项目 · 与 Apple Inc. 无关联</p><a class="text-link" href="/">fafa888.uk</a></div>
  ${[
   ['产品',[['/experience/','产品体验'],['/guide/','功能中心'],['/downloads/','下载中心'],['/tutorial/','使用教程'],['/compatibility/','兼容性']]],

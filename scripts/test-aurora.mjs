@@ -511,7 +511,9 @@ for (const w of widths) {
   await p.tap('#help summary:first-of-type >> nth=0');
   assert.equal(await p.locator('#help details[open]').count(),1);
   await p.goto(B+'/');
-  await p.tap('.hero-actions a[href="#versions"]');
+  assert.equal(await p.getAttribute('.hero-actions [data-primary]','href'),'https://install.fafa888.uk/');
+  assert.equal(await p.getAttribute('header [data-header-ipa]','href'),data.releases.find(r=>r.tag===data.latest.stable).asset.url);
+  await p.locator('#versions').scrollIntoViewIfNeeded();
   assert.equal(await p.getAttribute('[data-ipa]','href'),data.releases.find(r=>r.tag===data.latest.stable).asset.url);
   await p.goto(B+'/manual/#feature-51');
   await p.waitForURL('**/guide/#feature-51');
@@ -534,6 +536,13 @@ for (const w of widths) {
  assert.equal(await p.locator('dialog[open]').count(),0,'the first visit must not interrupt reading');
  const cfg=JSON.parse(await p.locator('#lilashift-community-config').textContent());
  if(Date.now()<Date.parse(cfg.qrExpiresAt)){
+   await p.locator('.community-popup[open]').waitFor();
+   assert.equal(await p.locator('#community-popup-title').textContent(),'加入'+cfg.groupName);
+   await p.keyboard.press('Escape');
+   await p.locator('.community-popup').waitFor({state:'detached'});
+   await p.reload();
+   await p.waitForTimeout(4000);
+   assert.equal(await p.locator('.community-popup[open]').count(),0,'no repeated automatic invitation');
    await p.tap('[data-community-invite]');
    await p.locator('.community-popup[open]').waitFor();
    await p.keyboard.press('Escape');

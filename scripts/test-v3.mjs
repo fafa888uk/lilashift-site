@@ -109,7 +109,10 @@ for(const html of [home,read('downloads/index.html')]){
 const downloads=read('downloads/index.html');
 const ipa=read('ipa/index.html');
 const ipaRel=published.releases.find(r=>r.tag===published.latest.stable),ipaVer=ipaRel.tag.replace(/^v/,'').split('-')[0],ipaPrev=published.releases.slice(published.releases.indexOf(ipaRel)+1).find(r=>!r.prerelease);
-assert.ok(home.includes('<a href="/ipa/" class="button primary">下载 IPA</a>'),'nav download targets the IPA explainer page');
+for (const html of [home,ipa,downloads,read('tutorial/index.html')]) {
+  assert.equal(html.match(/<a href="([^"]+)" class="button primary" data-header-ipa>/)?.[1],ipaRel.asset.url,'header links to stable Full');
+  assert.ok(ipaRel.asset.filename.startsWith('LilaShift_Full_') && ipaRel.asset.status==='verified');
+}
 for(const text of ['下载 IPA · 先选安装方式',`紫序 LilaShift 正式版 v${ipaVer}（构建 ${ipaRel.build}）Full 完整版。软件本身免费开源，安装需要证书签名，一共有两条路：用激活码在官网直装（推荐），或者下载 IPA 自己签名。下面挨个说清。`,'签名前，先确认你的证书','带完整权限的证书（包含 VPN 隧道权限）','证书 58 元，质保一年，掉签免费补签','更省事的选择 · 证书直装','输入激活码，当场签名安装——不用电脑、不用签名工具、不用自己准备证书。','权限一次签全，不会出现自己签漏权限、装完功能用不了的情况。','后续版本更新直接在官网直装页装新版，不需要再用签名工具导入。','配套证书质保一年，掉签免费补签。','IPA 自签版','这是给自签用户准备的 IPA 安装包。已经有证书的，下载这个文件，用自己的证书和签名工具签名后安装。提醒一句：证书必须是带完整权限的，权限不全，装上也用不了 VPN 等功能——下面两张卡说得更细。','签名前，先看下面两张卡，确认你的证书合不合格。',`版本 ${ipaVer}`,`构建 ${ipaRel.build}`,`约 ${(ipaRel.asset.bytes/1e6).toFixed(1)} MB`,'支持 iOS 26.0–27.4 Beta'])assert.ok(ipa.replace(/<[^>]*>/g,'').includes(text),'ipa page copy: '+text);
 assert.ok(!ipa.includes('下载 IPA · 自行签名安装')&&!ipa.includes('打开直装页输入激活码'),'ipa page old headline and merged point removed');
 assert.ok(!ipa.includes(String(ipaPrev.build))&&!ipa.includes(ipaPrev.tag),'ipa page carries no previous-release version strings');
@@ -259,7 +262,7 @@ console.log('V3 routes, legacy anchors, metadata, guide count, and fail-closed r
   assert.ok(popupJs.includes("lilashift_community_popup_seen"),'popup seen key');
   assert.ok(!popupJs.includes('sessionStorage'),'popup must not rely on sessionStorage');
   assert.ok(popupJs.includes('weixin://'),'open WeChat scheme');
-  assert.ok(!popupJs.includes('maybeShowPopup')&&popupJs.includes('data-community-invite')&&home.includes('data-community-invite'),'invite only on an explicit tap');
+  assert.ok(popupJs.includes('localStorage.getItem(SEEN_KEY)')&&popupJs.includes('data-community-invite')&&home.includes('data-community-invite'),'persist first view and keep manual invite');
   assert.ok(popupCss.includes('rgb(7 193 96'),'WeChat green glass button');
   assert.ok(popupJs.includes("'image/jpeg'")&&popupJs.includes('lilashift-official-group-qr.jpg'),'save as photo jpg');
   for(const page of ['index.html','community/index.html','downloads/index.html']){
@@ -273,8 +276,8 @@ console.log('V3 routes, legacy anchors, metadata, guide count, and fail-closed r
   assert.ok(communityPage.includes('data-community-save')&&communityPage.includes('data-community-open'),'community page actions');
   assert.ok(communityPage.includes('data-community-join')&&communityPage.includes(cfg.joinUrl)&&communityPage.includes('点击申请加入'),'community page join apply button');
   assert.ok(popupJs.includes('data-community-join')&&popupJs.includes('点击申请加入'),'popup join apply button');
-  assert.ok(popupJs.includes('紫序 LilaShift 官方交流群 3群'),'popup names group 3');
-  assert.ok(communityPage.includes(cfg.groupName),'community page names backup group 2 from config');
+  assert.ok(popupJs.includes('config?.groupName') && !popupJs.includes('官方交流群 2 群'),'popup reads current group name from shared config');
+  assert.ok(communityPage.includes(cfg.groupName),'community page uses the configured group');
   assert.ok(!communityPage.includes('官方交流群微信群二维码')&&!communityPage.includes('官方交流群 · 微信扫码加入'),'community page old main-group naming removed');
   assert.ok(communityPage.includes(cfg.qrExpiresLabel),'community page expiry label from config');
 }
