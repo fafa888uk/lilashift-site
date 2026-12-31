@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-31T01:42:54.047Z",
+  "checkedAt": "2026-12-31T06:14:42.384Z",
   "latest": {
     "stable": "v6.4.3-60000040",
     "beta": "bridge-60000041"
@@ -1520,6 +1520,21 @@
         "status": "historical-record",
         "sha256": "df39890ed09451d038150103e6fd168fa9ad5e10a03a44f0b600fdb33cd1f343",
         "sequence": 13
+      },
+      {
+        "track": "aurora",
+        "channel": "stable",
+        "version": "5.8.0",
+        "build": 58000050,
+        "releaseAt": "2026-12-21T15:49:50Z",
+        "notes": [
+          "5.8.0 正式版回退（Build 58000050）",
+          "58000054 问题较多已撤下，正式推荐回退 58000050",
+          "已装 58000054 的用户建议下载本版重新签名安装"
+        ],
+        "status": "historical-record",
+        "sha256": "70989ea5106418ad1e9257b1b61a99256d3c7dd622a97ac6cfe8c08d826afafd",
+        "sequence": 12
       },
       {
         "track": "aurora",
