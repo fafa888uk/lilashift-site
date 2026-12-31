@@ -30,4 +30,4 @@ jobs:
           npm install --no-save --no-package-lock playwright-core@1.61.1
           npx playwright-core install --with-deps chromium
       - name: Verify browser interactions
-        run: node scripts/test-aurora.mjs
+        run: node scripts/test-lilashift.mjs
