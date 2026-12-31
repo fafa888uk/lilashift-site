@@ -236,9 +236,9 @@ const tokenHelperPanel=()=>`<section id="token-helper" class="package-choice">
 const directInstallUrl='https://install.fafa888.uk/';
 const directInstallPanel=()=>`<section class="package-choice direct-install" aria-label="官网直装">
  <h3>证书签名 · 官网直装 <span>推荐</span></h3>
- <p>用 iPhone 的 Safari 打开直装页，获取 UDID 并完成卡密验证，服务器自动签名后直接安装，不用电脑、不用全能签 / 轻松签。已登记过的设备再次打开直装页，免卡密直接安装。</p>
+ <p>用 iPhone 或 iPad 的 Safari 打开直装页，获取 UDID 并输入激活码。签名完成后，展开「本次签名权限」查看核对结果。直接安装即可，无需另行导入证书。已登记的设备可免码重装。</p>
  <div class="actions"><a class="button primary" href="${safe(directInstallUrl)}">开始官网直装 →</a></div>
- <p>紫序软件免费。直装用作者的开发者证书签名，证书 58 元、质保一年（质保期内掉签免费补签），装上即带全权限；向作者购买后，直装页里卡密按「邀请码」填写。没有卡密，或想用自己证书的，用下面的「下载 IPA 自行签名」。</p>
+ <p>紫序软件免费。直装证书 58 元、质保一年（质保期内掉签免费补签）。健康数据等隐私权限由你在系统提示中选择。使用自己的证书请选下方「下载 IPA 自行签名」。</p>
  </section>`;
 // 下载 IPA 说明页（/ipa/）：保留安装方式说明，导航直达已校验的正式版 Full。先讲清自行签名的证书条件，再突出官网直装。
 const ipaRel=stable,ipaVer=ipaRel.tag.replace(/^v/,'').split('-')[0],ipaFileUrl=ipaRel.asset.url,ipaSize=(ipaRel.asset.bytes/1e6).toFixed(1);
@@ -247,7 +247,8 @@ const ipaPage=()=>mast('下载 IPA','下载 IPA · 先选安装方式',`紫序 L
  <h3>更省事的选择 · 证书直装 <span class="ipa-rec">推荐</span></h3>
  <p class="ipa-lede">输入激活码，当场签名安装——不用电脑、不用签名工具、不用自己准备证书。</p>
  <ul class="ipa-points">
- <li>权限一次签全，不会出现自己签漏权限、装完功能用不了的情况。</li>
+ <li>签名完成后，展开「本次签名权限」查看核对结果。直接安装即可，无需另行导入证书。</li>
+ <li>健康数据等隐私权限由你在系统提示中选择。签名声明不代表已获访问许可。</li>
  <li>后续版本更新直接在官网直装页装新版，不需要再用签名工具导入。</li>
  <li>已登记的设备重装、更新都免激活码，点开就能装。</li>
  <li>配套证书质保一年，掉签免费补签。</li>
@@ -263,7 +264,7 @@ const ipaPage=()=>mast('下载 IPA','下载 IPA · 先选安装方式',`紫序 L
  <section class="section">${sectionTitle('SIGNING','签名前，先确认你的证书')}
  <div class="grid two">
  <article class="card">${opt('01 / 有证书')}<h3>有证书</h3><p>请确保你的证书是带完整权限的证书（包含 VPN 隧道权限）。权限不全的证书也能装上，但 VPN、自动保活、分享导入等功能会用不了。用全能签、轻松签等签名工具签名后安装即可。</p></article>
- <article class="card">${opt('02 / 没证书')}<h3>没证书</h3><p>可以联系开发者购买，邮箱 ${a('mailto:fa@fafa888.uk','fa@fafa888.uk')}，或进官网社群联系管理员。证书 58 元，质保一年，掉签免费补签，装上即带全权限。</p><a class="text-link" data-community-invite href="/community/">一键加入微信群 →</a></article>
+ <article class="card">${opt('02 / 没证书')}<h3>没证书</h3><p>可以联系开发者购买，邮箱 ${a('mailto:fa@fafa888.uk','fa@fafa888.uk')}，或进官网社群联系管理员。证书 58 元，质保一年，掉签免费补签。可用功能取决于签名和设备授权。</p><a class="text-link" data-community-invite href="/community/">一键加入微信群 →</a></article>
  </div>
  <p class="inline-tip">本站所有安装包均需重新签名后安装；功能与适用条件以${a('/compatibility/','兼容性页面','text-link')}为准。</p></section>`;
 const downloads=()=>mast('下载与安装','下载中心','两种安装方式二选一：证书签名官网直装，或下载 IPA 自行签名。签名前请核对原包的 SHA-256。')+`

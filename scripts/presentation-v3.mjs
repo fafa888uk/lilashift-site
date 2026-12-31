@@ -203,6 +203,7 @@ export function presentation({e,a,btn,features,stable,media,matrix,install,prima
   </section>`;
   const faq=()=>`<section class="wrap section support-grid" id="help"><div><p class="eyebrow">帮助</p><h2>常见问题</h2>${a('/help/','前往帮助中心 →','text-link')}</div>
     <div class="questions">${[
+      ['官网直装还要手动导入证书吗？','不需要。签名完成后，在安装页展开「本次签名权限」查看核对结果，再直接安装。使用健康数据等功能时，按系统提示选择是否授权。','/ipa/'],
       ['下载 IPA 后可以直接安装吗？','下载后需先校验原包并重新签名。Full 需要隧道权限；使用免费 Apple 账户自签时，请先确认有已校验的 Free 包。','/tutorial/#install'],
       ['紫序支持哪些 iOS 版本？',`当前版紫序${install.fullSupport}。教程中关于核心写入的版本限制仅适用于紫序 5.8。单项功能还需核对机型和权限。`,'/compatibility/'],
       ['备份已经导入，为什么系统没变？','保存到本地只增加一份可查阅的副本。确认来源、设备和差异后，才考虑恢复到设备。','/features/86/'],
