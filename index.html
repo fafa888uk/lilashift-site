@@ -143,6 +143,9 @@
       }
       /* ≤900：导航链接改为标题行下方常驻横滑条，始终可见可达，不挤不换行 */
       @media (max-width: 900px) {
+        /* 头部（含横滑行）给足近实色底：内容滚到导航后面不透底，横滑条与头部融为一体 */
+        .nav { background: rgba(246, 243, 253, .97); }
+        .nav.scrolled { background: rgba(248, 246, 255, .98); }
         .nav-in { flex-wrap: wrap; height: auto; padding: 10px 0 8px; row-gap: 6px; }
         .nav-cta { margin-left: auto; }
         .nav-links {
@@ -157,7 +160,8 @@
       .btn { white-space: nowrap; }
       @media (max-width: 560px) {
         .brand small { display: none; }
-        .nav-in { gap: 10px; height: 58px; }
+        /* 高度必须 auto：写死高度会让换行的横滑导航行溢出到头部背景之外，滚动时正文从导航行透出来 */
+        .nav-in { gap: 10px; height: auto; }
         .nav-cta { gap: 8px; }
         .nav-cta .btn-sm { padding: 10px 14px; font-size: 13.5px; }
       }
@@ -251,6 +255,10 @@
 
       /* ============ 通用区块（全站统一节奏：上 44 / 头部下 24） ============ */
       section { padding: 44px 0 0; }
+      /* 锚点落点给吸顶头部让位：跳转后区块标题完整露在头部下方（原生滚动回退路径靠它；
+         Lenis 路径在 JS 里按头部实高传 offset，两边对齐）。手机头部是标题行 + 横滑行两层，要让得更高 */
+      section[id], footer[id] { scroll-margin-top: 78px; }
+      @media (max-width: 900px) { section[id], footer[id] { scroll-margin-top: 130px; } }
       /* 屏外区块跳过渲染：浏览器不为看不见的区块花帧；contain-intrinsic-size 给出接近真实的占位高度，避免滚动条跳动。
          #plans / #faq 内有 sticky 子元素，不纳入此优化，保持原渲染路径。 */
       #features, #tools, #prices, #steps, #policy, #thanks, #closing, footer.site-footer { content-visibility: auto; }
@@ -636,8 +644,11 @@
         @keyframes barUp { from { transform: translateY(110%); } to { transform: translateY(0); } }
         .mobile-bar .btn { flex: 1; }
         .mobile-bar .btn-ghost { flex: 0 0 32%; }
-        /* 联系浮钮上移，避开常驻条 */
-        .contact-fab { bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+        /* 联系浮钮：缩成小号，固定在常驻条上方留出间距（常驻条约 64px 高 + 12px 间隔），不与常驻条贴叠、少压正文 */
+        .contact-fab { bottom: calc(76px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); font-size: 13.5px; padding: 10px 15px; min-height: 44px; gap: 7px; }
+        /* 摘要卡内大按钮在手机端隐藏：合计 + 主按钮由底部常驻条承担，避免同屏两个合计两个按钮；
+           常驻条文案仍从该按钮同步，单买证书时常驻条按钮照样弹群码 */
+        .summary #ctaBtn { display: none; }
       }
 
       /* ============ 收尾 CTA ============ */
@@ -697,7 +708,8 @@
       .to-top:hover { transform: translateY(-2px); }
       .to-top:active { transform: scale(.93); }
       @media (max-width: 760px) {
-        .to-top { bottom: calc(152px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); right: 16px; }
+        /* 手机端隐藏回顶部悬浮钮：右下角只留联系浮钮 + 常驻条，不再三件堆叠遮挡正文；回顶可点导航品牌区/页脚 */
+        .to-top { display: none; }
         .contact-fab { right: 16px; }
       }
 
@@ -754,7 +766,7 @@
             <p class="lede rise" style="--d:2">紫序 LilaShift 是一个 iOS 工具箱：给国行 iPhone 开 AI、写 eSIM 卡、改定位、签名装应用、换外观，五件事装一个 App 就够。支持 iOS 26.0 – 27.4 Beta，装好就能用。</p>
             <div class="hero-cta rise" style="--d:3">
               <a class="btn btn-primary" href="https://install.fafa888.uk/">立即安装</a>
-              <a class="btn btn-ghost" href="https://fafa888.uk">下载 IPA</a>
+              <a class="btn btn-ghost" href="https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.4.11-60000048/LilaShift_Full_6.4.11_60000048_resign.ipa">下载 IPA</a>
               <a class="btn btn-ghost" href="https://fafa888.uk/tutorial/">图文教程</a>
               <a class="btn btn-ghost" href="https://fafa888.uk/compatibility/">查我的 iPhone 能不能用</a>
             </div>
@@ -1283,10 +1295,28 @@
         }
         function lockScroll() { if (lenis) lenis.stop(); }
         function unlockScroll() { if (lenis) lenis.start(); }
-        function scrollToTarget(target) {
-          if (lenis) { lenis.scrollTo(target, { offset: -72, duration: 1.15 }); }
+        var userMoved = false; /* 落点校正的取消标记：用户中途自己滚了就不抢 */
+        window.addEventListener("wheel", function () { userMoved = true; }, { passive: true });
+        window.addEventListener("touchmove", function () { userMoved = true; }, { passive: true });
+        function scrollToTarget(target, isRetry) {
+          /* offset 按吸顶头部实高算：桌面一行、手机两行（标题 + 横滑导航）高度不同，写死会压住区块标题 */
+          var off = 72;
+          if (typeof target !== "number") { var hdr = document.getElementById("topnav"); if (hdr) off = hdr.offsetHeight + 10; }
+          if (lenis) { lenis.scrollTo(target, { offset: -off, duration: 1.15 }); }
           else if (typeof target === "number") { window.scrollTo({ top: target, behavior: reduceMotion ? "auto" : "smooth" }); }
           else { target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" }); }
+          /* 落点校正：content-visibility 区块在跳跃滚动时先按占位高度排版，首次落点会偏短；
+             等沿途区块渲染成真实高度后再核对一次，偏了就补滚到位（用户中途自己滚了则不抢） */
+          if (!isRetry && typeof target !== "number") {
+            userMoved = false;
+            setTimeout(function () {
+              if (userMoved) return;
+              var h = document.getElementById("topnav");
+              var want = h ? h.offsetHeight + 10 : 82;
+              var top = target.getBoundingClientRect().top;
+              if (top < want - 2 || top > want + 160) scrollToTarget(target, true);
+            }, 1600);
+          }
         }
         /* 锚点跳转统一走 Lenis（无 Lenis 时原生平滑） */
         document.querySelectorAll('a[href^="#"]').forEach(function (a) {
