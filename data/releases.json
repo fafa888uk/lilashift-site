@@ -1,11 +1,30 @@
 {
   "schema": 1,
-  "checkedAt": "2027-01-01T09:43:55.297Z",
+  "checkedAt": "2027-01-01T10:28:38.270Z",
   "latest": {
-    "stable": "v6.4.3-60000040",
+    "stable": "v6.4.11-60000048",
     "beta": "v6.4.10-60000047"
   },
   "releases": [
+    {
+      "tag": "v6.4.11-60000048",
+      "name": "LilaShift 6.4.11 (60000048)",
+      "prerelease": false,
+      "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/tag/v6.4.11-60000048",
+      "publishedAt": "2027-01-01T10:25:44Z",
+      "build": 60000048,
+      "status": "released",
+      "notes": "紫序 LilaShift 6.4.11 · 60000048\n\n- 首页排版回到 6.4.9 的紧凑单分区秩序（主要功能紧凑行、英雄卡与主要功能并排），6.4.10 的功能与改名全部保留：Apple 智能（国行强开）、伪装机型、权限总览、支持徽标都在。\n- 云备份修复：待核实记录在云端无对应版本时不再楔死，清记录后自动续传；「核对待核实记录」先向服务器核实，已在云端只完成核实、不清除不重复上传；自动备份失败的原因会留痕并在页面展示。\n- 节点名修复：结构化格式（vmess、sing-box、SIP008、Clash）导入的名称字段做百分号解码并回写入库配置，显示、导出与分享链接一致，不再出现 %20 字面与二次编码。\n- 应用签名新增出路：扩展与描述文件不匹配时可逐项确认后剥离不匹配的扩展、只签主程序（网络隧道扩展不可剥离）；剥离集会记入签名记录，续签自动复现。\n- 共享组口径收尾：归档源、持久化指纹与诊断面改走真实授予组路由，指纹旧数据一次性迁移（含源声明组套件的历史记录），诊断面不再误报组不可用。\n- 支持徽标做真聚合：首页 Apple 智能与一键解锁汇聚逐项资格判定，eSIM 徽标与写卡向导同款判定，资格判定补设备语言封顶，页面讲明「未验证不代表不可用」。\n- 跟进原：壁纸包跳过 macOS 元数据文件夹并补写描述标记；个别诊断文案改中性表述。\n\n已知事项：本版尚未完成真机逐项验证。\n",
+      "asset": {
+        "id": 983129653,
+        "filename": "LilaShift_Full_6.4.11_60000048_resign.ipa",
+        "bytes": 43333429,
+        "sha256": "d73e65963038185dce104ddd24ad5559d1c3e12c81c8573ac153c767c92523d6",
+        "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.4.11-60000048/LilaShift_Full_6.4.11_60000048_resign.ipa",
+        "signing": "requires-resigning",
+        "status": "verified"
+      }
+    },
     {
       "tag": "v6.4.10-60000047",
       "name": "LilaShift 6.4.10 beta (60000047)",
@@ -77,9 +96,9 @@
         "filename": "LilaShift_Full_6.4.3_60000040_resign.ipa",
         "bytes": 40882813,
         "sha256": "dff21591380a0b4326db51a9700c8e09dbcb1ddaa711fba536aa95bea944205a",
-        "url": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.4.3-60000040/LilaShift_Full_6.4.3_60000040_resign.ipa",
+        "url": null,
         "signing": "requires-resigning",
-        "status": "verified"
+        "status": "not-checked"
       }
     },
     {
@@ -1143,46 +1162,72 @@
         "id": "aurora-beta",
         "channel": "beta",
         "status": "published",
-        "version": "6.4.10",
-        "build": 60000047,
-        "sequence": 12,
-        "releaseAt": "2026-12-31T23:29:26Z",
+        "version": "6.4.11",
+        "build": 60000048,
+        "sequence": 13,
+        "releaseAt": "2027-01-01T10:26:29Z",
         "minimumIOS": "26.0",
         "minimumSupportedVersion": "5.4.0",
-        "bytes": 43310871,
-        "sha256": "fc3e10d7ddc4db8dc4e2be297ee1d0985a18a9b0178a96b0772d48a1289e0ba2",
+        "bytes": 43333429,
+        "sha256": "d73e65963038185dce104ddd24ad5559d1c3e12c81c8573ac153c767c92523d6",
         "signature": "verified",
         "rollout": 100,
-        "location": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.4.10-60000047/LilaShift_Full_6.4.10_60000047_resign.ipa",
+        "location": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.4.11-60000048/LilaShift_Full_6.4.11_60000048_resign.ipa",
         "notes": [
-          "6.4.10 测试版 60000047：按 6.4.9 真机反馈修复十六项。云备份自检门改按签名线组家族口径判定，不再误伤合作线设备；新增权限总览（逐项读真实授予，缺哪项、影响什么功能写明白，不强制购买）；全功能支持徽标上线（按机型、系统版本与构建号、通道、证书状态自动判定，实验功能单列一态）；首页改版：核心三件套（eSIM 写卡、Apple 智能、一键解锁）加常用带，单色墨线图标、静态玻璃质感，伪装机型进首页；一键解锁新增地区自由选择（默认 LL）；拨号键盘主题容器发现修复（语音备忘录导出、应用声音同修）；IPA 安全审计改流式处理、单项上限放开到 2 GiB，坏条目跳过点名不再整单停摆，签名导入上限同步对齐 2 GiB；多描述文件支持 ZIP 批量导入并按组件逐个匹配；改名流程提前预检扩展覆盖，签不了在弹窗先说清；签名失败记录带时间戳；配对指南补事后说明与主机状态行；开屏广告全机扫描加一键锁定与一键全部还原（带证据分级与执行"
+          "6.4.11 测试版 60000048：① 首页排版回到 6.4.9 的紧凑秩序，6.4.10 的功能全部保留：Apple 智能（国行强开）、伪装机型、权限总览、支持徽标都在。② 云备份修复：待核实记录在云端无对应版本时不再楔死、清记录后自动续传；核对先向服务器核实，已在云端只核实不重传；自动备份失败原因留痕并在页面展示。③ 节点名修复：vmess、sing-box、SIP008、Clash 导入的名称做百分号解码并回写入库，显示、导出与分享链接一致，不再出现 %20 与二次编码。④ 应用签名新增出路：扩展与描述文件不匹配时可逐项确认后剥离不匹配扩展只签主程序（隧道扩展不可剥离），剥离集记入签名记录、续签自动复现。⑤ 共享组口径收尾：归档、指纹与诊断改走真实授予组路由，指纹旧数据一次性迁移，诊断不再误报组不可用。⑥ 支持徽标做真聚合：首页 Apple 智能与一键解锁汇聚逐项判定，eSIM 徽标与写卡向导同款判定，资格判定补设备语"
         ],
-        "firstObservedAt": "2027-01-01T01:54:12.497Z",
+        "firstObservedAt": "2027-01-01T10:28:38.270Z",
         "packageVerified": true
       },
       {
         "id": "aurora-stable",
         "channel": "stable",
         "status": "published",
-        "version": "6.4.3",
-        "build": 60000040,
-        "sequence": 37,
-        "releaseAt": "2026-12-30T06:43:00Z",
+        "version": "6.4.11",
+        "build": 60000048,
+        "sequence": 38,
+        "releaseAt": "2027-01-01T10:26:29Z",
         "minimumIOS": "26.0",
         "minimumSupportedVersion": "5.4.0",
-        "bytes": 40882813,
-        "sha256": "dff21591380a0b4326db51a9700c8e09dbcb1ddaa711fba536aa95bea944205a",
+        "bytes": 43333429,
+        "sha256": "d73e65963038185dce104ddd24ad5559d1c3e12c81c8573ac153c767c92523d6",
         "signature": "verified",
         "rollout": 100,
-        "location": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.4.3-60000040/LilaShift_Full_6.4.3_60000040_resign.ipa",
+        "location": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.4.11-60000048/LilaShift_Full_6.4.11_60000048_resign.ipa",
         "notes": [
-          "紫序 LilaShift 6.4.3 · 60000040 小修复\n\n① 虚拟定位：Full 版新装默认改用紫序内置回环通道，不再默认指向已下架的 LocalDevVPN，内置回环在通道列表排第一位；自己选过的通道不会被改动；Free 版默认改走小火箭路线。② 云备份：绑定码输入会自动去掉连字符并统一大写，还差几位会直接提示，满 8 位才能点绑定，失败会说清是过期还是输错，绑定请求 20 秒超时不再整页卡住；绑定码有效期统一为 30 分钟。\n\n已知事项：本版尚未完成真机逐项验证。"
+          "紫序 LilaShift 6.4.11 · 60000048\n\n① 首页排版回到 6.4.9 的紧凑秩序，6.4.10 的功能全部保留：Apple 智能（国行强开）、伪装机型、权限总览、支持徽标都在。② 云备份修复：待核实记录在云端无对应版本时不再楔死、清记录后自动续传；核对先向服务器核实，已在云端只核实不重传；自动备份失败原因留痕并在页面展示。③ 节点名修复：vmess、sing-box、SIP008、Clash 导入的名称做百分号解码并回写入库，显示、导出与分享链接一致，不再出现 %20 与二次编码。④ 应用签名新增出路：扩展与描述文件不匹配时可逐项确认后剥离不匹配扩展只签主程序（隧道扩展不可剥离），剥离集记入签名记录、续签自动复现。⑤ 共享组口径收尾：归档、指纹与诊断改走真实授予组路由，指纹旧数据一次性迁移，诊断不再误报组不可用。⑥ 支持徽标做真聚合：首页 Apple 智能与一键解锁汇聚逐项判定，eSIM 徽标与写卡向导同"
         ],
-        "firstObservedAt": "2026-12-30T06:45:02.113Z",
+        "firstObservedAt": "2027-01-01T10:28:38.270Z",
         "packageVerified": true
       }
     ],
     "history": [
+      {
+        "track": "aurora",
+        "channel": "beta",
+        "version": "6.4.11",
+        "build": 60000048,
+        "releaseAt": "2027-01-01T10:26:29Z",
+        "notes": [
+          "6.4.11 测试版 60000048：① 首页排版回到 6.4.9 的紧凑秩序，6.4.10 的功能全部保留：Apple 智能（国行强开）、伪装机型、权限总览、支持徽标都在。② 云备份修复：待核实记录在云端无对应版本时不再楔死、清记录后自动续传；核对先向服务器核实，已在云端只核实不重传；自动备份失败原因留痕并在页面展示。③ 节点名修复：vmess、sing-box、SIP008、Clash 导入的名称做百分号解码并回写入库，显示、导出与分享链接一致，不再出现 %20 与二次编码。④ 应用签名新增出路：扩展与描述文件不匹配时可逐项确认后剥离不匹配扩展只签主程序（隧道扩展不可剥离），剥离集记入签名记录、续签自动复现。⑤ 共享组口径收尾：归档、指纹与诊断改走真实授予组路由，指纹旧数据一次性迁移，诊断不再误报组不可用。⑥ 支持徽标做真聚合：首页 Apple 智能与一键解锁汇聚逐项判定，eSIM 徽标与写卡向导同款判定，资格判定补设备语"
+        ],
+        "status": "historical-record",
+        "sha256": "d73e65963038185dce104ddd24ad5559d1c3e12c81c8573ac153c767c92523d6",
+        "sequence": 13
+      },
+      {
+        "track": "aurora",
+        "channel": "stable",
+        "version": "6.4.11",
+        "build": 60000048,
+        "releaseAt": "2027-01-01T10:26:29Z",
+        "notes": [
+          "紫序 LilaShift 6.4.11 · 60000048\n\n① 首页排版回到 6.4.9 的紧凑秩序，6.4.10 的功能全部保留：Apple 智能（国行强开）、伪装机型、权限总览、支持徽标都在。② 云备份修复：待核实记录在云端无对应版本时不再楔死、清记录后自动续传；核对先向服务器核实，已在云端只核实不重传；自动备份失败原因留痕并在页面展示。③ 节点名修复：vmess、sing-box、SIP008、Clash 导入的名称做百分号解码并回写入库，显示、导出与分享链接一致，不再出现 %20 与二次编码。④ 应用签名新增出路：扩展与描述文件不匹配时可逐项确认后剥离不匹配扩展只签主程序（隧道扩展不可剥离），剥离集记入签名记录、续签自动复现。⑤ 共享组口径收尾：归档、指纹与诊断改走真实授予组路由，指纹旧数据一次性迁移，诊断不再误报组不可用。⑥ 支持徽标做真聚合：首页 Apple 智能与一键解锁汇聚逐项判定，eSIM 徽标与写卡向导同"
+        ],
+        "status": "historical-record",
+        "sha256": "d73e65963038185dce104ddd24ad5559d1c3e12c81c8573ac153c767c92523d6",
+        "sequence": 38
+      },
       {
         "track": "aurora",
         "channel": "beta",
@@ -2214,6 +2259,24 @@
         "sequence": 12,
         "sha256": "fc3e10d7ddc4db8dc4e2be297ee1d0985a18a9b0178a96b0772d48a1289e0ba2",
         "releaseAt": "2026-12-31T23:29:26Z"
+      },
+      {
+        "id": "aurora-beta",
+        "channel": "beta",
+        "version": "6.4.11",
+        "build": 60000048,
+        "sequence": 13,
+        "sha256": "d73e65963038185dce104ddd24ad5559d1c3e12c81c8573ac153c767c92523d6",
+        "releaseAt": "2027-01-01T10:26:29Z"
+      },
+      {
+        "id": "aurora-stable",
+        "channel": "stable",
+        "version": "6.4.11",
+        "build": 60000048,
+        "sequence": 38,
+        "sha256": "d73e65963038185dce104ddd24ad5559d1c3e12c81c8573ac153c767c92523d6",
+        "releaseAt": "2027-01-01T10:26:29Z"
       }
     ]
   }
