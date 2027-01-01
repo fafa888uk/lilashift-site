@@ -1,213 +1,1664 @@
-<!doctype html><html lang="zh-CN"><head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>紫序 LilaShift｜iPhone 与 iPad 开源工具箱</title><meta name="description" content="紫序 LilaShift 全面支持 iOS 27.0–27.4。查看真机演示，了解应用个性化、壁纸创作、签名安装与网络诊断，下载已校验的正式版 IPA。">
-  <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f6f6f4">
-<meta property="og:type" content="website"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="紫序 LilaShift">
-  <meta property="og:title" content="紫序 LilaShift｜iPhone 与 iPad 开源工具箱"><meta property="og:description" content="紫序 LilaShift 全面支持 iOS 27.0–27.4。查看真机演示，了解应用个性化、壁纸创作、签名安装与网络诊断，下载已校验的正式版 IPA。"><meta property="og:url" content="https://fafa888.uk/">
-  <meta property="og:image" content="https://fafa888.uk/assets/lila-share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="紫序 LilaShift · iPhone 与 iPad 开源工具箱"><meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://fafa888.uk/"><link rel="icon" href="/assets/lila-icon.webp" type="image/webp"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
-  <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="紫序"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <script>try{const theme=localStorage.getItem('lilashift:appearance');document.documentElement.dataset.theme=theme==='dark'||(!theme&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}catch{}</script>
-  <link rel="stylesheet" href="/assets/site-v3.css?v=30a08da7bcac"><link rel="stylesheet" href="/assets/aurora-4.1.css?v=6a47d34c56e1"><link rel="stylesheet" href="/assets/community-popup.css?v=2e7c2f097b9a"><script type="module" src="/assets/site-v3.js?v=338570705518"></script><script type="module" src="/assets/aurora-4.1.js?v=2bb5300f3641"></script><script type="application/json" id="lilashift-community-config">{"groupName":"紫序 LilaShift 官方交流群 3群","joinUrl":"https://weixin.qq.com/g/AwYAALUiDKEtqalLjutWX86VPzgnte8n0O8gSZ9uO9vxlKAQVTY5JMdbwEs-f0mk","qrExpiresAt":"2027-01-07T00:00:00+08:00","qrExpiresLabel":"2027 年 1 月 7 日前","qrHeight":264,"qrImage":"/assets/wechat-official-group-20261231.png","qrUpdatedAt":"2026-12-31T05:43:02+08:00","qrWidth":264}</script><script type="module" src="/assets/community-popup.js?v=e089bccd1c34"></script>
-  <link rel="stylesheet" href="/assets/native.css?v=ed1f3327b2b6"><script type="module" src="/assets/native.js?v=8763110446b9"></script><link rel="stylesheet" href="/assets/showcase.css?v=7bae76dd8389">
-  </head><body data-page="home"><a class="skip" href="#main">跳到正文</a><header class="top glass"><div class="nav-shell wrap">
-  <a class="brand" href="/" aria-label="紫序 LilaShift 首页"><img src="/assets/lila-icon-72.webp" width="36" height="36" alt=""><span>紫序 <small>LilaShift</small></span></a>
-  <button type="button" class="icon toggle" aria-label="打开导航" aria-expanded="false" aria-controls="main-nav"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
-  <nav id="main-nav" aria-label="主导航"><a href="/experience/">产品体验</a><a href="/guide/">功能中心</a><a href="/downloads/">下载中心</a><a href="/tutorial/">使用教程</a><a href="/compatibility/">兼容性</a><a href="/changelog/">更新日志</a><details class="extra-nav"><summary>更多 <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></summary><div><a href="/help/">帮助中心</a><a href="/community/">官方社群</a><a href="/ota/">OTA 更新</a><a href="/status/">服务状态</a><a href="https://vip.fafa888.uk">高速原生家庭节点</a><a href="https://ai.fafa888.uk">AI 中转站</a></div></details></nav>
-  <div class="nav-actions"><button class="icon mode" data-mode type="button" aria-label="切换外观" hidden><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0Z"/></svg><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15A9 9 0 0 1 9 3a9.2 9.2 0 1 0 11 12Z"/></svg></button><a href="https://github.com/fafa888uk/LilaShift-3.0" class="icon github" aria-label="GitHub 项目"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.9 2.7 1.4 3.4 1.1.1-.7.4-1.2.8-1.5-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.5 4.7 18.5 5 18.5 5c.7 1.6.3 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .5Z"/></svg></a>
-   <a href="https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.4.11-60000048/LilaShift_Full_6.4.11_60000048_resign.ipa" class="button primary" data-header-ipa>下载 IPA</a></div></div></header><main id="main" tabindex="-1" class="visual-main"><section class="hero" id="brand"><span id="aurora"></span>
-   <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <a class="kicker" href="/changelog/#release-v6.4.11-60000048"><span>正式版</span> v6.4.11-60000048 <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
-      <h1>让 iPhone 操作<br><span>更清晰，更简单。</span></h1>
-      <p class="lead">紫序 LilaShift，iPhone 与 iPad 的开源工具箱。<br>从应用美化、壁纸创作到签名安装与网络诊断，<br>在这里查看适用条件、操作教程和版本信息。</p>
-      <div class="hero-actions">
-        <div class="actions">
-          <a class="button primary" href="https://install.fafa888.uk/" data-primary><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>立即安装</a>
-          <a class="button secondary watch" href="#video" data-watch><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0ZM10 8l6 4-6 4Z"/></svg>观看真机演示</a>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>紫序 LilaShift｜iPhone 与 iPad 开源工具箱</title>
+<meta name="description" content="紫序 LilaShift 全面支持 iOS 26.0–27.4。国行 iPhone 也能开 AI、用 eSIM；证书签名无需令牌，官网直装。查看功能、线路与证书价格，当场算清。" />
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#f1edfb" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:site_name" content="紫序 LilaShift" />
+<meta property="og:title" content="紫序 LilaShift｜iPhone 与 iPad 开源工具箱" />
+<meta property="og:description" content="紫序 LilaShift 全面支持 iOS 26.0–27.4。国行 iPhone 也能开 AI、用 eSIM；证书签名无需令牌，官网直装。" />
+<meta property="og:url" content="https://fafa888.uk/" />
+<meta property="og:image" content="https://fafa888.uk/assets/lila-share.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="紫序 LilaShift · iPhone 与 iPad 开源工具箱" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="canonical" href="https://fafa888.uk/" />
+<link rel="icon" href="/assets/lila-icon.webp" type="image/webp" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="紫序" />
+<style>
+      /* ============ 动效令牌（全站只用这两条曲线） ============ */
+      :root {
+        --ease: cubic-bezier(.16, 1, .3, 1);      /* 主曲线：移动、浮现、展开 */
+        --spring: cubic-bezier(.34, 1.3, .64, 1); /* 回弹曲线：按压、选中、弹窗 */
+        --t-fast: .25s;
+        --t-mid: .45s;
+        --t-slow: .7s;
+
+        --bg: #f1edfb;
+        --bg-soft: #e9e2fa;
+        --ink: #221a3d;
+        --ink-2: #5d5480;
+        --ink-3: #8d84ad;
+        --violet: #7a5af8;
+        --violet-deep: #5f3df0;
+        --violet-soft: #ece6ff;
+        --card: rgba(255, 255, 255, .92);
+        --card-solid: #ffffff;
+        --line: rgba(122, 90, 248, .14);
+        --shadow-sm: 0 2px 10px rgba(64, 42, 160, .06);
+        --shadow-md: 0 10px 34px rgba(64, 42, 160, .10);
+        --shadow-lg: 0 24px 60px rgba(64, 42, 160, .16);
+        --radius: 22px;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(900px 480px at 85% -80px, rgba(150, 118, 255, .20), transparent 60%),
+          radial-gradient(700px 420px at -120px 30%, rgba(122, 90, 248, .10), transparent 60%),
+          linear-gradient(180deg, var(--bg) 0%, #f6f3fd 46%, var(--bg) 100%);
+        -webkit-font-smoothing: antialiased;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        overflow-x: hidden;
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
+      a { color: inherit; }
+      img, svg { max-width: 100%; }
+      html, body { overflow-x: clip; }
+      ::selection { background: var(--violet); color: #fff; }
+
+      .wrap { max-width: 1300px; margin: 0 auto; padding: 0 28px; width: 100%; }
+      /* ≥1440 宽屏放大一档：标题、样机、卡片内距与间距同步放大，内容撑满画面 */
+      @media (min-width: 1440px) {
+        .wrap { padding: 0 36px; }
+        .hero { padding: 78px 0 38px; }
+        .hero-grid { gap: 64px; }
+        h1 { font-size: 66px; }
+        .hero p.lede { font-size: 18.5px; }
+        .phone { width: 330px; aspect-ratio: 330 / 691; }
+        section { padding-top: 54px; }
+        .sec-head { max-width: 720px; margin-bottom: 28px; }
+        .sec-head h2 { font-size: 38px; }
+        .sec-head p { font-size: 16.5px; }
+        .feat-grid { gap: 20px; }
+        .feat { padding: 28px; }
+        .config { gap: 24px; }
+        .panel { padding: 30px; }
+        .steps { gap: 20px; }
+        .policy-grid { gap: 20px; }
+        .ptable { padding: 8px 30px; }
+        .thanks { padding: 30px 32px; }
+        .closing-card { padding: 46px 36px 42px; }
+      }
+      @media (max-width: 430px) { .wrap { padding: 0 16px; } }
+
+      /* ============ 顶部导航 ============ */
+      .nav {
+        position: sticky; top: 0; z-index: 50;
+        /* 模糊半径收小 + 底色提实：滚动时对下方内容的重采样面积和涂抹感都更低 */
+        backdrop-filter: blur(10px) saturate(1.4);
+        -webkit-backdrop-filter: blur(10px) saturate(1.4);
+        background: rgba(243, 240, 252, .78);
+        border-bottom: 1px solid transparent;
+        transition: background var(--t-mid) var(--ease), border-color var(--t-mid) var(--ease), box-shadow var(--t-mid) var(--ease);
+      }
+      .nav.scrolled { background: rgba(248, 246, 255, .93); border-bottom-color: var(--line); box-shadow: 0 6px 24px rgba(64, 42, 160, .06); }
+      .nav-in { display: flex; align-items: center; gap: 26px; height: 62px; position: relative; }
+      .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 17px; letter-spacing: .02em; min-height: 44px; }
+      .brand-mark {
+        width: 30px; height: 30px; border-radius: 9px; flex: none;
+        background: linear-gradient(135deg, #9a7bff, var(--violet-deep));
+        display: grid; place-items: center; color: #fff;
+        box-shadow: 0 6px 16px rgba(95, 61, 240, .35);
+      }
+      .brand small { font-weight: 500; color: var(--ink-2); font-size: 12px; letter-spacing: .06em; }
+      .nav-links { display: flex; gap: 4px; margin-left: auto; align-items: center; }
+      .nav-links a {
+        text-decoration: none; font-size: 14px; color: var(--ink-2);
+        padding: 10px 13px; border-radius: 999px; min-height: 44px; display: inline-flex; align-items: center; white-space: nowrap;
+        transition: color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+      }
+      .nav-links a:hover { color: var(--ink); background: rgba(122, 90, 248, .08); }
+      .nav-cta { display: flex; gap: 10px; margin-left: 8px; align-items: center; }
+      .nav-toggle {
+        display: none; width: 44px; height: 44px; min-height: 44px; flex: none;
+        border: 1px solid var(--line); background: rgba(255,255,255,.8); border-radius: 12px;
+        cursor: pointer; color: var(--ink); place-items: center; padding: 0;
+        transition: transform var(--t-fast) var(--spring), background var(--t-fast) var(--ease);
+      }
+      .nav-toggle:active { transform: scale(.94); }
+      /* 1024–1180：收紧链接与间距，导航一行放得下 */
+      @media (max-width: 1180px) {
+        .nav-in { gap: 14px; }
+        .nav-links { gap: 0; }
+        .nav-links a { padding: 10px 8px; font-size: 13.5px; }
+        .nav-cta { margin-left: 2px; gap: 8px; }
+      }
+      @media (max-width: 1024px) {
+        .nav-cta .btn-ghost { display: none; }
+      }
+      /* ≤900：导航链接改为标题行下方常驻横滑条，始终可见可达，不挤不换行 */
+      @media (max-width: 900px) {
+        .nav-in { flex-wrap: wrap; height: auto; padding: 10px 0 8px; row-gap: 6px; }
+        .nav-cta { margin-left: auto; }
+        .nav-links {
+          order: 3; flex: 1 1 100%; margin: 0; gap: 2px;
+          overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch;
+          scrollbar-width: none; padding-bottom: 2px;
+        }
+        .nav-links::-webkit-scrollbar { display: none; }
+        .nav-links a { flex: none; min-height: 44px; padding: 10px 12px; font-size: 14px; }
+      }
+      .brand { white-space: nowrap; flex: none; }
+      .btn { white-space: nowrap; }
+      @media (max-width: 560px) {
+        .brand small { display: none; }
+        .nav-in { gap: 10px; height: 58px; }
+        .nav-cta { gap: 8px; }
+        .nav-cta .btn-sm { padding: 10px 14px; font-size: 13.5px; }
+      }
+      @media (max-width: 380px) {
+        .nav-cta .btn-sm { padding: 10px 11px; font-size: 13px; }
+      }
+
+      /* ============ 按钮 ============ */
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        border: 0; cursor: pointer; text-decoration: none;
+        font-size: 15px; font-weight: 600; border-radius: 999px;
+        padding: 11px 22px; min-height: 44px;
+        transition: transform var(--t-fast) var(--spring), box-shadow var(--t-mid) var(--ease), background var(--t-fast) var(--ease);
+      }
+      .btn:active { transform: scale(.965); }
+      .btn-primary { background: linear-gradient(135deg, #8b6cff, var(--violet-deep)); color: #fff; box-shadow: 0 10px 26px rgba(95, 61, 240, .34); }
+      .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(95, 61, 240, .40); }
+      .btn-ghost { background: rgba(255, 255, 255, .92); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+      .btn-ghost:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+      .btn-sm { padding: 10px 16px; min-height: 44px; font-size: 14px; }
+
+      /* ============ 入场 / 滚动浮现 ============ */
+      .rise { opacity: 0; transform: translateY(16px); animation: riseIn .8s var(--ease) forwards; animation-delay: calc(var(--d, 0) * 90ms); }
+      @keyframes riseIn { to { opacity: 1; transform: translateY(0); } }
+      /* 默认可见；JS 运行后才武装隐藏态，滚动触发浮现。无 JS / 未触发时内容不丢。 */
+      .reveal { transition: opacity var(--t-slow) var(--ease), transform var(--t-slow) var(--ease); transition-delay: calc(var(--d, 0) * 80ms); }
+      body.armed .reveal { opacity: 0; transform: translateY(13px); will-change: opacity, transform; }
+      body.armed .reveal.in { opacity: 1; transform: translateY(0); }
+      /* 浮现动画结束后彻底收尾：清掉 transform 与 will-change，不留半透明/位移残影态 */
+      body.armed .reveal.in.done { transform: none; will-change: auto; }
+
+      /* ============ Hero ============ */
+      .hero { padding: 64px 0 30px; }
+      .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 48px; align-items: center; }
+      @media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; gap: 40px; } .hero { padding-top: 40px; } }
+      .chip {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: rgba(255, 255, 255, .94); border: 1px solid var(--line);
+        border-radius: 999px; padding: 6px 14px 6px 8px; font-size: 13px; color: var(--ink-2);
+        box-shadow: var(--shadow-sm);
+      }
+      .chip b { background: var(--violet-soft); color: var(--violet-deep); border-radius: 999px; padding: 3px 10px; font-weight: 700; }
+      .chip .dot { width: 7px; height: 7px; border-radius: 50%; background: #2fbf71; position: relative; flex: none; }
+      /* 状态点呼吸圈：只动 transform/opacity，走合成层，不再逐帧重绘 box-shadow */
+      .chip .dot::after, .status-dot::after {
+        content: ""; position: absolute; left: 50%; top: 50%; width: 100%; height: 100%;
+        margin: -50% 0 0 -50%; border-radius: 50%; background: rgba(47, 191, 113, .45);
+        animation: pulseRing 2.4s var(--ease) infinite; pointer-events: none;
+      }
+      @keyframes pulseRing { 0% { transform: scale(1); opacity: .8; } 70% { transform: scale(2.6); opacity: 0; } 100% { transform: scale(2.6); opacity: 0; } }
+      h1 { font-size: clamp(38px, 5.4vw, 58px); line-height: 1.12; margin: 22px 0 16px; letter-spacing: -.01em; font-weight: 800; }
+      h1 .grad { background: linear-gradient(92deg, var(--violet) 10%, #b18cff 55%, var(--violet-deep) 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .hero p.lede { font-size: 17px; line-height: 1.75; color: var(--ink-2); margin: 0 0 28px; max-width: 30em; }
+      .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+      .hero-meta { display: flex; gap: 26px; margin-top: 34px; flex-wrap: wrap; }
+      .hero-meta div b { display: block; font-size: 19px; font-weight: 800; }
+      .hero-meta div span { font-size: 13px; color: var(--ink-3); }
+
+      /* 手机样机 */
+      .stage { position: relative; display: grid; place-items: center; }
+      .stage::before {
+        content: ""; position: absolute; width: 88%; height: 70%; border-radius: 50%;
+        background: radial-gradient(closest-side, rgba(122, 90, 248, .26), transparent);
+      }
+      /* 样机 3D 倾斜的透视舞台；倾斜/视差/截图巡览全部由 JS 的 rAF 循环写 transform */
+      .stage { perspective: 1100px; }
+      .phone {
+        position: relative; width: min(290px, 78vw); aspect-ratio: 290 / 604;
+        background: #17112e; border-radius: 46px; padding: 11px;
+        box-shadow: var(--shadow-lg), inset 0 0 0 2px rgba(255, 255, 255, .08);
+      }
+      body.hero-anim .phone { will-change: transform; }
+      /* 屏底用与截图一致的深色：contain 留出的细边与截图深色底融为一体，看不出边 */
+      .screen { height: 100%; border-radius: 36px; overflow: hidden; background: #171231; display: flex; flex-direction: column; position: relative; }
+      /* 真实 App 首页截图：contain 完整显示，左右上下一像素都不裁 */
+      .screen img.scr-photo { width: 100%; height: 100%; object-fit: contain; object-position: center top; display: block; }
+      /* 注：截图与样机框同宽高比，没有可平移的余量，放大巡览必然裁切原图——
+         按「原图等比完整显示」的要求不做截图滚动，只保留倾斜 + 视差 + 呼吸。 */
+      .float-tag {
+        position: absolute; background: rgba(255, 255, 255, .95);
+        border: 1px solid var(--line); border-radius: 14px; padding: 9px 13px;
+        font-size: 12.5px; font-weight: 600; box-shadow: var(--shadow-md);
+        display: flex; align-items: center; gap: 8px;
+      }
+      body.hero-anim .float-tag { will-change: transform; }
+      /* 浮标移到样机框外上下两侧，不遮挡截图内容；stage 上下留白给浮标让位 */
+      .stage { margin: 46px 0; }
+      .float-tag.one { top: -44px; left: 6%; }
+      .float-tag.two { bottom: -44px; right: 6%; }
+
+      /* ============ 通用区块（全站统一节奏：上 44 / 头部下 24） ============ */
+      section { padding: 44px 0 0; }
+      /* 屏外区块跳过渲染：浏览器不为看不见的区块花帧；contain-intrinsic-size 给出接近真实的占位高度，避免滚动条跳动。
+         #plans / #faq 内有 sticky 子元素，不纳入此优化，保持原渲染路径。 */
+      #features, #tools, #prices, #steps, #policy, #thanks, #closing, footer.site-footer { content-visibility: auto; }
+      #tools { contain-intrinsic-size: auto 480px; }
+      #features { contain-intrinsic-size: auto 600px; }
+      #prices { contain-intrinsic-size: auto 670px; }
+      #steps { contain-intrinsic-size: auto 320px; }
+      #policy { contain-intrinsic-size: auto 360px; }
+      #thanks { contain-intrinsic-size: auto 150px; }
+      #closing { contain-intrinsic-size: auto 280px; }
+      footer.site-footer { contain-intrinsic-size: auto 400px; }
+      /* Lenis 接管后关掉 CSS 原生平滑滚动，避免双重平滑互相打架（JS 初始化时也会再关一次） */
+      html.lenis, html.lenis-smooth { scroll-behavior: auto !important; }
+      .sec-head { max-width: 640px; margin-bottom: 24px; }
+      .sec-head h2 { font-size: clamp(26px, 3.6vw, 34px); margin: 0 0 10px; font-weight: 800; letter-spacing: -.01em; line-height: 1.25; }
+      .sec-head p { margin: 0; color: var(--ink-2); font-size: 15.5px; line-height: 1.7; }
+      #faq { padding-bottom: 0; }
+      #thanks { padding-top: 36px; }
+      @media (max-width: 640px) {
+        section { padding-top: 36px; }
+        .sec-head { margin-bottom: 20px; }
+        .sec-head p { font-size: 14.5px; }
+        h1 { font-size: clamp(31px, 9.2vw, 38px); }
+        .hero { padding: 36px 0 8px; }
+        .hero p.lede { font-size: 16px; }
+        .hero-meta { gap: 18px; margin-top: 26px; }
+      }
+      @media (max-width: 480px) {
+        .hero-cta { gap: 10px; }
+        .hero-cta .btn { flex: 1 1 calc(50% - 5px); white-space: normal; text-align: center; line-height: 1.35; padding: 11px 10px; font-size: 14px; }
+      }
+
+      .glass {
+        background: var(--card);
+        border: 1px solid rgba(255, 255, 255, .9);
+        border-radius: var(--radius); box-shadow: var(--shadow-sm);
+        transition: transform var(--t-mid) var(--ease), box-shadow var(--t-mid) var(--ease);
+      }
+      .glass:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+      /* 功能区：大小错落的拼图布局 */
+      .feat-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+      .feat { padding: 24px; }
+      .feat.wide { grid-column: span 4; }
+      .feat.half { grid-column: span 3; }
+      .feat.third { grid-column: span 2; }
+      @media (max-width: 1024px) { .feat.wide { grid-column: span 6; } .feat.third, .feat.half { grid-column: span 3; } }
+      @media (max-width: 880px) { .feat.wide, .feat.half, .feat.third { grid-column: span 6; } .feat.half, .feat.third { grid-column: span 3; } }
+      @media (max-width: 640px) { .feat.wide, .feat.half, .feat.third { grid-column: span 6; } .feat { padding: 20px; } .feat-grid { gap: 12px; } }
+      .feat .ico {
+        width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; color: #fff; margin-bottom: 14px;
+        transition: transform var(--t-mid) var(--spring);
+      }
+      .feat:hover .ico { transform: scale(1.08) rotate(-3deg); }
+      .feat h3 { margin: 0 0 7px; font-size: 17px; }
+      .feat p { margin: 0; font-size: 14px; line-height: 1.7; color: var(--ink-2); }
+      .feat .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+      .feat .tags i { font-style: normal; font-size: 12px; background: var(--violet-soft); color: var(--violet-deep); padding: 4px 10px; border-radius: 999px; font-weight: 600; }
+
+      /* ============ 常用工具（老官网同名区，浅紫玻璃风重制） ============ */
+      .tools-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; max-width: none; }
+      .tools-all {
+        flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 8px 4px;
+        font-size: 14.5px; font-weight: 700; color: var(--violet-deep); text-decoration: none;
+      }
+      .tools-all:hover { text-decoration: underline; text-underline-offset: 3px; }
+      .tools-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+      @media (max-width: 1024px) { .tools-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 520px) {
+        .tools-grid { grid-template-columns: 1fr; gap: 12px; }
+        .tools-head { flex-direction: column; align-items: flex-start; gap: 4px; }
+        .tool { padding: 20px; }
+      }
+      .tool { display: block; text-decoration: none; padding: 22px; }
+      .tool .ico {
+        width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; color: #fff; margin-bottom: 14px;
+        transition: transform var(--t-mid) var(--spring);
+      }
+      .tool:hover .ico { transform: scale(1.08) rotate(-3deg); }
+      .tool h3 { margin: 0 0 7px; font-size: 16px; padding-right: 22px; }
+      .tool p { margin: 0; font-size: 13.5px; line-height: 1.7; color: var(--ink-2); }
+      .tool .go {
+        position: absolute; top: 22px; right: 20px; color: var(--ink-3);
+        transition: transform var(--t-mid) var(--spring), color var(--t-fast) var(--ease);
+      }
+      .tool:hover .go { transform: translateX(3px); color: var(--violet-deep); }
+
+      /* ============ 配置器 ============ */
+      .config { display: grid; grid-template-columns: 1.25fr .75fr; gap: 18px; align-items: start; }
+      @media (max-width: 1024px) { .config { grid-template-columns: 1.12fr .88fr; gap: 16px; } }
+      @media (max-width: 880px) { .config { grid-template-columns: 1fr; } .summary { position: static; } }
+      @media (max-width: 480px) {
+        .panel { padding: 20px 16px; }
+        .plan, .addon { padding: 13px 12px; gap: 10px; }
+        .plan .p-price { font-size: 15.5px; }
+        .addon .a-price { font-size: 14px; }
+        .plan .p-main b, .addon .a-main b { font-size: 14.5px; }
+        .sum-total b { font-size: 30px; }
+      }
+      .panel { padding: 26px; }
+      .panel h3 { margin: 0 0 4px; font-size: 16px; }
+      .panel .sub { font-size: 13px; color: var(--ink-3); margin-bottom: 18px; }
+      .plan-list { display: grid; gap: 10px; }
+      .plan {
+        display: flex; align-items: center; gap: 14px; width: 100%; text-align: left;
+        background: rgba(255, 255, 255, .9); border: 1.5px solid var(--line); border-radius: 16px;
+        padding: 14px 16px; cursor: pointer; font: inherit; color: inherit;
+        transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease), transform var(--t-fast) var(--spring), box-shadow var(--t-mid) var(--ease);
+      }
+      .plan:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+      .plan:active { transform: scale(.985); }
+      .plan.sel { border-color: var(--violet); background: #f6f2ff; box-shadow: 0 8px 22px rgba(95, 61, 240, .13); }
+      /* 勾选徽标：挂在卡片右上角，选中时回弹长出 */
+      .plan, .addon { position: relative; }
+      .check {
+        position: absolute; top: -9px; right: -9px; z-index: 1;
+        width: 24px; height: 24px; border-radius: 50%;
+        background: linear-gradient(135deg, #8b6cff, var(--violet-deep)); color: #fff;
+        display: grid; place-items: center;
+        box-shadow: 0 4px 10px rgba(95, 61, 240, .38);
+        transform: scale(0) rotate(-40deg); opacity: 0;
+        transition: transform var(--t-mid) var(--spring), opacity var(--t-fast) var(--ease);
+        pointer-events: none;
+      }
+      .plan.sel .check, .addon.sel .check { transform: scale(1) rotate(0deg); opacity: 1; }
+      .plan .p-main { flex: 1; min-width: 0; }
+      .plan .p-main b { font-size: 15px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .plan .p-main span { display: block; font-size: 12.5px; color: var(--ink-3); margin-top: 2px; line-height: 1.5; }
+      .plan .p-price { font-size: 17px; font-weight: 800; white-space: nowrap; }
+      .plan .p-price small { font-size: 12px; color: var(--ink-3); font-weight: 500; }
+      .badge { font-size: 11px; background: linear-gradient(135deg, #8b6cff, var(--violet-deep)); color: #fff; padding: 2.5px 9px; border-radius: 999px; font-weight: 700; }
+
+      .addon {
+        display: flex; align-items: center; gap: 14px; width: 100%; text-align: left;
+        background: rgba(255, 255, 255, .9); border: 1.5px solid var(--line); border-radius: 16px;
+        padding: 14px 16px; cursor: pointer; font: inherit; color: inherit; margin-top: 10px;
+        transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease), transform var(--t-fast) var(--spring), box-shadow var(--t-mid) var(--ease);
+      }
+      .addon:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+      .addon:active { transform: scale(.985); }
+      .addon.sel { border-color: var(--violet); background: #f6f2ff; box-shadow: 0 8px 22px rgba(95, 61, 240, .13); }
+      .addon .a-main { flex: 1; }
+      .addon .a-main b { font-size: 15px; }
+      .addon .a-main span { display: block; font-size: 12.5px; color: var(--ink-3); margin-top: 2px; line-height: 1.5; }
+      .addon .a-price { font-size: 15px; font-weight: 800; white-space: nowrap; }
+      .addon .a-price small { font-size: 12px; color: var(--ink-3); font-weight: 500; }
+      /* iOS 风格开关：关 = 中性灰（不是禁用灰），开 = 紫色实心，滑动走主曲线 .25s */
+      .toggle { width: 50px; height: 30px; border-radius: 999px; background: #c9c3da; flex: none; position: relative; transition: background .25s var(--ease); box-shadow: inset 0 1px 3px rgba(34, 26, 61, .12); }
+      .toggle::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .22); transition: transform .25s var(--ease); }
+      .addon.sel .toggle::after { transform: translateX(20px); }
+      .addon.sel .toggle { background: var(--violet); }
+
+      .summary { position: sticky; top: 84px; }
+      .sum-row { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; padding: 9px 0; color: var(--ink-2); border-bottom: 1px dashed var(--line); }
+      .sum-row span:last-child { font-weight: 600; color: var(--ink); white-space: nowrap; }
+      .sum-row.empty { color: var(--ink-3); }
+      .sum-total { display: flex; align-items: baseline; justify-content: space-between; margin: 18px 0 6px; }
+      .sum-total span { font-size: 14px; color: var(--ink-2); }
+      .sum-total b { font-size: 34px; font-weight: 800; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+      .sum-total b small { font-size: 15px; color: var(--ink-3); font-weight: 600; }
+      .summary .btn { width: 100%; margin-top: 12px; }
+      .sum-note { font-size: 12.5px; color: var(--ink-3); line-height: 1.6; margin-top: 12px; text-align: center; }
+
+      /* 摘要明细行增删动效 + 合计变价回弹 */
+      .sum-row { animation: rowIn var(--t-mid) var(--ease) both; }
+      @keyframes rowIn { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+      .sum-total b { display: inline-block; }
+      .sum-total b.bump { animation: bump .45s var(--spring); }
+      @keyframes bump { 35% { transform: scale(1.07); } }
+      .sum-foot { margin-top: 16px; padding-top: 4px; border-top: 1px dashed var(--line); }
+      .sum-foot .sum-note { margin-top: 10px; }
+
+      /* 配置器步骤轨道：序号圆点 + 细连接线，1→2→3 流程感 */
+      .cfg-step { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px; }
+      .cfg-step + .cfg-step { margin-top: 26px; }
+      .cfg-rail { display: flex; flex-direction: column; align-items: center; }
+      .cfg-dot { width: 28px; height: 28px; border-radius: 50%; flex: none; display: grid; place-items: center; background: var(--violet-soft); border: 1.5px solid rgba(122, 90, 248, .4); color: var(--violet-deep); font-size: 13.5px; font-weight: 800; }
+      .cfg-line { width: 2px; flex: 1; min-height: 20px; margin-top: 6px; border-radius: 2px; background: linear-gradient(180deg, rgba(122, 90, 248, .38), rgba(122, 90, 248, .08)); }
+      .cfg-step.last .cfg-line { display: none; }
+      .cfg-body { min-width: 0; }
+      .cfg-body h3 { margin-top: 3px; }
+
+      /* 副标题溢出修复：栅格子项允许收缩，说明文字在卡内正常换行 */
+      .config > *, .panel, .summary { min-width: 0; }
+      .panel .sub, .plan .p-main span, .addon .a-main span { overflow-wrap: break-word; }
+      .addon .a-main { min-width: 0; }
+
+      /* 手机常驻条选购模式：合计 + 主按钮（与摘要卡同步） */
+      .mobile-bar .mbar-total { display: none; }
+      .mobile-bar.cfg .mbar-total { display: block; flex: 1; font-size: 13px; color: var(--ink-2); line-height: 1.3; }
+      .mobile-bar .mbar-total b { display: block; font-size: 19px; color: var(--ink); font-variant-numeric: tabular-nums; }
+      .mobile-bar.cfg .btn-ghost { display: none; }
+
+      /* ============ 四步流程 ============ */
+      .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; position: relative; }
+      @media (max-width: 880px) { .steps { grid-template-columns: repeat(2, 1fr); } .steps::before, .steps .fill { display: none; } }
+      @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
+      .steps::before {
+        content: ""; position: absolute; top: 27px; left: 6%; right: 6%; height: 2px;
+        background: var(--line); border-radius: 2px;
+      }
+      .steps .fill {
+        position: absolute; top: 27px; left: 6%; height: 2px; width: 88%; border-radius: 2px;
+        background: linear-gradient(90deg, var(--violet), #b18cff);
+        transform-origin: left center;
+        transition: transform 1.4s var(--ease) .2s;
+      }
+      body.armed .steps .fill { transform: scaleX(0); }
+      body.armed .steps.in .fill { transform: scaleX(1); }
+      .step { padding: 22px; position: relative; }
+      .step .num {
+        width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 1.5px solid var(--line);
+        display: grid; place-items: center; font-weight: 800; font-size: 14px; color: var(--violet-deep);
+        position: relative; z-index: 1; margin-bottom: 14px;
+        transition: transform var(--t-mid) var(--spring), background var(--t-mid) var(--ease), color var(--t-mid) var(--ease);
+      }
+      .step:hover .num { transform: scale(1.14); background: var(--violet); color: #fff; }
+      .step h3 { margin: 0 0 6px; font-size: 15.5px; }
+      .step p { margin: 0; font-size: 13.5px; line-height: 1.65; color: var(--ink-2); }
+
+      /* ============ FAQ ============ */
+      /* 桌面：与全站同宽，左问题列表（约 2/3）+ 右常驻联系卡（约 1/3，sticky 跟随） */
+      .faq-layout { display: grid; gap: 20px; align-items: start; }
+      @media (min-width: 1024px) {
+        .faq-layout { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; }
+        .faq-side { position: sticky; top: 84px; }
+      }
+      .faq-side { padding: 24px; }
+      .faq-side h3 { margin: 0 0 8px; font-size: 18px; font-weight: 800; }
+      .faq-side > p { margin: 0 0 16px; font-size: 14px; line-height: 1.7; color: var(--ink-2); }
+      .faq-side .btn { width: 100%; }
+      .faq-side .admin-note { margin: 18px 0 4px; }
+      .faq-side .sum-link { margin-top: 2px; }
+      .qa { margin-bottom: 10px; overflow: hidden; }
+      .qa button.q {
+        width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+        background: none; border: 0; cursor: pointer; font: inherit; color: inherit; text-align: left;
+        padding: 19px 22px; font-size: 15.5px; font-weight: 600; min-height: 56px;
+      }
+      .qa .chev { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--violet-soft); color: var(--violet-deep); display: grid; place-items: center; transition: transform var(--t-mid) var(--spring), background var(--t-mid) var(--ease); }
+      .qa.open .chev { transform: rotate(180deg); background: var(--violet); color: #fff; }
+      .qa .a-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--t-mid) var(--ease); }
+      .qa.open .a-wrap { grid-template-rows: 1fr; }
+      .qa .a-in { overflow: hidden; }
+      .qa .a-in p { margin: 0; padding: 0 22px 20px; font-size: 14.5px; line-height: 1.75; color: var(--ink-2); }
+
+      /* ============ 群码弹窗（单买证书） ============ */
+      .modal-overlay {
+        position: fixed; inset: 0; z-index: 90;
+        background: rgba(34, 26, 61, .48);
+        backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+        display: grid; place-items: center; padding: 20px;
+        opacity: 0; visibility: hidden;
+        transition: opacity var(--t-mid) var(--ease), visibility 0s linear var(--t-mid);
+      }
+      .modal-overlay.open { opacity: 1; visibility: visible; transition: opacity var(--t-mid) var(--ease); }
+      .modal-overlay[hidden] { display: none; }
+      .modal {
+        position: relative; width: min(400px, 100%); text-align: center;
+        background: var(--card-solid); border-radius: 26px; box-shadow: var(--shadow-lg);
+        padding: 30px 26px 26px;
+        max-height: calc(100dvh - 40px); overflow-y: auto;
+        transform: translateY(14px) scale(.96);
+        transition: transform var(--t-mid) var(--spring);
+      }
+      .modal-overlay.open .modal { transform: translateY(0) scale(1); }
+      .modal h3 { margin: 0 34px 8px; font-size: 19px; }
+      .modal .modal-sub { margin: 0 0 18px; font-size: 13.5px; line-height: 1.7; color: var(--ink-2); }
+      .modal .qr { width: 230px; height: 230px; max-width: 72vw; border-radius: 18px; border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+      .modal .modal-group { margin: 14px 0 2px; font-size: 14.5px; font-weight: 700; }
+      .modal .modal-exp { margin: 0 0 18px; font-size: 12.5px; color: var(--ink-3); }
+      .modal .btn { width: 100%; }
+      .modal .modal-tip { margin: 12px 0 0; font-size: 12.5px; color: var(--ink-3); }
+      /* 管理员认准提示（所有加群弹窗共用） */
+      .admin-note {
+        margin: 16px 0 18px; text-align: left;
+        background: var(--violet-soft); border: 1px solid rgba(122, 90, 248, .38);
+        border-radius: 16px; padding: 14px 16px;
+      }
+      .admin-note h4 { margin: 0 0 9px; font-size: 14.5px; color: var(--violet-deep); display: flex; align-items: center; gap: 7px; }
+      .admin-note ul { margin: 0 0 9px; padding: 0; list-style: none; display: grid; gap: 7px; }
+      .admin-note li { font-size: 13.5px; color: var(--ink-2); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .admin-note li b { color: var(--ink); font-weight: 700; }
+      .admin-note .wx-id {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        background: #fff; border: 1px solid var(--line); border-radius: 8px;
+        padding: 2px 8px; font-size: 13px; color: var(--ink); user-select: all;
+      }
+      .admin-note p { margin: 0; font-size: 12.5px; line-height: 1.65; color: var(--ink-2); }
+      .modal-x {
+        position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; min-height: 44px;
+        border: 0; border-radius: 50%; background: var(--violet-soft); color: var(--violet-deep);
+        display: grid; place-items: center; cursor: pointer;
+        transition: transform var(--t-fast) var(--spring), background var(--t-fast) var(--ease);
+      }
+      .modal-x:hover { background: #ddd0ff; }
+      .modal-x:active { transform: scale(.92); }
+
+      /* ============ 服务状态点 ============ */
+      .status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #2fbf71; margin-right: 7px; vertical-align: 1px; position: relative; }
+
+      /* ============ 价格总表 ============ */
+      .ptable { padding: 6px 26px; }
+      .ptable:hover { transform: none; }
+      .pt-row { display: grid; grid-template-columns: 1.05fr 1.7fr .62fr 1.05fr; gap: 14px; align-items: center; padding: 15px 0; border-bottom: 1px dashed var(--line); font-size: 14px; }
+      .pt-row:last-child { border-bottom: 0; }
+      .pt-head { font-size: 12.5px; color: var(--ink-3); font-weight: 600; padding: 13px 0 11px; }
+      .pt-row b { font-size: 15px; }
+      .pt-row .pt-desc { color: var(--ink-2); line-height: 1.55; }
+      .pt-row .pt-price { font-weight: 800; font-size: 16px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+      .pt-row .pt-price small { font-size: 12px; color: var(--ink-3); font-weight: 500; }
+      .pt-buy { font-size: 13px; color: var(--ink-2); line-height: 1.55; }
+      .link-btn { background: none; border: 0; padding: 8px 2px; min-height: 44px; display: inline-flex; align-items: center; cursor: pointer; font: inherit; font-size: 13px; color: var(--violet-deep); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+      @media (max-width: 1024px) and (min-width: 641px) {
+        .ptable { padding: 4px 20px; }
+        .pt-row { grid-template-columns: .95fr 1.45fr .55fr .95fr; gap: 10px; font-size: 13.5px; }
+      }
+      @media (max-width: 640px) {
+        .ptable { padding: 4px 20px; }
+        .pt-head { display: none; }
+        .pt-row { grid-template-columns: 1fr auto; gap: 4px 12px; padding: 14px 0; }
+        .pt-row .pt-desc { grid-column: 1 / -1; order: 3; }
+        .pt-row .pt-buy { grid-column: 1 / -1; order: 4; }
+      }
+
+      /* ============ 售后口径 ============ */
+      .policy-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      @media (max-width: 920px) { .policy-grid { grid-template-columns: 1fr 1fr; } .policy-grid .policy:last-child { grid-column: 1 / -1; } }
+      @media (max-width: 640px) { .policy-grid { grid-template-columns: 1fr; } .policy-grid .policy:last-child { grid-column: auto; } .policy { padding: 20px; } }
+      .policy { padding: 24px; }
+      .policy h3 { margin: 0 0 8px; font-size: 16px; display: flex; align-items: center; gap: 9px; }
+      .policy h3 .p-ico { width: 30px; height: 30px; border-radius: 9px; flex: none; display: grid; place-items: center; color: #fff; }
+      .policy p { margin: 0; font-size: 14px; line-height: 1.75; color: var(--ink-2); }
+
+      /* ============ 联系我们浮钮 ============ */
+      .contact-fab {
+        position: fixed; right: 20px; z-index: 80;
+        bottom: calc(20px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        display: inline-flex; align-items: center; gap: 9px;
+        background: linear-gradient(135deg, #8b6cff, var(--violet-deep)); color: #fff;
+        border: 0; cursor: pointer; font: inherit; font-size: 14.5px; font-weight: 700;
+        padding: 13px 20px; min-height: 48px; border-radius: 999px;
+        box-shadow: 0 14px 32px rgba(95, 61, 240, .38);
+        transition: transform var(--t-fast) var(--spring), box-shadow var(--t-mid) var(--ease);
+      }
+      .contact-fab:hover { transform: translateY(-2px); box-shadow: 0 18px 38px rgba(95, 61, 240, .44); }
+      .contact-fab:active { transform: scale(.96); }
+      .modal .btn + .btn { margin-top: 10px; }
+      .sum-link { display: flex; align-items: center; justify-content: center; text-align: center; margin-top: 6px; min-height: 44px; padding: 8px 4px; font-size: 13.5px; font-weight: 600; color: var(--violet-deep); text-decoration: none; }
+      .sum-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+      button.sum-link { background: none; border: 0; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; width: 100%; }
+      .pt-note { margin: 16px 4px 0; font-size: 13px; color: var(--ink-3); line-height: 1.65; text-align: center; }
+      .qa .a-in a { color: var(--violet-deep); font-weight: 600; }
+
+      /* ============ 赞助致谢入口 ============ */
+      .thanks { display: flex; align-items: center; gap: 22px; padding: 26px 28px; flex-wrap: wrap; }
+      .thanks-txt { flex: 1; min-width: min(240px, 100%); }
+      .thanks h2 { font-size: 20px; margin: 0 0 6px; font-weight: 800; }
+      .thanks p { margin: 0; font-size: 14px; line-height: 1.7; color: var(--ink-2); }
+      .thanks .btn { flex: none; }
+
+      /* ============ 二维码放大查看 ============ */
+      #contactModal img.qr, #groupModal img.qr { cursor: zoom-in; }
+      .qr-overlay { z-index: 110; }
+      .qr-modal { width: min(470px, 100%); padding: 18px 18px 14px; }
+      .qr-modal img { display: block; width: 100%; height: auto; border-radius: 14px; }
+      .qr-modal .modal-x { top: 10px; right: 10px; z-index: 1; background: rgba(255, 255, 255, .92); box-shadow: var(--shadow-sm); }
+      .qr-modal .modal-group { margin-top: 12px; }
+
+      /* ============ 手机端底部常驻操作条 ============ */
+      .mobile-bar { display: none; }
+      @media (max-width: 760px) {
+        body { padding-bottom: calc(86px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+        .mobile-bar {
+          display: flex; gap: 10px; align-items: center;
+          position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
+          padding: 10px 16px calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+          background: rgba(248, 246, 255, .97);
+          border-top: 1px solid var(--line);
+          box-shadow: 0 -8px 28px rgba(64, 42, 160, .10);
+          animation: barUp .7s var(--ease) .35s both;
+        }
+        @keyframes barUp { from { transform: translateY(110%); } to { transform: translateY(0); } }
+        .mobile-bar .btn { flex: 1; }
+        .mobile-bar .btn-ghost { flex: 0 0 32%; }
+        /* 联系浮钮上移，避开常驻条 */
+        .contact-fab { bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+      }
+
+      /* ============ 收尾 CTA ============ */
+      #closing { padding-top: 36px; }
+      .closing-card {
+        position: relative; overflow: hidden; text-align: center;
+        padding: 38px 30px 34px;
+        background: linear-gradient(135deg, rgba(139,108,255,.16), rgba(255,255,255,.95) 55%, rgba(177,140,255,.14)), var(--card);
+      }
+      .closing-card:hover { transform: none; }
+      .closing-card h2 { margin: 0 0 10px; font-size: clamp(23px, 3.2vw, 30px); font-weight: 800; letter-spacing: -.01em; line-height: 1.3; }
+      .closing-card h2 .grad { background: linear-gradient(92deg, var(--violet) 10%, #b18cff 55%, var(--violet-deep) 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .closing-card p { margin: 0 auto 22px; max-width: 34em; font-size: 14.5px; line-height: 1.75; color: var(--ink-2); }
+      .closing-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+      @media (max-width: 480px) { .closing-card { padding: 30px 20px 26px; } .closing-cta .btn { flex: 1 1 100%; } }
+
+      /* ============ 页脚（完整收尾） ============ */
+      footer.site-footer {
+        margin-top: 40px; border-top: 1px solid var(--line);
+        background: rgba(255,255,255,.6);
+        padding: 38px 0 calc(30px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      .foot-grid { display: grid; grid-template-columns: 1.55fr 1fr 1fr 1fr; gap: 30px 28px; }
+      .foot-brand .brand { margin-bottom: 12px; }
+      .foot-brand p { margin: 0 0 14px; font-size: 13.5px; line-height: 1.75; color: var(--ink-2); max-width: 26em; }
+      .foot-status { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 6px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); text-decoration: none; }
+      .foot-status:hover { color: var(--violet-deep); }
+      .foot-col h4 { margin: 4px 0 10px; font-size: 13px; font-weight: 700; color: var(--ink-3); letter-spacing: .04em; }
+      .foot-col ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
+      .foot-col a, .foot-col button.foot-link {
+        display: inline-flex; align-items: center; min-height: 44px; padding: 9px 4px;
+        font-size: 14px; color: var(--ink-2); text-decoration: none;
+        transition: color var(--t-fast) var(--ease);
+      }
+      .foot-col button.foot-link { background: none; border: 0; font: inherit; font-size: 14px; cursor: pointer; text-align: left; }
+      .foot-col a:hover, .foot-col button.foot-link:hover { color: var(--violet-deep); }
+      .foot-bottom {
+        display: flex; justify-content: space-between; gap: 8px 22px; flex-wrap: wrap;
+        margin-top: 30px; padding-top: 18px; border-top: 1px dashed var(--line);
+        font-size: 12.5px; line-height: 1.6; color: var(--ink-3);
+      }
+      @media (max-width: 1024px) { .foot-grid { grid-template-columns: 1.3fr 1fr 1fr; } .foot-col:last-child { grid-column: 2 / -1; } }
+      @media (max-width: 700px) { .foot-grid { grid-template-columns: 1fr 1fr; gap: 24px 20px; } .foot-brand { grid-column: 1 / -1; } .foot-col:last-child { grid-column: auto; } footer.site-footer { margin-top: 32px; padding-top: 30px; } }
+      @media (max-width: 400px) { .foot-bottom { flex-direction: column; } }
+
+      /* ============ 回到顶部（常驻可见，入场后停在浮钮上方） ============ */
+      .to-top {
+        position: fixed; right: 20px; z-index: 79; width: 48px; height: 48px; min-height: 48px;
+        bottom: calc(80px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        display: grid; place-items: center; padding: 0; cursor: pointer;
+        border-radius: 50%; border: 1px solid var(--line);
+        background: rgba(255,255,255,.96); color: var(--violet-deep);
+        box-shadow: var(--shadow-md);
+        animation: riseIn .8s var(--ease) .5s both;
+        transition: transform var(--t-fast) var(--spring), box-shadow var(--t-mid) var(--ease);
+      }
+      .to-top:hover { transform: translateY(-2px); }
+      .to-top:active { transform: scale(.93); }
+      @media (max-width: 760px) {
+        .to-top { bottom: calc(152px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); right: 16px; }
+        .contact-fab { right: 16px; }
+      }
+
+      /* ============ 弹窗小屏 ============ */
+      @media (max-width: 560px) {
+        .modal-overlay { padding: 12px; place-items: end center; }
+        .modal { width: 100%; padding: 26px 18px 20px; border-radius: 22px; max-height: calc(100dvh - 24px); }
+        .modal h3 { margin: 0 40px 8px; font-size: 17.5px; }
+        .modal .qr { width: 200px; height: 200px; }
+        .qr-modal { padding: 14px 14px 10px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+        .rise, .reveal { opacity: 1; transform: none; }
+        .steps .fill { transform: none !important; }
+      }
+    </style>
+</head>
+<body>
+
+    <header class="nav" id="topnav">
+      <div class="wrap nav-in">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.1 6.2 6.4.4-5 4.1 1.7 6.3L12 15.7l-5.2 3.8L8.5 13.2l-5-4.1 6.4-.4z"/></svg>
+          </span>
+          紫序 <small>LILASHIFT</small>
+        </a>
+        <nav class="nav-links" id="navLinks">
+          <a href="#features">功能</a>
+          <a href="#plans">选购</a>
+          <a href="#steps">流程</a>
+          <a href="#faq">常见问题</a>
+          <a href="https://fafa888.uk/status/" title="服务正常"><span class="status-dot" aria-hidden="true"></span>服务状态 · 服务正常</a>
+          <a href="https://fafa888.uk/tutorial/">教程</a>
+          <a href="https://fafa888.uk/changelog/">更新日志</a>
+        </nav>
+        <div class="nav-cta">
+          <a class="btn btn-ghost btn-sm" href="https://fafa888.uk">高速原生家庭节点</a>
+          <a class="btn btn-primary btn-sm" href="https://install.fafa888.uk/">立即安装</a>
         </div>
-        <p class="install-note">全面支持 iOS 27.0–27.4　·　IPA 需重新签名</p>
-        <div class="quick-links"><a class="text-link" href="/tutorial/#install">安装教程</a><a class="text-link" href="#compatibility">查看兼容性</a><a class="text-link" href="/guide/">122 项功能</a></div>
       </div>
-    </div>
-    <div class="hero-media" id="hero-preview">
-      <div class="gallery" data-selected="home" data-embla>
-        <div class="phone-frame">
-          <i aria-hidden="true"></i>
-          <div class="embla-viewport" data-embla-viewport>
-            <div class="embla-container">
-              <button type="button" class="device shot-home embla-slide" data-screen="home" data-lightbox data-full="/assets/shots/native-home.webp" data-caption="紫序「首页」真机界面 · iPhone Air · iOS 27.0.1 · 紫序 5.8.0 · 58000047" aria-label="放大紫序「首页」真机界面">
-      <img src="/assets/shots/native-home.webp" width="448" height="960" alt="紫序「首页」真机界面" fetchpriority="high" decoding="async">
-      <span class="zoom-hint"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2.5 6.5L22 22M8 10h6m-3-3v6"/></svg></span></button><button type="button" class="device shot-tools embla-slide" data-screen="tools" data-lightbox data-full="/assets/shots/native-tools.webp" data-caption="紫序「工具」真机界面 · iPhone Air · iOS 27.0.1 · 紫序 5.8.0 · 58000047" aria-label="放大紫序「工具」真机界面">
-      <img src="/assets/shots/native-tools.webp" width="448" height="960" alt="紫序「工具」真机界面" loading="lazy" decoding="async">
-      <span class="zoom-hint"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2.5 6.5L22 22M8 10h6m-3-3v6"/></svg></span></button><button type="button" class="device shot-network embla-slide" data-screen="network" data-lightbox data-full="/assets/shots/native-network.webp" data-caption="紫序「网络」真机界面 · iPhone Air · iOS 27.0.1 · 紫序 5.8.0 · 58000047" aria-label="放大紫序「网络」真机界面">
-      <img src="/assets/shots/native-network.webp" width="448" height="960" alt="紫序「网络」真机界面" loading="lazy" decoding="async">
-      <span class="zoom-hint"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2.5 6.5L22 22M8 10h6m-3-3v6"/></svg></span></button><button type="button" class="device shot-studio embla-slide" data-screen="studio" data-lightbox data-full="/assets/shots/native-studio.webp" data-caption="紫序「创作」真机界面 · iPhone Air · iOS 27.0.1 · 紫序 5.8.0 · 58000047" aria-label="放大紫序「创作」真机界面">
-      <img src="/assets/shots/native-studio.webp" width="448" height="960" alt="紫序「创作」真机界面" loading="lazy" decoding="async">
-      <span class="zoom-hint"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2.5 6.5L22 22M8 10h6m-3-3v6"/></svg></span></button><button type="button" class="device shot-profile embla-slide" data-screen="profile" data-lightbox data-full="/assets/shots/native-profile.webp" data-caption="紫序「我的」真机界面 · iPhone Air · iOS 27.0.1 · 紫序 5.8.0 · 58000047" aria-label="放大紫序「我的」真机界面">
-      <img src="/assets/shots/native-profile.webp" width="448" height="960" alt="紫序「我的」真机界面" loading="lazy" decoding="async">
-      <span class="zoom-hint"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2.5 6.5L22 22M8 10h6m-3-3v6"/></svg></span></button>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <div class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <span class="chip rise" style="--d:0"><b>正式版</b> v6.4.11 已发布 <span class="dot" aria-hidden="true"></span></span>
+            <h1 class="rise" style="--d:1">国行 iPhone，也能<br /><span class="grad">开 AI、用 eSIM</span></h1>
+            <p class="lede rise" style="--d:2">紫序 LilaShift 是一个 iOS 工具箱：给国行 iPhone 开 AI、写 eSIM 卡、改定位、签名装应用、换外观，五件事装一个 App 就够。支持 iOS 26.0 – 27.4 Beta，装好就能用。</p>
+            <div class="hero-cta rise" style="--d:3">
+              <a class="btn btn-primary" href="https://install.fafa888.uk/">立即安装</a>
+              <a class="btn btn-ghost" href="https://fafa888.uk">下载 IPA</a>
+              <a class="btn btn-ghost" href="https://fafa888.uk/tutorial/">图文教程</a>
+              <a class="btn btn-ghost" href="https://fafa888.uk/compatibility/">查我的 iPhone 能不能用</a>
             </div>
+            <div class="hero-meta rise" style="--d:4">
+              <div><b>5 大</b><span>核心功能</span></div>
+              <div><b>132 项</b><span>功能总表</span></div>
+              <div><b>iOS 26–27.4</b><span>系统支持范围</span></div>
+            </div>
+          </div>
+          <div class="stage rise" style="--d:2">
+            <div class="phone">
+              <div class="screen">
+                <img class="scr-photo" src="/assets/app-home.jpg" alt="紫序 App 首页真实截图：顶部设备卡显示机型、系统版本与电池、可用空间，下方是 VPN 连接、云备份与主要功能区，国行 eSIM 写卡向导、Apple 智能、虚拟定位、应用签名、设备美化、伪装机型六个功能整齐排列" width="1260" height="2736" decoding="async" fetchpriority="high" />
+              </div>
+            </div>
+            <div class="float-tag one" aria-hidden="true"><span style="color:#2fbf71">●</span> 签名完成 · 可直接安装</div>
+            <div class="float-tag two" aria-hidden="true">证书签名 · 无需令牌</div>
           </div>
         </div>
       </div>
-      <div class="hero-controls">
-        <button type="button" class="carousel-btn" data-carousel-prev aria-label="上一张"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
-      <div class="native-tabs glass" role="group" aria-label="切换真机界面" data-previews inert>
-        <button type="button" aria-pressed="true" data-preview="home"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 3l9 7v10H15v-7H9v7H3Z"/></svg><span>首页</span></button><button type="button" aria-pressed="false" data-preview="tools"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6a5 5 0 0 0 3 6L8 21a3 3 0 1 1-4-4l9-9m1-2 3 3 4-4a5 5 0 0 1-4 7M4 3l5 5M4 3l-1 3 2 1m10 8 5 5"/></svg><span>工具</span></button><button type="button" aria-pressed="false" data-preview="network"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2q9 10 0 20-9-10 0-20Z"/></svg><span>网络</span></button><button type="button" aria-pressed="false" data-preview="studio"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18q3 0 2-3c-1-2 0-3 2-3h2c6 0 3-12-6-12ZM7 13h.3M9 8h.3M14 7h.3M17 10h.3"/></svg><span>创作</span></button><button type="button" aria-pressed="false" data-preview="profile"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18Zm0 4a3 3 0 1 1 0 6 3 3 0 1 1 0-6ZM6 18q6-7 12 0"/></svg><span>我的</span></button>
+
+      <!-- 功能 -->
+      <section id="features">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <h2>打开 App，五个主功能就在首页</h2>
+            <p>能不能用，App 会先按你的机型和系统版本自动判断，结果直接写在功能旁边，不用自己猜。</p>
+          </div>
+          <div class="feat-grid">
+            <article class="glass feat wide reveal" style="--d:0">
+              <span class="ico" style="background:linear-gradient(135deg,#8b6cff,#5f3df0)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.4"/></svg></span>
+              <h3>国行强开 AI</h3>
+              <p>给国行 iPhone 开 Apple Intelligence 和 Siri。能不能开，App 按设备真实信息自己算，地区、语言、系统版本逐项对过才动手，改完还能读回来确认。</p>
+              <div class="tags"><i>资格自动识别</i><i>写入可回读</i><i>支持 iOS 26 – 27.4 Beta</i></div>
+            </article>
+            <article class="glass feat third reveal" style="--d:1">
+              <span class="ico" style="background:linear-gradient(135deg,#34c759,#1d9e4b)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span>
+              <h3>eSIM 写卡</h3>
+              <p>用写卡器把 eSIM 写进实体卡，国行 iPhone 也能插上用境外号码和流量。</p>
+            </article>
+            <article class="glass feat third reveal" style="--d:0">
+              <span class="ico" style="background:linear-gradient(135deg,#5aa2ff,#2f6df0)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+              <h3>虚拟定位</h3>
+              <p>定位想定在哪就定在哪。Full 版走自带回环隧道，连上才算数，连不上直接报错，不偷偷换通道凑数。</p>
+            </article>
+            <article class="glass feat third reveal" style="--d:1">
+              <span class="ico" style="background:linear-gradient(135deg,#ffb340,#f08c00)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+              <h3>ID 签名</h3>
+              <p>签应用不用令牌。官网直装、App 里签，两种都行，签没签上随时能查。</p>
+            </article>
+            <article class="glass feat third reveal" style="--d:2">
+              <span class="ico" style="background:linear-gradient(135deg,#ff7ab8,#e83e8c)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span>
+              <h3>设备美化</h3>
+              <p>换图标、改状态栏、换充电提示音，改完马上生效，先保证不卡。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 常用工具 -->
+      <section id="tools">
+        <div class="wrap">
+          <div class="sec-head tools-head reveal">
+            <div>
+              <h2>常用工具</h2>
+              <p>五大功能之外，平时最常用的工具都在这里。点开能看操作步骤、验证方法和恢复说明。</p>
+            </div>
+            <a class="tools-all" href="https://fafa888.uk/features/">全部 132 项功能 →</a>
+          </div>
+          <div class="tools-grid">
+            <a class="glass tool reveal" style="--d:0" href="https://fafa888.uk/features/">
+              <span class="ico" style="background:linear-gradient(135deg,#38bdf8,#2563eb)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5s6 6.6 6 10.5a6 6 0 1 1-12 0C6 10.1 12 3.5 12 3.5z"/></svg></span>
+              <span class="go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+              <h3>应用液态玻璃</h3>
+              <p>核对微信、QQ 等应用的显示效果。</p>
+            </a>
+            <a class="glass tool reveal" style="--d:1" href="https://fafa888.uk/features/">
+              <span class="ico" style="background:linear-gradient(135deg,#a78bfa,#7c3aed)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14"/></svg></span>
+              <span class="go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+              <h3>Duo 全屏适配</h3>
+              <p>实验性检查，仅记录内外屏布局。</p>
+            </a>
+            <a class="glass tool reveal" style="--d:2" href="https://fafa888.uk/features/">
+              <span class="ico" style="background:linear-gradient(135deg,#34d399,#059669)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z"/></svg></span>
+              <span class="go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+              <h3>网络环境检测</h3>
+              <p>查看出口、DNS 与泄露检测结果。</p>
+            </a>
+            <a class="glass tool reveal" style="--d:3" href="https://fafa888.uk/features/">
+              <span class="ico" style="background:linear-gradient(135deg,#fbbf24,#d97706)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5a13 13 0 0 1 18 0M6 14a8.5 8.5 0 0 1 12 0M8.8 17.2a4.5 4.5 0 0 1 6.4 0"/><circle cx="12" cy="20" r="1.1" fill="currentColor" stroke="none"/></svg></span>
+              <span class="go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+              <h3>VPN 连接</h3>
+              <p>Full 版的隧道与分流设置。</p>
+            </a>
+            <a class="glass tool reveal" style="--d:0" href="https://fafa888.uk/features/">
+              <span class="ico" style="background:linear-gradient(135deg,#f472b6,#db2777)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.2-4.2L16.5 4.5a2.1 2.1 0 0 1 3 3L8.2 18.8z"/><path d="M14.8 6.2l3 3"/></svg></span>
+              <span class="go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+              <h3>签名与自动续签</h3>
+              <p>核对到期时间和刷新结果。</p>
+            </a>
+            <a class="glass tool reveal" style="--d:1" href="https://fafa888.uk/features/">
+              <span class="ico" style="background:linear-gradient(135deg,#2dd4bf,#0d9488)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8L12 3.5 20.5 8v8L12 20.5 3.5 16z"/><path d="M3.5 8L12 12.5 20.5 8M12 12.5v8"/></svg></span>
+              <span class="go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+              <h3>真清缓存</h3>
+              <p>对比清理前后的可用空间。</p>
+            </a>
+            <a class="glass tool reveal" style="--d:2" href="https://fafa888.uk/features/">
+              <span class="ico" style="background:linear-gradient(135deg,#818cf8,#4f46e5)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12 2.5-6h5"/></svg></span>
+              <span class="go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+              <h3>虚拟定位</h3>
+              <p>分清配对、连接和模拟位置。</p>
+            </a>
+            <a class="glass tool reveal" style="--d:3" href="https://fafa888.uk/features/">
+              <span class="ico" style="background:linear-gradient(135deg,#fb923c,#ea580c)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg></span>
+              <span class="go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+              <h3>状态栏</h3>
+              <p>预览文字调整，了解如何还原。</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 配置器 -->
+      <section id="plans">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <h2>自己搭配，价格当场算清</h2>
+            <p>线路、证书、开卡，三样分开卖，想要哪样选哪样。证书能单独买，不用配线路。右边合计跟着你的选择实时变，选完就能装。</p>
+          </div>
+          <div class="config">
+            <div class="glass panel reveal" style="--d:0">
+              <div class="cfg-step">
+                <div class="cfg-rail"><span class="cfg-dot">1</span><span class="cfg-line" aria-hidden="true"></span></div>
+                <div class="cfg-body">
+              <h3>选择线路（可选）</h3>
+              <div class="sub">家宽和机房两种线路，都是我们自己的节点在维护。点一下选中，再点一下取消；不买线路、只买证书或开卡，也行</div>
+              <div class="plan-list" id="planList" role="radiogroup" aria-label="线路套餐">
+                <button class="plan" role="radio" aria-checked="false" data-name="机房宽带" data-price="38" data-cycle="/月">
+                  <span class="p-main"><b>机房宽带</b><span>150G 流量 · 平时上网、轻度用足够</span></span>
+                  <span class="p-price">¥38<small>/月</small></span>
+                  <span class="check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg></span>
+                </button>
+                <button class="plan sel" role="radio" aria-checked="true" data-name="家宽三网优化" data-price="58" data-cycle="/月">
+                  <span class="p-main"><b>家宽三网优化 <i class="badge">推荐</i></b><span>日本、美国、英国的家庭宽带线路 · 260G 流量 · 移动联通电信都做了优化</span></span>
+                  <span class="p-price">¥58<small>/月</small></span>
+                  <span class="check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg></span>
+                </button>
+                <button class="plan" role="radio" aria-checked="false" data-name="多国多线家宽" data-price="98" data-cycle="/月">
+                  <span class="p-main"><b>多国多线家宽</b><span>多个国家的家宽出口 · 500G 流量 · 多线冗余（多条线路互为备份，断一条自动切下一条）</span></span>
+                  <span class="p-price">¥98<small>/月</small></span>
+                  <span class="check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg></span>
+                </button>
+                <button class="plan" role="radio" aria-checked="false" data-name="直达服务器独享" data-price="218" data-cycle="/月">
+                  <span class="p-main"><b>直达服务器独享</b><span>整台服务器归你一个人 · 出口也是独立的 · 不跟别人挤</span></span>
+                  <span class="p-price">¥218<small>/月</small></span>
+                  <span class="check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg></span>
+                </button>
+              </div>
+                </div>
+              </div>
+
+              <div class="cfg-step">
+                <div class="cfg-rail"><span class="cfg-dot">2</span><span class="cfg-line" aria-hidden="true"></span></div>
+                <div class="cfg-body">
+              <h3>单独购买</h3>
+              <div class="sub">证书单卖，不用配线路也能买</div>
+              <button class="addon" id="addonCert" aria-pressed="false" data-name="开发者证书" data-price="58" data-cycle="/年">
+                <span class="a-main"><b>开发者证书 <i class="badge">可单独买</i></b><span>¥58 / 年 · 含一年售后 · 不订线路也能买 · 官网直装签名用</span></span>
+                <span class="a-price">¥58<small>/年</small></span>
+                <span class="toggle" aria-hidden="true"></span>
+                <span class="check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg></span>
+              </button>
+                </div>
+              </div>
+
+              <div class="cfg-step last">
+                <div class="cfg-rail"><span class="cfg-dot">3</span><span class="cfg-line" aria-hidden="true"></span></div>
+                <div class="cfg-body">
+              <h3>按需加购</h3>
+              <div class="sub">可多选，不需要就不加</div>
+              <button class="addon" id="addonEsim" aria-pressed="false" data-name="英国 eSIM 开卡" data-price="260" data-cycle="一次性">
+                <span class="a-main"><b>英国 eSIM 开卡</b><span>¥260 一次性 · 英国号码 · 可配合紫序写卡使用</span></span>
+                <span class="a-price">+¥260</span>
+                <span class="toggle" aria-hidden="true"></span>
+                <span class="check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg></span>
+              </button>
+                </div>
+              </div>
+            </div>
+
+            <aside class="glass panel summary reveal" style="--d:1" aria-live="polite">
+              <h3>你的配置</h3>
+              <div class="sub">要付多少，一项项列在下面</div>
+              <div id="sumRows"></div>
+              <div class="sum-total"><span>合计</span><b>¥<span id="sumTotal">58</span></b></div>
+              <a class="btn btn-primary" id="ctaBtn" href="https://install.fafa888.uk/">立即安装</a>
+              <p class="sum-note" id="sumNote">安装走官网直装：证书签名无需令牌，<br />新设备凭邀请码登记一次即可。</p>
+              <div class="sum-foot">
+                <a class="sum-link" href="https://fafa888.uk/tutorial/">第一次安装？先看图文教程 →</a>
+                <button class="sum-link" id="renewBtn" type="button">老客户续费：证书与线路续费 →</button>
+                <p class="sum-note">本页不在线收款：确认好配置，加群联系管理员，确认金额后再付款开通。</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 价格总表 -->
+      <section id="prices">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <h2>全部价格，一张表看完</h2>
+            <p>在卖的就这些，价格全在表里，可以截图慢慢比。线路在上面的配置器里买；证书能单独买。</p>
+          </div>
+          <div class="glass ptable reveal">
+            <div class="pt-row pt-head" aria-hidden="true"><span>项目</span><span>内容</span><span>价格</span><span>购买方式</span></div>
+            <div class="pt-row">
+              <b>机房宽带</b>
+              <span class="pt-desc">150G 流量 · 平时上网、轻度用足够</span>
+              <span class="pt-price">¥38<small>/月</small></span>
+              <span class="pt-buy">在上方配置器选购</span>
+            </div>
+            <div class="pt-row">
+              <b>家宽三网优化</b>
+              <span class="pt-desc">日本、美国、英国的家庭宽带线路 · 260G 流量 · 移动联通电信都做了优化</span>
+              <span class="pt-price">¥58<small>/月</small></span>
+              <span class="pt-buy">在上方配置器选购</span>
+            </div>
+            <div class="pt-row">
+              <b>多国多线家宽</b>
+              <span class="pt-desc">多个国家的家宽出口 · 500G 流量 · 多线冗余（多条线路互为备份，断一条自动切下一条）</span>
+              <span class="pt-price">¥98<small>/月</small></span>
+              <span class="pt-buy">在上方配置器选购</span>
+            </div>
+            <div class="pt-row">
+              <b>直达服务器独享</b>
+              <span class="pt-desc">整台服务器归你一个人 · 出口也是独立的 · 不跟别人挤</span>
+              <span class="pt-price">¥218<small>/月</small></span>
+              <span class="pt-buy">在上方配置器选购</span>
+            </div>
+            <div class="pt-row">
+              <b>开发者证书</b>
+              <span class="pt-desc">含一年售后 · 官网直装签名用 · 证书签名无需令牌</span>
+              <span class="pt-price">¥58<small>/年</small></span>
+              <span class="pt-buy">可单独购买：<button class="link-btn" type="button" data-open-group>加群联系管理员</button>，也可随线路一起选购</span>
+            </div>
+            <div class="pt-row">
+              <b>英国 eSIM 开卡</b>
+              <span class="pt-desc">英国号码 · 可配合紫序写卡使用</span>
+              <span class="pt-price">¥260<small> 一次性</small></span>
+              <span class="pt-buy">在上方配置器加购</span>
+            </div>
+          </div>
+          <p class="pt-note reveal">本页选购不在线收款：购买与续费均加群联系管理员办理，确认项目和金额后再付款开通。</p>
+        </div>
+      </section>
+
+      <!-- 流程 -->
+      <section id="steps">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <h2>四步，从选好到用上</h2>
+            <p>全程在一页里顺下来，不跳来跳去。</p>
+          </div>
+          <div class="steps reveal" id="stepsBox">
+            <span class="fill" aria-hidden="true"></span>
+            <article class="glass step"><span class="num">1</span><h3>选好配置</h3><p>在上面的配置器里选，合计当场出；证书能单独买。</p></article>
+            <article class="glass step"><span class="num">2</span><h3>完成开通</h3><p>付完款线路马上开通，订阅链接直接发你。</p></article>
+            <article class="glass step"><span class="num">3</span><h3>签名安装</h3><p>打开官网直装页，用邀请码登记这台设备，一键签好装上。</p></article>
+            <article class="glass step"><span class="num">4</span><h3>开始使用</h3><p>打开紫序就能用，五个主功能都在首页，你的系统支不支持它自己会标。</p></article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 售后与服务口径 -->
+      <section id="policy">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <h2>售后怎么处理，先说清</h2>
+            <p>先说清三件事：买到的包含什么、维护时怎么办、出了问题找谁。</p>
+          </div>
+          <div class="policy-grid">
+            <article class="glass policy reveal" style="--d:0">
+              <h3><span class="p-ico" style="background:linear-gradient(135deg,#ffb340,#f08c00)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>证书含一年售后</h3>
+              <p>证书 ¥58 / 年，这一年的售后就含在里面。一年内证书失效、用不了，进群找管理员处理。邀请码一台设备一个码，换设备时旧码作废，给你发新码。</p>
+            </article>
+            <article class="glass policy reveal" style="--d:1">
+              <h3><span class="p-ico" style="background:linear-gradient(135deg,#8b6cff,#5f3df0)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M21 4v5h-5"/></svg></span>线路维护，时长给你顺延</h3>
+              <p>线路要维护、或者出故障用不了，耽误多久就给你顺延多久，订阅天数不白扣。什么时候维护、什么时候恢复，服务状态页和交流群都会同步，出什么问题也会说清原因。</p>
+            </article>
+            <article class="glass policy reveal" style="--d:2">
+              <h3><span class="p-ico" style="background:linear-gradient(135deg,#34c759,#1d9e4b)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></span>问题找谁处理</h3>
+              <p>先看图文教程，安装、签名、功能开关都有步骤，多数问题照着做就能好。还不行，就进官方交流群或 Telegram 频道说一声，管理员会告诉你怎么处理，不让你自己猜。买东西、续费也都是加群找管理员办；急事在群里说清情况就行。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <h2>常见问题</h2>
+            <p>更多操作细节在教程页里，图文一步步带着走。</p>
+          </div>
+          <div class="faq-layout">
+          <div class="faq">
+            <div class="glass qa reveal" style="--d:0">
+              <button class="q" aria-expanded="false">支持哪些 iPhone 和系统版本？<span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></span></button>
+              <div class="a-wrap"><div class="a-in"><p>支持 iOS 26.0 – 27.4 Beta。能不能用不看宣传，看你手机的实际系统：紫序运行时逐个功能判断，能用的直接开，不能用的会写明为什么。不确定就先去<a href="https://fafa888.uk/compatibility/">兼容性自查页</a>对一下。</p></div></div>
+            </div>
+            <div class="glass qa reveal" style="--d:1">
+              <button class="q" aria-expanded="false">签名需要令牌吗？<span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></span></button>
+              <div class="a-wrap"><div class="a-in"><p>不用。证书签名走官网直装，全程不需要令牌。紫序本身免费开源；证书能单独买，不用配线路。</p></div></div>
+            </div>
+            <div class="glass qa reveal" style="--d:2">
+              <button class="q" aria-expanded="false">证书多少钱，包含什么？<span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></span></button>
+              <div class="a-wrap"><div class="a-in"><p>¥58 一年，带一年售后。买法：可以单独买——在选购区只勾证书，点「单独购买证书」，会弹出群二维码，扫码加群找管理员开通；也可以跟线路一起买。邀请码一台设备一个，同一台重装不用再输码；换设备找管理员作废旧码、发新码。</p></div></div>
+            </div>
+            <div class="glass qa reveal" style="--d:3">
+              <button class="q" aria-expanded="false">换了新设备怎么办？<span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></span></button>
+              <div class="a-wrap"><div class="a-in"><p>找管理员就行：先把旧设备的码作废，再给你发个新码，在新设备上登记一次。旧码作废后就用不了了；同一台设备重装则不用再输码。</p></div></div>
+            </div>
+            <div class="glass qa reveal" style="--d:3">
+              <button class="q" aria-expanded="false">线路套餐之间怎么选？<span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></span></button>
+              <div class="a-wrap"><div class="a-in"><p>按用量选就行：平时用得少，¥38 机房宽带（150G）够了；想要家宽出口、更稳一点，选 ¥58 三网优化（260G）；要多个国家出口，选 ¥98（500G）；想一个人独享一台服务器，选 ¥218。用 AI 中转站的，建议直接上家宽档。</p></div></div>
+            </div>
+            <div class="glass qa reveal" style="--d:4">
+              <button class="q" aria-expanded="false">装不上或者用不了怎么办？<span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></span></button>
+              <div class="a-wrap"><div class="a-in"><p>先看教程页，安装、签名、功能开关都有图文步骤，多数问题照着做能解决。还不行就进官方交流群反馈，卡在哪一步、什么原因，都会告诉你。在微信里打开安装页的话，先转到 Safari 里再操作。</p></div></div>
+            </div>
+          </div>
+          <aside class="glass faq-side reveal" style="--d:1">
+            <h3>还有问题？</h3>
+            <p>上面没找到答案，或者装的过程中卡住了，直接找我们，管理员会告诉你下一步怎么做。</p>
+            <button class="btn btn-primary js-open-contact" type="button">联系我们</button>
+            <div class="admin-note">
+              <h4><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>认准管理员</h4>
+              <ul>
+                <li><b>早早睡</b><span>微信号</span><span class="wx-id">Thisisones22</span></li>
+                <li><b>Love 彼岸🌺花开</b><span>微信号</span><span class="wx-id">zhouzhipeng189</span></li>
+              </ul>
+              <p>购买、续费只认准这两位管理员，其他人私聊收费不要相信。</p>
+            </div>
+            <a class="sum-link" href="https://fafa888.uk/tutorial/">先看图文教程 →</a>
+          </aside>
+          </div>
+        </div>
+      </section>
+      <!-- 赞助致谢入口 -->
+      <section id="thanks">
+        <div class="wrap">
+          <div class="glass thanks reveal">
+            <div class="thanks-txt">
+              <h2>感谢每一位支持紫序的人</h2>
+              <p>紫序免费开源，能一直做下去靠的是大家支持。首批赞助的朋友，昵称都在官网致谢墙上；群里的动态和活动在社群页同步。</p>
+            </div>
+            <a class="btn btn-ghost" href="https://fafa888.uk/community/">查看社群与致谢墙 →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 收尾 CTA：回扣首屏 -->
+      <section id="closing">
+        <div class="wrap">
+          <div class="glass closing-card reveal">
+            <h2>选好配置，<span class="grad">装上就能用</span></h2>
+            <p>在上面选好就能装；只买证书也行，加群找管理员办。走官网直装，证书签名无需令牌，新设备用邀请码登记一次就好。</p>
+            <div class="closing-cta">
+              <a class="btn btn-primary" href="https://install.fafa888.uk/">立即安装</a>
+              <button class="btn btn-ghost js-open-contact" type="button">加群联系管理员</button>
+              <a class="btn btn-ghost" href="#plans">回到选购配置</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="foot-grid">
+          <div class="foot-brand">
+            <a class="brand" href="#top">
+              <span class="brand-mark" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.1 6.2 6.4.4-5 4.1 1.7 6.3L12 15.7l-5.2 3.8L8.5 13.2l-5-4.1 6.4-.4z"/></svg>
+              </span>
+              紫序 <small>LILASHIFT</small>
+            </a>
+            <p>一个 iOS 工具箱：给国行 iPhone 开 AI、写 eSIM 卡、改定位、签名装应用、换外观。免费开源，支持 iOS 26.0 – 27.4 Beta。</p>
+            <a class="foot-status" href="https://fafa888.uk/status/" title="服务正常"><span class="status-dot" aria-hidden="true"></span>服务状态 · 服务正常</a>
+          </div>
+          <nav class="foot-col" aria-label="快速入口">
+            <h4>快速入口</h4>
+            <ul>
+              <li><a href="#features">功能</a></li>
+              <li><a href="#plans">选购配置</a></li>
+              <li><a href="#prices">价格总表</a></li>
+              <li><a href="https://fafa888.uk/tutorial/">图文教程</a></li>
+              <li><a href="https://fafa888.uk/changelog/">更新日志</a></li>
+            </ul>
+          </nav>
+          <nav class="foot-col" aria-label="支持">
+            <h4>支持</h4>
+            <ul>
+              <li><a href="https://fafa888.uk/status/">服务状态</a></li>
+              <li><a href="#faq">常见问题</a></li>
+              <li><a href="#policy">售后说明</a></li>
+              <li><a href="https://fafa888.uk/compatibility/">兼容性自查</a></li>
+              <li><button class="foot-link js-open-contact" type="button">联系我们</button></li>
+            </ul>
+          </nav>
+          <nav class="foot-col" aria-label="社群">
+            <h4>社群</h4>
+            <ul>
+              <li><button class="foot-link js-open-contact" type="button">微信交流群（加群联系管理员）</button></li>
+              <li><a href="https://t.me/LilaShiftUpdates">Telegram 频道 @LilaShiftUpdates</a></li>
+              <li><a href="https://fafa888.uk/community/">社群与致谢墙</a></li>
+              <li><a href="https://install.fafa888.uk/">官网直装</a></li>
+              <li><a href="https://fafa888.uk">AI 中转站</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div class="foot-bottom">
+          <span>© 2027 紫序 LilaShift · 免费开源</span>
+          <span>证书签名无需令牌 · 购买与续费只认准管理员：早早睡 / Love 彼岸🌺花开</span>
+        </div>
       </div>
-        <button type="button" class="carousel-btn" data-carousel-next aria-label="下一张"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
-      </div>
-      <p class="source" aria-live="polite">iPhone Air · 紫序 5.8.0「<span data-current-screen>首页</span>」· 点按放大</p>
-    </div>
-   </div>
-   <dialog class="movie" aria-label="观看真机演示"><div class="movie-top"><span>紫序 5.8.0 · 真机导览</span><button class="icon" aria-label="关闭视频" type="button" autofocus><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div><div data-screening></div></dialog>
-  </section><div id="features">
-    <section class="wrap overview" id="highlights">
-    <div class="section-heading"><div><h2>快速入口</h2><p>从安装准备到功能查询，快速找到需要的指南。</p></div><a class="text-link" href="/tutorial/">全部教程 →</a></div>
-    <div class="start-grid"><a href="/tutorial/#install"><span class="start-symbol"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></span><span><b>下载与安装</b><small>比较 Full 与 Free</small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a><a href="/features/122/"><span class="start-symbol"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 6v6q1 7 9 10 8-3 9-10V6ZM8 12l3 3 5-6"/></svg></span><span><b>签名体检</b><small>查看证书与到期时间</small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a><a href="/tutorial/#backup"><span class="start-symbol"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a9 9 0 1 1-2 10m0-13v6h6m3-1v6l4 2"/></svg></span><span><b>备份与恢复</b><small>导出并核对本机备份</small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a><a href="/guide/"><span class="start-symbol"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Zm-2.5 6L22 22"/></svg></span><span><b>查找功能</b><small>按名称或状态筛选</small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a></div>
-  </section><section class="wrap section" id="versions"><span id="download-section"></span>
-    <div class="download-panel" id="signing">
-      <div><p class="eyebrow">最新正式版</p><h2>紫序 v6.4.11-60000048</h2>
-        <p>IPA 需重新签名。Full 含内置 VPN，需 packet-tunnel 权限。免费 Apple 账户自签适用 Free，不含内置隧道。</p>
-        <small>App 内 OTA 已推送 · Aurora Stable 正式通道 · v6.4.11-60000048</small>
-      </div>
-      <a class="qr" href="https://fafa888.uk/"><img loading="lazy" width="132" height="132" src="/assets/site-qr.png" alt="打开紫序官网 fafa888.uk"><span>手机扫码打开官网</span></a><div class="actions"><a class="button primary" data-ipa href="https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.4.11-60000048/LilaShift_Full_6.4.11_60000048_resign.ipa"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载 Full · 41.3 MiB</a><p class="browser-tip" hidden role="status">请从右上角菜单选择「在浏览器中打开」，再下载 IPA。安装请使用符合要求的 iOS 设备。</p><span class="pack-unavailable">此构建暂无已校验的 Free 包</span><a class="text-link" href="/downloads/">比较包型与校验文件 →</a></div>
-    </div>
-    <div class="install-links"><a class="text-link" href="/tutorial/#install">签名安装教程 →</a><a class="text-link" href="/tutorial/#certificate">证书与签名说明 →</a><a class="text-link" href="/ota/">查看 OTA 通道 →</a></div>
-    </section>
-    <section class="wrap section" id="topics">
-      <div class="section-heading"><div><h2>功能专题</h2><p>结合真机截图，了解功能入口与使用限制。</p></div><a class="text-link" href="/guide/">进入功能中心 →</a></div>
-      <div class="grid three stories"><article id="intelligence" class="story-module intelligence" data-story-module="intelligence">
-      <div class="story-copy">
-        <p class="eyebrow"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4c0 6-3 9-8 9 5 0 8 3 8 9 0-6 3-9 8-9-5 0-8-3-8-9ZM19 1v7m-3.5-3.5h7"/></svg> Apple 智能与 Siri</p><h3>智能预设与系统服务</h3>
-        <p class="story-lead">在「设置」核对系统服务，在「修改后验收」查看预设记录。Siri 扩展另有使用条件。</p><p class="condition">预设状态不代表模型已下载或服务已开通。</p>
-      </div>
-      <figure class="story-media">
-        <div class="stage"><button type="button" class="device focus-shot"  data-lightbox data-full="/assets/shots/native-display.webp" data-caption="首页的 Apple Intelligence 与国行 eSIM 入口 · iPhone Air · iOS 27.0.1 · 紫序 5.8.0 · 58000047" aria-label="放大首页的 Apple Intelligence 与国行 eSIM 入口">
-      <img src="/assets/shots/native-display.webp" width="448" height="960" alt="首页的 Apple Intelligence 与国行 eSIM 入口" loading="lazy" decoding="async">
-      <span class="zoom-hint"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2.5 6.5L22 22M8 10h6m-3-3v6"/></svg></span></button></div>
-        <figcaption>Apple 智能与 Siri · 5.8.0 真机录屏截帧</figcaption>
-      </figure>
-      <div class="story-action"><a href="/tutorial/#siri" class="text-link">查看 Siri 教程<svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-        <a class="text-link" data-target="apple" href="#compatibility">查看适配</a></div>
-    </article><article id="esim" class="story-module esim" data-story-module="esim">
-      <div class="story-copy">
-        <p class="eyebrow"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h9l5 5v13H5ZM9 10h6v7H9Zm3 0v7m-3-4h6"/></svg> eSIM 与地区</p><h3>从配置到蜂窝联网</h3>
-        <p class="story-lead">紫序显示本机配置。请在系统和运营商侧分别确认套餐、激活与联网状态。</p><p class="condition">请保留现有套餐，勿为测试删除号码。</p>
-      </div>
-      <figure class="story-media">
-        <div class="stage"><button type="button" class="device focus-shot"  data-lightbox data-full="/assets/shots/native-activation.webp" data-caption="国行 eSIM 页面显示本机配置和地区代码 · iPhone Air · iOS 27.0.1 · 紫序 5.8.0 · 58000047" aria-label="放大国行 eSIM 页面显示本机配置和地区代码">
-      <img src="/assets/shots/native-activation.webp" width="448" height="960" alt="国行 eSIM 页面显示本机配置和地区代码" loading="lazy" decoding="async">
-      <span class="zoom-hint"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2.5 6.5L22 22M8 10h6m-3-3v6"/></svg></span></button></div>
-        <figcaption>eSIM 与地区 · 5.8.0 真机录屏截帧</figcaption>
-      </figure>
-      <div class="story-action"><a href="/features/3/" class="text-link">核对激活条件<svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-        <a class="text-link" data-target="esim" href="#compatibility">查看适配</a></div>
-    </article><article id="create" class="story-module create" data-story-module="create">
-      <div class="story-copy">
-        <p class="eyebrow"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM3 16l5-5 4 4 3-3 6 6M16 8h.1"/></svg> 应用个性化</p><h3>更换应用启动图</h3>
-        <p class="story-lead">先保存原图，再选择新照片。完全退出应用后重新打开，核对启动画面。</p><p class="condition">仅部分应用支持。图标与名称只作预览。</p>
-      </div>
-      <figure class="story-media">
-        <div class="stage"><button type="button" class="device focus-shot"  data-lightbox data-full="/assets/shots/native-launch.webp" data-caption="应用启动图设置中的应用更改、恢复原值和图标预览 · iPhone Air · iOS 27.0.1 · 紫序 5.8.0 · 58000047" aria-label="放大应用启动图设置中的应用更改、恢复原值和图标预览">
-      <img src="/assets/shots/native-launch.webp" width="448" height="960" alt="应用启动图设置中的应用更改、恢复原值和图标预览" loading="lazy" decoding="async">
-      <span class="zoom-hint"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2.5 6.5L22 22M8 10h6m-3-3v6"/></svg></span></button></div>
-        <figcaption>应用启动图 · 5.8.0 真机录屏截帧</figcaption>
-      </figure>
-      <div class="story-action"><a href="/features/51/" class="text-link">查看启动图教程<svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-        <a class="text-link" data-target="launch" href="#compatibility">查看适配</a></div>
-    </article></div><div class="art-compare" data-art>
-    <div class="sample" data-sample aria-hidden="true"><span></span></div>
-    <div><h3>启动图对比</h3><small data-sample-note>图标配色示例 · 仅演示对比操作，非 App 实拍</small>
-    <small>选择同一应用的两张截图，在本机切换对比。</small></div><div>
-    <div role="group" aria-label="比较启动图" class="switches glass">
-      <button type="button" data-side="before" aria-pressed="true">修改前</button>
-      <button type="button" data-side="after" aria-pressed="false">修改后</button>
-    </div>
-    <p data-side-text aria-live="polite">先保存目标 App 的原始启动画面。</p>
-    <div class="compare-actions"><button type="button" class="text-link" data-pick>选择修改前截图</button><button type="button" data-clear hidden>清除图片</button></div>
-    <input type="file" accept="image/png,image/jpeg,image/webp" hidden aria-label="从本地选取截图">
-    </div>
-  </div>
-    </section>
-    <section class="wrap section more" id="tools">
-    <span id="engine"></span><span id="security"></span>
-    <div class="section-heading"><div><h2>常用工具</h2><p>查看操作步骤、验证方法和恢复说明。</p></div><a class="text-link" href="/guide/">全部 122 项功能 →</a></div>
-    <div class="common-list"><a  href="/features/97/"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18q3 0 2-3c-1-2 0-3 2-3h2c6 0 3-12-6-12ZM7 13h.3M9 8h.3M14 7h.3M17 10h.3"/></svg><span><b>应用液态玻璃</b><small>核对微信、QQ 等应用的显示效果。</small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a><a  href="/features/101/"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2ZM10 5h4m-3 14h2"/></svg><span><b>Duo 全屏适配</b><small>实验性检查，仅记录内外屏布局。</small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a><a id="network" href="/features/75/"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2q9 10 0 20-9-10 0-20Z"/></svg><span><b>网络环境检测</b><small>查看出口、DNS 与泄露检测结果。</small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a><a  href="/features/96/"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8q10-9 20 0M5 12q7-7 14 0M8 16q4-4 8 0M12 20v-.2"/></svg><span><b>VPN 连接</b><small>Full 版的隧道与分流设置。</small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a><a  href="/features/95/"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v7M6 7h8M6 11h4M20 14a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0ZM14 17v5l2.5-1.6L19 22v-5"/></svg><span><b>签名与自动续签</b><small>核对到期时间和刷新结果。</small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a><a  href="/features/99/"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l8-4 8 4v10l-8 4-8-4ZM4 7l8 4 8-4m-8 4v10"/></svg><span><b>真清缓存</b><small>对比清理前后的可用空间。</small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a><a  href="/features/14/"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg><span><b>虚拟定位</b><small>分清配对、连接和模拟位置。</small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a><a  href="/features/106/"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6a5 5 0 0 0 3 6L8 21a3 3 0 1 1-4-4l9-9m1-2 3 3 4-4a5 5 0 0 1-4 7M4 3l5 5M4 3l-1 3 2 1m10 8 5 5"/></svg><span><b>状态栏</b><small>预览文字调整，了解如何还原。</small></span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a></div>
-  </section><section class="wrap section" id="app-preview">
-    <div class="section-heading"><div><h2>iPhone 真机界面</h2><p>iPhone Air · iOS 27.0.1 · 紫序 5.8.0 · 58000047。点按放大，当前版本布局可能不同。</p></div><a class="text-link" href="/experience/">浏览产品体验 →</a></div>
-    <div class="frame-tour" data-embla>
-      <div class="embla-viewport" data-embla-viewport><div class="grid three frame-grid embla-container"><figure><button type="button" class="device "  data-lightbox data-full="/assets/shots/native-common.webp" data-caption="首页 · 常用入口 · iPhone Air · iOS 27.0.1 · 紫序 5.8.0 · 58000047" aria-label="放大首页 · 常用入口">
-      <img src="/assets/shots/native-common.webp" width="448" height="960" alt="首页 · 常用入口" loading="lazy" decoding="async">
-      <span class="zoom-hint"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2.5 6.5L22 22M8 10h6m-3-3v6"/></svg></span></button><figcaption><h3>首页 · 常用入口</h3><a class="text-link" href="/features/73/">查看教程 →</a></figcaption></figure><figure><button type="button" class="device "  data-lightbox data-full="/assets/shots/native-beauty.webp" data-caption="工具 · 美化与系统 · iPhone Air · iOS 27.0.1 · 紫序 5.8.0 · 58000047" aria-label="放大工具 · 美化与系统">
-      <img src="/assets/shots/native-beauty.webp" width="448" height="960" alt="工具 · 美化与系统" loading="lazy" decoding="async">
-      <span class="zoom-hint"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2.5 6.5L22 22M8 10h6m-3-3v6"/></svg></span></button><figcaption><h3>工具 · 美化与系统</h3><a class="text-link" href="/features/53/">查看教程 →</a></figcaption></figure><figure><button type="button" class="device "  data-lightbox data-full="/assets/shots/native-backup.webp" data-caption="我的 · 备份与恢复 · iPhone Air · iOS 27.0.1 · 紫序 5.8.0 · 58000047" aria-label="放大我的 · 备份与恢复">
-      <img src="/assets/shots/native-backup.webp" width="448" height="960" alt="我的 · 备份与恢复" loading="lazy" decoding="async">
-      <span class="zoom-hint"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2.5 6.5L22 22M8 10h6m-3-3v6"/></svg></span></button><figcaption><h3>我的 · 备份与恢复</h3><a class="text-link" href="/features/86/">查看教程 →</a></figcaption></figure></div></div>
-      <div class="carousel-nav" data-carousel-nav>
-        <button type="button" class="carousel-btn" data-carousel-prev aria-label="上一张"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
-        <div class="carousel-dots" data-carousel-dots role="group" aria-label="真机界面位置"></div>
-        <button type="button" class="carousel-btn" data-carousel-next aria-label="下一张"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+    </footer>
+
+    <!-- 回到顶部 -->
+    <button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </button>
+
+    <!-- 联系我们浮钮 -->
+    <button class="contact-fab" id="contactFab" type="button" aria-haspopup="dialog">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>
+      联系我们
+    </button>
+
+    <!-- 联系我们弹窗：微信群 + Telegram 频道 -->
+    <div class="modal-overlay" id="contactModal" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+        <button class="modal-x" id="contactModalClose" aria-label="关闭弹窗">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+        </button>
+        <h3 id="contactModalTitle">联系我们</h3>
+        <p class="modal-sub">买东西、装不上、售后问题，都从这里找人：微信群里找管理员，公告看 Telegram 频道。</p>
+        <img class="qr" src="/assets/wechat-official-group-20261231.png" loading="lazy" decoding="async" alt="紫序 LilaShift 官方交流群 3群的微信群二维码" width="528" height="528" />
+        <p class="modal-group">紫序 LilaShift 官方交流群 3群</p>
+        <p class="modal-exp">群二维码 2027 年 1 月 7 日前有效</p>
+        <div class="admin-note">
+          <h4><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>认准管理员</h4>
+          <ul>
+            <li><b>早早睡</b><span>微信号</span><span class="wx-id">Thisisones22</span></li>
+            <li><b>Love 彼岸🌺花开</b><span>微信号</span><span class="wx-id">zhouzhipeng189</span></li>
+          </ul>
+          <p>购买、续费只认准这两位管理员，其他人私聊收费不要相信。</p>
+        </div>
+        <a class="btn btn-primary" href="https://weixin.qq.com/g/AwYAALUiDKEtqalLjutWX86VPzgnte8n0O8gSZ9uO9vxlKAQVTY5JMdbwEs-f0mk">在微信中打开加群链接</a>
+        <a class="btn btn-ghost" href="https://t.me/LilaShiftUpdates">Telegram 频道 @LilaShiftUpdates</a>
+        <p class="modal-tip">在手机上打开本页时，长按二维码图片也能识别加群。</p>
       </div>
     </div>
-  </section><section id="video" class="video-block"><div class="wrap">
-    <div><p class="eyebrow"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0ZM10 8l6 4-6 4Z"/></svg> 真机导览</p><h2>真机演示，按章节观看</h2>
-    <p>选择章节跳到对应操作，或打开图文教程逐步核对。</p>
-    <div class="chapter-list"><div><button type="button" data-jump-time="0"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0ZM10 8l6 4-6 4Z"/></svg><time>00:00</time>首页与设备状态</button><a href="/features/73/">教程 →</a></div><div><button type="button" data-jump-time="4.5"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0ZM10 8l6 4-6 4Z"/></svg><time>00:04</time>检查版本与更新</button><a href="/features/92/">教程 →</a></div><div><button type="button" data-jump-time="10.5"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0ZM10 8l6 4-6 4Z"/></svg><time>00:10</time>测量可清理缓存</button><a href="/features/99/">教程 →</a></div><div><button type="button" data-jump-time="15"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0ZM10 8l6 4-6 4Z"/></svg><time>00:15</time>启动图与图标预览</button><a href="/features/51/">教程 →</a></div><div><button type="button" data-jump-time="18"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0ZM10 8l6 4-6 4Z"/></svg><time>00:18</time>工具与修改后验收</button><a href="/features/70/">教程 →</a></div><div><button type="button" data-jump-time="26.5"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0ZM10 8l6 4-6 4Z"/></svg><time>00:26</time>订阅和 VPN 连接</button><a href="/features/96/">教程 →</a></div><div><button type="button" data-jump-time="35"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0ZM10 8l6 4-6 4Z"/></svg><time>00:35</time>创作工具</button><a href="/features/53/">教程 →</a></div><div><button type="button" data-jump-time="38"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0ZM10 8l6 4-6 4Z"/></svg><time>00:38</time>我的与配置备份</button><a href="/features/86/">教程 →</a></div></div>
-    <p class="source">iPhone Air · iOS 27.0.1 · 紫序 5.8.0 · 58000047<br>约 44 秒 · 真机录屏剪辑 · 无旁白，含中文字幕</p>
-    <div class="actions"><a class="text-link" href="/experience/#tab-home">浏览五个主界面 →</a></div></div>
-    <div class="screening">
-      <div class="playback" data-player>
-        <video controls muted playsinline preload="none" poster="/assets/shots/native-home.webp" width="448" height="960" aria-label="紫序 5.8.0 真机导览">
-          <source src="/assets/native-tour.mp4" type="video/mp4">
-          <track label="简体中文" srclang="zh" kind="captions" src="/assets/native-tour.vtt" default>
-          <a href="/assets/native-tour.mp4">打开视频</a>
-        </video>
-        <div class="audio-line glass"><button type="button" data-toggle-play>播放</button><button type="button" title="中文字幕" aria-pressed="true" data-captions>隐藏字幕</button><a href="/assets/native-tour.mp4">视频 ↗</a></div>
-        <div class="media-recovery" hidden><p role="status"></p><button class="button secondary" type="button" data-retry>重试</button><a href="/assets/native-tour.mp4">直接打开视频</a></div>
+
+    <!-- 单买证书：加群联系管理员 -->
+    <div class="modal-overlay" id="groupModal" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="groupModalTitle">
+        <button class="modal-x" id="groupModalClose" aria-label="关闭弹窗">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+        </button>
+        <h3 id="groupModalTitle">扫码加群，联系管理员购买</h3>
+        <p class="modal-sub" id="groupModalSub">证书 ¥58 / 年，单独买走人工开通：微信扫码进群，找管理员就能买。</p>
+        <img class="qr" src="/assets/wechat-official-group-20261231.png" loading="lazy" decoding="async" alt="紫序 LilaShift 官方交流群 3群的微信群二维码" width="528" height="528" />
+        <p class="modal-group">紫序 LilaShift 官方交流群 3群</p>
+        <p class="modal-exp">群二维码 2027 年 1 月 7 日前有效</p>
+        <div class="admin-note">
+          <h4><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>认准管理员</h4>
+          <ul>
+            <li><b>早早睡</b><span>微信号</span><span class="wx-id">Thisisones22</span></li>
+            <li><b>Love 彼岸🌺花开</b><span>微信号</span><span class="wx-id">zhouzhipeng189</span></li>
+          </ul>
+          <p>购买、续费只认准这两位管理员，其他人私聊收费不要相信。</p>
+        </div>
+        <a class="btn btn-primary" href="https://weixin.qq.com/g/AwYAALUiDKEtqalLjutWX86VPzgnte8n0O8gSZ9uO9vxlKAQVTY5JMdbwEs-f0mk">在微信中打开加群链接</a>
+        <p class="modal-tip">在手机上打开本页时，长按二维码图片也能识别加群。</p>
       </div>
     </div>
-  </div></section></div>
-    <section id="compatibility"><div class="wrap section"><h2>设备兼容性查询</h2>
-      <p>当前版紫序全面支持 iOS 27.0–27.4，最低安装要求为 iOS 26.0。输入机型与系统版本，查看目标功能的适用条件。</p><form class="compat-form" data-compat-form action="/compatibility/#checker">
-    <div class="compat-grid">
-      <label>设备型号<input required id="compat-device" name="device" maxlength="60" list="models" placeholder="例如 iPhone Air" autocomplete="off"></label>
-      <datalist id="models"><option value="iPhone Air"></option><option value="iPhone 17 Pro"></option><option value="iPhone 17 Pro Max"></option><option value="iPhone 17"></option><option value="iPhone 16 Pro"></option><option value="iPhone 16"></option><option value="iPhone 15 Pro"></option><option value="iPad Pro"></option></datalist>
-      <label>完整系统版本<input required id="compat-ios" name="ios" autocomplete="off" placeholder="例如 27.4" pattern="[0-9]{1,2}\.[0-9]{1,2}(\.[0-9]{1,2})?( [bB][eE][tT][aA] [1-9][0-9]?)?" title="如 27.4 或 27.4 beta 1" maxlength="18"></label>
-      <label>销售地区<select required id="compat-region" name="region"><option value="">请选择地区</option><option value="cn">中国大陆</option><option value="hk">中国香港</option><option value="mo">中国澳门</option><option value="tw">中国台湾</option><option value="us">美国</option><option value="jp">日本</option><option value="sg">新加坡</option><option value="other">其他地区</option></select></label>
-      <label>目标功能<select required id="compat-feature" name="feature"><option value="all">智能、eSIM、启动图</option><option value="ai">Apple Intelligence（仅 AI）</option><option value="apple">Apple 智能 · 预设</option><option value="siri">Siri AI 模式 · 预设</option><option value="esim">eSIM · 紫序预设</option><option value="plan">eSIM · 添加套餐</option><option value="cellular">eSIM · 蜂窝联网</option><option value="activation">eSIM · 套餐激活</option><option value="launch">应用启动图</option><option value="display">常亮显示与灵动岛</option><option value="vpn">VPN 连接</option><option value="duo">Duo 全屏适配</option><option value="refresh">全局高刷</option></select></label>
+
+    <!-- 二维码大图 -->
+    <div class="modal-overlay qr-overlay" id="qrZoom" hidden>
+      <div class="modal qr-modal" role="dialog" aria-modal="true" aria-label="微信群二维码大图">
+        <button class="modal-x" id="qrZoomClose" aria-label="关闭大图">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+        </button>
+        <img id="qrZoomImg" src="/assets/wechat-official-group-20261231.png" loading="lazy" decoding="async" alt="紫序 LilaShift 官方交流群 3群的微信群二维码" width="528" height="528" />
+        <p class="modal-group">紫序 LilaShift 官方交流群 3群</p>
+        <p class="modal-exp">群二维码 2027 年 1 月 7 日前有效</p>
+      </div>
     </div>
-    <div class="compat-submit"><button type="submit" class="button primary">查询兼容性 <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button><span>按 v6.4.11-60000048 公开条件查询，不读取设备信息。</span></div>
-    <div class="compat-result" data-compat-result role="status" hidden></div>
-    <noscript>查询需要 JavaScript。<a href="/guide/">查阅功能适用条件</a></noscript>
-    <script type="application/json" id="compat-data">{"version":"v6.4.11-60000048","build":60000048,"minimum":"26.0","fullSupport":{"from":"27.0","through":"27.4"},"allModels":false,"features":[{"key":"ai","title":"Apple Intelligence（仅 AI）","label":"Apple Intelligence（仅 AI）","condition":"检查 Apple 智能设置、模型和账号资格。","scope":"core"},{"key":"apple","title":"Apple 智能","label":"Apple 智能 · 预设","condition":"设备能力、模型下载和服务可用性需要分别确认。","scope":"core"},{"key":"siri","title":"仅 Siri AI 模式","label":"Siri AI 模式 · 预设","condition":"Siri 有独立的设备、语言与服务要求。","scope":"core"},{"key":"esim","title":"eSIM 与地区","label":"eSIM · 紫序预设","condition":"需要有 eUICC 的硬件，开通和联网由运营商另行确认。","scope":"core"},{"key":"plan","title":"eSIM","label":"eSIM · 添加套餐","condition":"需向运营商确认套餐与设备资格。","scope":"carrier"},{"key":"cellular","title":"eSIM","label":"eSIM · 蜂窝联网","condition":"需已激活的套餐和当地网络覆盖。","scope":"carrier"},{"key":"activation","title":"eSIM","label":"eSIM · 套餐激活","condition":"添加套餐后仍需运营商完成激活。","scope":"carrier"},{"key":"launch","title":"应用启动图","label":"应用启动图","condition":"仅部分 App 可读取启动图，iOS 可能刷新画面。","scope":"app"},{"key":"display","scope":"core","title":"常亮显示与灵动岛","label":"常亮显示与灵动岛","condition":"硬件和显示条件仍须核对，能力标记不会改变屏幕规格。"},{"key":"vpn","scope":"app","title":"VPN 连接","label":"VPN 连接","condition":"选择 Full；检查描述文件、Packet Tunnel 扩展和系统 VPN 状态。Free 无此隧道。"},{"key":"duo","scope":"app","title":"Duo 全屏适配","label":"Duo 全屏适配","condition":"本版仅检查配置、记录布局反馈，不会为第三方 App 强制切换全屏。"},{"key":"refresh","scope":"app","title":"全局高刷","label":"全局高刷","condition":"实验项目，待实机复验。刷新率还受屏幕规格、内容与系统调度影响。"}],"records":[]}</script>
-   </form></div></section>
-    <section class="wrap section" id="getting-started">
-    <div class="section-heading"><div><h2>安装与使用指南</h2><p>按顺序完成版本选择、签名安装和首次备份。</p></div><a class="text-link" href="/tutorial/">打开教程目录 →</a></div>
-    <div class="grid three">
-      <article class="card"><span class="eyebrow">01 / 选择版本</span><h3>确认安装条件</h3><p>核对系统版本、证书和扩展权限，再选 Full 或 Free。</p><a class="text-link" href="/tutorial/#download">比较包型 →</a></article>
-      <article class="card"><span class="eyebrow">02 / 签名安装</span><h3>校验原包再签名</h3><p>比对文件大小和 SHA-256，按所用设备选择签名方式。</p><a class="text-link" href="/tutorial/#tools">查看安装步骤 →</a></article>
-      <article class="card"><span class="eyebrow">03 / 首次使用</span><h3>保存配置备份</h3><p>确认本机信息，导出配置副本，修改前先了解恢复方法。</p><a class="text-link" href="/tutorial/#backup">查看备份教程 →</a></article>
+
+    <!-- 手机端底部常驻操作条 -->
+    <div class="mobile-bar" id="mobileBar">
+      <a class="btn btn-ghost" href="#plans">选购</a>
+      <span class="mbar-total" aria-hidden="true">合计<b id="mbarTotal">¥58</b></span>
+      <a class="btn btn-primary" id="mbarCta" href="https://install.fafa888.uk/">立即安装</a>
     </div>
-  </section><section class="wrap section support-grid" id="help"><div><p class="eyebrow">帮助</p><h2>常见问题</h2><a class="text-link" href="/help/">前往帮助中心 →</a></div>
-    <div class="questions"><details name="home-faq"><summary>官网直装还要手动导入证书吗？</summary><p>不需要。签名完成后，在安装页展开「本次签名权限」查看核对结果，再直接安装。使用健康数据等功能时，按系统提示选择是否授权。</p><a class="text-link" href="/ipa/">查看详细说明 →</a></details><details name="home-faq"><summary>下载 IPA 后可以直接安装吗？</summary><p>下载后需先校验原包并重新签名。Full 需要隧道权限；使用免费 Apple 账户自签时，请先确认有已校验的 Free 包。</p><a class="text-link" href="/tutorial/#install">查看详细说明 →</a></details><details name="home-faq"><summary>紫序支持哪些 iOS 版本？</summary><p>当前版紫序全面支持 iOS 27.0–27.4。教程中关于核心写入的版本限制仅适用于紫序 5.8。单项功能还需核对机型和权限。</p><a class="text-link" href="/compatibility/">查看详细说明 →</a></details><details name="home-faq"><summary>备份已经导入，为什么系统没变？</summary><p>保存到本地只增加一份可查阅的副本。确认来源、设备和差异后，才考虑恢复到设备。</p><a class="text-link" href="/features/86/">查看详细说明 →</a></details><details name="home-faq"><summary>打开全局高刷就有 120 帧吗？</summary><p>屏幕规格是上限，实际刷新率还取决于系统、画中画状态和应用。本版属于实验功能。</p><a class="text-link" href="/features/104/">查看详细说明 →</a></details></div>
-    </section><section class="section wrap" id="community">
-  <div class="section-head"><span class="eyebrow">COMMUNITY</span><h2>官方社群与联系</h2><p>接收版本通知、交流经验或反馈问题。</p></div>
-  <div class="grid four">
-    <article class="card"><span class="eyebrow">01 / 微信</span><h3>官方交流群</h3><p>交流安装与使用经验，入群前请核对二维码有效期。</p>
-      <a class="text-link" data-community-invite href="/community/">扫码加入微信群 →</a></article>
-    <article class="card"><span class="eyebrow">02 / Telegram</span><h3>版本通知</h3><p>查看正式版与测试版的发布公告。</p><a class="text-link" href="https://t.me/LilaShiftUpdates">打开更新频道 ↗</a></article>
-    <article class="card"><span class="eyebrow">03 / 开发者</span><h3>联系开发者</h3><p>咨询证书与签名问题。请勿发送密码、验证码、设备标识或私钥。</p><a class="text-link" href="https://t.me/steam8871">Telegram ↗</a></article>
-    <article class="card"><span class="eyebrow">04 / 邮件</span><h3>问题反馈</h3><p>注明版本、机型和复现步骤，移除隐私信息后发至 <a href="mailto:fa@fafa888.uk">fa@fafa888.uk</a>。</p><a class="text-link" href="/help/#feedback">查看反馈指引 →</a></article>
-  </div>
-  <a class="text-link" href="/community/">查看官方社群与入群说明 →</a>
-</section><section class="wrap section sponsors" id="sponsors"><p class="eyebrow">致谢</p><h2>紫序首批赞助商</h2>
-    <p class="sponsors-note">感谢以下 13 位朋友支持紫序的开发和服务器维护。</p>
-    <div class="sponsor-card card"><ol class="sponsor-list"><li><span class="sponsor-name">早早睡</span><small>群昵称：Air 27.3b1 6.0.0</small></li><li><span class="sponsor-name">用大的16pro 26.5</span></li><li><span class="sponsor-name">18pm 27.01</span></li><li><span class="sponsor-name">巴巴大人</span><small>群昵称：Duo27.3-5.7</small></li><li><span class="sponsor-name">Y.T</span><small>群昵称：iPhone16 pm27.3.1正式版</small></li><li><span class="sponsor-name">优机堂数码</span><small>群昵称：浦旗17Pro - 27.3</small></li><li><span class="sponsor-name">、不忘初心</span><small>群昵称：iphone16PRO-27.3-6.0.0</small></li><li><span class="sponsor-name">赵安英硕</span><small>群昵称：dou27.3.1</small></li><li><span class="sponsor-name">3235315</span><small>群昵称：17 pm 27.0.1 -5.7.0</small></li><li><span class="sponsor-name">靖新｜紫点灰灰</span><small>群昵称：18PM 27.3.1 6.0</small></li><li><span class="sponsor-name">Evo</span></li><li><span class="sponsor-name">潇瑞</span><small>群昵称：17 air27.3.1</small></li><li><span class="sponsor-name">ℒℴѵℯ 彼岸🥀花开 এ</span><small>群昵称：15pm 27.3.1-6009</small></li></ol></div>
-  </section><dialog class="lightbox" data-lightbox-dialog aria-label="查看真机截图">
-    <div class="lightbox-bar"><p data-lightbox-caption></p><button class="frame-next" type="button" data-next-image hidden>下一张</button><button class="icon" type="button" data-lightbox-close aria-label="关闭预览" autofocus><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
-    <div class="lightbox-stage"><button type="button" aria-pressed="false" aria-label="切换原图大小" data-zoom><img data-lightbox-img alt=""></button></div>
-  </dialog></main><footer><div class="wrap footer-inner"><div><a class="brand" href="/" aria-label="紫序 LilaShift 首页"><img src="/assets/lila-icon-72.webp" width="36" height="36" alt=""><span>紫序 <small>LilaShift</small></span></a><p>独立开源项目 · 与 Apple Inc. 无关联</p><a class="text-link" href="/">fafa888.uk</a></div>
- <nav aria-label="页脚产品"><b>产品</b><a href="/experience/">产品体验</a><a href="/guide/">功能中心</a><a href="/downloads/">下载中心</a><a href="/tutorial/">使用教程</a><a href="/compatibility/">兼容性</a></nav><nav aria-label="页脚服务与支持"><b>服务与支持</b><a href="/help/">帮助中心</a><a href="/ota/">OTA 更新</a><a href="/changelog/">更新日志</a><a href="/status/">服务状态</a></nav><nav aria-label="页脚社区"><b>社区</b><a href="/community/">官方社群</a><a href="mailto:fa@fafa888.uk">fa@fafa888.uk</a><a href="/about/">关于紫序</a><a href="https://t.me/LilaShiftUpdates">Telegram 频道 ↗</a><a href="https://t.me/steam8871">联系开发者 Telegram ↗</a><a href="https://github.com/fafa888uk/LilaShift-3.0">GitHub ↗</a></nav><nav aria-label="页脚相关服务"><b>相关服务</b><a href="https://vip.fafa888.uk/">高速原生家庭节点 ↗</a><a href="https://vip.fafa888.uk/shop">节点商店 ↗</a><a href="https://ai.fafa888.uk/">AI 中转站 ↗</a><a href="/legal/">隐私与许可</a></nav></div></footer>
-<button class="to-top" type="button" data-to-top aria-label="返回顶部" hidden>↑</button><output class="toast" aria-live="polite"></output><script src="/assets/vendor/embla-carousel.umd.js?v=f05b5dbfe37d"></script><script type="module" src="/assets/showcase.js?v=a46a780bc3e0"></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"紫序 LilaShift","applicationCategory":"UtilitiesApplication","operatingSystem":"iOS 26.0","softwareVersion":"6.4.11-60000048","url":"https://fafa888.uk/","downloadUrl":"https://fafa888.uk/downloads/","author":{"@type":"Person","name":"紫序 LilaShift 开发者","url":"https://t.me/steam8871"},"image":"https://fafa888.uk/assets/lila-share.jpg","sameAs":["https://github.com/fafa888uk/LilaShift-3.0","https://t.me/LilaShiftUpdates"]}</script></body></html>
+
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+    <script>
+      (function () {
+        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* Lenis 平滑滚动：rAF 驱动，与浏览器渲染节奏对齐；减少动态效果时不启用，CDN 不可用时自动回退原生滚动 */
+        var lenis = null;
+        var heroTick = null; /* 样机动画的逐帧回调：挂在 Lenis 同一条 rAF 上更新，避免与滚动节奏不同步产生拖影 */
+        if (!reduceMotion && typeof Lenis !== "undefined") {
+          lenis = new Lenis({ lerp: 0.11, smoothWheel: true });
+          document.documentElement.style.scrollBehavior = "auto"; /* 关掉 CSS 原生平滑，杜绝双重平滑 */
+          var lenisRaf = function (time) {
+            lenis.raf(time);
+            if (heroTick) heroTick(time);
+            requestAnimationFrame(lenisRaf);
+          };
+          requestAnimationFrame(lenisRaf);
+        }
+        function lockScroll() { if (lenis) lenis.stop(); }
+        function unlockScroll() { if (lenis) lenis.start(); }
+        function scrollToTarget(target) {
+          if (lenis) { lenis.scrollTo(target, { offset: -72, duration: 1.15 }); }
+          else if (typeof target === "number") { window.scrollTo({ top: target, behavior: reduceMotion ? "auto" : "smooth" }); }
+          else { target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" }); }
+        }
+        /* 锚点跳转统一走 Lenis（无 Lenis 时原生平滑） */
+        document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+          a.addEventListener("click", function (e) {
+            var id = a.getAttribute("href");
+            if (!id || id.length < 2) return;
+            var target = document.querySelector(id);
+            if (!target) return;
+            e.preventDefault();
+            scrollToTarget(target);
+          });
+        });
+
+        /* 导航滚动底色 */
+        var nav = document.getElementById("topnav");
+        var toTop = document.getElementById("toTop");
+        function onScroll() { nav.classList.toggle("scrolled", window.scrollY > 12); }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        if (lenis) lenis.on("scroll", onScroll);
+        onScroll();
+        toTop.addEventListener("click", function () { scrollToTarget(0); });
+
+        /* 滚动浮现：先武装隐藏态，再观察触发；动画结束释放 will-change 并停止观察 */
+        document.body.classList.add("armed");
+        var revealEls = document.querySelectorAll(".reveal");
+        function releaseReveal(el) {
+          el.addEventListener("transitionend", function h() {
+            el.classList.add("done");
+            el.removeEventListener("transitionend", h);
+          });
+          setTimeout(function () { el.classList.add("done"); }, 1000);
+        }
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); releaseReveal(e.target); }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px 18% 0px" });
+        revealEls.forEach(function (el) { io.observe(el); });
+        /* 兜底：800ms 后仍未触发的元素直接显示，内容永不丢 */
+        setTimeout(function () {
+          revealEls.forEach(function (el) { el.classList.add("in"); releaseReveal(el); });
+        }, 800);
+
+        /* 配置器 */
+        var plans = Array.prototype.slice.call(document.querySelectorAll(".plan"));
+        var addons = Array.prototype.slice.call(document.querySelectorAll(".addon"));
+        var sumRows = document.getElementById("sumRows");
+        var sumTotalEl = document.getElementById("sumTotal");
+        var ctaBtn = document.getElementById("ctaBtn");
+        var sumNote = document.getElementById("sumNote");
+        var defaultNote = sumNote.innerHTML;
+        var displayed = 58, tween = null;
+
+        function currentTotal() {
+          var t = 0;
+          plans.forEach(function (p) { if (p.classList.contains("sel")) t += +p.dataset.price; });
+          addons.forEach(function (a) { if (a.classList.contains("sel")) t += +a.dataset.price; });
+          return t;
+        }
+        function planSelected() {
+          return plans.some(function (p) { return p.classList.contains("sel"); });
+        }
+        function renderRows() {
+          var html = "";
+          plans.forEach(function (p) {
+            if (p.classList.contains("sel")) {
+              html += '<div class="sum-row"><span>' + p.dataset.name + '</span><span>¥' + p.dataset.price + p.dataset.cycle + '</span></div>';
+            }
+          });
+          addons.forEach(function (a) {
+            if (a.classList.contains("sel")) {
+              var nm = a.dataset.name;
+              if (a.id === "addonCert" && !planSelected()) nm += "（单独购买）";
+              html += '<div class="sum-row"><span>' + nm + '</span><span>¥' + a.dataset.price + (a.dataset.cycle === "一次性" ? " · 一次性" : a.dataset.cycle) + '</span></div>';
+            }
+          });
+          if (!html) html = '<div class="sum-row empty"><span>尚未选择任何项目</span><span>—</span></div>';
+          sumRows.innerHTML = html;
+        }
+        var certOnlyMode = false;
+        function updateCta() {
+          var certSel = document.getElementById("addonCert").classList.contains("sel");
+          certOnlyMode = certSel && !planSelected();
+          if (certOnlyMode) {
+            ctaBtn.textContent = "单独购买证书";
+            sumNote.innerHTML = "点按钮弹出群二维码，<br />扫码加群，找管理员买证书。";
+          } else {
+            ctaBtn.textContent = "立即安装";
+            sumNote.innerHTML = defaultNote;
+          }
+        }
+
+        /* 单买证书：点按钮直接弹出微信群码，加群联系管理员 */
+        var groupModal = document.getElementById("groupModal");
+        var groupModalClose = document.getElementById("groupModalClose");
+        var groupModalTitle = document.getElementById("groupModalTitle");
+        var groupModalSub = document.getElementById("groupModalSub");
+        var groupTitleDefault = groupModalTitle.textContent;
+        var groupSubDefault = groupModalSub.innerHTML;
+        var lastFocus = null;
+        function openGroupModal(mode) {
+          if (mode === "renew") {
+            groupModalTitle.textContent = "扫码加群，联系管理员续费";
+            groupModalSub.innerHTML = "续费也是人工办：微信扫码进群，找管理员说清要续哪一项就行。";
+          } else {
+            groupModalTitle.textContent = groupTitleDefault;
+            groupModalSub.innerHTML = groupSubDefault;
+          }
+          lastFocus = document.activeElement;
+          groupModal.hidden = false;
+          void groupModal.offsetWidth; /* 强制重排，让入场过渡生效 */
+          groupModal.classList.add("open");
+          document.body.style.overflow = "hidden";
+          lockScroll();
+          groupModalClose.focus();
+        }
+        function closeGroupModal() {
+          groupModal.classList.remove("open");
+          document.body.style.overflow = "";
+          unlockScroll();
+          setTimeout(function () {
+            if (!groupModal.classList.contains("open")) groupModal.hidden = true;
+          }, 480);
+          if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+        ctaBtn.addEventListener("click", function (e) {
+          if (certOnlyMode) { e.preventDefault(); openGroupModal(); }
+        });
+        groupModalClose.addEventListener("click", closeGroupModal);
+        groupModal.addEventListener("click", function (e) {
+          if (e.target === groupModal) closeGroupModal();
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && groupModal.classList.contains("open")) closeGroupModal();
+        });
+
+        /* 价格总表里「单独购买证书」同样弹群码 */
+        document.querySelectorAll("[data-open-group]").forEach(function (el) {
+          el.addEventListener("click", function () { openGroupModal(); });
+        });
+
+        /* 老客户续费：弹群码弹窗（续费文案） */
+        document.getElementById("renewBtn").addEventListener("click", function () { openGroupModal("renew"); });
+
+        /* 手机常驻条：滚进选购区时切换为「合计 + 主按钮」，与摘要卡实时同步；
+           单买证书模式下主按钮同样弹群码，不与页面其它状态冲突 */
+        var mobileBar = document.getElementById("mobileBar");
+        var mbarCta = document.getElementById("mbarCta");
+        var mbarTotal = document.getElementById("mbarTotal");
+        function syncMbar() {
+          if (!mobileBar) return;
+          mbarTotal.textContent = "¥" + currentTotal();
+          mbarCta.textContent = ctaBtn.textContent;
+        }
+        mbarCta.addEventListener("click", function (e) {
+          if (certOnlyMode) { e.preventDefault(); openGroupModal(); }
+        });
+        if ("IntersectionObserver" in window) {
+          var ioPlans = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              mobileBar.classList.toggle("cfg", en.isIntersecting);
+              if (en.isIntersecting) syncMbar();
+            });
+          }, { rootMargin: "-25% 0px -25% 0px" });
+          ioPlans.observe(document.getElementById("plans"));
+        }
+        syncMbar();
+
+        /* 联系我们浮钮弹窗 */
+        var contactFab = document.getElementById("contactFab");
+        var contactModal = document.getElementById("contactModal");
+        var contactModalClose = document.getElementById("contactModalClose");
+        var contactLastFocus = null;
+        function openContactModal() {
+          contactLastFocus = document.activeElement;
+          contactModal.hidden = false;
+          void contactModal.offsetWidth;
+          contactModal.classList.add("open");
+          document.body.style.overflow = "hidden";
+          lockScroll();
+          contactModalClose.focus();
+        }
+        function closeContactModal() {
+          contactModal.classList.remove("open");
+          document.body.style.overflow = "";
+          unlockScroll();
+          setTimeout(function () {
+            if (!contactModal.classList.contains("open")) contactModal.hidden = true;
+          }, 480);
+          if (contactLastFocus && contactLastFocus.focus) contactLastFocus.focus();
+        }
+        contactFab.addEventListener("click", openContactModal);
+        /* 页脚 / 收尾 CTA 里的「联系我们」「加群」同样打开联系弹窗 */
+        document.querySelectorAll(".js-open-contact").forEach(function (el) {
+          el.addEventListener("click", openContactModal);
+        });
+        contactModalClose.addEventListener("click", closeContactModal);
+        contactModal.addEventListener("click", function (e) {
+          if (e.target === contactModal) closeContactModal();
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && contactModal.classList.contains("open")) closeContactModal();
+        });
+
+        /* 二维码点击放大：点弹窗内的群码弹出大图层 */
+        var qrZoom = document.getElementById("qrZoom");
+        var qrZoomImg = document.getElementById("qrZoomImg");
+        var qrZoomClose = document.getElementById("qrZoomClose");
+        var qrLastFocus = null;
+        function openQrZoom(img) {
+          qrZoomImg.src = img.getAttribute("src");
+          qrZoomImg.alt = img.getAttribute("alt");
+          qrLastFocus = document.activeElement;
+          qrZoom.hidden = false;
+          void qrZoom.offsetWidth;
+          qrZoom.classList.add("open");
+          document.body.style.overflow = "hidden";
+          lockScroll();
+          qrZoomClose.focus();
+        }
+        function closeQrZoom() {
+          qrZoom.classList.remove("open");
+          setTimeout(function () {
+            if (!qrZoom.classList.contains("open")) qrZoom.hidden = true;
+          }, 480);
+          /* 下层弹窗还开着时，保持页面滚动锁定 */
+          if (!groupModal.classList.contains("open") && !contactModal.classList.contains("open")) {
+            document.body.style.overflow = "";
+            unlockScroll();
+          }
+          if (qrLastFocus && qrLastFocus.focus) qrLastFocus.focus();
+        }
+        document.querySelectorAll("#contactModal img.qr, #groupModal img.qr").forEach(function (img) {
+          img.setAttribute("title", "点击放大查看");
+          img.addEventListener("click", function () { openQrZoom(img); });
+        });
+        qrZoomClose.addEventListener("click", closeQrZoom);
+        qrZoom.addEventListener("click", function (e) {
+          if (e.target === qrZoom) closeQrZoom();
+        });
+        /* Esc 先关最上层大图，不连带关掉下层弹窗 */
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && qrZoom.classList.contains("open")) {
+            e.stopPropagation();
+            closeQrZoom();
+          }
+        }, true);
+        function tweenTotal(to) {
+          if (tween) cancelAnimationFrame(tween);
+          var bEl = sumTotalEl.parentElement;
+          bEl.classList.remove("bump"); void bEl.offsetWidth; bEl.classList.add("bump");
+          if (reduceMotion) { displayed = to; sumTotalEl.textContent = to; return; }
+          var from = displayed, start = null, dur = 520;
+          function frame(ts) {
+            if (!start) start = ts;
+            var k = Math.min((ts - start) / dur, 1);
+            var e = 1 - Math.pow(2, -10 * k); /* easeOutExpo */
+            if (k === 1) e = 1;
+            displayed = Math.round(from + (to - from) * e);
+            sumTotalEl.textContent = displayed;
+            if (k < 1) tween = requestAnimationFrame(frame);
+          }
+          tween = requestAnimationFrame(frame);
+        }
+        function update() {
+          renderRows(); updateCta(); tweenTotal(currentTotal()); syncMbar();
+        }
+        plans.forEach(function (p) {
+          p.addEventListener("click", function () {
+            var wasSel = p.classList.contains("sel");
+            plans.forEach(function (x) { x.classList.remove("sel"); x.setAttribute("aria-checked", "false"); });
+            if (!wasSel) { p.classList.add("sel"); p.setAttribute("aria-checked", "true"); }
+            update();
+          });
+        });
+        addons.forEach(function (a) {
+          a.addEventListener("click", function () {
+            var on = a.classList.toggle("sel");
+            a.setAttribute("aria-pressed", on ? "true" : "false");
+            update();
+          });
+        });
+        renderRows(); updateCta();
+
+        /* ============ 首屏样机交互动画 ============
+           桌面端鼠标移动 → 样机轻微 3D 倾斜（≤6°）+ 两枚浮标反向视差漂移与轻呼吸；
+           截图与样机框同宽高比、无平移余量，放大滚动必然裁切原图，故不做截图巡览；
+           全部只写 transform、单条 rAF 循环；滚出视口 / 页面隐藏 / 弹窗打开立即暂停；
+           触屏不做倾斜；prefers-reduced-motion 时整体不启用。 */
+        var stage = document.querySelector(".stage");
+        var phoneEl = stage ? stage.querySelector(".phone") : null;
+        var scrImg = stage ? stage.querySelector("img.scr-photo") : null;
+        var tagOne = stage ? stage.querySelector(".float-tag.one") : null;
+        var tagTwo = stage ? stage.querySelector(".float-tag.two") : null;
+        if (stage && phoneEl && !reduceMotion) {
+          document.body.classList.add("hero-anim");
+          var finePointer = window.matchMedia("(pointer: fine)").matches;
+          var heroSec = document.querySelector(".hero");
+          var curNX = 0, curNY = 0, tgtNX = 0, tgtNY = 0;
+          if (finePointer && heroSec) {
+            heroSec.addEventListener("mousemove", function (e) {
+              var r = stage.getBoundingClientRect();
+              if (!r.width || !r.height) return;
+              tgtNX = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width * 0.9)));
+              tgtNY = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height * 0.9)));
+            });
+            heroSec.addEventListener("mouseleave", function () { tgtNX = 0; tgtNY = 0; });
+          }
+          var stageVisible = false, lastTs = 0, heroRunning = false;
+          function heroStep(ts) {
+            if (!lastTs) lastTs = ts;
+            var dt = Math.min(ts - lastTs, 50);
+            lastTs = ts;
+            var k = 1 - Math.exp(-dt * 0.0055);
+            curNX += (tgtNX - curNX) * k;
+            curNY += (tgtNY - curNY) * k;
+            var bob = Math.sin(ts * 0.00105) * 3; /* 样机呼吸：±3px，周期约 6s */
+            phoneEl.style.transform =
+              "translateY(" + bob.toFixed(2) + "px) rotateX(" + (-curNY * 6).toFixed(2) + "deg) rotateY(" + (curNX * 6).toFixed(2) + "deg)";
+            if (tagOne) {
+              tagOne.style.transform =
+                "translate(" + (-curNX * 9).toFixed(2) + "px," + (-curNY * 7 + Math.sin(ts * 0.0016) * 3.5).toFixed(2) + "px)";
+            }
+            if (tagTwo) {
+              tagTwo.style.transform =
+                "translate(" + (curNX * 12).toFixed(2) + "px," + (curNY * 9 + Math.sin(ts * 0.00135 + 1.3) * 3.5).toFixed(2) + "px)";
+            }
+          }
+          function heroFrame(ts) {
+            if (!stageVisible || document.hidden) { heroRunning = false; return; }
+            heroStep(ts);
+            requestAnimationFrame(heroFrame);
+          }
+          var ioStage = new IntersectionObserver(function (entries) {
+            stageVisible = entries[0].isIntersecting;
+            if (lenis) {
+              /* 有 Lenis 时不自开循环：逐帧更新挂在 Lenis 的 rAF 上，与滚动同拍 */
+              heroTick = stageVisible
+                ? function (ts) { if (!document.hidden && document.body.style.overflow !== "hidden") heroStep(ts); }
+                : null;
+              if (!stageVisible) lastTs = 0;
+            } else if (stageVisible && !heroRunning) {
+              heroRunning = true;
+              lastTs = 0;
+              requestAnimationFrame(heroFrame);
+            }
+          }, { threshold: 0.04 });
+          ioStage.observe(stage);
+          if (!lenis) {
+            document.addEventListener("visibilitychange", function () {
+              if (!document.hidden && stageVisible && !heroRunning) {
+                heroRunning = true;
+                lastTs = 0;
+                requestAnimationFrame(heroFrame);
+              }
+            });
+          }
+        }
+
+        /* FAQ 手风琴 */
+        document.querySelectorAll(".qa").forEach(function (qa) {
+          var btn = qa.querySelector(".q");
+          btn.addEventListener("click", function () {
+            var open = qa.classList.contains("open");
+            document.querySelectorAll(".qa.open").forEach(function (o) {
+              o.classList.remove("open");
+              o.querySelector(".q").setAttribute("aria-expanded", "false");
+            });
+            if (!open) { qa.classList.add("open"); btn.setAttribute("aria-expanded", "true"); }
+          });
+        });
+      })();
+    </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"紫序 LilaShift","applicationCategory":"UtilitiesApplication","operatingSystem":"iOS 26.0","softwareVersion":"6.4.11-60000048","url":"https://fafa888.uk/","downloadUrl":"https://fafa888.uk/downloads/","author":{"@type":"Person","name":"紫序 LilaShift 开发者","url":"https://t.me/steam8871"},"image":"https://fafa888.uk/assets/lila-share.jpg","sameAs":["https://github.com/fafa888uk/LilaShift-3.0","https://t.me/LilaShiftUpdates"]}</script></body>
+</html>
