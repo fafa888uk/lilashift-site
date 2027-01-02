@@ -909,7 +909,7 @@
                   <span class="p-price">¥38<small>/月</small></span>
                   <span class="check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg></span>
                 </button>
-                <button class="plan sel" role="radio" aria-checked="true" data-name="家宽三网优化" data-price="58" data-cycle="/月">
+                <button class="plan" role="radio" aria-checked="false" data-name="家宽三网优化" data-price="58" data-cycle="/月">
                   <span class="p-main"><b>家宽三网优化 <i class="badge">推荐</i></b><span>日本、美国、英国的家庭宽带线路 · 260G 流量 · 移动联通电信都做了优化</span></span>
                   <span class="p-price">¥58<small>/月</small></span>
                   <span class="check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg></span>
@@ -961,7 +961,7 @@
               <h3>你的配置</h3>
               <div class="sub">要付多少，一项项列在下面</div>
               <div id="sumRows"></div>
-              <div class="sum-total"><span>合计</span><b>¥<span id="sumTotal">58</span></b></div>
+              <div class="sum-total"><span>合计</span><b>¥<span id="sumTotal">0</span></b></div>
               <a class="btn btn-primary" id="ctaBtn" href="https://install.fafa888.uk/">立即安装</a>
               <p class="sum-note" id="sumNote">安装走官网直装：证书签名无需令牌，<br />新设备凭邀请码登记一次即可。</p>
               <div class="sum-foot">
@@ -1271,7 +1271,7 @@
     <!-- 手机端底部常驻操作条 -->
     <div class="mobile-bar" id="mobileBar">
       <a class="btn btn-ghost" href="#plans">选购</a>
-      <span class="mbar-total" aria-hidden="true">合计<b id="mbarTotal">¥58</b></span>
+      <span class="mbar-total" aria-hidden="true">合计<b id="mbarTotal">¥0</b></span>
       <a class="btn btn-primary" id="mbarCta" href="https://install.fafa888.uk/">立即安装</a>
     </div>
 
@@ -1368,7 +1368,7 @@
         var ctaBtn = document.getElementById("ctaBtn");
         var sumNote = document.getElementById("sumNote");
         var defaultNote = sumNote.innerHTML;
-        var displayed = 58, tween = null;
+        var displayed = 0, tween = null;
 
         function currentTotal() {
           var t = 0;
@@ -1399,13 +1399,22 @@
         var certOnlyMode = false;
         function updateCta() {
           var certSel = document.getElementById("addonCert").classList.contains("sel");
-          certOnlyMode = certSel && !planSelected();
+          var hasPlan = planSelected();
+          certOnlyMode = certSel && !hasPlan;
+          var mc = document.getElementById("mbarCta");
           if (certOnlyMode) {
             ctaBtn.textContent = "单独购买证书";
+            /* 单买模式下物理摘掉安装地址：脚本异常或长按也不会跳去安装站 */
+            ctaBtn.removeAttribute("href");
+            if (mc) mc.removeAttribute("href");
             sumNote.innerHTML = "点按钮弹出群二维码，<br />扫码加群，找管理员买证书。";
           } else {
             ctaBtn.textContent = "立即安装";
-            sumNote.innerHTML = defaultNote;
+            ctaBtn.setAttribute("href", "https://install.fafa888.uk/");
+            if (mc) mc.setAttribute("href", "https://install.fafa888.uk/");
+            sumNote.innerHTML = (certSel && hasPlan)
+              ? defaultNote + "<br />只想单独买证书？再点一次已选的线路就能取消线路。"
+              : defaultNote;
           }
         }
 
@@ -1599,7 +1608,7 @@
             update();
           });
         });
-        renderRows(); updateCta();
+        update();
 
         /* ============ 首屏样机交互动画 ============
            桌面端鼠标移动 → 样机轻微 3D 倾斜（≤6°）+ 两枚浮标反向视差漂移与轻呼吸；
