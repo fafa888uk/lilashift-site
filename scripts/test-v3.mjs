@@ -115,18 +115,21 @@ const release=published.releases.find(r=>r.tag===published.latest.stable);
 // 官网下载钉版（data/download-pin.json）存在时，下载置顶应为钉版双包而非最新正式版。
 let downloadPin=null;try{downloadPin=json('data/download-pin.json');}catch{}
 const featuredAsset=downloadPin?downloadPin.full:release?.asset;
+// 正式版 Full 包同域镜像（data/download-mirror.json）存在且对得上正式版时，渲染出的下载地址应为镜像地址。
+let downloadMirror=null;try{downloadMirror=json('data/download-mirror.json');}catch{}
+const dlExpected=asset=>downloadMirror&&asset&&downloadMirror.tag===release?.tag&&downloadMirror.filename===asset.filename&&downloadMirror.url==='https://fafa888.uk/dl/'+asset.filename?downloadMirror.url:asset?.url;
 {
   const downloadsHtml=read('downloads/index.html');
-  assert.equal(downloadsHtml.match(/data-ipa href="([^"]+)"/)?.[1],featuredAsset?.url);
+  assert.equal(downloadsHtml.match(/data-ipa href="([^"]+)"/)?.[1],dlExpected(featuredAsset));
   if(release?.asset?.signing==='requires-resigning')assert.match(downloadsHtml,/需重新签名/);
   // 首页「下载 IPA」直达当前正式版 Full 包，链接必须跟发布数据走。
-  assert.ok(home.includes(`href="${featuredAsset?.url}">下载 IPA</a>`),'home download IPA links featured Full');
+  assert.ok(home.includes(`href="${dlExpected(featuredAsset)}">下载 IPA</a>`),'home download IPA links featured Full');
 }
 const downloads=read('downloads/index.html');
 const ipa=read('ipa/index.html');
 const ipaRel=published.releases.find(r=>r.tag===published.latest.stable),ipaVer=ipaRel.tag.replace(/^v/,'').split('-')[0],ipaPrev=published.releases.slice(published.releases.indexOf(ipaRel)+1).find(r=>!r.prerelease);
 for (const html of [ipa,downloads,read('tutorial/index.html')]) {
-  assert.equal(html.match(/<a href="([^"]+)" class="button primary" data-header-ipa>/)?.[1],ipaRel.asset.url,'header links to stable Full');
+  assert.equal(html.match(/<a href="([^"]+)" class="button primary" data-header-ipa>/)?.[1],dlExpected(ipaRel.asset),'header links to stable Full');
   assert.ok(ipaRel.asset.filename.startsWith('LilaShift_Full_') && ipaRel.asset.status==='verified');
 }
 // 首页页头主按钮走官网直装，「下载 IPA」直达正式版 Full 包（上一断言已钉链接）。
@@ -171,6 +174,8 @@ for(const [path,html] of htmlPages){
  for(const m of html.matchAll(/\s(?:href|src|poster|data-full)="([^"]+)"/g)){
   const url=new URL(m[1].replaceAll('&amp;','&'),`https://fafa888.uk/${path}`);
   if(url.origin!=='https://fafa888.uk')continue;
+  // 同域镜像包放在服务器同步目录之外，不进仓库，按 data/download-mirror.json 单独核对。
+  if(downloadMirror&&url.href===downloadMirror.url)continue;
   const dest=url.pathname.slice(1)+(url.pathname.endsWith('/')?'index.html':'');
   assert.ok(existsSync(new URL(dest,base)),`${path} → ${dest}`);
   if(!url.hash)continue;

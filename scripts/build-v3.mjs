@@ -44,6 +44,15 @@ if(downloadPin&&!(downloadPin.tag===stable?.tag&&Number.isSafeInteger(downloadPi
   throw new Error('data/download-pin.json 钉版数据与当前正式版不一致，拒绝构建');
 // 下载置顶对象：钉版时用钉版构建号与双包，其余页面（更新日志/OTA/教程）仍用 stable 真实数据。
 const featured=downloadPin?{...stable,build:downloadPin.build,asset:downloadPin.full,freeAsset:downloadPin.free}:stable;
+// 正式版 Full 包同域镜像（data/download-mirror.json，可选）：GitHub Release 直连在国内慢且易断，
+// 同一文件另在官网服务器同域直出加速（字节数与 SHA-256 与 Release 附件一致，上线前已在服务器核对）。
+// 只改渲染出的下载地址，发布数据仍以 GitHub 为准；镜像与当前正式版对不上时拒绝构建，避免挂错包。
+const downloadMirror = await load('data/download-mirror.json').catch(()=>null);
+if(downloadMirror&&!(downloadMirror.tag===stable?.tag&&downloadMirror.filename===stable?.asset?.filename
+  &&downloadMirror.url===site+'/dl/'+downloadMirror.filename))
+  throw new Error('data/download-mirror.json 与当前正式版不一致，拒绝构建');
+const mirrorUrlFor=r=>downloadMirror&&r?.tag===stable?.tag&&r?.asset?.filename===downloadMirror.filename&&r?.asset?.sha256===stable?.asset?.sha256?downloadMirror.url:null;
+const dlUrl=r=>mirrorUrlFor(r)??r?.asset?.url;
 // 正式版置顶：Aurora Stable 正式通道永远排第一，其余通道随后（用户 2026-12-13 定版）
 const channelOrder={'aurora-stable':0,'aurora-beta':1,stable:2,beta:3,nightly:4};
 const channels=[...catalog.ota.channels].sort((a,b)=>(channelOrder[a.id]??99)-(channelOrder[b.id]??99));
@@ -108,7 +117,7 @@ const freePack=verifiedDownload(featured)&&featured?.freeAsset?.status==='verifi
   &&featured.freeAsset.filename!==featured.asset.filename&&Number.isSafeInteger(featured.freeAsset.bytes)
   &&featured.freeAsset.bytes>0&&/^[a-f0-9]{64}$/.test(featured.freeAsset.sha256)?featured.freeAsset:null;
 const freeDownload=()=>freePack?'<a class="button secondary" data-ipa href="'+safe(freePack.url)+'">'+icon('down')+'下载 Free · '+size(freePack.bytes)+'</a>':'<span class="pack-unavailable">此构建暂无已校验的 Free 包</span>';
-const primaryDownload=()=>verifiedDownload(featured)?`<a class="button primary" data-ipa href="${safe(featured.asset.url)}">${icon('down')}下载 Full · ${size(featured.asset.bytes)}</a><p class="browser-tip" hidden role="status">请从右上角菜单选择「在浏览器中打开」，再下载 IPA。安装请使用符合要求的 iOS 设备。</p>`:'<span>暂无可下载的正式版</span>';
+const primaryDownload=()=>verifiedDownload(featured)?`<a class="button primary" data-ipa href="${safe(dlUrl(featured))}">${icon('down')}下载 Full · ${size(featured.asset.bytes)}</a><p class="browser-tip" hidden role="status">请从右上角菜单选择「在浏览器中打开」，再下载 IPA。安装请使用符合要求的 iOS 设备。</p>`:'<span>暂无可下载的正式版</span>';
 const qr=()=>`<a class="qr" href="${site}/"><img loading="lazy" width="132" height="132" src="/assets/site-qr.png" alt="打开紫序官网 fafa888.uk"><span>手机扫码打开官网</span></a>`;
 const present=presentation({e,a,btn,features:guide.features,stable,media,matrix,install,primaryDownload,freeDownload,telegram,qr,card,community:()=>community(true)});
 const learn=learning({guide,e,a,btn,copy,present,site,hub,groups,dev,installInfo:install,hasFree:Boolean(freePack)});
@@ -216,7 +225,7 @@ const packagePanel=(id,pack,desc,get)=>`<section id="${id}" class="package-choic
  ${pack?`<details class="verification"><summary>文件信息与 SHA-256 校验</summary>
  ${defs([['文件名',e(pack.filename)],['文件大小',e(pack.bytes)+' 字节'],['签名',e(packageInfo({asset:pack}))+tip('官网提供的是需重新签名的原包，要用你自己的证书签名后才能安装。重签会改变文件摘要，请在签名之前先核对下面的 SHA-256。')]])}
  <div class="hash"><code>${e(pack.sha256)}</code>${tip('SHA-256 是这个文件的指纹。下载后可用帮助页的本机校验工具算一遍，与这里一致，说明文件完整、没有被替换。')}</div>
- <div class="actions">${copy(pack.sha256,'复制 SHA-256')}${copy(pack.url,'复制下载地址')}${a('/help/#install-check','本机校验 →','text-link')}</div></details>`:`<div class="pack-info">${a('/tutorial/#download','查看包型与签名要求 →','text-link')}</div>`}
+ <div class="actions">${copy(pack.sha256,'复制 SHA-256')}${copy((downloadMirror&&pack.filename===downloadMirror.filename&&pack.sha256===stable?.asset?.sha256)?downloadMirror.url:pack.url,'复制下载地址')}${a('/help/#install-check','本机校验 →','text-link')}</div></details>`:`<div class="pack-info">${a('/tutorial/#download','查看包型与签名要求 →','text-link')}</div>`}
  </section>`;
 // 令牌助手单独展示，并校验仓库内文件。
 const tokenHelper={version:'1.0.5',filename:'LilaShiftTokenHelper-1.0.5-unsigned.ipa',bytes:151515,sha256:'0ad36ad826e4b6b52ffb4b75abd936e7a2b88e7724723dee1dc56a644ce74b58',url:'/assets/token-helper/LilaShiftTokenHelper-1.0.5-unsigned.ipa'};
@@ -241,7 +250,7 @@ const directInstallPanel=()=>`<section class="package-choice direct-install" ari
  <p>紫序软件免费。直装证书 58 元、质保一年（质保期内掉签免费补签）。健康数据等隐私权限由你在系统提示中选择。使用自己的证书请选下方「下载 IPA 自行签名」。</p>
  </section>`;
 // 下载 IPA 说明页（/ipa/）：保留安装方式说明，导航直达已校验的正式版 Full。先讲清自行签名的证书条件，再突出官网直装。
-const ipaRel=stable,ipaVer=ipaRel.tag.replace(/^v/,'').split('-')[0],ipaFileUrl=ipaRel.asset.url,ipaSize=(ipaRel.asset.bytes/1048576).toFixed(1);
+const ipaRel=stable,ipaVer=ipaRel.tag.replace(/^v/,'').split('-')[0],ipaFileUrl=ipaRel.asset.url,ipaSize=(ipaRel.asset.bytes/1048576).toFixed(1),ipaDlUrl=dlUrl(ipaRel);
 const ipaPage=()=>mast('下载 IPA','下载 IPA · 先选安装方式',`紫序 LilaShift 正式版 v${ipaVer}（构建 ${ipaRel.build}）Full 完整版。软件本身免费开源，安装需要证书签名，一共有两条路：用激活码在官网直装（推荐），或者下载 IPA 自己签名。下面挨个说清。`)+`
  <section class="section"><div class="package-choice direct-install">
  <h3>更省事的选择 · 证书直装 <span class="ipa-rec">推荐</span></h3>
@@ -258,8 +267,8 @@ const ipaPage=()=>mast('下载 IPA','下载 IPA · 先选安装方式',`紫序 L
  <section class="section"><div class="package-choice self-sign">
  <h3>IPA 自签版</h3>
  <p>这是给自签用户准备的 IPA 安装包。已经有证书的，下载这个文件，用自己的证书和签名工具签名后安装。提醒一句：证书必须是带完整权限的，权限不全，装上也用不了 VPN 等功能——下面两张卡说得更细。</p>
- <div class="ipa-filebar">${btn(ipaFileUrl,'下载 IPA 文件',true)}<ul class="ipa-badges"><li>版本 ${ipaVer}</li><li>构建 ${ipaRel.build}</li><li>约 ${ipaSize} MiB</li><li>支持 iOS 26.0–27.4 Beta</li></ul></div>
- <p class="ipa-next">签名前，先看下面两张卡，确认你的证书合不合格。</p>
+ <div class="ipa-filebar">${btn(ipaDlUrl,'下载 IPA 文件',true)}<ul class="ipa-badges"><li>版本 ${ipaVer}</li><li>构建 ${ipaRel.build}</li><li>约 ${ipaSize} MiB</li><li>支持 iOS 26.0–27.4 Beta</li></ul></div>
+ <p class="ipa-next">签名前，先看下面两张卡，确认你的证书合不合格。本站直下不畅时，可改用 ${a(ipaFileUrl,'GitHub 备用下载 →','text-link')}，是同一文件，SHA-256 一致。</p>
  </div></section>
  <section class="section">${sectionTitle('SIGNING','签名前，先确认你的证书')}
  <div class="grid two">
@@ -341,7 +350,7 @@ const siteHeader=path=>`<header class="top glass"><div class="nav-shell wrap">
   <button type="button" class="icon toggle" aria-label="打开导航" aria-expanded="false" aria-controls="main-nav">${icon('menu')}${icon('close')}</button>
   <nav id="main-nav" aria-label="主导航">${nav.map(n=>navLink(path,n)).join('')}<details class="extra-nav"><summary>更多 ${icon('chevron')}</summary><div>${moreNav.map(n=>navLink(path,n)).join('')}</div></details></nav>
   <div class="nav-actions"><button class="icon mode" data-mode type="button" aria-label="切换外观" hidden>${icon('sun')}${icon('moon')}</button><a href="${hub}" class="icon github" aria-label="GitHub 项目"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.9 2.7 1.4 3.4 1.1.1-.7.4-1.2.8-1.5-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.5 4.7 18.5 5 18.5 5c.7 1.6.3 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .5Z"/></svg></a>
-   <a href="${verifiedDownload(ipaRel) && /^LilaShift_Full_/.test(ipaRel.asset.filename) ? safe(ipaFileUrl) : '/ipa/'}" class="button primary" data-header-ipa>下载 IPA</a></div></div></header>`;
+   <a href="${verifiedDownload(ipaRel) && /^LilaShift_Full_/.test(ipaRel.asset.filename) ? safe(ipaDlUrl) : '/ipa/'}" class="button primary" data-header-ipa>下载 IPA</a></div></div></header>`;
 const footer=()=>`<footer><div class="wrap footer-inner"><div>${brand}<p>独立开源项目 · 与 Apple Inc. 无关联</p><a class="text-link" href="/">fafa888.uk</a></div>
  ${[
   ['产品',[['/experience/','产品体验'],['/guide/','功能中心'],['/downloads/','下载中心'],['/tutorial/','使用教程'],['/compatibility/','兼容性']]],

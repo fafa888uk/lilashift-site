@@ -4,7 +4,7 @@
 
 [![紫序官网与 iPhone 真机画面，点击查看分段录屏](assets/lila-share.jpg)](https://fafa888.uk/experience/)
 
-这里维护紫序 LilaShift 的教程、真机录屏和版本信息。安装包由 [LilaShift-3.0 Releases](https://github.com/fafa888uk/LilaShift-3.0/releases) 提供，网站只展示下载信息，不存放 IPA。
+这里维护紫序 LilaShift 的教程、真机录屏和版本信息。安装包由 [LilaShift-3.0 Releases](https://github.com/fafa888uk/LilaShift-3.0/releases) 提供；当前正式版 Full 包另在官网服务器同域镜像一份加速下载（`/dl/` 路径，同一文件、同一 SHA-256，配置见 `data/download-mirror.json`，文件放在服务器同步目录之外，不进仓库）。
 
 - **第一次安装**　先查 [设备兼容性](https://fafa888.uk/compatibility/)，再选包。核对时看构建号和文件名，Free 与 Full 不一定同时更新。
 - **找一个功能**　在 [手册](https://fafa888.uk/guide/) 输入名称，或看 [真机演示](https://fafa888.uk/experience/) 找入口。录屏和教程分别标明对应的构建。
