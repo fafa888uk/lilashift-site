@@ -241,7 +241,7 @@ const directInstallPanel=()=>`<section class="package-choice direct-install" ari
  <p>紫序软件免费。直装证书 58 元、质保一年（质保期内掉签免费补签）。健康数据等隐私权限由你在系统提示中选择。使用自己的证书请选下方「下载 IPA 自行签名」。</p>
  </section>`;
 // 下载 IPA 说明页（/ipa/）：保留安装方式说明，导航直达已校验的正式版 Full。先讲清自行签名的证书条件，再突出官网直装。
-const ipaRel=stable,ipaVer=ipaRel.tag.replace(/^v/,'').split('-')[0],ipaFileUrl=ipaRel.asset.url,ipaSize=(ipaRel.asset.bytes/1e6).toFixed(1);
+const ipaRel=stable,ipaVer=ipaRel.tag.replace(/^v/,'').split('-')[0],ipaFileUrl=ipaRel.asset.url,ipaSize=(ipaRel.asset.bytes/1048576).toFixed(1);
 const ipaPage=()=>mast('下载 IPA','下载 IPA · 先选安装方式',`紫序 LilaShift 正式版 v${ipaVer}（构建 ${ipaRel.build}）Full 完整版。软件本身免费开源，安装需要证书签名，一共有两条路：用激活码在官网直装（推荐），或者下载 IPA 自己签名。下面挨个说清。`)+`
  <section class="section"><div class="package-choice direct-install">
  <h3>更省事的选择 · 证书直装 <span class="ipa-rec">推荐</span></h3>
@@ -258,7 +258,7 @@ const ipaPage=()=>mast('下载 IPA','下载 IPA · 先选安装方式',`紫序 L
  <section class="section"><div class="package-choice self-sign">
  <h3>IPA 自签版</h3>
  <p>这是给自签用户准备的 IPA 安装包。已经有证书的，下载这个文件，用自己的证书和签名工具签名后安装。提醒一句：证书必须是带完整权限的，权限不全，装上也用不了 VPN 等功能——下面两张卡说得更细。</p>
- <div class="ipa-filebar">${btn(ipaFileUrl,'下载 IPA 文件',true)}<ul class="ipa-badges"><li>版本 ${ipaVer}</li><li>构建 ${ipaRel.build}</li><li>约 ${ipaSize} MB</li><li>支持 iOS 26.0–27.4 Beta</li></ul></div>
+ <div class="ipa-filebar">${btn(ipaFileUrl,'下载 IPA 文件',true)}<ul class="ipa-badges"><li>版本 ${ipaVer}</li><li>构建 ${ipaRel.build}</li><li>约 ${ipaSize} MiB</li><li>支持 iOS 26.0–27.4 Beta</li></ul></div>
  <p class="ipa-next">签名前，先看下面两张卡，确认你的证书合不合格。</p>
  </div></section>
  <section class="section">${sectionTitle('SIGNING','签名前，先确认你的证书')}
@@ -355,7 +355,7 @@ const routes={
   '/tutorial/':['使用教程与安装指南','从 Full 和 Free 安装、首次备份到每项功能的入口、操作、验证和恢复，按步骤学习使用紫序。',learn.tutorial],
   '/ota/':['OTA 更新中心','查看紫序 Ed25519 验证的 OTA 通道、构建、SHA-256 和最近同步状态。',ota],
   '/experience/':['产品体验与真机演示',`通过 ${media.captures[0].device} 的五个真机界面和八段操作演示，了解紫序首页、工具、网络、创作与配置备份。`,present.experience],
-  '/guide/':['功能中心',`按分类、名称或状态查找 ${catalogCount} 项紫序功能，查看使用条件、功能入口和验证记录。`,()=>mast('功能目录','功能中心',`当前版紫序${fullSupport}。按名称、别名或状态查找 ${groups.length} 类功能。目录基于紫序 ${guide.sourceVersion}。`)+guidePanel()+`<section class="section" id="old-entries"><h2>已移除的入口</h2><p>以下 ${guide.archived.length} 项已移出当前目录，原链接仍可查看历史说明。</p><div class="related">${guide.archived.map(f=>`<a id="feature-${f.route}" href="/features/${f.route}/">${e(f.title)}</a>`).join('')}</div></section>`],
+  '/guide/':['功能中心',`按分类、名称或状态查找 ${catalogCount} 项紫序功能，查看使用条件、功能入口和验证记录。`,()=>mast('功能目录','功能中心',`当前版紫序${fullSupport}。按名称、别名或状态查找 ${groups.length} 类功能。目录按功能目录快照整理，逐项条目均标注来源与验证状态。`)+guidePanel()+`<section class="section" id="old-entries"><h2>已移除的入口</h2><p>以下 ${guide.archived.length} 项已移出当前目录，原链接仍可查看历史说明。</p><div class="related">${guide.archived.map(f=>`<a id="feature-${f.route}" href="/features/${f.route}/">${e(f.title)}</a>`).join('')}</div></section>`],
   '/downloads/':['下载中心与 IPA 校验',`当前版紫序${fullSupport}。查看紫序 ${featured?.tag??''} 构建号、Full 与 Free 可用状态、签名要求、SHA-256、历史版本和 OTA 推送记录。`,downloads],
   '/ipa/':['下载 IPA · 先选安装方式',`下载紫序 LilaShift 正式版 v${ipaVer}（构建 ${ipaRel.build}）Full 完整版 IPA，确认证书权限后用签名工具自行签名安装，或改走官网证书直装。`,ipaPage],
   '/changelog/':['更新日志','查看紫序公开版本和 Aurora 测试版的更新记录。',changelog],
@@ -380,7 +380,7 @@ for(const [old,path] of aliases){
 const shell=(path,title,desc,content)=>{const canonical=aliases.get(path)||path;const visual=path==='/'||path==='/experience/';return `<!doctype html><html lang="zh-CN"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>${e(path==='/'?title:title+' ｜ 紫序 LilaShift')}</title><meta name="description" content="${e(desc)}">
-  <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f6f6f4">
+  <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f1edfb">
 <meta property="og:type" content="website"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="紫序 LilaShift">
   <meta property="og:title" content="${e(title)}"><meta property="og:description" content="${e(desc)}"><meta property="og:url" content="${site+canonical}">
   <meta property="og:image" content="${site}/assets/lila-share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="紫序 LilaShift · iPhone 与 iPad 开源工具箱"><meta name="twitter:card" content="summary_large_image">

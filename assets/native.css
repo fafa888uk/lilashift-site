@@ -167,7 +167,7 @@ footer{background:var(--solid);border-top:var(--hair)}
  .hero:before{inset:24% 0 0;background-position:80% center;mask-image:linear-gradient(transparent,#000 42%,#000 77%,transparent)}
  .hero-grid{display:flex;flex-direction:column;align-items:stretch;gap:18px;padding-block:28px 32px}
  .hero .kicker{margin-inline:auto;font-size:13px}
- .hero h1{font-size:clamp(32px,10.4vw,56px);padding-left:0;margin-top:18px}
+ .hero h1{font-size:clamp(30px,9.2vw,34px);padding-left:0;margin-top:18px}
  .hero h1 span{display:inline-block;transform:translateX(.22em)}
  .hero-copy .lead{max-width:26em;font-size:clamp(14px,3.8vw,17px);line-height:1.7;margin:16px auto 0;text-wrap:balance}
   .hero .lead br{display:initial}
@@ -794,7 +794,7 @@ footer{background:var(--solid);border-top:var(--hair)}
 @media(max-width:640px){
  [data-page=ipa] .mast{padding-top:14px;padding-bottom:6px}
  [data-page=ipa] .mast .eyebrow{margin-bottom:8px}
- [data-page=ipa] .mast h1{font-size:30px;line-height:1.15}
+ [data-page=ipa] .mast h1{font-size:34px;line-height:1.2}
  [data-page=ipa] .mast>p:last-of-type{margin-top:8px;font-size:15px;line-height:1.55}
  [data-page=ipa] .inner .section{margin-block:18px}
  [data-page=ipa] .direct-install{padding:15px 16px}

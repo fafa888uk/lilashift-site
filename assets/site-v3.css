@@ -1,8 +1,8 @@
 /* Shared typography, page structure and controls */
 @font-face{font-family:Geist;src:url(./geist-latin-wght-normal-BgDaEnEv.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{
- --paper:#f6f6f4;--ink:#151517;--blue:#80510f;--sub:#46474b;--muted:#62636a;--line:#17191e19;
- --lavender:#f6f0e4;--glass:rgb(255 255 255 / 72%);--solid:#fff;--blur:blur(22px) saturate(145%);
+ --paper:#f1edfb;--bg:#f1edfb;--accent:#5f3df0;--ink:#221a3d;--blue:#5f3df0;--sub:#5d5480;--muted:#62636a;--line:#17191e19;
+ --lavender:#e9e2fa;--glass:rgb(255 255 255 / 72%);--solid:#fff;--blur:blur(22px) saturate(145%);
  --shallow:0 5px 25px -8px #26293610,inset 0 1px #fffc;--elevation:0 18px 44px -14px #27293835,0 3px 10px #3838550c;
  --overlay:20;--bar:10;--base:1rem;--body-line:1.65;--safe:env(safe-area-inset-top,0px);--bottom:env(safe-area-inset-bottom,0px);
  --white:#fff;--silver:#E9ECF0;--graphite:#12141A;--link:var(--blue);--hair:1px solid var(--line);
@@ -24,7 +24,7 @@ button,summary,select{cursor:pointer}
 img,video{display:block;max-width:100%;height:auto}
 h1,h2,h3,summary,dt,dd,code,p,li,.button,.text-link,small,td,th{overflow-wrap:anywhere}
 h1,h2,h3{font-weight:710;line-height:1.17;letter-spacing:-.032em;text-wrap:balance}
-h1{font-size:clamp(44px,5.6vw,80px)}
+h1{font-size:clamp(40px,4.8vw,56px)}
 h2{font-size:clamp(32px,3.7vw,54px)}
 h3{font-size:clamp(21px,1.75vw,26px)}
 p,li,dd{color:var(--sub)}
@@ -38,6 +38,9 @@ ul,ol{padding-left:1.5em}
 html{scroll-padding-bottom:var(--bottom)}
 body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
 button:active,.button:active,.tool:active,.overview-link:active{transform:scale(.985);filter:brightness(.97)}
+/* 说明钮视觉 20px，点击区用透明伪元素外扩到 44px（与 showcase.css 同口径，生成页全局生效） */
+.tip{position:relative}
+.tip:before{content:"";position:absolute;inset:-12px}
 .glass{background:var(--solid);box-shadow:var(--shallow);border:1px solid #dde2ec}
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
  .glass{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
@@ -257,7 +260,7 @@ footer{background:#eef1f6;border-top:var(--hair);padding-bottom:var(--bottom)}
  .guide-controls{grid-template-columns:1fr 1fr}
  .guide-field:first-child{grid-column:1/-1}
  .inner .mast{padding-block:40px 32px}
- .mast h1{font-size:clamp(33px,8.8vw,48px);text-wrap:pretty}
+ .mast h1{font-size:clamp(30px,8.8vw,34px);text-wrap:pretty}
  .timeline summary{flex-wrap:wrap}
  .compare th,.compare td{padding:9px 4px;font-size:13px}
 }
@@ -271,7 +274,7 @@ footer{background:#eef1f6;border-top:var(--hair);padding-bottom:var(--bottom)}
  .facts>div{display:block}
  .facts dt{margin-bottom:5px}
  .guide-controls{display:grid;gap:0}
- .detail .mast h1{font-size:clamp(27px,7.25vw,39px);text-wrap:pretty}
+ .detail .mast h1{font-size:clamp(27px,7.25vw,34px);text-wrap:pretty}
  .guide-field+.guide-field{margin-top:12px}
  .guide-meta{gap:10px}
  .guide-meta p{width:100%}

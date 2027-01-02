@@ -90,7 +90,7 @@ assert.deepEqual([...experience.matchAll(/id="tab-([^"]+)"/g)].map(m=>m[1]),['ho
 assert.ok(!/id="tab-/.test(home));
 const order=['top','features','tools','plans','prices','steps','policy','faq','thanks','closing'].map(id=>home.indexOf(`id="${id}"`));
 assert.ok(order.every((v,i)=>v>=0&&(!i||v>order[i-1])),'home section order');
-for(const k of ['国行 iPhone，也能开 AI、用 eSIM','立即安装','下载 IPA','常用工具','全部 132 项功能','证书能单独买','单独购买证书','证书签名无需令牌','支持 iOS 26.0 – 27.4 Beta'])assert.ok(home.replace(/<[^>]*>/g,'').includes(k),k);
+for(const k of ['国行 iPhone，也能开 AI、用 eSIM','立即安装','下载 IPA','常用工具','全部 122 项功能','证书能单独买','单独购买证书','证书签名无需令牌','支持 iOS 26.0 – 27.4 Beta'])assert.ok(home.replace(/<[^>]*>/g,'').includes(k),k);
 // 兼容性自查不在首页内嵌，改链到 /compatibility/（检查器本体在该页断言）。
 assert.ok(home.includes('href="https://fafa888.uk/compatibility/"')&&home.includes('查我的 iPhone 能不能用'),'home links compatibility checker');
 for(const html of [home,read('ota/index.html'),read('changelog/index.html')])assert.doesNotMatch(html,/CI 验证结论|XCTest|真机验收|占位桩|装包管线/);
@@ -131,7 +131,7 @@ for (const html of [ipa,downloads,read('tutorial/index.html')]) {
 }
 // 首页页头主按钮走官网直装，「下载 IPA」直达正式版 Full 包（上一断言已钉链接）。
 assert.ok(home.includes('href="https://install.fafa888.uk/">立即安装</a>'),'home header direct install');
-for(const text of ['下载 IPA · 先选安装方式',`紫序 LilaShift 正式版 v${ipaVer}（构建 ${ipaRel.build}）Full 完整版。软件本身免费开源，安装需要证书签名，一共有两条路：用激活码在官网直装（推荐），或者下载 IPA 自己签名。下面挨个说清。`,'签名前，先确认你的证书','带完整权限的证书（包含 VPN 隧道权限）','证书 58 元，质保一年，掉签免费补签','更省事的选择 · 证书直装','输入激活码，当场签名安装——不用电脑、不用签名工具、不用自己准备证书。','签名完成后，展开「本次签名权限」查看核对结果。直接安装即可，无需另行导入证书。','后续版本更新直接在官网直装页装新版，不需要再用签名工具导入。','配套证书质保一年，掉签免费补签。','IPA 自签版','这是给自签用户准备的 IPA 安装包。已经有证书的，下载这个文件，用自己的证书和签名工具签名后安装。提醒一句：证书必须是带完整权限的，权限不全，装上也用不了 VPN 等功能——下面两张卡说得更细。','签名前，先看下面两张卡，确认你的证书合不合格。',`版本 ${ipaVer}`,`构建 ${ipaRel.build}`,`约 ${(ipaRel.asset.bytes/1e6).toFixed(1)} MB`,'支持 iOS 26.0–27.4 Beta'])assert.ok(ipa.replace(/<[^>]*>/g,'').includes(text),'ipa page copy: '+text);
+for(const text of ['下载 IPA · 先选安装方式',`紫序 LilaShift 正式版 v${ipaVer}（构建 ${ipaRel.build}）Full 完整版。软件本身免费开源，安装需要证书签名，一共有两条路：用激活码在官网直装（推荐），或者下载 IPA 自己签名。下面挨个说清。`,'签名前，先确认你的证书','带完整权限的证书（包含 VPN 隧道权限）','证书 58 元，质保一年，掉签免费补签','更省事的选择 · 证书直装','输入激活码，当场签名安装——不用电脑、不用签名工具、不用自己准备证书。','签名完成后，展开「本次签名权限」查看核对结果。直接安装即可，无需另行导入证书。','后续版本更新直接在官网直装页装新版，不需要再用签名工具导入。','配套证书质保一年，掉签免费补签。','IPA 自签版','这是给自签用户准备的 IPA 安装包。已经有证书的，下载这个文件，用自己的证书和签名工具签名后安装。提醒一句：证书必须是带完整权限的，权限不全，装上也用不了 VPN 等功能——下面两张卡说得更细。','签名前，先看下面两张卡，确认你的证书合不合格。',`版本 ${ipaVer}`,`构建 ${ipaRel.build}`,`约 ${(ipaRel.asset.bytes/1048576).toFixed(1)} MiB`,'支持 iOS 26.0–27.4 Beta'])assert.ok(ipa.replace(/<[^>]*>/g,'').includes(text),'ipa page copy: '+text);
 assert.ok(!/装上即带全权限|权限一次签全/.test(ipa),'avoid promising device consent');
 assert.ok(!ipa.includes('下载 IPA · 自行签名安装')&&!ipa.includes('打开直装页输入激活码'),'ipa page old headline and merged point removed');
 assert.ok(!ipa.includes(String(ipaPrev.build))&&!ipa.includes(ipaPrev.tag),'ipa page carries no previous-release version strings');
@@ -167,7 +167,7 @@ for(const [path,html] of htmlPages){
  assert.equal(ids.length,new Set(ids).size,'Duplicate ID on '+path);
  assert.equal((html.match(/<h1[\s>]/g)||[]).length,1);
  // 首页为浅紫底手工页，主题色与生成页分开钉。
- assert.ok(html.includes(path==='index.html'?'content="#f1edfb"':'content="#f6f6f4"')&&!html.includes('theme-v3.js'),path+' theme color');
+ assert.ok(html.includes('content="#f1edfb"')&&!html.includes('theme-v3.js'),path+' theme color');
  for(const m of html.matchAll(/\s(?:href|src|poster|data-full)="([^"]+)"/g)){
   const url=new URL(m[1].replaceAll('&amp;','&'),`https://fafa888.uk/${path}`);
   if(url.origin!=='https://fafa888.uk')continue;
