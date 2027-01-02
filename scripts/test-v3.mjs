@@ -41,10 +41,20 @@ for(const p of pages){
  }
 }
 const home=read('index.html');
-// Aurora Web 3.0 IA: home carries the story acts and entry anchors only;
-// the full manual lives on /guide/ (count asserted there at full strength).
-for(const anchor of ['features','help','signing','versions','highlights','intelligence','esim','network','engine','tools','create','security','app-preview'])assert.ok(home.includes('id="'+anchor+'"'),'home anchor '+anchor);
-assert.deepEqual([...home.matchAll(/ data-story-module="([^"]+)"/g)].map(x=>x[1]),['intelligence','esim','create']);
+// 改版后首页为手工维护的单页选购漏斗（生成器跳过 '/'），锚点与硬信息按实页面钉死；
+// 完整功能目录仍在 /guide/（数量在那边全强度断言）。
+for(const anchor of ['top','features','tools','plans','prices','steps','policy','faq','thanks','closing'])assert.ok(home.includes('id="'+anchor+'"'),'home anchor '+anchor);
+assert.ok(!home.includes('上游'),'home must not mention supplier wording');
+for(const [name,price] of [['机房宽带','38'],['家宽三网优化','58'],['多国多线家宽','98'],['直达服务器独享','218']])
+ assert.ok(home.includes(`data-name="${name}" data-price="${price}"`),'home plan price '+name+' '+price);
+assert.match(home,/id="addonCert"[^>]*data-price="58" data-cycle="\/年"/,'home certificate addon 58/year');
+assert.ok(home.includes('可单独买')&&home.includes('证书能单独买'),'home certificate sold separately');
+assert.match(home,/id="addonEsim"[^>]*data-name="英国 eSIM 开卡" data-price="260"/,'home UK eSIM addon 260');
+for(const wx of ['Thisisones22','zhouzhipeng189'])assert.ok(home.includes(wx),'home admin wechat '+wx);
+for(const id of ['planList','sumRows','sumTotal','ctaBtn','mobileBar','mbarTotal','mbarCta'])
+ assert.ok(home.includes('id="'+id+'"'),'home configurator hook '+id);
+assert.ok(home.includes('https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js')&&home.includes('new Lenis({'),'home lenis smooth scroll wired');
+assert.ok(home.includes('href="https://install.fafa888.uk/"'),'home direct install entry');
 assert.ok(!home.includes('data-story-stage')&&!home.includes('data-rail')&&!home.includes('data-app-tour'),'no sticky stage / rail / tab tour on home');
 for(const [id,group] of Object.entries({stable:'stable','aurora-stable':'stable',beta:'beta','aurora-beta':'beta',nightly:'nightly'})){
  assert.equal(channelGroup(id),group);
@@ -78,10 +88,11 @@ assert.ok(existsSync(new URL('assets/vendor/LICENSE-LilaShift.txt',base)));
 const experience=read('experience/index.html');
 assert.deepEqual([...experience.matchAll(/id="tab-([^"]+)"/g)].map(m=>m[1]),['home','tools','network','studio','profile']);
 assert.ok(!/id="tab-/.test(home));
-const order=['brand','highlights','versions','topics','intelligence','esim','create','tools','app-preview','video','compatibility','getting-started','help','community','sponsors'].map(id=>home.indexOf(`id="${id}"`));
-assert.ok(order.every((v,i)=>v>=0&&(!i||v>order[i-1])));
-for(const k of ['让 iPhone 操作更清晰，更简单。','iPhone 与 iPad 的开源工具箱','立即安装','观看真机演示','快速入口','智能预设与系统服务','从配置到蜂窝联网','更换应用启动图','真机演示，按章节观看'])assert.ok(home.replace(/<[^>]*>/g,'').includes(k),k);
-for(const id of ['device','ios','region','feature'])assert.ok(home.includes(`id="compat-${id}"`));
+const order=['top','features','tools','plans','prices','steps','policy','faq','thanks','closing'].map(id=>home.indexOf(`id="${id}"`));
+assert.ok(order.every((v,i)=>v>=0&&(!i||v>order[i-1])),'home section order');
+for(const k of ['国行 iPhone，也能开 AI、用 eSIM','立即安装','下载 IPA','常用工具','全部 132 项功能','证书能单独买','单独购买证书','证书签名无需令牌','支持 iOS 26.0 – 27.4 Beta'])assert.ok(home.replace(/<[^>]*>/g,'').includes(k),k);
+// 兼容性自查不在首页内嵌，改链到 /compatibility/（检查器本体在该页断言）。
+assert.ok(home.includes('href="https://fafa888.uk/compatibility/"')&&home.includes('查我的 iPhone 能不能用'),'home links compatibility checker');
 for(const html of [home,read('ota/index.html'),read('changelog/index.html')])assert.doesNotMatch(html,/CI 验证结论|XCTest|真机验收|占位桩|装包管线/);
 assert.ok(read('manual/index.html').includes('href="/guide/"'));
 for(const text of ['自备证书','电脑和自己的 Apple ID','Apple ID 密码'])assert.ok(read('help/index.html').includes(text));
@@ -90,9 +101,11 @@ const {from,through}=matrix.fullSupport;
 for(const version of [from,through])assert.match(version,/^\d{1,2}\.\d{1,2}$/);
 const supportLabel=`全面支持 iOS ${from}–${through}`;
 assert.ok(matrix.scope.includes(supportLabel));
-for(const path of ['index.html','downloads/index.html','compatibility/index.html','tutorial/index.html','guide/index.html','help/index.html','features/0/index.html']){
+for(const path of ['downloads/index.html','compatibility/index.html','tutorial/index.html','guide/index.html','help/index.html','features/0/index.html']){
   assert.ok(read(path).includes(supportLabel),path+' missing '+supportLabel);
 }
+// 首页口径为全支持范围文案，与生成页的矩阵标签分开钉。
+assert.ok(home.includes('全面支持 iOS 26.0–27.4'),'home support range copy');
 for(const r of matrix.records){
   assert.ok(['device','ios','region','feature','source','date','version','build','result'].every(key=>r[key]));
   assert.match(r.ios,/^\d+\.\d+(\.\d+)?$/);
@@ -102,17 +115,22 @@ const release=published.releases.find(r=>r.tag===published.latest.stable);
 // 官网下载钉版（data/download-pin.json）存在时，下载置顶应为钉版双包而非最新正式版。
 let downloadPin=null;try{downloadPin=json('data/download-pin.json');}catch{}
 const featuredAsset=downloadPin?downloadPin.full:release?.asset;
-for(const html of [home,read('downloads/index.html')]){
-  assert.equal(html.match(/data-ipa href="([^"]+)"/)?.[1],featuredAsset?.url);
-  if(release?.asset?.signing==='requires-resigning')assert.match(html,/需重新签名/);
+{
+  const downloadsHtml=read('downloads/index.html');
+  assert.equal(downloadsHtml.match(/data-ipa href="([^"]+)"/)?.[1],featuredAsset?.url);
+  if(release?.asset?.signing==='requires-resigning')assert.match(downloadsHtml,/需重新签名/);
+  // 首页「下载 IPA」直达当前正式版 Full 包，链接必须跟发布数据走。
+  assert.ok(home.includes(`href="${featuredAsset?.url}">下载 IPA</a>`),'home download IPA links featured Full');
 }
 const downloads=read('downloads/index.html');
 const ipa=read('ipa/index.html');
 const ipaRel=published.releases.find(r=>r.tag===published.latest.stable),ipaVer=ipaRel.tag.replace(/^v/,'').split('-')[0],ipaPrev=published.releases.slice(published.releases.indexOf(ipaRel)+1).find(r=>!r.prerelease);
-for (const html of [home,ipa,downloads,read('tutorial/index.html')]) {
+for (const html of [ipa,downloads,read('tutorial/index.html')]) {
   assert.equal(html.match(/<a href="([^"]+)" class="button primary" data-header-ipa>/)?.[1],ipaRel.asset.url,'header links to stable Full');
   assert.ok(ipaRel.asset.filename.startsWith('LilaShift_Full_') && ipaRel.asset.status==='verified');
 }
+// 首页页头主按钮走官网直装，「下载 IPA」直达正式版 Full 包（上一断言已钉链接）。
+assert.ok(home.includes('href="https://install.fafa888.uk/">立即安装</a>'),'home header direct install');
 for(const text of ['下载 IPA · 先选安装方式',`紫序 LilaShift 正式版 v${ipaVer}（构建 ${ipaRel.build}）Full 完整版。软件本身免费开源，安装需要证书签名，一共有两条路：用激活码在官网直装（推荐），或者下载 IPA 自己签名。下面挨个说清。`,'签名前，先确认你的证书','带完整权限的证书（包含 VPN 隧道权限）','证书 58 元，质保一年，掉签免费补签','更省事的选择 · 证书直装','输入激活码，当场签名安装——不用电脑、不用签名工具、不用自己准备证书。','签名完成后，展开「本次签名权限」查看核对结果。直接安装即可，无需另行导入证书。','后续版本更新直接在官网直装页装新版，不需要再用签名工具导入。','配套证书质保一年，掉签免费补签。','IPA 自签版','这是给自签用户准备的 IPA 安装包。已经有证书的，下载这个文件，用自己的证书和签名工具签名后安装。提醒一句：证书必须是带完整权限的，权限不全，装上也用不了 VPN 等功能——下面两张卡说得更细。','签名前，先看下面两张卡，确认你的证书合不合格。',`版本 ${ipaVer}`,`构建 ${ipaRel.build}`,`约 ${(ipaRel.asset.bytes/1e6).toFixed(1)} MB`,'支持 iOS 26.0–27.4 Beta'])assert.ok(ipa.replace(/<[^>]*>/g,'').includes(text),'ipa page copy: '+text);
 assert.ok(!/装上即带全权限|权限一次签全/.test(ipa),'avoid promising device consent');
 assert.ok(!ipa.includes('下载 IPA · 自行签名安装')&&!ipa.includes('打开直装页输入激活码'),'ipa page old headline and merged point removed');
@@ -148,7 +166,8 @@ for(const [path,html] of htmlPages){
  const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
  assert.equal(ids.length,new Set(ids).size,'Duplicate ID on '+path);
  assert.equal((html.match(/<h1[\s>]/g)||[]).length,1);
- assert.ok(html.includes('content="#f6f6f4"')&&!html.includes('theme-v3.js'));
+ // 首页为浅紫底手工页，主题色与生成页分开钉。
+ assert.ok(html.includes(path==='index.html'?'content="#f1edfb"':'content="#f6f6f4"')&&!html.includes('theme-v3.js'),path+' theme color');
  for(const m of html.matchAll(/\s(?:href|src|poster|data-full)="([^"]+)"/g)){
   const url=new URL(m[1].replaceAll('&amp;','&'),`https://fafa888.uk/${path}`);
   if(url.origin!=='https://fafa888.uk')continue;
@@ -176,7 +195,8 @@ console.log(`Verified ${files.length} generated documents, release destinations,
    const html=read(page);
    assert.ok(html.includes('rel="manifest"'),page+' manifest link');
    assert.ok(html.includes('apple-touch-icon'),page+' touch icon');
-   assert.ok(html.includes('/assets/aurora-4.1.css'),page+' 4.1 css');
+   // 首页样式内联，不引生成页的 aurora 样式包。
+   if(page!=='index.html')assert.ok(html.includes('/assets/aurora-4.1.css'),page+' 4.1 css');
  }
  assert.ok(!read('guide/index.html').includes('experience-v3.css'),'guide must not ship experience css');
  assert.ok(!read('features/0/index.html').includes('experience-v3.js'),'feature page must not ship experience js');
@@ -228,20 +248,22 @@ console.log(`Verified ${files.length} generated documents, release destinations,
  }
  assert.equal(new Set([...map.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1])).size,files.length-3);
  assert.ok(!tutorial.includes('小曦'));
- assert.equal((home.match(/data-preview="/g)||[]).length,5);
- assert.equal((home.match(/data-jump-time="/g)||[]).length,8);
- assert.ok(home.includes('kind="captions"')&&read('assets/native-tour.vtt').startsWith('WEBVTT'));
- for(const path of ['index.html','downloads/index.html','help/index.html']){
+ // 真机演示不在首页，章节跳转与字幕断言落在体验页。
+ assert.equal((experience.match(/data-jump-time="/g)||[]).length,8);
+ assert.ok(experience.includes('kind="captions"')&&read('assets/native-tour.vtt').startsWith('WEBVTT'));
+ for(const path of ['downloads/index.html','help/index.html']){
    const doc=read(path);
    const featuredFree=downloadPin?downloadPin.free:release?.freeAsset;
    if(featuredFree?.status==='verified'&&featuredAsset?.status==='verified'){
      assert.ok(doc.includes('data-ipa href="'+featuredFree.url+'"'),path+' Free');
-     if(path!=='index.html')assert.ok(doc.includes(featuredFree.sha256));
+     assert.ok(doc.includes(featuredFree.sha256));
    }else {
      assert.doesNotMatch(doc,/data-ipa href="[^"]*_Free_/);
      assert.ok(doc.includes('此构建暂无已校验的 Free 包'));
    }
  }
+ // 首页只放正式版 Full 直达，不挂 Free 包链接。
+ assert.doesNotMatch(home,/href="[^"]*_Free_[^"]*\.ipa"/,'home carries no Free package link');
  const sample={status:'released',tag:'v5.8.0',build:58000047,asset:{filename:'LilaShift_Full_5.8.0_58000047_unsigned.ipa'}};
  const name='LilaShift_Free_5.8.0_58000047_unsigned.ipa';
  const pkg={name,id:9,size:10,state:'uploaded',digest:'sha256:'+'a'.repeat(64),browser_download_url:'https://github.com/fafa888uk/LilaShift-3.0/releases/download/v5.8.0/'+name};
@@ -263,16 +285,19 @@ console.log('V3 routes, legacy anchors, metadata, guide count, and fail-closed r
   assert.ok(popupJs.includes("lilashift_community_popup_seen"),'popup seen key');
   assert.ok(!popupJs.includes('sessionStorage'),'popup must not rely on sessionStorage');
   assert.ok(popupJs.includes('weixin://'),'open WeChat scheme');
-  assert.ok(popupJs.includes('localStorage.getItem(SEEN_KEY)')&&popupJs.includes('data-community-invite')&&home.includes('data-community-invite'),'persist first view and keep manual invite');
+  assert.ok(popupJs.includes('localStorage.getItem(SEEN_KEY)')&&popupJs.includes('data-community-invite'),'persist first view and keep manual invite');
   assert.ok(popupCss.includes('rgb(7 193 96'),'WeChat green glass button');
   assert.ok(popupJs.includes("'image/jpeg'")&&popupJs.includes('lilashift-official-group-qr.jpg'),'save as photo jpg');
-  for(const page of ['index.html','community/index.html','downloads/index.html']){
+  for(const page of ['community/index.html','downloads/index.html']){
     const html=read(page);
     assert.ok(html.includes('id="lilashift-community-config"'),page+' community config embedded');
     assert.ok(html.includes(cfg.qrImage)||page!=='community/index.html',page+' uses shared QR');
     assert.ok(html.includes('官方社群'),page+' nav renamed');
     assert.ok(!html.includes('官方群组'),page+' old nav name removed');
   }
+  // 首页用自有群码弹窗，二维码与加群链接必须与统一配置一致。
+  assert.ok(home.includes('id="groupModal"')&&home.includes(cfg.qrImage)&&home.includes(cfg.joinUrl),'home group modal uses shared QR and join link');
+  assert.ok(!home.includes('官方群组'),'home old nav name removed');
   const communityPage=read('community/index.html');
   assert.ok(communityPage.includes('data-community-save')&&communityPage.includes('data-community-open'),'community page actions');
   assert.ok(communityPage.includes('data-community-join')&&communityPage.includes(cfg.joinUrl)&&communityPage.includes('点击申请加入'),'community page join apply button');
